@@ -288,6 +288,7 @@ const Engine = (() => {
     victoryModal: document.getElementById('victory-modal'),
     victoryHeading: document.getElementById('victory-heading'),
     victorySummary: document.getElementById('victory-summary'),
+    victoryStats: document.getElementById('victory-stats'),
     victoryHook: document.getElementById('victory-hook'),
   };
 
@@ -340,12 +341,38 @@ const Engine = (() => {
         ACT2_KNOWS_HOOVER_CODE: false,
         ACT2_GOT_WIRING_DIAGRAM: false,
         ACT2_COMPLETED: false,
+        FLAG_ACT2_COMPLETE: false,
         VISITED_ACT2_HOOVER_2026: false,
         VISITED_ACT2_ZOLLINGER_1907: false,
         VISITED_ACT2_AULTMAN_1907: false,
         VISITED_ACT2_PALACE_1926: false,
         VISITED_ACT2_MONUMENT_1907: false,
         VISITED_ACT2_MONUMENT_2026: false,
+        ACT3_GOT_CARNATION: false,
+        ACT3_MCKINLEY_FLOWER: false,
+        ACT3_GOT_CHRONO_GEAR: false,
+        ACT3_SYNCED_BELL: false,
+        ACT3_GOT_SEAL_TOKEN: false,
+        ACT3_CONCIERGE_AUTHORIZED: false,
+        ACT3_GOT_ENSHRINEMENT_LEDGER: false,
+        ACT3_GOT_COIN: false,
+        ACT3_JUKEBOX_PLAYED: false,
+        ACT3_GOT_BURGER_VOUCHER: false,
+        ACT3_GOT_VIP_KEY: false,
+        ACT3_CHARTER_LOCKED: false,
+        ACT3_BID_BOOTH_OPEN: false,
+        ACT3_GOT_BID_BRIEFCASE: false,
+        ACT3_PLACED_SEAL: false,
+        ACT3_PLACED_BRIEFCASE: false,
+        ACT3_COMPLETED: false,
+        VISITED_ACT3_HOF_2026: false,
+        VISITED_ACT3_FRONT_PORCH_1896: false,
+        VISITED_ACT3_DUEBER_1925: false,
+        VISITED_ACT3_MCKINLEY_HOTEL_2026: false,
+        VISITED_ACT3_GEORGES_1963: false,
+        VISITED_ACT3_GEORGES_2026: false,
+        VISITED_ACT3_HOF_1963: false,
+        VISITED_ACT3_FUTURE_2126: false,
       }
     };
   }
@@ -543,6 +570,10 @@ const Engine = (() => {
       mergedFlags[visitedFlagForScreen(mergedScreen)] = true;
       if (isV1Save && mergedFlags.SEEN_SHOWROOM_INTRO) {
         mergedFlags.VISITED_PAST_HUB = true;
+      }
+      if (mergedFlags.ACT2_COMPLETED || mergedFlags.FLAG_ACT2_COMPLETE) {
+        mergedFlags.ACT2_COMPLETED = true;
+        mergedFlags.FLAG_ACT2_COMPLETE = true;
       }
 
       const mergedAct = (typeof saved.current_act === 'string' && meta.actsById[saved.current_act] && !meta.actsById[saved.current_act].locked)
@@ -766,12 +797,20 @@ const Engine = (() => {
         const hasAct2 = Boolean(packMeta?.actsById?.act_2 && !packMeta.actsById.act_2.locked);
         btnAct2.style.display = hasAct2 ? 'inline-flex' : 'none';
       }
+      const btnAct3 = document.getElementById('btn-victory-act3');
+      if (btnAct3) btnAct3.style.display = 'none';
+      const btnHist = document.getElementById('btn-victory-history');
+      if (btnHist) btnHist.style.display = 'none';
+      if (dom.victoryStats) dom.victoryStats.style.display = 'none';
+      const btnReplay = document.getElementById('btn-play-again');
+      if (btnReplay) btnReplay.textContent = 'Replay Act 1';
       dom.victoryModal.classList.add('open');
     });
   }
 
   function triggerAct2Victory() {
     setFlag('ACT2_COMPLETED', true);
+    setFlag('FLAG_ACT2_COMPLETE', true);
     [
       'item_tin_soapbox',
       'item_electric_motor',
@@ -788,9 +827,60 @@ const Engine = (() => {
       goToScreen('act2_hoover_2026', true);
       dom.victoryHeading.textContent = 'Act 2 Complete: The 1907 Dust Crisis Solved!';
       dom.victorySummary.textContent = 'Spangler\'s 1907 Electric Suction Sweeper cleared the dust storm and restored the 2026 Hoover Historical Center from "Canton Manual Broom & Feather-Duster Emporium"!';
-      dom.victoryHook.textContent = packMeta?.actsById?.act_3?.teaser || 'Act 3 (The Centennial Horizon) is coming next!';
+      dom.victoryHook.textContent = packMeta?.actsById?.act_3?.teaser || 'Act 3: Front Porch, Hall of Fame & Nightlife Finale is now unlocked!';
       const btnAct2 = document.getElementById('btn-victory-act2');
       if (btnAct2) btnAct2.style.display = 'none';
+      const btnAct3 = document.getElementById('btn-victory-act3');
+      if (btnAct3) {
+        const hasAct3 = Boolean(packMeta?.actsById?.act_3 && !packMeta.actsById.act_3.locked);
+        btnAct3.style.display = hasAct3 ? 'inline-flex' : 'none';
+      }
+      const btnHist = document.getElementById('btn-victory-history');
+      if (btnHist) btnHist.style.display = 'none';
+      if (dom.victoryStats) dom.victoryStats.style.display = 'none';
+      const btnReplay = document.getElementById('btn-play-again');
+      if (btnReplay) btnReplay.textContent = 'Replay Adventure';
+      dom.victoryModal.classList.add('open');
+    });
+  }
+
+  function triggerAct3Victory() {
+    setFlag('ACT3_COMPLETED', true);
+    removeItem('item_presidential_seal_token');
+    removeItem('item_canton_bid_briefcase');
+    SFX.fanfare();
+    evaluateHistoryCards({ skipSave: true });
+    updateBadges();
+    const lines = pack.dialogue?.act3?.victory || [
+      { speaker: 'Narrator', text: 'CHRONO-CANTON COMPLETE! All 3 acts and timelines are restored!' },
+    ];
+    queueLines(lines, () => {
+      goToScreen('act3_future_2126', true);
+      const unlocked = state.unlockedCards.length;
+      const total = packMeta?.historyCards?.length || 20;
+      const actsCompleted = [
+        Boolean(state.flags.TIMELINE_RESTORED),
+        Boolean(state.flags.FLAG_ACT2_COMPLETE || state.flags.ACT2_COMPLETED),
+        Boolean(state.flags.ACT3_COMPLETED),
+      ].filter(Boolean).length;
+      dom.victoryHeading.textContent = 'Chrono-Canton Victory — All 3 Acts Restored!';
+      dom.victorySummary.textContent = 'From McKinley\'s 1896 Front Porch, Spangler\'s 1907 Sweeper, and 1920 Auto Row to 1925 Dueber-Hampden, 1963 Hall of Fame Opening Day, George\'s Lounge, and 2126 Future Canton—every era shines intact!';
+      if (dom.victoryStats) {
+        dom.victoryStats.textContent = `Total Acts Completed: ${actsCompleted} / ${packMeta?.acts?.length || 3}  •  Real History Cards Unlocked: ${unlocked} / ${total}`;
+        dom.victoryStats.style.display = 'block';
+      }
+      const remaining = Math.max(0, total - unlocked);
+      dom.victoryHook.textContent = remaining > 0
+        ? `${remaining} Real History Card${remaining === 1 ? '' : 's'} left to discover! Open the Real History Notebook or travel any era via the Downtown Street Map.`
+        : `100% Real History Mastered (${unlocked} / ${total})! Canton's Triple Crown of History is permanently preserved.`;
+      const btnAct2 = document.getElementById('btn-victory-act2');
+      if (btnAct2) btnAct2.style.display = 'none';
+      const btnAct3 = document.getElementById('btn-victory-act3');
+      if (btnAct3) btnAct3.style.display = 'none';
+      const btnHist = document.getElementById('btn-victory-history');
+      if (btnHist) btnHist.style.display = 'inline-flex';
+      const btnReplay = document.getElementById('btn-play-again');
+      if (btnReplay) btnReplay.textContent = 'Replay Full Adventure';
       dom.victoryModal.classList.add('open');
     });
   }
@@ -834,7 +924,7 @@ const Engine = (() => {
     if (!actObj) return false;
     if (actObj.act_number === 1) return true;
     if (actObj.act_number === 2) return !actObj.locked && Boolean(state.flags.TIMELINE_RESTORED);
-    if (actObj.act_number === 3) return !actObj.locked && Boolean(state.flags.ACT2_COMPLETED);
+    if (actObj.act_number === 3) return !actObj.locked && Boolean(state.flags.FLAG_ACT2_COMPLETE || state.flags.ACT2_COMPLETED);
     return !actObj.locked;
   }
 
@@ -855,8 +945,10 @@ const Engine = (() => {
     const targetScreen = actObj.default_screen || actObj.screens?.[0];
     if (targetScreen && packMeta.screensById[targetScreen]) {
       goToScreen(targetScreen, Boolean(opts.silent));
-      if (actId === 'act_2' && pack.dialogue?.act2?.intro_banner && !state.flags.ACT2_COMPLETED) {
+      if (actId === 'act_2' && pack.dialogue?.act2?.intro_banner && !(state.flags.FLAG_ACT2_COMPLETE || state.flags.ACT2_COMPLETED)) {
         say('Narrator', pack.dialogue.act2.intro_banner);
+      } else if (actId === 'act_3' && pack.dialogue?.act3?.intro_banner && !state.flags.ACT3_COMPLETED) {
+        say('Narrator', pack.dialogue.act3.intro_banner);
       }
     } else {
       updateBadges();
@@ -866,12 +958,22 @@ const Engine = (() => {
   function updateBadges() {
     const f = state.flags;
     const isAct2 = state.currentAct === 'act_2';
+    const isAct3 = state.currentAct === 'act_3';
     const bTime = document.getElementById('badge-time');
     const bSeat = document.getElementById('badge-seating');
     const bDrink = document.getElementById('badge-drinks');
     const bChart = document.getElementById('badge-charter');
 
-    if (isAct2) {
+    if (isAct3) {
+      bTime.textContent = 'A: Porch';
+      bSeat.textContent = 'B: Hotel';
+      bDrink.textContent = 'C: George\'s';
+      bChart.textContent = 'D: Finale';
+      bTime.classList.toggle('done', f.ACT3_GOT_SEAL_TOKEN);
+      bSeat.classList.toggle('done', f.ACT3_GOT_ENSHRINEMENT_LEDGER);
+      bDrink.classList.toggle('done', f.ACT3_GOT_VIP_KEY);
+      bChart.classList.toggle('done', f.ACT3_COMPLETED);
+    } else if (isAct2) {
       bTime.textContent = 'A: Aultman';
       bSeat.textContent = 'B: Organ/Cart';
       bDrink.textContent = 'C: 19-08-08';
@@ -891,6 +993,10 @@ const Engine = (() => {
       bChart.classList.toggle('done', f.FLAG_CHARTER_RETRIEVED);
     }
 
+    if (dom.brandSub && pack) {
+      const actTitle = getActiveAct()?.title || pack.city_metadata.act_title;
+      dom.brandSub.textContent = `${actTitle} (${pack.pack_id}.json)`;
+    }
     renderChronoDial();
     renderLocationPills();
     updateActBanner();
@@ -900,7 +1006,7 @@ const Engine = (() => {
 
   function isEraUnlocked(era, actObj) {
     if (actObj?.locked) return false;
-    if (actObj?.act_id === 'act_2') return true;
+    if (actObj?.act_id === 'act_2' || actObj?.act_id === 'act_3') return true;
     if (era === packMeta.presentYear) return true;
     return Boolean(state.flags.CHRONO_UNLOCKED);
   }
@@ -968,6 +1074,14 @@ const Engine = (() => {
       act2_palace_1926: '1926 Palace',
       act2_monument_1907: '1907 Steps',
       act2_monument_2026: '2026 Rotunda',
+      act3_hof_2026: '2026 Busts',
+      act3_front_porch_1896: '1896 Porch',
+      act3_dueber_1925: '1925 Watch',
+      act3_mckinley_hotel_2026: '2026 Hotel',
+      act3_georges_1963: '1963 George\'s',
+      act3_georges_2026: '2026 George\'s',
+      act3_hof_1963: '1963 HOF',
+      act3_future_2126: '2126 Future',
     };
     dom.locationPills.innerHTML = '';
     screenIds.forEach(id => {
@@ -1029,20 +1143,25 @@ const Engine = (() => {
       return;
     }
 
-    if (state.currentAct === 'act_2' && state.flags.ACT2_COMPLETED && !bannerDismissed) {
+    if (state.currentAct === 'act_2' && (state.flags.FLAG_ACT2_COMPLETE || state.flags.ACT2_COMPLETED) && !bannerDismissed) {
       const act3 = packMeta.actsById.act_3;
       dom.actBanner.style.display = 'flex';
       dom.actBannerText.innerHTML = `<strong>Act 2 Complete!</strong> ${esc(act3?.teaser || 'Act 3 unlocked!')}`;
-      dom.btnActBannerAction.textContent = act3 ? 'Preview Act 3' : 'Inspect JSON';
-      dom.btnActBannerAction.onclick = () => {
-        if (act3) {
-          previewActId = act3.act_id;
-          renderActSelector();
-          updateBadges();
-        } else {
-          dom.jsonModal.classList.add('open');
-        }
-      };
+      if (act3 && !act3.locked) {
+        dom.btnActBannerAction.textContent = 'Start Act 3 ▶';
+        dom.btnActBannerAction.onclick = () => switchToAct('act_3');
+      } else {
+        dom.btnActBannerAction.textContent = 'Inspect JSON';
+        dom.btnActBannerAction.onclick = () => dom.jsonModal.classList.add('open');
+      }
+      return;
+    }
+
+    if (state.currentAct === 'act_3' && state.flags.ACT3_COMPLETED && !bannerDismissed) {
+      dom.actBanner.style.display = 'flex';
+      dom.actBannerText.innerHTML = `<strong>Chrono-Canton Complete!</strong> All 3 acts restored — ${state.unlockedCards.length} / ${packMeta.historyCards.length} Real History Cards unlocked.`;
+      dom.btnActBannerAction.textContent = 'History Notebook 📖';
+      dom.btnActBannerAction.onclick = openHistoryModal;
       return;
     }
 
@@ -1054,7 +1173,8 @@ const Engine = (() => {
     const act = getActiveAct();
     const totalCards = packMeta.historyCards.length;
     const unlockedCount = state.unlockedCards.length;
-    dom.jsonActStatus.textContent = `Schema v${packMeta.isV2 ? 2 : 1} | Active Act: ${act?.act_id || state.currentAct} (${act?.available_eras?.join('/')}) | Current Era: ${state.currentEra} | History Cards: ${unlockedCount}/${totalCards} | Act 1 Restored: ${state.flags.TIMELINE_RESTORED ? 'Yes' : 'No'}`;
+    const act2Done = state.flags.FLAG_ACT2_COMPLETE || state.flags.ACT2_COMPLETED;
+    dom.jsonActStatus.textContent = `Schema v${packMeta.isV2 ? 2 : 1} | Active Act: ${act?.act_id || state.currentAct} (${act?.available_eras?.join('/')}) | Era: ${state.currentEra} | History: ${unlockedCount}/${totalCards} | Acts Restored: ${[state.flags.TIMELINE_RESTORED, act2Done, state.flags.ACT3_COMPLETED].filter(Boolean).length}/3`;
   }
 
   function triggerChronoFlash() {
@@ -1724,6 +1844,351 @@ const Engine = (() => {
       renderScene();
       return say('Narrator', 'GOLDEN BEAM FOCUSED! The 45-star skylight projects a crisp number onto the rotunda floor: HOOVER ARCHIVE CODE 19-08-08!');
     }
+
+    if (id.startsWith('act3_')) {
+      return handleAct3Hotspot(id, item, v, f);
+    }
+  }
+
+  function handleAct3Hotspot(id, item, v, f) {
+    // Exits
+    const exitMap = {
+      act3_exit_to_hotel_from_hof: 'act3_mckinley_hotel_2026',
+      act3_exit_to_georges_2026_from_hof: 'act3_georges_2026',
+      act3_exit_to_dueber: 'act3_dueber_1925',
+      act3_exit_to_porch: 'act3_front_porch_1896',
+      act3_exit_to_hof_2026: 'act3_hof_2026',
+      act3_exit_to_georges_2026: 'act3_georges_2026',
+      act3_exit_to_hof_1963: 'act3_hof_1963',
+      act3_exit_to_mckinley_hotel: 'act3_mckinley_hotel_2026',
+      act3_exit_to_hof_2026_from_georges: 'act3_hof_2026',
+      act3_exit_to_georges_1963: 'act3_georges_1963',
+      act3_exit_back_2026_hof: 'act3_hof_2026',
+    };
+    if (exitMap[id]) return goToScreen(exitMap[id]);
+
+    // Branch A — 1896 Front Porch & 1925 Dueber-Hampden Watch Works
+    if (id === 'act3_carnation_garden') {
+      if (!f.ACT3_GOT_CARNATION) {
+        setFlag('ACT3_GOT_CARNATION', true);
+        addItem('item_scarlet_carnation');
+        renderScene();
+        return say('Sam', `Picked a vibrant ${itemName('item_scarlet_carnation')} from McKinley's 1896 Market Ave porch garden!`);
+      }
+      return say('Sam', 'McKinley\'s famous scarlet carnation garden—Ohio\'s future state flower blooms crimson along the picket fence.');
+    }
+
+    if (id === 'act3_mckinley_1896') {
+      const dlg = pack.dialogue?.act3?.mckinley_1896 || {};
+      if (f.ACT3_MCKINLEY_FLOWER) {
+        SFX.click();
+        return say('William McKinley', f.ACT3_GOT_SEAL_TOKEN
+          ? 'The B&O Railroad delegation bell is right on time! Take that Presidential Seal Token forward to Market Ave S!'
+          : (dlg.after_flower || 'Sync the B&O Railroad delegation bell with a Dueber-Hampden chronometer gear!'));
+      }
+      if (item === 'item_scarlet_carnation' || (v === 'smart' && hasItem('item_scarlet_carnation'))) {
+        removeItem('item_scarlet_carnation');
+        setFlag('ACT3_MCKINLEY_FLOWER', true);
+        state.selectedItem = null;
+        SFX.pickup();
+        updateBadges();
+        renderScene();
+        return say('William McKinley', dlg.on_flower || 'Thank you! Now help sync the B&O delegation bell using a 1925 Dueber-Hampden Railway Chronometer Gear!');
+      }
+      SFX.click();
+      return say('William McKinley', dlg.before_flower || 'I misplaced my lucky scarlet carnation right before the next train delegation arrives!');
+    }
+
+    if (id === 'act3_watchmaker') {
+      SFX.click();
+      return say('Master Watchmaker', f.ACT3_GOT_CHRONO_GEAR
+        ? 'That calibrated 23-jewel Dueber-Hampden Railway Chronometer Gear keeps time tighter than any watch in Washington—five years before the 1930 overseas sale!'
+        : 'Welcome to 1925 Dueber-Hampden Watch Works on West Tuscarawas! Founded in Canton in 1888—five years before our machinery sells overseas in 1930. Step up to the bench to calibrate a Railway Chronometer Gear!');
+    }
+
+    if (id === 'act3_export_crate') {
+      SFX.click();
+      return say('Sam', 'Shipping manifest stamped "Dueber-Hampden Watch Works — Est. Canton 1888." In 1930, this entire precision watch factory will be sold overseas!');
+    }
+
+    if (id === 'act3_watchmaker_bench') {
+      if (f.ACT3_GOT_CHRONO_GEAR) {
+        return say('Sam', 'Already calibrated a Dueber-Hampden Railway Chronometer Gear on this precision watchmaker bench.');
+      }
+      setFlag('ACT3_GOT_CHRONO_GEAR', true);
+      addItem('item_chrono_gear');
+      SFX.pickup();
+      updateBadges();
+      renderScene();
+      return say('Sam', `Calibrated a gleaming ${itemName('item_chrono_gear')} at 1925 Dueber-Hampden Watch Works! Time to sync the 1896 B&O delegation bell!`);
+    }
+
+    if (id === 'act3_bo_bell') {
+      if (f.ACT3_GOT_SEAL_TOKEN) {
+        return say('Sam', 'The 1896 B&O Railroad delegation bell chimes smoothly on Canton Dueber-Hampden time!');
+      }
+      if (!f.ACT3_MCKINLEY_FLOWER) {
+        SFX.error();
+        return say('Sam', 'William McKinley still needs his lucky Scarlet Carnation pinned to his lapel before ringing in the 1896 B&O delegation!');
+      }
+      if (item === 'item_chrono_gear' || (v === 'smart' && hasItem('item_chrono_gear'))) {
+        removeItem('item_chrono_gear');
+        setFlag('ACT3_SYNCED_BELL', true);
+        setFlag('ACT3_GOT_SEAL_TOKEN', true);
+        state.selectedItem = null;
+        addItem('item_presidential_seal_token');
+        SFX.fanfare();
+        updateBadges();
+        renderScene();
+        return say('Narrator', `DONG! Synced the 1896 B&O Railroad delegation bell! Governor McKinley rewards Sam with the ${itemName('item_presidential_seal_token')}!`);
+      }
+      SFX.error();
+      return say('Sam', 'The 1896 B&O Railroad delegation bell gear is warped—needs a precision Railway Chronometer Gear from 1925 Dueber-Hampden Watch Works.');
+    }
+
+    // Branch B — McKinley Grand Hotel (320 Market Ave S)
+    if (id === 'act3_concierge_desk') {
+      if (f.ACT3_GOT_ENSHRINEMENT_LEDGER) {
+        return say('Hotel Concierge', 'Enjoy inspecting that 1963 Charter Enshrinement Guest Ledger! Our Market Ave S lobby loves welcoming Hall of Fame legends right down the street from Bender\'s.');
+      }
+      if (item === 'item_presidential_seal_token' || (v === 'smart' && hasItem('item_presidential_seal_token'))) {
+        setFlag('ACT3_CONCIERGE_AUTHORIZED', true);
+        state.selectedItem = null;
+        SFX.pickup();
+        renderScene();
+        return say('Hotel Concierge', 'Whoa—an authentic 1896 Presidential Seal Token! Just like our early-1900s McKinley Hotel bellhop ledger specifies, I have popped open the Concierge Brass Vault so you can claim the 1963 Charter Enshrinement Guest Ledger!');
+      }
+      SFX.click();
+      return say('Hotel Concierge', 'Welcome to 320 Market Ave S! We blend our 1986 McKinley Grand presidential lobby with today\'s football-themed DoubleTree—carrying forward Canton\'s early-1900s McKinley Hotel keycard tradition just a block from Bender\'s. Present a Presidential Seal Token to open our vault!');
+    }
+
+    if (id === 'act3_concierge_safe') {
+      if (f.ACT3_GOT_ENSHRINEMENT_LEDGER) {
+        return say('Sam', 'The McKinley Grand Concierge Brass Vault is unlocked—I already retrieved the 1963 Charter Enshrinement Guest Ledger.');
+      }
+      if (f.ACT3_CONCIERGE_AUTHORIZED || item === 'item_presidential_seal_token' || (v === 'smart' && hasItem('item_presidential_seal_token'))) {
+        setFlag('ACT3_CONCIERGE_AUTHORIZED', true);
+        setFlag('ACT3_GOT_ENSHRINEMENT_LEDGER', true);
+        state.selectedItem = null;
+        addItem('item_charter_ledger');
+        SFX.fanfare();
+        updateBadges();
+        renderScene();
+        return say('Sam', `Verified VIP seal clearance! Unlocked the vault and retrieved the ${itemName('item_charter_ledger')}!`);
+      }
+      SFX.error();
+      return say('Sam', 'The Concierge Brass Vault is locked—present McKinley\'s Presidential Seal Token at the concierge desk (or directly on the vault) first.');
+    }
+
+    if (id === 'act3_hotel_exhibit') {
+      SFX.click();
+      return say('Sam', 'Hospitality display: From early-1900s McKinley Hotel brass bellhop keycards to the 1986 McKinley Grand Hotel and modern football-themed DoubleTree—320 Market Ave S anchors downtown a block from Bender\'s Tavern.');
+    }
+
+    // Branch C — 1963 & 2026 George's Lounge
+    if (id === 'act3_george_lungociu') {
+      const dlg = pack.dialogue?.act3?.george_1963 || {};
+      SFX.click();
+      return say('George Lungociu', f.ACT3_JUKEBOX_PLAYED
+        ? (dlg.after_jukebox || 'Redeem that 1963 Vintage Diner Stub in 2026 George\'s Lounge!')
+        : (dlg.greeting || 'Welcome to George\'s Lounge, founded 1959! Grab a coin from the bar bowl for my classic jukebox!'));
+    }
+
+    if (id === 'act3_vintage_coin_bowl') {
+      if (!f.ACT3_GOT_COIN) {
+        setFlag('ACT3_GOT_COIN', true);
+        addItem('item_vintage_coin');
+        renderScene();
+        return say('Sam', `Picked up a gleaming ${itemName('item_vintage_coin')} beside Annie's roast beef counter!`);
+      }
+      return;
+    }
+
+    if (id === 'act3_classic_jukebox') {
+      if (f.ACT3_JUKEBOX_PLAYED) {
+        return say('Sam', 'George Lungociu\'s classic jukebox is still humming the September 7, 1963 victory anthem!');
+      }
+      const hasCoin = item === 'item_vintage_coin' || item === 'item_quarter'
+        || (v === 'smart' && (hasItem('item_vintage_coin') || hasItem('item_quarter')));
+      if (hasCoin) {
+        if (item === 'item_vintage_coin' || (v === 'smart' && hasItem('item_vintage_coin'))) {
+          removeItem('item_vintage_coin');
+          setFlag('ACT3_GOT_COIN', true);
+        }
+        setFlag('ACT3_JUKEBOX_PLAYED', true);
+        state.selectedItem = null;
+        addItem('item_diner_stub');
+        SFX.fanfare();
+        updateBadges();
+        renderScene();
+        return say('Narrator', `♪ CLICK-WHIRR-SPIN! ♪ The classic jukebox blasts the Sept 7, 1963 charter-class victory record and prints a ${itemName('item_diner_stub')}!`);
+      }
+      SFX.error();
+      return say('Sam', 'George Lungociu\'s classic 1963 jukebox needs a vintage coin from the bar counter.');
+    }
+
+    if (id === 'act3_arts_bartender' || id === 'act3_burger_board') {
+      if (f.ACT3_GOT_BURGER_VOUCHER) {
+        return say('Arts District Chef', '229 Cleveland Ave NW — "Where Burgers Are Art!" Bring that Burger-of-the-Month Voucher back to 1963 George\'s Lounge for the VIP celebration table!');
+      }
+      if (item === 'item_diner_stub' || (v === 'smart' && hasItem('item_diner_stub'))) {
+        removeItem('item_diner_stub');
+        setFlag('ACT3_GOT_BURGER_VOUCHER', true);
+        state.selectedItem = null;
+        addItem('item_burger_voucher');
+        SFX.fanfare();
+        updateBadges();
+        renderScene();
+        return say('Arts District Chef', `Whoa—an original Sept 7, 1963 George Lungociu Diner Stub! Here is our golden ${itemName('item_burger_voucher')} from 229 Cleveland Ave NW!`);
+      }
+      SFX.click();
+      return say('Arts District Chef', 'Welcome to 2026 George\'s Lounge in the Canton Arts District—where burgers are art! Show me a 1963 Vintage Diner Stub from George\'s opening-night celebration to claim an Arts District Burger-of-the-Month Voucher!');
+    }
+
+    if (id === 'act3_celebration_table') {
+      if (f.ACT3_GOT_VIP_KEY) {
+        return say('Sam', 'Everyone at William E. Umstattd\'s 1963 celebration table is raving about that future Arts District Burger-of-the-Month!');
+      }
+      if (item === 'item_burger_voucher' || (v === 'smart' && hasItem('item_burger_voucher'))) {
+        removeItem('item_burger_voucher');
+        setFlag('ACT3_GOT_VIP_KEY', true);
+        state.selectedItem = null;
+        addItem('item_vip_brass_key');
+        SFX.fanfare();
+        updateBadges();
+        renderScene();
+        return say('Sam', `Traded the Arts District Burger-of-the-Month Voucher at the 1963 celebration table and claimed William E. Umstattd's ${itemName('item_vip_brass_key')}!`);
+      }
+      SFX.click();
+      return say('Sam', 'Empty burger plates sit around Timken Co. chairman William E. Umstattd\'s VIP table, beside a gleaming VIP Booth Brass Key. They would happily trade it for a future Arts District Burger-of-the-Month Voucher!');
+    }
+
+    // Branch D — 1963 HOF Opening Day, 2026 Bust Gallery & 2126 Finale
+    if (id === 'act3_curator_1963') {
+      SFX.click();
+      return say('1963 Historian', f.ACT3_GOT_BID_BRIEFCASE
+        ? 'All 17 charter Hall of Famers are locked in and Canton\'s 1961 Bid Briefcase is secure! Jump to 2026 Bust Gallery and 2126 Future Canton!'
+        : 'Welcome to September 7, 1963 Opening Day! Lock in the 17-member charter class at the podium with the Guest Ledger, and unlock Umstattd\'s Bid Booth with the VIP Brass Key!');
+    }
+
+    if (id === 'act3_charter_podium') {
+      if (f.ACT3_CHARTER_LOCKED) {
+        if (f.ACT3_BID_BOOTH_OPEN && !f.ACT3_GOT_BID_BRIEFCASE) {
+          setFlag('ACT3_GOT_BID_BRIEFCASE', true);
+          addItem('item_canton_bid_briefcase');
+          SFX.fanfare();
+          updateBadges();
+          renderScene();
+          return say('Narrator', `Both charter and booth seals aligned! Collected the ${itemName('item_canton_bid_briefcase')}! The 2026 Bust Gallery static clears completely!`);
+        }
+        return say('Sam', 'The September 7, 1963 inaugural 17-member Charter Class roster (Thorpe, Halas, Baugh, Grange, Nagurski...) is permanently locked in!');
+      }
+      if (item === 'item_charter_ledger' || (v === 'smart' && hasItem('item_charter_ledger'))) {
+        removeItem('item_charter_ledger');
+        setFlag('ACT3_CHARTER_LOCKED', true);
+        state.selectedItem = null;
+        if (f.ACT3_BID_BOOTH_OPEN) {
+          setFlag('ACT3_GOT_BID_BRIEFCASE', true);
+          addItem('item_canton_bid_briefcase');
+          SFX.fanfare();
+          updateBadges();
+          renderScene();
+          return say('Narrator', `CHARTER LOCKED & BOOTH OPEN! Retrieved the ${itemName('item_canton_bid_briefcase')}! Static clears in 2026!`);
+        }
+        SFX.pickup();
+        updateBadges();
+        renderScene();
+        return say('Sam', 'Placed the 1963 Charter Enshrinement Guest Ledger onto the Opening Day podium! Now open William E. Umstattd\'s 1961 Bid Booth with the VIP Booth Brass Key!');
+      }
+      SFX.error();
+      return say('Sam', 'The Sept 7, 1963 Charter Class Podium is missing its 1963 Charter Enshrinement Guest Ledger from McKinley Grand Hotel.');
+    }
+
+    if (id === 'act3_timken_bid_booth') {
+      if (f.ACT3_GOT_BID_BRIEFCASE) {
+        return say('Sam', 'Timken Co. chairman William E. Umstattd\'s 1961 Bid Booth is open—I already secured the 1961 Canton Bid Briefcase.');
+      }
+      if (f.ACT3_BID_BOOTH_OPEN) {
+        if (f.ACT3_CHARTER_LOCKED) {
+          setFlag('ACT3_GOT_BID_BRIEFCASE', true);
+          addItem('item_canton_bid_briefcase');
+          SFX.fanfare();
+          updateBadges();
+          renderScene();
+          return say('Narrator', `Recovered Canton\'s ${itemName('item_canton_bid_briefcase')}! The 2026 Bust Gallery snaps crystal clear!`);
+        }
+        return say('Sam', 'The Bid Booth brass latch is unlocked! Lock the 1963 Charter Enshrinement Guest Ledger onto the Opening Day podium right beside it to release the 1961 Bid Briefcase!');
+      }
+      if (item === 'item_vip_brass_key' || (v === 'smart' && hasItem('item_vip_brass_key'))) {
+        removeItem('item_vip_brass_key');
+        setFlag('ACT3_BID_BOOTH_OPEN', true);
+        state.selectedItem = null;
+        if (f.ACT3_CHARTER_LOCKED) {
+          setFlag('ACT3_GOT_BID_BRIEFCASE', true);
+          addItem('item_canton_bid_briefcase');
+          SFX.fanfare();
+          updateBadges();
+          renderScene();
+          return say('Narrator', `UNLOCKED! With the 17-member charter locked in, Timken Co.\'s booth reveals the ${itemName('item_canton_bid_briefcase')}! The 2026 Bust Gallery clears of all static!`);
+        }
+        SFX.pickup();
+        renderScene();
+        return say('Sam', 'Unlocked Umstattd\'s Bid Booth with the VIP Booth Brass Key! Lock in the 1963 Charter Class Ledger on the podium to release the 1961 Canton Bid Briefcase!');
+      }
+      SFX.error();
+      return say('Sam', 'William E. Umstattd & Timken Co.\'s 1961 NFL Bid Booth is locked tight—needs the VIP Booth Brass Key from 1963 George\'s Lounge.');
+    }
+
+    if (id === 'act3_hof_archivist') {
+      SFX.click();
+      return say('HOF Archivist', f.ACT3_GOT_BID_BRIEFCASE
+        ? 'Incredible! Every charter bronze bust gleams beneath the fluted dome—crystal clear! Take McKinley\'s Presidential Seal Token and the 1961 Bid Briefcase forward to 2126 Future Canton!'
+        : 'Temporal static is scrambling the 17 inaugural charter busts inside our fluted dome! Head back to 1896 Front Porch, 1925 Dueber-Hampden, McKinley Grand Hotel, George\'s Lounge (1963 & 2026), and September 7, 1963 Opening Day!');
+    }
+
+    if (id === 'act3_bronze_bust_row') {
+      SFX.click();
+      return say('Sam', f.ACT3_GOT_BID_BRIEFCASE
+        ? 'Bronze busts of the 17-member 1963 Charter Class—Jim Thorpe, George Halas, Red Grange, Sammy Baugh, Bronko Nagurski—shine bright in Canton!'
+        : 'Flickering static distorts the bronze pedestals inside the fluted football dome! Restore the 1963 Charter Class & 1961 Bid Briefcase first.');
+    }
+
+    if (id === 'act3_future_docent') {
+      SFX.click();
+      return say('2126 Skybridge Guide', f.ACT3_COMPLETED
+        ? 'Triple Crown synchronized! Canton shines across every century from 1805 and 1896 through 2126!'
+        : 'Welcome to 2126 Future Canton! Place your restored artifacts (Presidential Seal Token & 1961 Canton Bid Briefcase) onto the Tricentennial Chrono-Pedestal!');
+    }
+
+    if (id === 'act3_chrono_pedestal') {
+      if (f.ACT3_COMPLETED) {
+        return triggerAct3Victory();
+      }
+      const placedSealNow = item === 'item_presidential_seal_token' || (v === 'smart' && hasItem('item_presidential_seal_token'));
+      const placedBriefcaseNow = item === 'item_canton_bid_briefcase' || (v === 'smart' && hasItem('item_canton_bid_briefcase'));
+
+      if (placedSealNow) {
+        removeItem('item_presidential_seal_token');
+        setFlag('ACT3_PLACED_SEAL', true);
+      }
+      if (placedBriefcaseNow) {
+        removeItem('item_canton_bid_briefcase');
+        setFlag('ACT3_PLACED_BRIEFCASE', true);
+      }
+      state.selectedItem = null;
+
+      if (state.flags.ACT3_PLACED_SEAL && state.flags.ACT3_PLACED_BRIEFCASE) {
+        return triggerAct3Victory();
+      }
+      if (placedSealNow || placedBriefcaseNow) {
+        SFX.pickup();
+        renderScene();
+        const stillNeed = state.flags.ACT3_PLACED_SEAL ? itemName('item_canton_bid_briefcase') : itemName('item_presidential_seal_token');
+        return say('Sam', `Artifact socketed onto the Chrono-Pedestal! Still need the ${stillNeed} to seal Canton\'s Triple Crown!`);
+      }
+      SFX.error();
+      return say('Sam', 'The 2126 Tricentennial Chrono-Pedestal awaits both restored anchor artifacts: McKinley\'s Presidential Seal Token (1896/1925) and Canton\'s 1961 Bid Briefcase (1963).');
+    }
   }
 
   // 3-Layer Adventure Stage Architecture (960x430)
@@ -1952,6 +2417,10 @@ const Engine = (() => {
     const meta = pack.city_metadata;
     const hub = pack.templates.FOUNDING_EVENT_NODE.historical_payload;
     const biz = pack.templates.LONGEST_RUNNING_BIZ_CLUE.historical_payload;
+
+    if (screenId.startsWith('act3_')) {
+      return renderAct3Backdrop(screenId);
+    }
 
     if (screenId === 'present_plaza') {
       const lmName = f.TIMELINE_RESTORED
@@ -2213,6 +2682,170 @@ const Engine = (() => {
         <line x1="770" y1="333" x2="890" y2="430" />
         <line x1="0" y1="376" x2="960" y2="376" />
       </g>
+    `;
+  }
+
+  function renderAct3Backdrop(screenId) {
+    const f = state.flags;
+
+    if (screenId === 'act3_front_porch_1896') {
+      let pickets = '';
+      for (let x = 28; x <= 916; x += 26) {
+        pickets += `<rect x="${x}" y="294" width="12" height="44" rx="2" fill="#f8f9fa" stroke="${INK}" stroke-width="1.5" />`;
+      }
+      return `
+        <defs>
+          <linearGradient id="porchSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3b82f6" />
+            <stop offset="100%" stop-color="#bfdbfe" />
+          </linearGradient>
+        </defs>
+        <rect width="960" height="330" fill="url(#porchSky)" />
+        <!-- 1896 Queen Anne McKinley Residence -->
+        <rect x="190" y="54" width="580" height="271" fill="#e9d8a6" stroke="${INK}" stroke-width="2" />
+        <polygon points="150,58 480,10 810,58" fill="#6b2d2d" stroke="${INK}" stroke-width="2" />
+        <rect x="240" y="90" width="76" height="104" rx="4" fill="#a8dadc" stroke="${INK}" stroke-width="2" />
+        <rect x="644" y="90" width="76" height="104" rx="4" fill="#a8dadc" stroke="${INK}" stroke-width="2" />
+        <!-- Porch Pillars & Patriotic Bunting -->
+        <rect x="215" y="142" width="16" height="183" fill="#f8f9fa" stroke="${INK}" stroke-width="2" />
+        <rect x="729" y="142" width="16" height="183" fill="#f8f9fa" stroke="${INK}" stroke-width="2" />
+        <path d="M230,148 Q355,194 480,148 Q605,194 730,148" fill="#d90429" stroke="#f5b82e" stroke-width="3" />
+        <rect x="370" y="20" width="380" height="32" rx="6" fill="#171226" stroke="#f5b82e" stroke-width="2" />
+        <text x="560" y="41" text-anchor="middle" fill="#f5b82e" font-size="12.5" font-weight="900">1896 MCKINLEY FRONT PORCH — 821 MARKET N</text>
+        <!-- White Picket Fence & Market Ave Lawn / Walk (y = 325..430) -->
+        ${pickets}
+        <rect x="0" y="325" width="960" height="105" fill="#4f772d" stroke="${INK}" stroke-width="2" />
+        <polygon points="370,325 590,325 650,430 310,430" fill="#c28e67" stroke="${INK}" stroke-width="2" />
+        <line x1="0" y1="364" x2="960" y2="364" stroke="rgba(255,255,255,0.18)" stroke-width="1.5" />
+      `;
+    }
+
+    if (screenId === 'act3_dueber_1925') {
+      return `
+        <rect width="960" height="325" fill="#9c4b36" />
+        <!-- Industrial Brick Factory Windows -->
+        <g stroke="${INK}" stroke-width="2">
+          <rect x="74" y="64" width="170" height="175" rx="6" fill="#bde0fe" />
+          <line x1="159" y1="64" x2="159" y2="239" /><line x1="74" y1="152" x2="244" y2="152" />
+          <rect x="716" y="64" width="170" height="175" rx="6" fill="#bde0fe" />
+          <line x1="801" y1="64" x2="801" y2="239" /><line x1="716" y1="152" x2="886" y2="152" />
+        </g>
+        <!-- Giant Railway Chronometer Wall Clock -->
+        <circle cx="480" cy="148" r="76" fill="#f8edeb" stroke="#f5b82e" stroke-width="5" />
+        <circle cx="480" cy="148" r="64" fill="none" stroke="${INK}" stroke-width="2" />
+        <line x1="480" y1="148" x2="480" y2="104" stroke="${INK}" stroke-width="4" stroke-linecap="round" />
+        <line x1="480" y1="148" x2="516" y2="162" stroke="#c92a42" stroke-width="3" stroke-linecap="round" />
+        <rect x="358" y="20" width="440" height="36" rx="6" fill="#171226" stroke="#f5b82e" stroke-width="2" />
+        <text x="578" y="43" text-anchor="middle" fill="#f5b82e" font-size="13" font-weight="900">1925 DUEBER-HAMPDEN WATCH WORKS — CANTON, O.</text>
+        <rect x="0" y="325" width="960" height="105" fill="#7f4f24" stroke="${INK}" stroke-width="2" />
+        <line x1="0" y1="366" x2="960" y2="366" stroke="#582f0e" stroke-width="2" />
+      `;
+    }
+
+    if (screenId === 'act3_mckinley_hotel_2026') {
+      return `
+        <rect width="960" height="325" fill="#3c1b29" />
+        <rect x="0" y="232" width="960" height="93" fill="#5e2a38" stroke="${INK}" stroke-width="2" />
+        <!-- Presidential Arch & DoubleTree Football Banner -->
+        <rect x="356" y="20" width="520" height="40" rx="8" fill="#171226" stroke="#f5b82e" stroke-width="2" />
+        <text x="616" y="45" text-anchor="middle" fill="#f5b82e" font-size="12.5" font-weight="900">MCKINLEY GRAND HOTEL — 320 MARKET AVE S (DOUBLETREE)</text>
+        <rect x="114" y="88" width="124" height="122" rx="6" fill="#f5b82e" stroke="${INK}" stroke-width="2" />
+        <text x="176" y="156" text-anchor="middle" font-size="42">🏛️</text>
+        <rect x="722" y="88" width="124" height="122" rx="6" fill="#2b6cb0" stroke="${INK}" stroke-width="2" />
+        <text x="784" y="156" text-anchor="middle" font-size="42">🏈</text>
+        <rect x="0" y="325" width="960" height="105" fill="#7a2e45" stroke="${INK}" stroke-width="2" />
+        <line x1="0" y1="366" x2="960" y2="366" stroke="#471625" stroke-width="2" />
+      `;
+    }
+
+    if (screenId === 'act3_georges_1963') {
+      let stools = '';
+      for (let i = 0; i < 4; i += 1) {
+        stools += `<rect x="${92 + i * 52}" y="280" width="24" height="45" fill="#3a334d" stroke="${INK}" stroke-width="1.5" /><ellipse cx="${104 + i * 52}" cy="278" rx="18" ry="8" fill="#d90429" stroke="${INK}" stroke-width="2" />`;
+      }
+      return `
+        <rect width="960" height="325" fill="#2b1922" />
+        <!-- Neon Window & Live Music Stage Corner -->
+        <rect x="366" y="20" width="510" height="40" rx="8" fill="#140d14" stroke="#e94f8a" stroke-width="2.5" />
+        <text x="621" y="45" text-anchor="middle" fill="#f5b82e" font-size="13" font-weight="900">GEORGE'S LOUNGE — EST. 1959 BY GEORGE LUNGOCIU</text>
+        <rect x="72" y="94" width="220" height="40" rx="6" fill="#5e1b29" stroke="#f5b82e" stroke-width="2" />
+        <text x="182" y="119" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="900">ANNIE'S HOT ROAST BEEF</text>
+        <rect x="748" y="94" width="150" height="128" rx="8" fill="#1d1424" stroke="#48e5c2" stroke-width="2" />
+        <text x="823" y="156" text-anchor="middle" font-size="38">🎷</text>
+        <text x="823" y="196" text-anchor="middle" fill="#48e5c2" font-size="10" font-weight="900">LIVE MUSIC</text>
+        <rect x="64" y="242" width="248" height="83" fill="#4f2d1f" stroke="${INK}" stroke-width="2" />
+        ${stools}
+        <rect x="0" y="325" width="960" height="105" fill="#422a2a" stroke="${INK}" stroke-width="2" />
+        <line x1="0" y1="366" x2="960" y2="366" stroke="#261616" stroke-width="2" />
+      `;
+    }
+
+    if (screenId === 'act3_georges_2026') {
+      return `
+        <rect width="960" height="325" fill="#7c2d2d" />
+        <rect x="356" y="20" width="550" height="40" rx="8" fill="#171226" stroke="#48e5c2" stroke-width="2" />
+        <text x="631" y="45" text-anchor="middle" fill="#48e5c2" font-size="12.5" font-weight="900">GEORGE'S LOUNGE (229 CLEVELAND NW) — "WHERE BURGERS ARE ART"</text>
+        <!-- Arts District Gallery Wall Canvases -->
+        <rect x="82" y="96" width="108" height="96" rx="6" fill="#f5b82e" stroke="${INK}" stroke-width="2" />
+        <text x="136" y="154" text-anchor="middle" font-size="40">🍔</text>
+        <rect x="772" y="96" width="108" height="96" rx="6" fill="#e94f8a" stroke="${INK}" stroke-width="2" />
+        <text x="826" y="154" text-anchor="middle" font-size="40">🎨</text>
+        <rect x="0" y="325" width="960" height="105" fill="#6b4423" stroke="${INK}" stroke-width="2" />
+        <line x1="0" y1="368" x2="960" y2="368" stroke="#452a14" stroke-width="2" />
+      `;
+    }
+
+    if (screenId === 'act3_hof_1963') {
+      return `
+        <defs>
+          <linearGradient id="hof63Sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1d4ed8" />
+            <stop offset="100%" stop-color="#93c5fd" />
+          </linearGradient>
+        </defs>
+        <rect width="960" height="330" fill="url(#hof63Sky)" />
+        <!-- 1963 Fluted Football Dome & Plaza Building -->
+        <rect x="180" y="164" width="600" height="161" fill="#e2e8f0" stroke="${INK}" stroke-width="2" />
+        <path d="M350,164 A130,96 0 0,1 610,164 Z" fill="#cbd5e1" stroke="${INK}" stroke-width="2" />
+        <path d="M402,164 A78,96 0 0,1 558,164" fill="none" stroke="#64748b" stroke-width="2" />
+        <rect x="356" y="20" width="530" height="38" rx="6" fill="#171226" stroke="#f5b82e" stroke-width="2" />
+        <text x="621" y="44" text-anchor="middle" fill="#f5b82e" font-size="12.5" font-weight="900">PRO FOOTBALL HALL OF FAME OPENING DAY — SEPT 7, 1963</text>
+        <rect x="0" y="325" width="960" height="105" fill="#94a3b8" stroke="${INK}" stroke-width="2" />
+        <line x1="0" y1="366" x2="960" y2="366" stroke="#64748b" stroke-width="2" />
+      `;
+    }
+
+    if (screenId === 'act3_hof_2026') {
+      const clear = f.ACT3_GOT_BID_BRIEFCASE;
+      return `
+        <rect width="960" height="325" fill="${clear ? '#172554' : '#3b0764'}" />
+        <!-- Fluted Dome Interior Rafters -->
+        <path d="M90,325 Q480,-20 870,325" fill="none" stroke="${clear ? '#f5b82e' : '#e94f8a'}" stroke-width="5" opacity="0.65" />
+        <rect x="356" y="20" width="540" height="40" rx="8" fill="#171226" stroke="${clear ? '#69db7c' : '#e94f8a'}" stroke-width="2.5" />
+        <text x="626" y="45" text-anchor="middle" fill="${clear ? '#69db7c' : '#f5b82e'}" font-size="12.5" font-weight="900">${clear ? '2026 HOF BUST GALLERY — CHARTER LEGENDS RESTORED!' : '2026 HOF BUST GALLERY — STATIC DISTORTION ACTIVE!'}</text>
+        ${!clear ? '<rect x="0" y="110" width="960" height="6" fill="rgba(72,229,194,0.3)" /><rect x="0" y="210" width="960" height="5" fill="rgba(233,79,138,0.35)" />' : ''}
+        <rect x="0" y="325" width="960" height="105" fill="#1e293b" stroke="${INK}" stroke-width="2" />
+        <line x1="0" y1="368" x2="960" y2="368" stroke="#334155" stroke-width="2" />
+      `;
+    }
+
+    // act3_future_2126
+    return `
+      <defs>
+        <linearGradient id="sky2126" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#090d24" />
+          <stop offset="100%" stop-color="#1e3a5f" />
+        </linearGradient>
+      </defs>
+      <rect width="960" height="325" fill="url(#sky2126)" />
+      <!-- Skyline: Illuminated Dome, Monument Hill Spire & Skybridge Towers -->
+      <rect x="92" y="136" width="84" height="189" fill="#1e293b" stroke="#48e5c2" stroke-width="2" />
+      <rect x="784" y="116" width="92" height="209" fill="#1e293b" stroke="#f5b82e" stroke-width="2" />
+      <path d="M320,325 A160,115 0 0,1 640,325 Z" fill="rgba(72,229,194,0.18)" stroke="#48e5c2" stroke-width="2" />
+      <rect x="356" y="20" width="530" height="40" rx="8" fill="#171226" stroke="#48e5c2" stroke-width="2" />
+      <text x="621" y="45" text-anchor="middle" fill="#48e5c2" font-size="13" font-weight="900">2126 FUTURE CANTON — TRICENTENNIAL SKYBRIDGE TERRACE</text>
+      <rect x="0" y="325" width="960" height="105" fill="#27324d" stroke="${INK}" stroke-width="2" />
+      <line x1="0" y1="366" x2="960" y2="366" stroke="#48e5c2" stroke-width="2" opacity="0.55" />
     `;
   }
 
@@ -2571,8 +3204,13 @@ const Engine = (() => {
           <rect x="6" y="6" width="184" height="100" rx="8" fill="rgba(20,17,31,0.12)" stroke="rgba(245,184,46,0.45)" stroke-width="1.5" stroke-dasharray="6,4" />
         `;
       default: {
+        if (ent.id.startsWith('act3_') && !ent.id.startsWith('act3_exit_')) {
+          return renderAct3EntitySprite(ent);
+        }
         // Navigation Exit Signs
-        const isBack = ent.id.endsWith('plaza') || ent.id.endsWith('hub') || ent.id.includes('hoover_2026') || ent.id.includes('zollinger');
+        const isBack = ent.id.endsWith('plaza') || ent.id.endsWith('hub')
+          || ent.id.includes('hoover_2026') || ent.id.includes('zollinger')
+          || ent.id.includes('_back_') || ent.id.includes('porch') || ent.id.includes('hotel');
         const fill = isBack ? '#48e5c2' : '#f5b82e';
         const shade = isBack ? '#2bb89a' : '#d99a16';
         const label = ent.id === 'exit_to_present_alley' ? 'ALLEY ➔'
@@ -2583,6 +3221,17 @@ const Engine = (() => {
           : ent.id === 'act2_exit_to_monument_1907' ? '108 STEPS ➔'
           : ent.id === 'act2_exit_to_zollinger_from_mon' ? '⬅ WORKSHOP'
           : ent.id === 'act2_exit_to_hoover_2026' ? '⬅ HOOVER'
+          : ent.id === 'act3_exit_to_hotel_from_hof' ? '⬅ HOTEL'
+          : ent.id === 'act3_exit_to_georges_2026_from_hof' ? 'GEORGE\'S ➔'
+          : ent.id === 'act3_exit_to_dueber' ? '1925 WATCH ➔'
+          : ent.id === 'act3_exit_to_porch' ? '⬅ 1896 PORCH'
+          : ent.id === 'act3_exit_to_hof_2026' ? '⬅ 2026 HOF'
+          : ent.id === 'act3_exit_to_georges_2026' ? 'GEORGE\'S ➔'
+          : ent.id === 'act3_exit_to_hof_1963' ? '1963 HOF ➔'
+          : ent.id === 'act3_exit_to_mckinley_hotel' ? '⬅ HOTEL'
+          : ent.id === 'act3_exit_to_hof_2026_from_georges' ? '2026 HOF ➔'
+          : ent.id === 'act3_exit_to_georges_1963' ? '⬅ GEORGE\'S'
+          : ent.id === 'act3_exit_back_2026_hof' ? '⬅ 2026 HOF'
           : '⬅ HUB';
         return `
           <ellipse cx="${ent.w / 2}" cy="${ent.h - 2}" rx="${ent.w / 2 - 8}" ry="5" fill="rgba(26,22,37,0.34)" />
@@ -2591,6 +3240,167 @@ const Engine = (() => {
           <text x="${ent.w / 2}" y="${ent.h / 2 + 2}" text-anchor="middle" fill="${INK}" font-size="11" font-weight="900">${esc(label)}</text>
         `;
       }
+    }
+  }
+
+  function renderAct3EntitySprite(ent) {
+    const f = state.flags;
+    switch (ent.id) {
+      case 'act3_hof_archivist':
+        return renderCharacterSprite({
+          shirt: '#1d4ed8', shirtShade: '#1e3a8a', hair: '#2b2118',
+          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.ACT3_GOT_BID_BRIEFCASE ? '😄' : '😟',
+          label: 'Archivist', badge: true, clipboard: true,
+        });
+      case 'act3_mckinley_1896':
+        return renderCharacterSprite({
+          shirt: '#1f2937', shirtShade: '#111827', hair: '#9ca3af',
+          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.ACT3_MCKINLEY_FLOWER ? '🌺' : '🎩',
+          label: 'McKinley', hatColor: '#111827', badge: f.ACT3_MCKINLEY_FLOWER,
+        });
+      case 'act3_watchmaker':
+        return renderCharacterSprite({
+          shirt: '#78350f', shirtShade: '#451a03', hair: '#d6d3d1',
+          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: '🧐',
+          label: 'Watchmaker', apron: true, badge: true,
+        });
+      case 'act3_concierge_desk':
+        return renderCharacterSprite({
+          shirt: '#7f1d1d', shirtShade: '#450a0a', hair: '#3b2c1e',
+          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.ACT3_GOT_ENSHRINEMENT_LEDGER ? '🗝️' : '🛎️',
+          label: 'Concierge', hatColor: '#f5b82e', badge: true,
+        });
+      case 'act3_george_lungociu':
+        return renderCharacterSprite({
+          shirt: '#991b1b', shirtShade: '#7f1d1d', hair: '#1f2937',
+          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.ACT3_JUKEBOX_PLAYED ? '🎶' : '😄',
+          label: 'George', apron: true,
+        });
+      case 'act3_arts_bartender':
+        return renderCharacterSprite({
+          shirt: '#111827', shirtShade: '#030712', hair: '#4a2c2a',
+          skin: '#e0a96d', skinShade: '#b88248', faceEmoji: '🍔',
+          label: 'Grill Chef', hatColor: '#e94f8a', apron: true,
+        });
+      case 'act3_curator_1963':
+        return renderCharacterSprite({
+          shirt: '#2563eb', shirtShade: '#1d4ed8', hair: '#4b5563',
+          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.ACT3_GOT_BID_BRIEFCASE ? '🏈' : '📋',
+          label: 'Historian', badge: true, clipboard: true,
+        });
+      case 'act3_future_docent':
+        return renderCharacterSprite({
+          shirt: '#0ea5e9', shirtShade: '#0369a1', hair: '#e0f2fe',
+          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.ACT3_COMPLETED ? '🌟' : '🤖',
+          label: '2126 Guide', badge: true,
+        });
+      case 'act3_carnation_garden':
+        return `
+          <ellipse cx="54" cy="66" rx="46" ry="5" fill="rgba(26,22,37,0.34)" />
+          <rect x="6" y="14" width="96" height="48" rx="8" fill="#2d6a4f" stroke="${INK}" stroke-width="2" />
+          <text x="54" y="45" text-anchor="middle" font-size="24">${f.ACT3_GOT_CARNATION ? '🌿' : '🌺🌺'}</text>
+        `;
+      case 'act3_bo_bell':
+        return `
+          <ellipse cx="40" cy="104" rx="32" ry="5" fill="rgba(26,22,37,0.36)" />
+          <rect x="14" y="12" width="52" height="86" rx="8" fill="#8d5524" stroke="${INK}" stroke-width="2" />
+          <text x="40" y="54" text-anchor="middle" font-size="30">${f.ACT3_SYNCED_BELL ? '🔔✨' : '🔔'}</text>
+          <rect x="8" y="80" width="64" height="18" rx="4" fill="#171226" />
+          <text x="40" y="92" text-anchor="middle" fill="${f.ACT3_SYNCED_BELL ? '#69db7c' : '#f5b82e'}" font-size="8" font-weight="900">${f.ACT3_SYNCED_BELL ? 'B&O SYNCED' : '1896 BELL'}</text>
+        `;
+      case 'act3_watchmaker_bench':
+        return `
+          <ellipse cx="81" cy="90" rx="70" ry="5" fill="rgba(26,22,37,0.36)" />
+          <rect x="8" y="12" width="146" height="68" rx="6" fill="#6f4518" stroke="${INK}" stroke-width="2" />
+          <text x="81" y="46" text-anchor="middle" font-size="26">${f.ACT3_GOT_CHRONO_GEAR ? '⚙️✅' : '⏱️🔧'}</text>
+          <rect x="16" y="56" width="130" height="18" rx="4" fill="#171226" />
+          <text x="81" y="68" text-anchor="middle" fill="#f5b82e" font-size="8" font-weight="900">CHRONOMETER BENCH</text>
+        `;
+      case 'act3_export_crate':
+        return `
+          <ellipse cx="59" cy="80" rx="50" ry="5" fill="rgba(26,22,37,0.34)" />
+          <rect x="8" y="8" width="102" height="68" rx="6" fill="#b07d4b" stroke="${INK}" stroke-width="2" />
+          <text x="59" y="42" text-anchor="middle" font-size="22">📦</text>
+          <text x="59" y="64" text-anchor="middle" fill="#171226" font-size="8" font-weight="900">1925 CRATE</text>
+        `;
+      case 'act3_concierge_safe':
+        return `
+          <ellipse cx="54" cy="114" rx="46" ry="5" fill="rgba(26,22,37,0.38)" />
+          <rect x="8" y="8" width="92" height="102" rx="8" fill="#3a404d" stroke="#f5b82e" stroke-width="2" />
+          <circle cx="54" cy="54" r="22" fill="${f.ACT3_GOT_ENSHRINEMENT_LEDGER ? '#69db7c' : '#f5b82e'}" stroke="${INK}" stroke-width="2" />
+          <text x="54" y="60" text-anchor="middle" font-size="18">${f.ACT3_GOT_ENSHRINEMENT_LEDGER ? '📘' : f.ACT3_CONCIERGE_AUTHORIZED ? '🔓' : '🔒'}</text>
+          <text x="54" y="98" text-anchor="middle" fill="#f4f1de" font-size="8" font-weight="900">HOTEL VAULT</text>
+        `;
+      case 'act3_hotel_exhibit':
+        return `
+          <rect x="8" y="8" width="100" height="106" rx="8" fill="#171226" stroke="#f5b82e" stroke-width="2" />
+          <text x="58" y="54" text-anchor="middle" font-size="28">🗝️🏈</text>
+          <text x="58" y="92" text-anchor="middle" fill="#f5b82e" font-size="8" font-weight="900">1900s–1986 CASE</text>
+        `;
+      case 'act3_vintage_coin_bowl':
+        return `
+          <ellipse cx="27" cy="36" rx="20" ry="5" fill="rgba(26,22,37,0.34)" />
+          <rect x="8" y="8" width="38" height="28" rx="6" fill="#f5b82e" stroke="${INK}" stroke-width="2" />
+          <text x="27" y="28" text-anchor="middle" font-size="18">🪙</text>
+        `;
+      case 'act3_classic_jukebox':
+        return `
+          <ellipse cx="47" cy="148" rx="40" ry="5" fill="rgba(26,22,37,0.38)" />
+          <path d="M12,142 V54 A35,44 0 0,1 82,54 V142 Z" fill="#b91c1c" stroke="#f5b82e" stroke-width="2.5" />
+          <circle cx="47" cy="64" r="22" fill="${f.ACT3_JUKEBOX_PLAYED ? '#48e5c2' : '#fde047'}" stroke="${INK}" stroke-width="2" />
+          <text x="47" y="71" text-anchor="middle" font-size="20">🎵</text>
+          <rect x="18" y="102" width="58" height="22" rx="4" fill="#171226" />
+          <text x="47" y="116" text-anchor="middle" fill="#f5b82e" font-size="8" font-weight="900">${f.ACT3_JUKEBOX_PLAYED ? 'PLAYED ✓' : 'JUKEBOX'}</text>
+        `;
+      case 'act3_celebration_table':
+        return `
+          <ellipse cx="70" cy="88" rx="60" ry="5" fill="rgba(26,22,37,0.36)" />
+          <rect x="12" y="22" width="116" height="58" rx="8" fill="#8d1b3d" stroke="#f5b82e" stroke-width="2" />
+          <text x="70" y="54" text-anchor="middle" font-size="22">${f.ACT3_GOT_VIP_KEY ? '🍔🥳' : '🍽️🗝️'}</text>
+          <text x="70" y="74" text-anchor="middle" fill="#f4f1de" font-size="8" font-weight="900">UMSTATTD TABLE</text>
+        `;
+      case 'act3_burger_board':
+        return `
+          <rect x="6" y="6" width="176" height="100" rx="8" fill="#171226" stroke="#e94f8a" stroke-width="2.5" />
+          <text x="94" y="34" text-anchor="middle" fill="#48e5c2" font-size="10" font-weight="900">BURGER OF THE MONTH</text>
+          <text x="94" y="68" text-anchor="middle" font-size="26">🍔🎨</text>
+          <text x="94" y="92" text-anchor="middle" fill="#f5b82e" font-size="8.5" font-weight="900">${f.ACT3_GOT_BURGER_VOUCHER ? 'VOUCHER CLAIMED ✓' : '229 CLEVELAND NW'}</text>
+        `;
+      case 'act3_charter_podium':
+        return `
+          <ellipse cx="76" cy="114" rx="64" ry="5" fill="rgba(26,22,37,0.36)" />
+          <rect x="12" y="12" width="128" height="98" rx="8" fill="#1e3a8a" stroke="#f5b82e" stroke-width="2" />
+          <text x="76" y="56" text-anchor="middle" font-size="26">${f.ACT3_CHARTER_LOCKED ? '📘🏈' : '🎙️'}</text>
+          <rect x="18" y="78" width="116" height="22" rx="4" fill="#171226" />
+          <text x="76" y="92" text-anchor="middle" fill="${f.ACT3_CHARTER_LOCKED ? '#69db7c' : '#f5b82e'}" font-size="8" font-weight="900">${f.ACT3_CHARTER_LOCKED ? '17 CHARTER LOCKED!' : '1963 PODIUM'}</text>
+        `;
+      case 'act3_timken_bid_booth':
+        return `
+          <ellipse cx="78" cy="130" rx="66" ry="5" fill="rgba(26,22,37,0.38)" />
+          <rect x="10" y="10" width="136" height="114" rx="8" fill="#7c2d12" stroke="#f5b82e" stroke-width="2.5" />
+          <text x="78" y="60" text-anchor="middle" font-size="28">${f.ACT3_GOT_BID_BRIEFCASE ? '💼✓' : f.ACT3_BID_BOOTH_OPEN ? '🔓' : '🔒'}</text>
+          <rect x="16" y="88" width="124" height="24" rx="4" fill="#171226" />
+          <text x="78" y="103" text-anchor="middle" fill="#f5b82e" font-size="8" font-weight="900">1961 TIMKEN BID</text>
+        `;
+      case 'act3_bronze_bust_row': {
+        const clear = f.ACT3_GOT_BID_BRIEFCASE;
+        return `
+          <rect x="6" y="8" width="224" height="136" rx="10" fill="${clear ? '#1e293b' : '#2e1065'}" stroke="${clear ? '#f5b82e' : '#48e5c2'}" stroke-width="2.5" />
+          <text x="118" y="58" text-anchor="middle" font-size="30">${clear ? '🏆 🗿 🗿 🏈' : '⚡ 📡 🗿 ⚡'}</text>
+          <rect x="18" y="92" width="200" height="34" rx="6" fill="#14111f" />
+          <text x="118" y="113" text-anchor="middle" fill="${clear ? '#69db7c' : '#e94f8a'}" font-size="9.5" font-weight="900">${clear ? '17 CHARTER BUSTS CRYSTAL CLEAR' : 'TEMPORAL STATIC SCRAMBLE'}</text>
+        `;
+      }
+      case 'act3_chrono_pedestal':
+        return `
+          <ellipse cx="77" cy="126" rx="66" ry="5" fill="rgba(26,22,37,0.4)" />
+          <rect x="14" y="18" width="126" height="100" rx="10" fill="#1e293b" stroke="#48e5c2" stroke-width="2.5" />
+          <text x="77" y="64" text-anchor="middle" font-size="28">${f.ACT3_COMPLETED ? '🏆⏱️🌟' : '🎖️ ➕ 💼'}</text>
+          <rect x="20" y="86" width="114" height="22" rx="4" fill="#171226" />
+          <text x="77" y="100" text-anchor="middle" fill="#48e5c2" font-size="8" font-weight="900">${f.ACT3_COMPLETED ? 'TRIPLE CROWN SYNCED' : 'CHRONO-PEDESTAL'}</text>
+        `;
+      default:
+        return '';
     }
   }
 
@@ -2851,6 +3661,24 @@ const Engine = (() => {
   function giveHint() {
     SFX.click();
     const f = state.flags;
+    if (state.currentAct === 'act_3') {
+      if (!f.ACT3_GOT_SEAL_TOKEN) {
+        return say('Hint', 'Act 3 Branch A: Pick a Fresh Scarlet Carnation at 1896 McKinley Front Porch for William McKinley\'s lapel, grab a Railway Chronometer Gear at 1925 Dueber-Hampden Watch Works, and sync the 1896 B&O Railroad delegation bell!');
+      }
+      if (!f.ACT3_GOT_ENSHRINEMENT_LEDGER) {
+        return say('Hint', 'Act 3 Branch B: Present the Presidential Seal Token at the McKinley Grand Hotel (320 Market Ave S) concierge desk and open the Concierge Brass Vault for the 1963 Charter Enshrinement Guest Ledger!');
+      }
+      if (!f.ACT3_GOT_VIP_KEY) {
+        return say('Hint', 'Act 3 Branch C: Pick up the 1963 Vintage Coin in 1963 George\'s Lounge for the classic jukebox, trade the Vintage Diner Stub in 2026 George\'s Lounge (229 Cleveland Ave NW) for the Burger-of-the-Month Voucher, and trade it back to the 1963 celebration table for Umstattd\'s VIP Booth Brass Key!');
+      }
+      if (!f.ACT3_GOT_BID_BRIEFCASE) {
+        return say('Hint', 'Act 3 Branch D (1963): Jump to 1963 Pro Football Hall of Fame Opening Day—apply the Guest Ledger on the Charter Class Podium and the VIP Booth Brass Key on Timken Co.\'s Bid Booth to recover the 1961 Canton Bid Briefcase!');
+      }
+      if (!f.ACT3_COMPLETED) {
+        return say('Hint', 'Act 3 Finale: Inspect the crystal-clear 2026 Bust Gallery, then jump to 2126 Future Canton and place the Presidential Seal Token & 1961 Canton Bid Briefcase onto the Chrono-Pedestal!');
+      }
+      return say('Hint', 'Chrono-Canton Complete! Browse all 20 Real History Cards in the History Notebook or revisit any era on the Downtown Street Map!');
+    }
     if (state.currentAct === 'act_2') {
       if (!f.ACT2_GOT_LINEN_FILTER) {
         return say('Hint', 'Act 2 Branch A: Grab the 1890s Silver Dollar from Zollinger\'s lost-and-found bin (or the spare tin tray on the shelf) in 1907, then visit 1907 Aultman Hospital to get the Sterilized Linen Pillowcase Filter!');
@@ -2869,6 +3697,10 @@ const Engine = (() => {
 
     const hub = pack.templates.FOUNDING_EVENT_NODE.historical_payload;
     const biz = pack.templates.LONGEST_RUNNING_BIZ_CLUE.historical_payload;
+
+    if (screenId.startsWith('act3_')) {
+      return renderAct3Backdrop(screenId);
+    }
     if (!f.CHRONO_UNLOCKED) {
       return say('Hint', `Go to the 2026 Alley, grab the ${itemName('item_timken_grease')} from the cart, use it on the rusted shadowbox, unscrew it with your Pocket Quarter, and insert the emblem into the Chrono-Booth!`);
     }
@@ -3033,6 +3865,7 @@ const Engine = (() => {
       { id: 'all', label: 'All Cards' },
       { id: 'act_1', label: 'Act 1' },
       { id: 'act_2', label: 'Act 2' },
+      { id: 'act_3', label: 'Act 3' },
       { id: 'pre_1910', label: 'Pre-1910' },
       { id: '1920', label: '1920s' },
       { id: 'modern', label: '1960s+' },
@@ -3055,6 +3888,7 @@ const Engine = (() => {
       if (historyFilter === 'all') return true;
       if (historyFilter === 'act_1') return c.act_number === 1;
       if (historyFilter === 'act_2') return c.act_number === 2;
+      if (historyFilter === 'act_3') return c.act_number === 3;
       if (historyFilter === 'pre_1910') return c.year < 1910;
       if (historyFilter === '1920') return c.year >= 1910 && c.year <= 1930;
       if (historyFilter === 'modern') return c.year > 1930;
@@ -3334,6 +4168,12 @@ const Engine = (() => {
         // Dev Act Selector jump to Act 2 unlocks Act 2 cleanly for testing
         setFlag('TIMELINE_RESTORED', true);
         switchToAct(chosenId);
+      } else if (chosenId === 'act_3' && !(state.flags.FLAG_ACT2_COMPLETE || state.flags.ACT2_COMPLETED)) {
+        // Dev Act Selector jump to Act 3 unlocks Acts 1 & 2 cleanly for testing
+        setFlag('TIMELINE_RESTORED', true);
+        setFlag('ACT2_COMPLETED', true);
+        setFlag('FLAG_ACT2_COMPLETE', true);
+        switchToAct(chosenId);
       } else {
         switchToAct(chosenId);
       }
@@ -3344,6 +4184,22 @@ const Engine = (() => {
       btnVictoryAct2.onclick = () => {
         dom.victoryModal.classList.remove('open');
         switchToAct('act_2');
+      };
+    }
+
+    const btnVictoryAct3 = document.getElementById('btn-victory-act3');
+    if (btnVictoryAct3) {
+      btnVictoryAct3.onclick = () => {
+        dom.victoryModal.classList.remove('open');
+        switchToAct('act_3');
+      };
+    }
+
+    const btnVictoryHistory = document.getElementById('btn-victory-history');
+    if (btnVictoryHistory) {
+      btnVictoryHistory.onclick = () => {
+        dom.victoryModal.classList.remove('open');
+        openHistoryModal();
       };
     }
 

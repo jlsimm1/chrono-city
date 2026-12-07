@@ -14,7 +14,7 @@
     "eras": {
       "present_year": 2026,
       "past_year": 1920,
-      "past_years": [1920, 1907, 1896],
+      "past_years": [1920, 1907, 1896, 1925, 1963],
       "future_year": 2126
     },
     "time_machine_core": {
@@ -57,7 +57,7 @@
         "act2_monument_1907",
         "act2_monument_2026"
       ],
-      "completion_flag": "ACT2_COMPLETED",
+      "completion_flag": "FLAG_ACT2_COMPLETE",
       "next_act_id": "act_3",
       "locked": false,
       "teaser": "CHRONOMETER ALERT: 1907 Anomaly at Zollinger's Department Store — Hoover Historical Center is fading into a Feather-Duster Emporium!"
@@ -65,15 +65,24 @@
     {
       "act_id": "act_3",
       "act_number": 3,
-      "title": "Act 3: The Centennial Horizon",
-      "subtitle": "Coming Soon — Dueber-Hampden, Palace Theatre & 2126 Future Canton",
-      "default_screen": "present_plaza",
-      "available_eras": [2126, 2026, 1926],
-      "screens": [],
+      "title": "Act 3: Front Porch, Hall of Fame & Nightlife Finale",
+      "subtitle": "1896 Front Porch, Dueber-Hampden, McKinley Grand, George's Lounge & 1963/2026 Hall of Fame",
+      "default_screen": "act3_hof_2026",
+      "available_eras": [1896, 1925, 1963, 2026, 2126],
+      "screens": [
+        "act3_hof_2026",
+        "act3_front_porch_1896",
+        "act3_dueber_1925",
+        "act3_mckinley_hotel_2026",
+        "act3_georges_1963",
+        "act3_georges_2026",
+        "act3_hof_1963",
+        "act3_future_2126"
+      ],
       "completion_flag": "ACT3_COMPLETED",
       "next_act_id": null,
-      "locked": true,
-      "teaser": "FUTURE HORIZON: Stabilize Dueber-Hampden Watch Works and unlock 2126 Centennial Skybridge!"
+      "locked": false,
+      "teaser": "FINAL CHRONOMETER SURGE: Static scrambles the 2026 Pro Football Hall of Fame Bust Gallery! Jump to 1896, 1925, 1963, and 2126 to seal Canton's Triple Crown of History!"
     }
   ],
   "screens": [
@@ -613,6 +622,364 @@
           "stand_x": 356, "stand_y": 356
         }
       ]
+    },
+    {
+      "screen_id": "act3_hof_2026",
+      "era": 2026,
+      "title": "2026 Pro Football Hall of Fame Bust Gallery",
+      "subtitle": "2121 George Halas Dr NW — Iconic Fluted Football Dome Interior",
+      "bg_asset": "assets/packs/us_oh_canton/bg_act3_hof_2026.webp",
+      "map_node_id": "node_hof",
+      "sam_default": { "x": 212, "y": 358 },
+      "exits": [
+        {
+          "entity_id": "act3_exit_to_hotel_from_hof",
+          "target_screen": "act3_mckinley_hotel_2026",
+          "label": "Walk to McKinley Grand Hotel (320 Market Ave S)",
+          "x": 20, "y": 344, "w": 134, "h": 50,
+          "stand_x": 168, "stand_y": 360
+        },
+        {
+          "entity_id": "act3_exit_to_georges_2026_from_hof",
+          "target_screen": "act3_georges_2026",
+          "label": "Walk to 2026 George's Lounge (Arts District)",
+          "x": 806, "y": 344, "w": 134, "h": 50,
+          "stand_x": 782, "stand_y": 360
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "act3_hof_archivist",
+          "name": "Hall of Fame Dome Archivist",
+          "sprite": "act3_hof_archivist",
+          "interaction": "act3_hof_archivist",
+          "x": 256, "y": 224, "w": 64, "h": 115,
+          "stand_x": 318, "stand_y": 356
+        },
+        {
+          "entity_id": "act3_bronze_bust_row",
+          "name": "17 Charter Class Bronze Bust Gallery",
+          "sprite": "act3_bronze_bust_row",
+          "interaction": "act3_bronze_bust_row",
+          "x": 454, "y": 184, "w": 236, "h": 150,
+          "stand_x": 424, "stand_y": 356
+        }
+      ]
+    },
+    {
+      "screen_id": "act3_front_porch_1896",
+      "era": 1896,
+      "title": "1896 McKinley Front Porch Campaign",
+      "subtitle": "821 Market Ave N — Picket Fence, Bunting & Red Carnation Garden",
+      "bg_asset": "assets/packs/us_oh_canton/bg_act3_front_porch_1896.webp",
+      "map_node_id": "node_front_porch",
+      "sam_default": { "x": 256, "y": 358 },
+      "exits": [
+        {
+          "entity_id": "act3_exit_to_dueber",
+          "target_screen": "act3_dueber_1925",
+          "label": "Jump to 1925 Dueber-Hampden Watch Works",
+          "x": 806, "y": 344, "w": 134, "h": 50,
+          "stand_x": 782, "stand_y": 360
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "act3_carnation_garden",
+          "name": "Scarlet Carnation Porch Garden",
+          "sprite": "act3_carnation_garden",
+          "interaction": "act3_carnation_garden",
+          "x": 92, "y": 274, "w": 108, "h": 72,
+          "stand_x": 158, "stand_y": 356
+        },
+        {
+          "entity_id": "act3_mckinley_1896",
+          "name": "Governor William McKinley (1896)",
+          "sprite": "act3_mckinley_1896",
+          "interaction": "act3_mckinley_1896",
+          "x": 382, "y": 222, "w": 64, "h": 115,
+          "stand_x": 346, "stand_y": 356
+        },
+        {
+          "entity_id": "act3_bo_bell",
+          "name": "1896 B&O Railroad Delegation Bell",
+          "sprite": "act3_bo_bell",
+          "interaction": "act3_bo_bell",
+          "x": 644, "y": 234, "w": 80, "h": 110,
+          "stand_x": 614, "stand_y": 356
+        }
+      ]
+    },
+    {
+      "screen_id": "act3_dueber_1925",
+      "era": 1925,
+      "title": "1925 Dueber-Hampden Watch Works",
+      "subtitle": "West Tuscarawas St — Precision Canton Watchmakers (1888–1930)",
+      "bg_asset": "assets/packs/us_oh_canton/bg_act3_dueber_1925.webp",
+      "map_node_id": "node_dueber_hampden",
+      "sam_default": { "x": 198, "y": 358 },
+      "exits": [
+        {
+          "entity_id": "act3_exit_to_porch",
+          "target_screen": "act3_front_porch_1896",
+          "label": "Back to 1896 Front Porch",
+          "x": 20, "y": 344, "w": 134, "h": 50,
+          "stand_x": 168, "stand_y": 360
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "act3_watchmaker",
+          "name": "Dueber-Hampden Master Watchmaker",
+          "sprite": "act3_watchmaker",
+          "interaction": "act3_watchmaker",
+          "x": 282, "y": 226, "w": 64, "h": 115,
+          "stand_x": 250, "stand_y": 356
+        },
+        {
+          "entity_id": "act3_watchmaker_bench",
+          "name": "Precision Chronometer Bench",
+          "sprite": "act3_watchmaker_bench",
+          "interaction": "act3_watchmaker_bench",
+          "x": 472, "y": 248, "w": 162, "h": 96,
+          "stand_x": 444, "stand_y": 356
+        },
+        {
+          "entity_id": "act3_export_crate",
+          "name": "1925 Railway Movement Crate",
+          "sprite": "act3_export_crate",
+          "interaction": "act3_export_crate",
+          "x": 724, "y": 254, "w": 118, "h": 86,
+          "stand_x": 696, "stand_y": 356
+        }
+      ]
+    },
+    {
+      "screen_id": "act3_mckinley_hotel_2026",
+      "era": 2026,
+      "title": "McKinley Grand Hotel (320 Market Ave S)",
+      "subtitle": "1986 Presidential Heritage & Modern Football DoubleTree Lobby",
+      "bg_asset": "assets/packs/us_oh_canton/bg_act3_mckinley_hotel_2026.webp",
+      "map_node_id": "node_mckinley_hotel",
+      "sam_default": { "x": 202, "y": 358 },
+      "exits": [
+        {
+          "entity_id": "act3_exit_to_hof_2026",
+          "target_screen": "act3_hof_2026",
+          "label": "Back to 2026 Bust Gallery",
+          "x": 20, "y": 344, "w": 134, "h": 50,
+          "stand_x": 168, "stand_y": 360
+        },
+        {
+          "entity_id": "act3_exit_to_georges_2026",
+          "target_screen": "act3_georges_2026",
+          "label": "Walk to 2026 George's Lounge",
+          "x": 806, "y": 344, "w": 134, "h": 50,
+          "stand_x": 782, "stand_y": 360
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "act3_concierge_desk",
+          "name": "McKinley Grand Concierge Desk",
+          "sprite": "act3_concierge_desk",
+          "interaction": "act3_concierge_desk",
+          "x": 274, "y": 224, "w": 64, "h": 115,
+          "stand_x": 242, "stand_y": 356
+        },
+        {
+          "entity_id": "act3_concierge_safe",
+          "name": "Concierge Brass Vault (Bellhop Ledger)",
+          "sprite": "act3_concierge_safe",
+          "interaction": "act3_concierge_safe",
+          "x": 516, "y": 224, "w": 108, "h": 120,
+          "stand_x": 486, "stand_y": 356
+        },
+        {
+          "entity_id": "act3_hotel_exhibit",
+          "name": "1900s Keycard & 1986 Lobby Case",
+          "sprite": "act3_hotel_exhibit",
+          "interaction": "act3_hotel_exhibit",
+          "x": 706, "y": 218, "w": 116, "h": 120,
+          "stand_x": 676, "stand_y": 356
+        }
+      ]
+    },
+    {
+      "screen_id": "act3_georges_1963",
+      "era": 1963,
+      "title": "1963 George's Lounge (Est. 1959)",
+      "subtitle": "George Lungociu's Lounge — Red Vinyl Barstools & Annie's Roast Beef",
+      "bg_asset": "assets/packs/us_oh_canton/bg_act3_georges_1963.webp",
+      "map_node_id": "node_georges_lounge",
+      "sam_default": { "x": 248, "y": 358 },
+      "exits": [
+        {
+          "entity_id": "act3_exit_to_hof_1963",
+          "target_screen": "act3_hof_1963",
+          "label": "Walk to 1963 HOF Opening Day",
+          "x": 806, "y": 344, "w": 134, "h": 50,
+          "stand_x": 782, "stand_y": 360
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "act3_george_lungociu",
+          "name": "George Lungociu (Founder)",
+          "sprite": "act3_george_lungociu",
+          "interaction": "act3_george_lungociu",
+          "x": 134, "y": 222, "w": 64, "h": 115,
+          "stand_x": 206, "stand_y": 356
+        },
+        {
+          "entity_id": "act3_vintage_coin_bowl",
+          "name": "Annie's Counter Tip Coin Bowl",
+          "sprite": "act3_vintage_coin_bowl",
+          "interaction": "act3_vintage_coin_bowl",
+          "visible_if": "!ACT3_GOT_COIN",
+          "x": 242, "y": 286, "w": 54, "h": 44,
+          "stand_x": 268, "stand_y": 352
+        },
+        {
+          "entity_id": "act3_classic_jukebox",
+          "name": "George Lungociu's Classic Jukebox",
+          "sprite": "act3_classic_jukebox",
+          "interaction": "act3_classic_jukebox",
+          "x": 416, "y": 186, "w": 94, "h": 154,
+          "stand_x": 388, "stand_y": 356
+        },
+        {
+          "entity_id": "act3_celebration_table",
+          "name": "1963 Charter VIP Celebration Table",
+          "sprite": "act3_celebration_table",
+          "interaction": "act3_celebration_table",
+          "x": 626, "y": 248, "w": 140, "h": 94,
+          "stand_x": 598, "stand_y": 356
+        }
+      ]
+    },
+    {
+      "screen_id": "act3_georges_2026",
+      "era": 2026,
+      "title": "2026 George's Lounge (229 Cleveland Ave NW)",
+      "subtitle": "Canton Arts District — 'Where Burgers Are Art'",
+      "bg_asset": "assets/packs/us_oh_canton/bg_act3_georges_2026.webp",
+      "map_node_id": "node_georges_lounge",
+      "sam_default": { "x": 214, "y": 358 },
+      "exits": [
+        {
+          "entity_id": "act3_exit_to_mckinley_hotel",
+          "target_screen": "act3_mckinley_hotel_2026",
+          "label": "Back to McKinley Grand Hotel",
+          "x": 20, "y": 344, "w": 134, "h": 50,
+          "stand_x": 168, "stand_y": 360
+        },
+        {
+          "entity_id": "act3_exit_to_hof_2026_from_georges",
+          "target_screen": "act3_hof_2026",
+          "label": "Back to 2026 Bust Gallery",
+          "x": 806, "y": 344, "w": 134, "h": 50,
+          "stand_x": 782, "stand_y": 360
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "act3_arts_bartender",
+          "name": "Arts District Grill Chef & Host",
+          "sprite": "act3_arts_bartender",
+          "interaction": "act3_arts_bartender",
+          "x": 266, "y": 222, "w": 64, "h": 115,
+          "stand_x": 318, "stand_y": 356
+        },
+        {
+          "entity_id": "act3_burger_board",
+          "name": "Burger-of-the-Month Trade Board",
+          "sprite": "act3_burger_board",
+          "interaction": "act3_burger_board",
+          "x": 536, "y": 126, "w": 188, "h": 112,
+          "stand_x": 590, "stand_y": 356
+        }
+      ]
+    },
+    {
+      "screen_id": "act3_hof_1963",
+      "era": 1963,
+      "title": "1963 Pro Football Hall of Fame Opening Day",
+      "subtitle": "September 7, 1963 — 17-Member Charter Class Plaza & Timken Bid Booth",
+      "bg_asset": "assets/packs/us_oh_canton/bg_act3_hof_1963.webp",
+      "map_node_id": "node_hof",
+      "sam_default": { "x": 248, "y": 358 },
+      "exits": [
+        {
+          "entity_id": "act3_exit_to_georges_1963",
+          "target_screen": "act3_georges_1963",
+          "label": "Back to 1963 George's Lounge",
+          "x": 20, "y": 344, "w": 134, "h": 50,
+          "stand_x": 168, "stand_y": 360
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "act3_curator_1963",
+          "name": "1963 Opening Day Historian",
+          "sprite": "act3_curator_1963",
+          "interaction": "act3_curator_1963",
+          "x": 190, "y": 224, "w": 64, "h": 115,
+          "stand_x": 258, "stand_y": 356
+        },
+        {
+          "entity_id": "act3_charter_podium",
+          "name": "17-Member Charter Class Podium",
+          "sprite": "act3_charter_podium",
+          "interaction": "act3_charter_podium",
+          "x": 374, "y": 222, "w": 152, "h": 120,
+          "stand_x": 344, "stand_y": 356
+        },
+        {
+          "entity_id": "act3_timken_bid_booth",
+          "name": "Timken Co. & Umstattd 1961 Bid Booth",
+          "sprite": "act3_timken_bid_booth",
+          "interaction": "act3_timken_bid_booth",
+          "x": 636, "y": 206, "w": 156, "h": 136,
+          "stand_x": 608, "stand_y": 356
+        }
+      ]
+    },
+    {
+      "screen_id": "act3_future_2126",
+      "era": 2126,
+      "title": "2126 Future Canton Skyline Terrace",
+      "subtitle": "Tricentennial Skybridge & The Chrono-Pedestal",
+      "bg_asset": "assets/packs/us_oh_canton/bg_act3_future_2126.webp",
+      "map_node_id": "node_future_canton",
+      "sam_default": { "x": 218, "y": 358 },
+      "exits": [
+        {
+          "entity_id": "act3_exit_back_2026_hof",
+          "target_screen": "act3_hof_2026",
+          "label": "Back to 2026 Bust Gallery",
+          "x": 20, "y": 344, "w": 134, "h": 50,
+          "stand_x": 168, "stand_y": 360
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "act3_future_docent",
+          "name": "2126 Skybridge Chrono-Guide",
+          "sprite": "act3_future_docent",
+          "interaction": "act3_future_docent",
+          "x": 274, "y": 224, "w": 64, "h": 115,
+          "stand_x": 242, "stand_y": 356
+        },
+        {
+          "entity_id": "act3_chrono_pedestal",
+          "name": "Tricentennial Chrono-Pedestal",
+          "sprite": "act3_chrono_pedestal",
+          "interaction": "act3_chrono_pedestal",
+          "x": 492, "y": 208, "w": 154, "h": 132,
+          "stand_x": 462, "stand_y": 356
+        }
+      ]
     }
   ],
   "map_nodes": [
@@ -725,17 +1092,19 @@
       "description": "1926 Spanish courtyard auditorium and Kilgen Wonder Organ lift."
     },
     {
-      "node_id": "node_mckinley_porch",
+      "node_id": "node_front_porch",
       "label": "McKinley Front Porch",
       "district": "821 Market Ave N",
       "x": 645,
       "y": 118,
-      "act_number": 2,
-      "era_screens": {},
-      "unlock_flag": "ACT2_UNLOCKED",
-      "glitch_flag": null,
-      "restored_flag": null,
-      "description": "Coming in Act 2: William McKinley's 1896 Front Porch Presidential Campaign."
+      "act_number": 3,
+      "era_screens": {
+        "1896": "act3_front_porch_1896"
+      },
+      "unlock_flag": "FLAG_ACT2_COMPLETE",
+      "glitch_flag": "!ACT3_GOT_SEAL_TOKEN",
+      "restored_flag": "ACT3_GOT_SEAL_TOKEN",
+      "description": "William McKinley's 1896 Front Porch Presidential Campaign on Market Ave N."
     },
     {
       "node_id": "node_dueber_hampden",
@@ -744,63 +1113,75 @@
       "x": 90,
       "y": 290,
       "act_number": 3,
-      "era_screens": {},
-      "unlock_flag": "ACT3_UNLOCKED",
-      "glitch_flag": null,
-      "restored_flag": null,
-      "description": "Coming in Act 3: Canton's precision watchmaker and the heart of Sam's chronometer."
+      "era_screens": {
+        "1925": "act3_dueber_1925"
+      },
+      "unlock_flag": "FLAG_ACT2_COMPLETE",
+      "glitch_flag": "!ACT3_GOT_CHRONO_GEAR",
+      "restored_flag": "ACT3_GOT_CHRONO_GEAR",
+      "description": "Canton's precision watchmaker (1888-1930) and the heart of Sam's chronometer."
     },
     {
-      "node_id": "node_pro_football_hof",
+      "node_id": "node_hof",
       "label": "Pro Football Hall of Fame",
       "district": "Hall of Fame Hill (2121 George Halas Dr NW)",
       "x": 145,
       "y": 76,
       "act_number": 3,
-      "era_screens": {},
-      "unlock_flag": "ACT3_UNLOCKED",
-      "glitch_flag": null,
-      "restored_flag": null,
-      "description": "Coming in Act 3: Opened September 7, 1963 to honor pro football's Canton roots."
+      "era_screens": {
+        "1963": "act3_hof_1963",
+        "2026": "act3_hof_2026"
+      },
+      "unlock_flag": "FLAG_ACT2_COMPLETE",
+      "glitch_flag": "!ACT3_GOT_BID_BRIEFCASE",
+      "restored_flag": "ACT3_GOT_BID_BRIEFCASE",
+      "description": "Opened September 7, 1963 with 17 charter members; Bust Gallery dome under static distortion."
     },
     {
-      "node_id": "node_mckinley_grand",
+      "node_id": "node_mckinley_hotel",
       "label": "McKinley Grand Hotel",
       "district": "320 Market Ave S",
       "x": 530,
       "y": 384,
       "act_number": 3,
-      "era_screens": {},
-      "unlock_flag": "ACT3_UNLOCKED",
-      "glitch_flag": null,
-      "restored_flag": null,
-      "description": "Coming in Act 3: Downtown Canton hospitality landmark on Market Ave S."
+      "era_screens": {
+        "2026": "act3_mckinley_hotel_2026"
+      },
+      "unlock_flag": "FLAG_ACT2_COMPLETE",
+      "glitch_flag": "!ACT3_GOT_ENSHRINEMENT_LEDGER",
+      "restored_flag": "ACT3_GOT_ENSHRINEMENT_LEDGER",
+      "description": "320 Market Ave S hospitality landmark blending 1986 presidential style with the football DoubleTree."
     },
     {
       "node_id": "node_georges_lounge",
       "label": "George's Lounge",
-      "district": "229 Cleveland Ave NW",
+      "district": "229 Cleveland Ave NW (Arts District)",
       "x": 372,
       "y": 130,
       "act_number": 3,
-      "era_screens": {},
-      "unlock_flag": "ACT3_UNLOCKED",
-      "glitch_flag": null,
-      "restored_flag": null,
-      "description": "Coming in Act 3: Classic Cleveland Ave NW cultural landmark."
+      "era_screens": {
+        "1963": "act3_georges_1963",
+        "2026": "act3_georges_2026"
+      },
+      "unlock_flag": "FLAG_ACT2_COMPLETE",
+      "glitch_flag": "!ACT3_GOT_VIP_KEY",
+      "restored_flag": "ACT3_GOT_VIP_KEY",
+      "description": "Founded in 1959 by George Lungociu; iconic red barstools, live music, and Arts District burgers."
     },
     {
-      "node_id": "node_future_canton_2126",
+      "node_id": "node_future_canton",
       "label": "2126 Future Canton",
-      "district": "Centennial Skybridge",
+      "district": "Centennial Skybridge Terrace",
       "x": 700,
       "y": 315,
       "act_number": 3,
-      "era_screens": {},
-      "unlock_flag": "ACT3_UNLOCKED",
-      "glitch_flag": null,
-      "restored_flag": null,
-      "description": "Coming in Act 3: Future Canton horizon unlocked after restoring Acts 1 and 2."
+      "era_screens": {
+        "2126": "act3_future_2126"
+      },
+      "unlock_flag": "FLAG_ACT2_COMPLETE",
+      "glitch_flag": "!ACT3_COMPLETED",
+      "restored_flag": "ACT3_COMPLETED",
+      "description": "Canton's 2126 Tricentennial Skybridge Terrace uniting 1896, 1920, 1963, and 2026 history."
     }
   ],
   "history_cards": [
@@ -923,6 +1304,86 @@
       "summary": "Leather-goods manufacturer W.H. 'Boss' Hoover purchased Spangler's 1908 suction-sweeper patent, launching The Hoover Company in North Canton and making 'hoovering' a household word worldwide.",
       "fun_fact": "Hoover's 1853 Victorian family farmhouse in North Canton is preserved today as the Hoover Historical Center.",
       "unlock_flag": "ACT2_COMPLETED"
+    },
+    {
+      "card_id": "card_front_porch_1896",
+      "act_number": 3,
+      "year": 1896,
+      "title": "William McKinley's 1896 Front Porch Campaign",
+      "landmark": "821 Market Ave N, Canton",
+      "summary": "Rather than barnstorming by train, William McKinley welcomed roughly 750,000 voters from across America straight to his Canton front porch between June and November 1896 via excursion trains.",
+      "fun_fact": "Delegations crushed the McKinley lawn and clipped keepsakes from the picket fence while McKinley delivered over 300 carefully vetted porch speeches.",
+      "unlock_flag": "VISITED_ACT3_FRONT_PORCH_1896"
+    },
+    {
+      "card_id": "card_scarlet_carnation",
+      "act_number": 3,
+      "year": 1904,
+      "title": "The Scarlet Carnation (Ohio's State Flower)",
+      "landmark": "McKinley Residence Conservatory, Canton",
+      "summary": "William McKinley always wore a fresh scarlet carnation in his coat lapel for good luck—even giving his own flower to a little girl minutes before his 1901 Buffalo shooting; Ohio adopted it as the state flower in 1904.",
+      "fun_fact": "Alliance, Ohio native Dr. Levi Lamborn gifted McKinley the lucky red carnations throughout his political rise.",
+      "unlock_flag": "ACT3_MCKINLEY_FLOWER"
+    },
+    {
+      "card_id": "card_dueber_hampden",
+      "act_number": 3,
+      "year": 1888,
+      "title": "Dueber-Hampden Watch Works (1888–1930)",
+      "landmark": "West Tuscarawas St, Canton",
+      "summary": "Industrialist John C. Dueber moved his watchcase company and the Hampden Watch Co. to Canton in 1888, making Canton a world capital for 23-jewel railroad pocket watches and chronometers until the factory was sold overseas in 1930.",
+      "fun_fact": "In 1930, Soviet trade agency Amtorg purchased Dueber-Hampden's Canton machinery and moved the equipment to Moscow to launch Russia's first watch factory.",
+      "unlock_flag": "VISITED_ACT3_DUEBER_1925"
+    },
+    {
+      "card_id": "card_hof_opening_1963",
+      "act_number": 3,
+      "year": 1963,
+      "title": "September 7, 1963 Pro Football Hall of Fame Opening Day & Charter Class",
+      "landmark": "2121 George Halas Dr NW, Canton",
+      "summary": "The Pro Football Hall of Fame officially opened beneath its fluted football dome on September 7, 1963, enshrining an inaugural 17-member charter class spanning pioneers like Jim Thorpe, George Halas, Red Grange, and Sammy Baugh.",
+      "fun_fact": "Earl 'Curly' Lambeau, Bronko Nagurski, and Ernie Nevers were also among the 17 legends cast in bronze for opening day.",
+      "unlock_flag": "VISITED_ACT3_HOF_1963"
+    },
+    {
+      "card_id": "card_umstattd_1961_bid",
+      "act_number": 3,
+      "year": 1961,
+      "title": "William E. Umstattd & Canton's 1961 NFL Bid",
+      "landmark": "Timken Co. & Canton Civic Campaign",
+      "summary": "Timken Roller Bearing Company chairman William E. Umstattd chaired Canton's civic committee that traveled to the NFL meetings and won the Pro Football Hall of Fame for Canton on April 27, 1961.",
+      "fun_fact": "Fawcett Stadium (now Tom Benson Hall of Fame Stadium) beside Hall of Fame Hill immediately anchored Canton's annual Enshrinement Week celebrations.",
+      "unlock_flag": "ACT3_GOT_BID_BRIEFCASE"
+    },
+    {
+      "card_id": "card_mckinley_grand_hotel",
+      "act_number": 3,
+      "year": 1986,
+      "title": "McKinley Grand Hotel & Historic McKinley Hotel (Market Ave S)",
+      "landmark": "320 Market Ave S, Downtown Canton",
+      "summary": "Continuing a Market Avenue hospitality tradition dating back to Canton's early-1900s McKinley Hotel, the McKinley Grand Hotel opened in 1986 at 320 Market Ave S and today operates as a football-themed DoubleTree downtown down the street from Bender's.",
+      "fun_fact": "Downtown visitors can walk a single block along Market Ave S and Court Ave SW to link 1902 Bender's Tavern with Canton's flagship Hall of Fame hotel.",
+      "unlock_flag": "VISITED_ACT3_MCKINLEY_HOTEL_2026"
+    },
+    {
+      "card_id": "card_georges_lounge",
+      "act_number": 3,
+      "year": 1959,
+      "title": "George's Lounge (Est. 1959 by George Lungociu & Cleveland Ave NW Arts District)",
+      "landmark": "229 Cleveland Ave NW, Canton Arts District",
+      "summary": "Opened in 1959 by George Lungociu, George's Lounge evolved from an old-school neighborhood bar famed for red vinyl barstools, live music, and Annie's hot roast beef into the Arts District gastropub known for creative Burgers of the Month.",
+      "fun_fact": "True to its modern motto 'Where Burgers Are Art,' George's Lounge bridges mid-century Stark County nightlife and downtown Canton's First Friday arts scene.",
+      "unlock_flag": "VISITED_ACT3_GEORGES_1963"
+    },
+    {
+      "card_id": "card_canton_triple_crown",
+      "act_number": 3,
+      "year": 2026,
+      "title": "Canton's Triple Crown of History (1896–2026)",
+      "landmark": "Front Porch, Timken/Hoover Industry & Pro Football Hall of Fame",
+      "summary": "From McKinley's 1896 Front Porch campaign and Dueber-Hampden precision watches to Spangler's 1907 suction sweeper and the 1920/1963 birth and enshrinement of pro football, Canton reshaped American politics, industry, and sport.",
+      "fun_fact": "Walking Market Avenue from 821 Market N down to 320 Market S and Hall of Fame Hill traces over 220 years of living Stark County history.",
+      "unlock_flag": "ACT3_COMPLETED"
     }
   ],
   "templates": {
@@ -1189,6 +1650,60 @@
       "name": "Hoover Motor Wiring Diagram",
       "icon": "\ud83d\udcd0",
       "desc": "Original 1908 Hoover patent motor-to-beater-bar wiring schematic unlocked via code 19-08-08."
+    },
+    "item_scarlet_carnation": {
+      "id": "item_scarlet_carnation",
+      "name": "Fresh Scarlet Carnation",
+      "icon": "\ud83c\udf3a",
+      "desc": "Vibrant red carnation picked fresh from the 1896 McKinley porch garden—Ohio's future state flower and William McKinley's lucky lapel bloom."
+    },
+    "item_chrono_gear": {
+      "id": "item_chrono_gear",
+      "name": "Railway Chronometer Gear",
+      "icon": "\u2699\ufe0f",
+      "desc": "Calibrated 23-jewel Dueber-Hampden Watch Works escapement gear crafted in Canton before the 1930 sale."
+    },
+    "item_presidential_seal_token": {
+      "id": "item_presidential_seal_token",
+      "name": "Presidential Seal Token",
+      "icon": "\ud83c\udf96\ufe0f",
+      "desc": "Official 1896 B&O Railroad delegation brass presidential token authenticating access at Canton's McKinley Grand Hotel."
+    },
+    "item_charter_ledger": {
+      "id": "item_charter_ledger",
+      "name": "1963 Charter Enshrinement Guest Ledger",
+      "icon": "\ud83d\udcd8",
+      "desc": "The signed leather guest ledger from the McKinley hotel vault listing all 17 inaugural Hall of Fame charter inductees."
+    },
+    "item_vintage_coin": {
+      "id": "item_vintage_coin",
+      "name": "1963 Vintage Coin",
+      "icon": "\ud83e\ude99",
+      "desc": "A gleaming 1963 silver coin off George Lungociu's bar counter, sized for the classic jukebox."
+    },
+    "item_diner_stub": {
+      "id": "item_diner_stub",
+      "name": "Vintage Diner Stub",
+      "icon": "\ud83c\udf9f\ufe0f",
+      "desc": "Stamped Sept 7, 1963 George's Lounge opening-night victory stub redeemable at 229 Cleveland Ave NW."
+    },
+    "item_burger_voucher": {
+      "id": "item_burger_voucher",
+      "name": "Arts District Burger-of-the-Month Voucher",
+      "icon": "\ud83c\udf54",
+      "desc": "Official 'Where Burgers Are Art' golden voucher from 2026 George's Lounge—good across any decade for a hungry VIP table."
+    },
+    "item_vip_brass_key": {
+      "id": "item_vip_brass_key",
+      "name": "VIP Booth Brass Key",
+      "icon": "\ud83d\udddd\ufe0f",
+      "desc": "Timken Co. chairman William E. Umstattd's engraved brass key for the 1963 Canton Bid Booth."
+    },
+    "item_canton_bid_briefcase": {
+      "id": "item_canton_bid_briefcase",
+      "name": "1961 Canton Bid Briefcase",
+      "icon": "\ud83d\udcbc",
+      "desc": "The leather-bound 1961 NFL Hall of Fame bid dossier securing Canton's permanent gridiron home."
     }
   },
   "dialogue": {
@@ -1374,6 +1889,32 @@
         {
           "speaker": "Narrator",
           "text": "The 2026 Hoover Historical Center snaps back from 'Canton Manual Broom & Feather-Duster Emporium'\u2014Act 2 Complete! Act 3 (The Centennial Horizon) is now unlocked!"
+        }
+      ]
+    },
+    "act3": {
+      "intro_banner": "FINAL SURGE! Temporal static scrambles the 2026 Pro Football Hall of Fame Bust Gallery! Explore 1896, 1925, 1963 & 2026 before assembling Canton's artifacts in 2126!",
+      "mckinley_1896": {
+        "before_flower": "Good day, young traveler! Trains from every state are rolling up the B&O line for our Front Porch Campaign—though I seem to have misplaced my lucky scarlet carnation!",
+        "on_flower": "Ah, a crisp scarlet carnation straight from our Market Ave porch garden! Now if only the B&O Railroad delegation bell wasn't running out of sync with the afternoon excursion train!",
+        "after_flower": "With this scarlet carnation on my lapel and a precision Canton railway chronometer gear on the B&O delegation bell, Canton's 1896 welcome will stay punctual to the second!"
+      },
+      "george_1963": {
+        "greeting": "Welcome to George's Lounge, kid! Opened this joint back in 1959—got red vinyl barstools, live music in the corner, and Annie slicing hot roast beef! Tonight the whole town is cheering the 1963 Hall of Fame opening!",
+        "after_jukebox": "Hear that opening-night platter spin! Take that Vintage Diner Stub—looks like you might know what George's looks like sixty years from now on Cleveland Ave NW!"
+      },
+      "victory": [
+        {
+          "speaker": "Sam",
+          "text": "Both anchors locked on the 2126 Chrono-Pedestal: McKinley's Presidential Seal Token and Canton's 1961 NFL Bid Briefcase!"
+        },
+        {
+          "speaker": "2126 Skybridge Guide",
+          "text": "Triple Crown Synchronized! From 1896 Market Avenue and 1907 Zollinger's to 1920 Auto Row, 1963 Hall of Fame Hill, and 2126—Canton's timeline shines crystal clear!"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "CHRONO-CANTON COMPLETE! All three acts restored and preserved in the Real History Notebook!"
         }
       ]
     }

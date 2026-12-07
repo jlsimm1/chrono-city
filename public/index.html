@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CHRONO-CITY — Point & Click Time-Travel Adventure</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23171226' stroke='%23f5b82e' stroke-width='4'/%3E%3Ctext x='32' y='42' font-size='32' text-anchor='middle'%3E%E2%8F%B1%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -253,9 +254,12 @@
       <div style="font-size:3rem;margin:8px 0;">🏆⏱️✨</div>
       <h2 id="victory-heading" style="margin:6px 0;color:var(--accent-cyan);">Act 1 Complete!</h2>
       <p id="victory-summary" style="color:var(--text-main);line-height:1.5;"></p>
+      <div id="victory-stats" style="display:none;margin:10px auto;padding:10px 14px;background:#171226;border:2px solid var(--accent-cyan);border-radius:8px;color:var(--accent-cyan);font-weight:800;font-size:0.88rem;"></div>
       <div id="victory-hook" style="background:#120e1e;border:2px dashed var(--accent-gold);border-radius:8px;padding:12px;margin:14px 0;color:var(--accent-gold);font-family:var(--font-mono);font-size:0.86rem;"></div>
-      <div class="modal-actions-end" style="justify-content:center;">
+      <div class="modal-actions-end" style="justify-content:center;flex-wrap:wrap;">
         <button type="button" id="btn-victory-act2" class="btn-gold" style="display:none;">Start Act 2 ▶</button>
+        <button type="button" id="btn-victory-act3" class="btn-gold" style="display:none;">Start Act 3 ▶</button>
+        <button type="button" id="btn-victory-history" style="display:none;">Browse History Cards 📖</button>
         <button type="button" id="btn-play-again">Replay Act 1</button>
       </div>
     </div>

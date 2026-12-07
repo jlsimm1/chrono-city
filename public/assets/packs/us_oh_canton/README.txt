@@ -18,6 +18,16 @@ Act 2 plates:
   - bg_act2_palace_1926.webp
   - bg_act2_hoover_2026.webp (optional — falls back to Victorian museum SVG until dropped in)
 
+Act 3 plates (all optional — fall back to procedural SVG backdrops until dropped in):
+  - bg_act3_hof_2026.webp
+  - bg_act3_front_porch_1896.webp
+  - bg_act3_dueber_1925.webp
+  - bg_act3_mckinley_hotel_2026.webp
+  - bg_act3_georges_1963.webp
+  - bg_act3_georges_2026.webp
+  - bg_act3_hof_1963.webp
+  - bg_act3_future_2126.webp
+
 Floor / Sidewalk Plane:
   - Keep the walkable floor/sidewalk horizon near y = 325..420 (within 960x430)
     so Sam (y = 330..365) and Layer 1 prop/character contact shadows align cleanly.
