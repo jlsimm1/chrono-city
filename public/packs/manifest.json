@@ -1,0 +1,15 @@
+{
+  "default_pack": "us_oh_canton",
+  "packs": [
+    {
+      "pack_id": "us_oh_canton",
+      "label": "Canton, Ohio \u2014 Act 1: Kickoff at Auto Row",
+      "file": "packs/us_oh_canton.json"
+    },
+    {
+      "pack_id": "us_oh_akron",
+      "label": "Akron, Ohio \u2014 Act 1: Lighter Than Air (Demo Swap)",
+      "file": "packs/us_oh_akron.json"
+    }
+  ]
+}

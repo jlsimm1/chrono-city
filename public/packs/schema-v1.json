@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chrono-city.local/schemas/city-pack-v1.json",
+  "title": "Chrono-City Adventure Pack v1",
+  "type": "object",
+  "required": [
+    "pack_id",
+    "city_metadata",
+    "templates",
+    "items",
+    "dialogue",
+    "act2_hook"
+  ],
+  "properties": {
+    "pack_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "city_metadata": {
+      "type": "object",
+      "required": [
+        "city_name",
+        "state_region",
+        "coordinates",
+        "eras",
+        "time_machine_core",
+        "threatened_modern_landmark"
+      ],
+      "properties": {
+        "city_name": {
+          "type": "string"
+        },
+        "state_region": {
+          "type": "string"
+        },
+        "act_title": {
+          "type": "string"
+        },
+        "coordinates": {
+          "type": "object",
+          "required": [
+            "lat",
+            "lng"
+          ],
+          "properties": {
+            "lat": {
+              "type": "number"
+            },
+            "lng": {
+              "type": "number"
+            }
+          }
+        },
+        "eras": {
+          "type": "object",
+          "required": [
+            "present_year",
+            "past_year"
+          ],
+          "properties": {
+            "present_year": {
+              "type": "integer"
+            },
+            "past_year": {
+              "type": "integer"
+            }
+          }
+        },
+        "time_machine_core": {
+          "type": "object",
+          "required": [
+            "historic_brand",
+            "flavor_text"
+          ],
+          "properties": {
+            "historic_brand": {
+              "type": "string"
+            },
+            "flavor_text": {
+              "type": "string"
+            }
+          }
+        },
+        "threatened_modern_landmark": {
+          "type": "object",
+          "required": [
+            "real_name",
+            "glitched_name"
+          ],
+          "properties": {
+            "real_name": {
+              "type": "string"
+            },
+            "glitched_name": {
+              "type": "string"
+            },
+            "osm_node_id": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "templates": {
+      "type": "object",
+      "required": [
+        "FOUNDING_EVENT_NODE",
+        "LOCAL_INVENTION_FIX",
+        "LONGEST_RUNNING_BIZ_CLUE",
+        "FOUNDER_RIPPLE_BLOCKER"
+      ]
+    },
+    "items": {
+      "type": "object"
+    },
+    "dialogue": {
+      "type": "object"
+    },
+    "act2_hook": {
+      "type": "string"
+    }
+  }
+}

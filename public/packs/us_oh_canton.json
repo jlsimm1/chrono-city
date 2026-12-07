@@ -1,0 +1,415 @@
+{
+  "$schema": "./schema-v1.json",
+  "pack_id": "us_oh_canton",
+  "city_metadata": {
+    "city_name": "Canton",
+    "state_region": "Ohio",
+    "act_title": "Act 1: Kickoff at Auto Row",
+    "subtitle": "Ralph Hay's 1920 Hupmobile Showroom & Centennial Plaza",
+    "coordinates": {
+      "lat": 40.7989,
+      "lng": -81.3784
+    },
+    "eras": {
+      "present_year": 2026,
+      "past_year": 1920
+    },
+    "time_machine_core": {
+      "historic_brand": "Dueber-Hampden Watch Works",
+      "flavor_text": "Built from a salvaged 1920s Canton railway chronometer."
+    },
+    "threatened_modern_landmark": {
+      "real_name": "Pro Football Hall of Fame",
+      "glitched_name": "Pro Croquet Hall of Fame",
+      "osm_node_id": "way/123456789"
+    },
+    "anchor_item_name": "1920 Hupmobile Brass Emblem",
+    "tour_guide_org": "Visit Canton"
+  },
+  "screens": {
+    "present_plaza": {
+      "title": "Centennial Plaza (2026)",
+      "subtitle": "Downtown Canton, Ohio \u2014 Market Ave & 4th St"
+    },
+    "present_alley": {
+      "title": "Bender's Tavern & Alley (2026)",
+      "subtitle": "137 Court Ave SW \u2014 Operating Since 1902"
+    },
+    "past_hub": {
+      "title": "Ralph Hay's Hupmobile Showroom (Sept 17, 1920)",
+      "subtitle": "Canton Auto Row \u2014 The Day Pro Football Was Born"
+    },
+    "past_alley": {
+      "title": "Bender's Tavern Back Alley (Sept 17, 1920)",
+      "subtitle": "Early Prohibition Era \u2014 Eight Months Dry"
+    }
+  },
+  "templates": {
+    "FOUNDING_EVENT_NODE": {
+      "template_type": "HUB_CRISIS_RULE_OF_THREE",
+      "screen_id": "past_hub",
+      "present_counterpart_screen_id": "present_plaza",
+      "historical_payload": {
+        "event_date": "September 17, 1920",
+        "venue_name": "Ralph Hay's Hupmobile Showroom",
+        "modern_site_name": "Centennial Plaza",
+        "host_npc": {
+          "id": "npc_ralph_hay",
+          "name": "Ralph Hay",
+          "role": "Auto Dealer & Canton Bulldogs Owner",
+          "personality_tags": [
+            "frantic",
+            "fast-talking",
+            "proud_salesman"
+          ]
+        },
+        "vip_npcs": [
+          {
+            "id": "npc_jim_thorpe",
+            "name": "Jim Thorpe",
+            "role": "Olympic Legend & Future League President",
+            "personality_tags": [
+              "deadpan",
+              "unflappable",
+              "thirsty"
+            ]
+          },
+          {
+            "id": "npc_george_halas",
+            "name": "George Halas",
+            "role": "Decatur Staleys Representative",
+            "personality_tags": [
+              "intense",
+              "overly_ambitious",
+              "rule_obsessed"
+            ]
+          }
+        ],
+        "locked_container": {
+          "object_id": "obj_diebold_safe",
+          "name": "Diebold Steel Safe",
+          "local_connection": "Manufactured in Canton, Ohio",
+          "contents_item_id": "item_blank_charter",
+          "combination_code": "18-05-07",
+          "combination_digits": [
+            18,
+            5,
+            7
+          ],
+          "combination_lore": "1805 (Canton founded) & 1907 (McKinley National Memorial dedicated)"
+        }
+      },
+      "win_conditions": {
+        "required_flags": [
+          "FLAG_SEATING_FIXED",
+          "FLAG_REFRESHMENTS_DELIVERED",
+          "FLAG_CHARTER_RETRIEVED"
+        ],
+        "on_complete_event": "trigger_act1_climax_restore_timeline"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "template_type": "PRESENT_TO_PAST_MECHANICAL_TRANSFER",
+      "resolves_flag": "FLAG_SEATING_FIXED",
+      "historical_payload": {
+        "broken_prop_past": {
+          "object_id": "obj_hupmobile_1920",
+          "name": "1920 Hupmobile Touring Car",
+          "problem_description": "Cracked bargain ball bearings jammed the front axle halfway in the doorway."
+        },
+        "mechanic_npc_id": "npc_showroom_mechanic",
+        "mechanic_name": "Showroom Mechanic",
+        "local_manufacturer": {
+          "company_name": "The Timken Company",
+          "founding_city_year": 1901,
+          "founder_name": "Henry Timken",
+          "kiosk_label": "MADE IN CANTON: TIMKEN (1901)"
+        },
+        "required_items": [
+          {
+            "item_id": "item_timken_bearing",
+            "display_name": "Timken Tapered Bearing",
+            "found_era": "present",
+            "found_location_id": "obj_made_in_canton_kiosk"
+          },
+          {
+            "item_id": "item_timken_grease",
+            "display_name": "Can of Timken Grease",
+            "found_era": "present",
+            "found_location_id": "obj_alley_maintenance_cart"
+          }
+        ],
+        "combined_item": {
+          "item_id": "item_greased_bearing",
+          "display_name": "Greased Timken Bearing"
+        }
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "template_type": "FUTURE_LORE_TO_PAST_PASSWORD",
+      "resolves_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "historical_payload": {
+        "business_name": "Bender's Tavern",
+        "established_year": 1902,
+        "street_address": "137 Court Ave SW",
+        "era_obstacle": "Prohibition (Enacted January 1920)",
+        "present_clue_object": {
+          "object_id": "obj_framed_historic_menu",
+          "clue_text": "1920 Speakeasy Lore: Regulars whispered 'Stark County Sarsaparilla' at the alley door for a tin pail of cold Stark Tuscarawas brew.",
+          "unlocks_knowledge_flag": "KNOWS_SPEAKEASY_PASSWORD"
+        },
+        "past_gatekeeper": {
+          "npc_id": "npc_benders_bartender",
+          "name": "Speakeasy Bartender",
+          "correct_password": "Stark County Sarsaparilla",
+          "required_container_item_id": "item_empty_mop_pail",
+          "reward_item_id": "item_beer_pail",
+          "reward_display_name": "Tin Pail of Stark Brew"
+        }
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "template_type": "PAST_ACTION_TO_PRESENT_ENV_CHANGE",
+      "resolves_flag": "FLAG_CHARTER_RETRIEVED",
+      "historical_payload": {
+        "city_founder": {
+          "name": "Bezaleel Wells",
+          "founding_year": 1805,
+          "occupation": "Land Surveyor"
+        },
+        "regional_tree_species": "Ohio Buckeye Tree",
+        "present_blocked_prop": {
+          "object_id": "obj_archive_lockbox",
+          "name": "Ralph Hay Estate Lockbox",
+          "blocker_description": "Crushed shut by 100-year-old Ohio Buckeye roots.",
+          "unblocked_clue_flag": "KNOWS_SAFE_COMBO"
+        },
+        "past_trigger_objects": {
+          "dirty_object_id": "obj_muddy_plate",
+          "cleaning_item_id": "item_oily_shop_rag",
+          "revealed_object_name": "1805 Bezaleel Wells Survey Pin",
+          "worker_npc_id": "npc_parks_worker",
+          "worker_name": "Canton Parks Worker"
+        }
+      }
+    }
+  },
+  "items": {
+    "item_quarter": {
+      "id": "item_quarter",
+      "name": "Pocket Quarter",
+      "icon": "\ud83e\ude99",
+      "desc": "A trusty US quarter. Surprisingly effective as a flathead screwdriver."
+    },
+    "item_timken_grease": {
+      "id": "item_timken_grease",
+      "name": "Timken Bearing Grease",
+      "icon": "\ud83d\udee2\ufe0f",
+      "desc": "Heavy-duty Canton industrial lubricant. Cuts through a century of rust."
+    },
+    "item_hupmobile_emblem": {
+      "id": "item_hupmobile_emblem",
+      "name": "1920 Hupmobile Emblem",
+      "icon": "\ud83d\udee1\ufe0f",
+      "desc": "Original 1920 brass hood badge. Perfect temporal anchor for the Chrono-Booth."
+    },
+    "item_timken_bearing": {
+      "id": "item_timken_bearing",
+      "name": "Timken Tapered Bearing",
+      "icon": "\u2699\ufe0f",
+      "desc": "A precision souvenir tapered roller bearing from Henry Timken's Canton plant. Needs grease."
+    },
+    "item_greased_bearing": {
+      "id": "item_greased_bearing",
+      "name": "Greased Timken Bearing",
+      "icon": "\u2728",
+      "desc": "Slick, precision-engineered Canton perfection. Ready for a 1920 Hupmobile axle."
+    },
+    "item_oily_shop_rag": {
+      "id": "item_oily_shop_rag",
+      "name": "Oily Shop Rag",
+      "icon": "\ud83e\uddfb",
+      "desc": "Ralph Hay's showroom rag. Great for scrubbing mud off buried metal."
+    },
+    "item_empty_mop_pail": {
+      "id": "item_empty_mop_pail",
+      "name": "Empty Tin Mop Pail",
+      "icon": "\ud83e\udea3",
+      "desc": "A clean-ish tin bucket from Bender's back alley. Holds about two gallons of 'sarsaparilla.'"
+    },
+    "item_beer_pail": {
+      "id": "item_beer_pail",
+      "name": "Pail of Stark Brew",
+      "icon": "\ud83c\udf7a",
+      "desc": "Ice-cold Stark Tuscarawas beer straight from Bender's 1920 back door."
+    },
+    "item_blank_charter": {
+      "id": "item_blank_charter",
+      "name": "Blank APFA Charter",
+      "icon": "\ud83d\udcdc",
+      "desc": "The official September 17, 1920 founding charter for the American Professional Football Association."
+    }
+  },
+  "dialogue": {
+    "intro_banner": "SPARK! Your Dueber-Hampden Chrono-Booth misfires! Across the Canton skyline, the Pro Football Hall of Fame dome flickers into the 'Pro Croquet Hall of Fame'!",
+    "showroom_intro": [
+      {
+        "speaker": "Ralph Hay",
+        "text": "Gentlemen, please! Don't leave! We are on the verge of making professional football respectable! We just need to sit down, cool off, and sign the charter!"
+      },
+      {
+        "speaker": "George Halas",
+        "text": "Sit down WHERE, Ralph?! You sold all the showroom chairs to pay the Canton Bulldogs' laundry bill!"
+      },
+      {
+        "speaker": "Jim Thorpe",
+        "text": "I ran the 1912 Olympic decathlon in two mismatched shoes I found in a garbage can, Ralph. I can stand. What I can't do is found a national sports league in an 88-degree garage without a cold drink."
+      },
+      {
+        "speaker": "Ralph Hay",
+        "text": "I'm working on it! And as soon as I remember the combination to my brand-new Canton-made Diebold safe, you'll have the charter right in your hands!"
+      },
+      {
+        "speaker": "George Halas",
+        "text": "We are doomed. Pack it up, Jim. Nobody in America is ever going to watch pro football."
+      }
+    ],
+    "tour_guide": {
+      "glitched": "Help! My Visit Canton clipboard just morphed from 'Pro Football Hall of Fame' to 'Pro Croquet Hall of Fame'! The temporal glitch points to September 17, 1920\u2014Ralph Hay's Hupmobile Showroom! Check Bender's Tavern alley for a 1920 artifact to lock your Chrono-Booth!",
+      "restored": "Look at the skyline! The Pro Football Hall of Fame dome is back! And my clipboard stopped mentioning wooden mallets!"
+    },
+    "ralph_hay": {
+      "greeting_default": "Ah! A customer! Unless you're here to buy a slightly immobilized Hupmobile\u2014or you're a certified locksmith\u2014make it quick, kid. I'm hemorrhaging sports history over here.",
+      "greeting_progress": "Hey, look at you! You're doing better than my assistant! Still sweating through my collar, though.",
+      "options": [
+        {
+          "id": "nfl_name",
+          "label": "You're Ralph Hay! This is where the NFL gets founded!",
+          "lines": [
+            {
+              "speaker": "Ralph Hay",
+              "text": "The En-Eff-Ell? Sounds terrible. Too short. We're calling it the American Professional Football Association! Rolls right off the tongue!"
+            },
+            {
+              "speaker": "George Halas",
+              "text": "Actually, Ralph, I kind of like the kid's version. Catchier for the telegraph!"
+            },
+            {
+              "speaker": "Ralph Hay",
+              "text": "Look, if these guys walk out, all we're gonna have left in Canton is watch factories and vacuum cleaners. Take that oily shop rag off my counter if you want to help wipe the sweat off George!"
+            }
+          ]
+        },
+        {
+          "id": "hupmobile",
+          "hide_if": "FLAG_SEATING_FIXED",
+          "label": "Why is that Hupmobile stuck halfway in the doorway?",
+          "lines": [
+            {
+              "speaker": "Ralph Hay",
+              "text": "Because my mechanic cheaped out and bought bargain-bin ball bearings from Cleveland! The front axle seized right in the doorframe!"
+            },
+            {
+              "speaker": "Sam",
+              "text": "Why do you need a car inside the room for a business meeting?"
+            },
+            {
+              "speaker": "Ralph Hay",
+              "text": "Have you SEEN the running boards on a 1920 Hupmobile?! Solid steel, wide as a park bench! Timken's factory down the street is backordered six months\u2014unless you've got a greased Timken tapered roller bearing magically sitting in your futuristic pockets!"
+            }
+          ]
+        },
+        {
+          "id": "safe",
+          "hide_if": "FLAG_CHARTER_RETRIEVED",
+          "label": "Can't you just open that giant Diebold safe behind you?",
+          "lines": [
+            {
+              "speaker": "Ralph Hay",
+              "text": "This, my boy, is a genuine Canton-built Diebold Steel Safe! Fireproof! Burglar-proof! Dynamite-proof!"
+            },
+            {
+              "speaker": "Sam",
+              "text": "And apparently Ralph-proof."
+            },
+            {
+              "speaker": "Ralph Hay",
+              "text": "I set the combo to Canton's founding year and the McKinley Memorial dedication\u2014then heatstroke wiped my mind! I wrote the backup code in my estate lockbox out by the plaza alley. Figured it'd be safe there for a hundred years\u2014what are the odds a giant tree grows right on top of it?"
+            }
+          ]
+        },
+        {
+          "id": "refreshments",
+          "hide_if": "FLAG_REFRESHMENTS_DELIVERED",
+          "label": "About your 'refreshment' problem...",
+          "lines": [
+            {
+              "speaker": "Ralph Hay",
+              "text": "Don't say the B-word out loud! Prohibition started in January, and the local revenuers have ears like bloodhounds."
+            },
+            {
+              "speaker": "Sam",
+              "text": "Isn't Bender's Tavern literally around the corner?"
+            },
+            {
+              "speaker": "Ralph Hay",
+              "text": "Since 1902! Word is the bartender fills tin pails with cold Stark Tuscarawas brew out the back alley door\u2014if you know the password. Nobody's gonna print a speakeasy password until Prohibition's been over for a hundred years!"
+            }
+          ]
+        }
+      ]
+    },
+    "jim_thorpe": {
+      "before_beer": "Sure, kid, you can have my autograph\u2014right after I sign this football charter. Which happens right after someone brings me something colder than Ralph's showroom air. Got a pail?",
+      "on_beer": "Now THAT tastes like a $100 franchise fee. Hey George, put your hat back on\u2014we're staying.",
+      "after_beer": "Best 'Stark County Sarsaparilla' in Ohio. Now get Ralph's safe open before this pail gets warm!"
+    },
+    "george_halas": {
+      "before_car": "Listen to me, kid! This league needs dignity! Professionalism! Right now I'm standing on an oil stain! Tell the mechanic to fix that axle and I'll run this league for the next sixty years!",
+      "after_car": "Now THIS is an executive boardroom! Somebody get Ralph's safe open before I start drafting the TV rights\u2014whatever a 'TV' is."
+    },
+    "mechanic": {
+      "before_fix": "Bargain ball bearings cracked clean in half! Unless you've got a greased Timken tapered roller bearing on you, this Hupmobile ain't budging an inch.",
+      "need_grease": "Whoa\u2014a genuine Timken tapered roller bearing! Careful though, kid\u2014I can't jam it on dry. Slap some heavy bearing grease on it first!",
+      "on_fix": "Sweet mother of Henry Timken! Look at the tolerances on this beauty! Stand back\u2014rolling luxury seating right into the showroom!"
+    },
+    "bartender": {
+      "no_password": "Prohibition, kid. No secret password, no pour. Scram before the revenuers see ya!",
+      "need_pail": "Whoa, keep your voice down! You actually know 'Stark County Sarsaparilla'! Bring me a tin pail to fill and I'll hook you up.",
+      "on_pour": "One tin pail of ice-cold Stark Tuscarawas brew\u2014uh, I mean 'Sarsaparilla.' Tell Ralph Hay he owes me two tickets to Sunday's Bulldogs game!",
+      "after_pour": "Keep it on the down-low, kid. That pail's gotta stay cold."
+    },
+    "parks_worker": {
+      "before_pin": "City orders, pal\u2014plant this Ohio Buckeye sapling right in this alley patch. Couldn't move it unless I was digging on sacred founder's dirt or something.",
+      "on_pin": "GREAT SCOTT! That's Bezaleel Wells' official 1805 Canton survey marker! I almost planted a Buckeye tree right on the town founder's pin! I'm moving this sapling across the alley immediately!",
+      "after_pin": "Phew! Crisis averted. That Buckeye sapling will grow tall and harmless over on the far side of the alley for the next century."
+    },
+    "victory": [
+      {
+        "speaker": "Sam",
+        "text": "One genuine APFA Charter, fresh out of a Canton-made Diebold safe."
+      },
+      {
+        "speaker": "Ralph Hay",
+        "text": "You did it! How on Earth did you crack my combination?!"
+      },
+      {
+        "speaker": "Sam",
+        "text": "Let's just say I have a very good landscaping team."
+      },
+      {
+        "speaker": "Jim Thorpe",
+        "text": "Gentlemen, to the American Professional Football Association. Try not to lose the paperwork this time, Ralph."
+      },
+      {
+        "speaker": "George Halas",
+        "text": "Wait\u2014kid! Before you leave, what did you call it earlier? The En-Eff-Ell?"
+      },
+      {
+        "speaker": "Sam",
+        "text": "Give it two years, George. It'll catch on."
+      }
+    ]
+  },
+  "act2_hook": "CHRONOMETER ALERT: 1907 ANOMALY DETECTED \u2014 ZOLLINGER'S DEPARTMENT STORE ON MARKET AVE. DUST LEVELS CRITICAL! (Next Stop: James Murray Spangler & the Hoover Vacuum!)"
+}

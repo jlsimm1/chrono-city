@@ -1,0 +1,51 @@
+name: Generate New City Pack
+
+on:
+  workflow_dispatch:
+    inputs:
+      city:
+        description: 'City Name (e.g., Cleveland)'
+        required: true
+      state:
+        description: 'State Name (e.g., Ohio)'
+        required: true
+      tree:
+        description: 'Regional / State Tree (e.g., Ohio Buckeye Tree)'
+        required: false
+        default: 'Oak Tree'
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      - name: Run City Pack Generator
+        run: |
+          python pipeline/generate_city.py \
+            --city "${{ github.event.inputs.city }}" \
+            --state "${{ github.event.inputs.state }}" \
+            --tree "${{ github.event.inputs.tree }}"
+
+      - name: Validate Generated Pack
+        run: python pipeline/validate_packs.py
+
+      - name: Commit New City Pack
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/packs/
+          git commit -m "Add generated city pack: ${{ github.event.inputs.city }}, ${{ github.event.inputs.state }}"
+          git push

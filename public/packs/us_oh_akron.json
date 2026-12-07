@@ -1,0 +1,367 @@
+{
+  "$schema": "./schema-v1.json",
+  "pack_id": "us_oh_akron",
+  "city_metadata": {
+    "city_name": "Akron",
+    "state_region": "Ohio",
+    "act_title": "Act 1: Lighter Than Air",
+    "subtitle": "Goodyear Plant #1 & Lock 3 Plaza (Auto-Template Demo)",
+    "coordinates": {
+      "lat": 41.0814,
+      "lng": -81.519
+    },
+    "eras": {
+      "present_year": 2026,
+      "past_year": 1920
+    },
+    "time_machine_core": {
+      "historic_brand": "Akron Watch & Rubber Works",
+      "flavor_text": "Built from a salvaged 1920s Summit County chronometer."
+    },
+    "threatened_modern_landmark": {
+      "real_name": "Goodyear Airdock",
+      "glitched_name": "Balloon Animal Museum",
+      "osm_node_id": "way/987654321"
+    },
+    "anchor_item_name": "1920 Wingfoot Brass Medallion",
+    "tour_guide_org": "Visit Akron-Summit"
+  },
+  "screens": {
+    "present_plaza": {
+      "title": "Lock 3 Plaza (2026)",
+      "subtitle": "Downtown Akron, Ohio \u2014 South Main St"
+    },
+    "present_alley": {
+      "title": "Main Street Historic Tavern Alley (2026)",
+      "subtitle": "Akron Canal District \u2014 Operating Since 1912"
+    },
+    "past_hub": {
+      "title": "Goodyear Plant #1 Hangar (Sept 17, 1920)",
+      "subtitle": "Rubber Capital of the World \u2014 Airship Contract Signing"
+    },
+    "past_alley": {
+      "title": "Canal District Back Alley (Sept 17, 1920)",
+      "subtitle": "Early Prohibition Era \u2014 Eight Months Dry"
+    }
+  },
+  "templates": {
+    "FOUNDING_EVENT_NODE": {
+      "template_type": "HUB_CRISIS_RULE_OF_THREE",
+      "screen_id": "past_hub",
+      "present_counterpart_screen_id": "present_plaza",
+      "historical_payload": {
+        "event_date": "September 17, 1920",
+        "venue_name": "Goodyear Plant #1 Hangar",
+        "modern_site_name": "Lock 3 Plaza",
+        "host_npc": {
+          "id": "npc_ralph_hay",
+          "name": "Paul Litchfield",
+          "role": "Goodyear Chief Engineer & Airship Visionary",
+          "personality_tags": [
+            "frantic",
+            "ambitious",
+            "aviation_obsessed"
+          ]
+        },
+        "vip_npcs": [
+          {
+            "id": "npc_jim_thorpe",
+            "name": "Frank Seiberling",
+            "role": "Goodyear Co-Founder",
+            "personality_tags": [
+              "deadpan",
+              "sharp",
+              "thirsty"
+            ]
+          },
+          {
+            "id": "npc_george_halas",
+            "name": "Navy Inspector",
+            "role": "Federal Airship Contract Officer",
+            "personality_tags": [
+              "intense",
+              "rule_obsessed",
+              "impatient"
+            ]
+          }
+        ],
+        "locked_container": {
+          "object_id": "obj_diebold_safe",
+          "name": "Summit Iron Vault",
+          "local_connection": "Heavy steel plant safe in Akron, Ohio",
+          "contents_item_id": "item_blank_charter",
+          "combination_code": "18-25-20",
+          "combination_digits": [
+            18,
+            25,
+            20
+          ],
+          "combination_lore": "1825 (Akron founded along the Ohio & Erie Canal) & 1920"
+        }
+      },
+      "win_conditions": {
+        "required_flags": [
+          "FLAG_SEATING_FIXED",
+          "FLAG_REFRESHMENTS_DELIVERED",
+          "FLAG_CHARTER_RETRIEVED"
+        ],
+        "on_complete_event": "trigger_act1_climax_restore_timeline"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "template_type": "PRESENT_TO_PAST_MECHANICAL_TRANSFER",
+      "resolves_flag": "FLAG_SEATING_FIXED",
+      "historical_payload": {
+        "broken_prop_past": {
+          "object_id": "obj_hupmobile_1920",
+          "name": "1920 Hangar Tow Tractor",
+          "problem_description": "Cracked rubber valve seal jammed the hangar gantry halfway in the doorway."
+        },
+        "mechanic_npc_id": "npc_showroom_mechanic",
+        "mechanic_name": "Hangar Rigger",
+        "local_manufacturer": {
+          "company_name": "B.F. Goodrich",
+          "founding_city_year": 1870,
+          "founder_name": "Benjamin Goodrich",
+          "kiosk_label": "MADE IN AKRON: GOODRICH (1870)"
+        },
+        "required_items": [
+          {
+            "item_id": "item_timken_bearing",
+            "display_name": "Goodrich Rubber Seal",
+            "found_era": "present",
+            "found_location_id": "obj_made_in_canton_kiosk"
+          },
+          {
+            "item_id": "item_timken_grease",
+            "display_name": "Can of Silicone Sealant",
+            "found_era": "present",
+            "found_location_id": "obj_alley_maintenance_cart"
+          }
+        ],
+        "combined_item": {
+          "item_id": "item_greased_bearing",
+          "display_name": "Sealed Goodrich Gasket"
+        }
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "template_type": "FUTURE_LORE_TO_PAST_PASSWORD",
+      "resolves_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "historical_payload": {
+        "business_name": "Canal District Tavern",
+        "established_year": 1912,
+        "street_address": "South Main St",
+        "era_obstacle": "Prohibition (Enacted January 1920)",
+        "present_clue_object": {
+          "object_id": "obj_framed_historic_menu",
+          "clue_text": "1920 Speakeasy Lore: Rubber workers whispered 'Rubber City Root Beer' at the alley door for a cold tin pail of Burkhardt's local brew.",
+          "unlocks_knowledge_flag": "KNOWS_SPEAKEASY_PASSWORD"
+        },
+        "past_gatekeeper": {
+          "npc_id": "npc_benders_bartender",
+          "name": "Alley Bartender",
+          "correct_password": "Rubber City Root Beer",
+          "required_container_item_id": "item_empty_mop_pail",
+          "reward_item_id": "item_beer_pail",
+          "reward_display_name": "Pail of Burkhardt's Brew"
+        }
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "template_type": "PAST_ACTION_TO_PRESENT_ENV_CHANGE",
+      "resolves_flag": "FLAG_CHARTER_RETRIEVED",
+      "historical_payload": {
+        "city_founder": {
+          "name": "Simon Perkins",
+          "founding_year": 1825,
+          "occupation": "Canal Commissioner & Co-Founder"
+        },
+        "regional_tree_species": "Ohio Buckeye Tree",
+        "present_blocked_prop": {
+          "object_id": "obj_archive_lockbox",
+          "name": "Goodyear Estate Lockbox",
+          "blocker_description": "Crushed shut by 100-year-old Ohio Buckeye roots.",
+          "unblocked_clue_flag": "KNOWS_SAFE_COMBO"
+        },
+        "past_trigger_objects": {
+          "dirty_object_id": "obj_muddy_plate",
+          "cleaning_item_id": "item_oily_shop_rag",
+          "revealed_object_name": "1825 Simon Perkins Canal Marker",
+          "worker_npc_id": "npc_parks_worker",
+          "worker_name": "Akron Parks Worker"
+        }
+      }
+    }
+  },
+  "items": {
+    "item_quarter": {
+      "id": "item_quarter",
+      "name": "Pocket Quarter",
+      "icon": "\ud83e\ude99",
+      "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
+    },
+    "item_timken_grease": {
+      "id": "item_timken_grease",
+      "name": "Can of Silicone Sealant",
+      "icon": "\ud83d\udee2\ufe0f",
+      "desc": "Industrial Akron lubricant. Loosens rusted screws and seals gaskets."
+    },
+    "item_hupmobile_emblem": {
+      "id": "item_hupmobile_emblem",
+      "name": "1920 Wingfoot Medallion",
+      "icon": "\ud83d\udee1\ufe0f",
+      "desc": "Original 1920 brass medallion. Perfect temporal anchor for the Chrono-Booth."
+    },
+    "item_timken_bearing": {
+      "id": "item_timken_bearing",
+      "name": "Goodrich Rubber Seal",
+      "icon": "\u2699\ufe0f",
+      "desc": "A precision souvenir vulcanized rubber seal from B.F. Goodrich. Needs sealant."
+    },
+    "item_greased_bearing": {
+      "id": "item_greased_bearing",
+      "name": "Sealed Goodrich Gasket",
+      "icon": "\u2728",
+      "desc": "Lubricated vulcanized rubber perfection. Ready for the 1920 hangar tractor."
+    },
+    "item_oily_shop_rag": {
+      "id": "item_oily_shop_rag",
+      "name": "Oily Hangar Rag",
+      "icon": "\ud83e\uddfb",
+      "desc": "Great for wiping canal mud off buried brass markers."
+    },
+    "item_empty_mop_pail": {
+      "id": "item_empty_mop_pail",
+      "name": "Empty Tin Mop Pail",
+      "icon": "\ud83e\udea3",
+      "desc": "A sturdy tin pail from the Canal District alley."
+    },
+    "item_beer_pail": {
+      "id": "item_beer_pail",
+      "name": "Pail of Burkhardt's Brew",
+      "icon": "\ud83c\udf7a",
+      "desc": "Ice-cold local Akron brew\u2014officially labeled 'Rubber City Root Beer.'"
+    },
+    "item_blank_charter": {
+      "id": "item_blank_charter",
+      "name": "Airship Contract Blueprint",
+      "icon": "\ud83d\udcdc",
+      "desc": "The official 1920 contract launching Akron's legendary lighter-than-air era."
+    }
+  },
+  "dialogue": {
+    "intro_banner": "SPARK! Your Chrono-Booth misfires! Across the Akron skyline, the iconic Goodyear Airdock flickers into the 'Balloon Animal Museum'!",
+    "showroom_intro": [
+      {
+        "speaker": "Paul Litchfield",
+        "text": "Gentlemen, please! Don't walk out! We are about to make Akron the airship capital of the world!"
+      },
+      {
+        "speaker": "Navy Inspector",
+        "text": "With what seating, Paul?! Your hangar tow tractor is jammed in the doorway blocking the viewing deck!"
+      },
+      {
+        "speaker": "Frank Seiberling",
+        "text": "And it's 90 degrees under this tin roof. I'm not signing an airship contract with a dry throat."
+      },
+      {
+        "speaker": "Paul Litchfield",
+        "text": "I'll get the blueprints right out of my Summit Iron Vault\u2014just as soon as I remember the combination!"
+      }
+    ],
+    "tour_guide": {
+      "glitched": "Help! My Visit Akron-Summit map just replaced the Goodyear Airdock with a giant 'Balloon Animal Museum'! Lock your Chrono-Booth to September 17, 1920 using a 1920 Wingfoot Medallion from the alley shadowbox!",
+      "restored": "Hooray! The Goodyear Airdock is back on the skyline and the blimps are flying again!"
+    },
+    "ralph_hay": {
+      "greeting_default": "Make it quick, kid! The Navy Inspector is two minutes from cancelling Akron's airship program!",
+      "greeting_progress": "You're making real progress! Just finish the remaining blockers so we can sign!",
+      "options": [
+        {
+          "id": "nfl_name",
+          "label": "You're Paul Litchfield! You're building the famous blimps!",
+          "lines": [
+            {
+              "speaker": "Paul Litchfield",
+              "text": "Rigid dirigibles, kid\u2014and yes, blimps too! If this contract falls through, the future will just remember us for balloon animals! Grab that oily hangar rag off my bench if it helps."
+            }
+          ]
+        },
+        {
+          "id": "hupmobile",
+          "hide_if": "FLAG_SEATING_FIXED",
+          "label": "Why is the hangar tractor stuck in the doorway?",
+          "lines": [
+            {
+              "speaker": "Paul Litchfield",
+              "text": "Cheap out-of-town valve gaskets! If my rigger had a properly sealed B.F. Goodrich vulcanized rubber gasket, we'd roll this machine right inside for seating!"
+            }
+          ]
+        },
+        {
+          "id": "safe",
+          "hide_if": "FLAG_CHARTER_RETRIEVED",
+          "label": "What's the combo to the Summit Iron Vault?",
+          "lines": [
+            {
+              "speaker": "Paul Litchfield",
+              "text": "It's Akron's 1825 founding year and 1920\u2014and I wrote the backup in my Lock 3 alley lockbox! Totally safe unless a 100-year-old Buckeye tree crushes it!"
+            }
+          ]
+        },
+        {
+          "id": "refreshments",
+          "hide_if": "FLAG_REFRESHMENTS_DELIVERED",
+          "label": "Where can we get a cold drink during Prohibition?",
+          "lines": [
+            {
+              "speaker": "Paul Litchfield",
+              "text": "Try the Canal District tavern's back alley door\u2014if you know their secret speakeasy password! Nobody's gonna print that password for a hundred years!"
+            }
+          ]
+        }
+      ]
+    },
+    "jim_thorpe": {
+      "before_beer": "Bring me a cold tin pail from the Canal District alley and I'll stay at the negotiating table.",
+      "on_beer": "Now THAT is authentic 'Rubber City Root Beer.' Inspector, sit tight\u2014we're signing!",
+      "after_beer": "Coldest pail in Summit County. Now crack that vault!"
+    },
+    "george_halas": {
+      "before_car": "A federal contract demands proper seating! Fix that jammed tractor so we can roll it in!",
+      "after_car": "Much better! Now produce those airship blueprints from the vault!"
+    },
+    "mechanic": {
+      "before_fix": "Busted gasket jammed the whole axle. Bring me a sealed B.F. Goodrich rubber gasket!",
+      "need_grease": "Nice Goodrich rubber seal\u2014coat it with silicone sealant first so it holds pressure!",
+      "on_fix": "Goodrich quality never fails! Rolling the tractor right into the hangar!"
+    },
+    "bartender": {
+      "no_password": "Prohibition, kid. No secret password, no pour!",
+      "need_pail": "You know 'Rubber City Root Beer'! Bring me an empty tin pail to fill.",
+      "on_pour": "One pail of ice-cold Burkhardt's brew! Keep it out of sight of the revenuers!",
+      "after_pour": "Good luck over at Plant #1, kid."
+    },
+    "parks_worker": {
+      "before_pin": "City orders\u2014plant this Ohio Buckeye sapling right here in the alley.",
+      "on_pin": "WHOA! That's Simon Perkins' 1825 Ohio & Erie Canal marker! I can't plant a tree on Akron's founder's survey pin\u2014moving this sapling across the alley right now!",
+      "after_pin": "Safely planted across the alley where it won't crush anything for the next hundred years."
+    },
+    "victory": [
+      {
+        "speaker": "Sam",
+        "text": "One airship contract blueprint, fresh from the Summit Iron Vault!"
+      },
+      {
+        "speaker": "Paul Litchfield",
+        "text": "Magnificent! Akron's skies are saved!"
+      },
+      {
+        "speaker": "Frank Seiberling",
+        "text": "Here's to the Rubber Capital of the World\u2014and to lighter-than-air history!"
+      }
+    ]
+  },
+  "act2_hook": "CHRONOMETER ALERT: 1929 ANOMALY DETECTED \u2014 AKRON CIVIC THEATRE! ORGAN PIPES MISSING!"
+}

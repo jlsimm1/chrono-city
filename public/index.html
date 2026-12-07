@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHRONO-CITY — Point & Click Time-Travel Adventure</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <!-- Local file:// helper notice -->
+    <div id="cors-banner" class="cors-banner">
+      <strong>Local File Mode Detected:</strong> Browsers block <code>fetch()</code> on <code>file://</code> URLs.
+      Run <code>python -m http.server 8000</code> inside the <code>public/</code> folder, upload to GitHub Pages / SetraHost cPanel,
+      <strong>or click "Load JSON Pack" below</strong> and select <code>packs/us_oh_canton.json</code>.
+    </div>
+
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div id="brand-title" class="brand-title">CHRONO-CITY</div>
+        <div id="brand-sub" class="brand-sub">Loading city pack...</div>
+      </div>
+      <div class="toolbar-controls">
+        <select id="pack-selector" title="Switch City Pack"></select>
+        <label class="file-btn" title="Load a custom city pack JSON file">
+          Load JSON Pack
+          <input type="file" id="custom-pack-input" accept=".json" />
+        </label>
+        <button id="btn-inspect-json" type="button">Inspect JSON</button>
+        <button id="btn-hint" type="button" class="btn-gold">Hint</button>
+        <button id="btn-sfx" type="button">SFX: ON</button>
+        <button id="btn-reset" type="button">Reset</button>
+      </div>
+    </header>
+
+    <!-- Navigation & Objective Strip -->
+    <div class="status-strip">
+      <div class="location-pills">
+        <button class="loc-btn" data-screen="present_plaza" id="nav-present_plaza">2026 Plaza</button>
+        <button class="loc-btn" data-screen="present_alley" id="nav-present_alley">2026 Alley</button>
+        <button class="loc-btn locked" data-screen="past_hub" id="nav-past_hub">🔒 1920 Hub</button>
+        <button class="loc-btn locked" data-screen="past_alley" id="nav-past_alley">🔒 1920 Alley</button>
+      </div>
+      <div class="quest-pills">
+        <span id="badge-time" class="quest-badge">Chrono-Lock</span>
+        <span id="badge-seating" class="quest-badge">Seating</span>
+        <span id="badge-drinks" class="quest-badge">Refreshments</span>
+        <span id="badge-charter" class="quest-badge">Charter</span>
+      </div>
+    </div>
+
+    <!-- Animated SVG Cartoon Stage -->
+    <div class="stage-wrapper">
+      <svg id="scene-svg" viewBox="0 0 960 430" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="scene-label-overlay">
+        <div id="scene-title" class="scene-label-title">Loading...</div>
+        <div id="scene-sub" class="scene-label-sub"></div>
+      </div>
+    </div>
+
+    <!-- Subtitle & Speech Bar -->
+    <div class="speech-box">
+      <div id="speech-text" class="speech-text">Booting Chrono-City Engine...</div>
+      <button id="btn-next-line" class="next-line-btn" type="button" style="display:none;">Next ▶</button>
+    </div>
+
+    <!-- Branching Dialogue Drawer -->
+    <div id="dialogue-drawer" class="dialogue-drawer"></div>
+
+    <!-- Classic SCUMM Action Sentence Line -->
+    <div id="sentence-bar" class="sentence-bar">Click any object or choose a verb below.</div>
+
+    <!-- SCUMM Verbs + Inventory -->
+    <div class="scumm-deck">
+      <div class="verb-grid" id="verb-grid">
+        <button class="verb-btn selected" data-verb="smart">Smart Action</button>
+        <button class="verb-btn" data-verb="look">Look At</button>
+        <button class="verb-btn" data-verb="talk">Talk To</button>
+        <button class="verb-btn" data-verb="pickup">Pick Up</button>
+        <button class="verb-btn" data-verb="use">Use</button>
+        <button class="verb-btn" data-verb="open">Open</button>
+        <button class="verb-btn" data-verb="give">Give</button>
+        <button class="verb-btn" data-verb="combine">Combine</button>
+      </div>
+
+      <div class="inventory-panel">
+        <div class="inventory-header">
+          <span>Inventory</span>
+          <span id="inv-hint">Click an item to use or combine</span>
+        </div>
+        <div id="inventory-grid" class="inventory-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Diebold Safe Modal -->
+  <div id="safe-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div id="safe-modal-title" class="modal-title">Diebold Steel Safe</div>
+        <button type="button" id="btn-close-safe">Close</button>
+      </div>
+      <p id="safe-modal-desc" style="margin:0;color:var(--text-muted);font-size:0.9rem;"></p>
+      <div class="safe-dials">
+        <div class="dial-box">
+          <div style="font-size:0.75rem;color:var(--text-muted);">DIAL 1</div>
+          <div id="dial-0" class="dial-val">00</div>
+          <div class="dial-controls">
+            <button type="button" data-dial="0" data-delta="-1">-1</button>
+            <button type="button" data-dial="0" data-delta="1">+1</button>
+            <button type="button" data-dial="0" data-delta="5">+5</button>
+          </div>
+        </div>
+        <div class="dial-box">
+          <div style="font-size:0.75rem;color:var(--text-muted);">DIAL 2</div>
+          <div id="dial-1" class="dial-val">00</div>
+          <div class="dial-controls">
+            <button type="button" data-dial="1" data-delta="-1">-1</button>
+            <button type="button" data-dial="1" data-delta="1">+1</button>
+            <button type="button" data-dial="1" data-delta="5">+5</button>
+          </div>
+        </div>
+        <div class="dial-box">
+          <div style="font-size:0.75rem;color:var(--text-muted);">DIAL 3</div>
+          <div id="dial-2" class="dial-val">00</div>
+          <div class="dial-controls">
+            <button type="button" data-dial="2" data-delta="-1">-1</button>
+            <button type="button" data-dial="2" data-delta="1">+1</button>
+            <button type="button" data-dial="2" data-delta="5">+5</button>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:10px;">
+        <button type="button" id="btn-try-safe" class="btn-gold">Turn Handle</button>
+      </div>
+      <p id="safe-feedback" style="text-align:center;min-height:22px;color:var(--accent-magenta);font-weight:700;"></p>
+    </div>
+  </div>
+
+  <!-- JSON Inspector Modal -->
+  <div id="json-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div id="json-modal-title" class="modal-title">Active City Pack JSON</div>
+        <button type="button" id="btn-close-json">Close</button>
+      </div>
+      <p style="margin-top:0;font-size:0.84rem;color:var(--text-muted);">
+        Every NPC name, landmark, safe combination, speakeasy password, and dialogue line in this scene is loaded live from this JSON pack.
+      </p>
+      <pre id="json-viewer" class="json-viewer"></pre>
+    </div>
+  </div>
+
+  <!-- Victory Modal -->
+  <div id="victory-modal" class="modal-backdrop">
+    <div class="modal-card" style="text-align:center;">
+      <div class="modal-header">
+        <div class="modal-title">TIMELINE RESTORED!</div>
+        <button type="button" id="btn-close-victory">Keep Exploring</button>
+      </div>
+      <div style="font-size:3rem;margin:8px 0;">🏆⏱️✨</div>
+      <h2 id="victory-heading" style="margin:6px 0;color:var(--accent-cyan);">Act 1 Complete!</h2>
+      <p id="victory-summary" style="color:var(--text-main);line-height:1.5;"></p>
+      <div id="victory-hook" style="background:#120e1e;border:2px dashed var(--accent-gold);border-radius:8px;padding:12px;margin:14px 0;color:var(--accent-gold);font-family:var(--font-mono);font-size:0.86rem;"></div>
+      <button type="button" id="btn-play-again" class="btn-gold">Replay Act 1</button>
+    </div>
+  </div>
+
+  <script src="./engine.js"></script>
+</body>
+</html>

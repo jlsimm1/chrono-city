@@ -1,0 +1,6 @@
+---
+deployment:
+  tasks:
+    # Replace YOUR_CPANEL_USER with your SetraHost cPanel username if using cPanel Git Version Control
+    - export DEPLOYPATH=/home/YOUR_CPANEL_USER/public_html/
+    - /bin/cp -R public/* $DEPLOYPATH
