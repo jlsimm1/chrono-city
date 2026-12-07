@@ -1951,12 +1951,15 @@ const Engine = (() => {
       if (f.ACT3_GOT_ENSHRINEMENT_LEDGER) {
         return say('Hotel Concierge', 'Enjoy inspecting that 1963 Charter Enshrinement Guest Ledger! Our Market Ave S lobby loves welcoming Hall of Fame legends right down the street from Bender\'s.');
       }
-      if (item === 'item_presidential_seal_token' || (v === 'smart' && hasItem('item_presidential_seal_token'))) {
+      if (item === 'item_presidential_seal_token' || (v === 'smart' && (hasItem('item_presidential_seal_token') || f.ACT3_PLACED_SEAL))) {
         setFlag('ACT3_CONCIERGE_AUTHORIZED', true);
         state.selectedItem = null;
         SFX.pickup();
         renderScene();
-        return say('Hotel Concierge', 'Whoa—an authentic 1896 Presidential Seal Token! Just like our early-1900s McKinley Hotel bellhop ledger specifies, I have popped open the Concierge Brass Vault so you can claim the 1963 Charter Enshrinement Guest Ledger!');
+        const viaPedestal = !hasItem('item_presidential_seal_token') && f.ACT3_PLACED_SEAL;
+        return say('Hotel Concierge', viaPedestal
+          ? 'Our temporal registry just verified your 1896 Presidential Seal Token already socketed on the 2126 Chrono-Pedestal! I have popped open the Concierge Brass Vault so you can claim the 1963 Charter Enshrinement Guest Ledger!'
+          : 'Whoa—an authentic 1896 Presidential Seal Token! Just like our early-1900s McKinley Hotel bellhop ledger specifies, I have popped open the Concierge Brass Vault so you can claim the 1963 Charter Enshrinement Guest Ledger!');
       }
       SFX.click();
       return say('Hotel Concierge', 'Welcome to 320 Market Ave S! We blend our 1986 McKinley Grand presidential lobby with today\'s football-themed DoubleTree—carrying forward Canton\'s early-1900s McKinley Hotel keycard tradition just a block from Bender\'s. Present a Presidential Seal Token to open our vault!');
@@ -1966,7 +1969,7 @@ const Engine = (() => {
       if (f.ACT3_GOT_ENSHRINEMENT_LEDGER) {
         return say('Sam', 'The McKinley Grand Concierge Brass Vault is unlocked—I already retrieved the 1963 Charter Enshrinement Guest Ledger.');
       }
-      if (f.ACT3_CONCIERGE_AUTHORIZED || item === 'item_presidential_seal_token' || (v === 'smart' && hasItem('item_presidential_seal_token'))) {
+      if (f.ACT3_CONCIERGE_AUTHORIZED || f.ACT3_PLACED_SEAL || item === 'item_presidential_seal_token' || (v === 'smart' && hasItem('item_presidential_seal_token'))) {
         setFlag('ACT3_CONCIERGE_AUTHORIZED', true);
         setFlag('ACT3_GOT_ENSHRINEMENT_LEDGER', true);
         state.selectedItem = null;
