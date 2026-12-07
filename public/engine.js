@@ -231,6 +231,7 @@ const Engine = (() => {
   let previewActId = null;
   let bannerDismissed = false;
   let historyFilter = 'all';
+  let activeSafeMode = 'act1_diebold';
   const sam = { x: 224, y: 356, dir: 1, frame: 'idle', screen: null };
 
   const dom = {
@@ -324,6 +325,27 @@ const Engine = (() => {
         VISITED_PRESENT_ALLEY: false,
         VISITED_PAST_HUB: false,
         VISITED_PAST_ALLEY: false,
+        ACT2_GOT_OIL_CAN: false,
+        ACT2_GOT_SILVER_DOLLAR: false,
+        ACT2_GOT_SOAPBOX: false,
+        ACT2_GOT_BROOMSTICK: false,
+        ACT2_PAID_AULTMAN: false,
+        ACT2_GOT_LINEN_FILTER: false,
+        ACT2_GOT_AMBER_STAR: false,
+        ACT2_ORGAN_LIFT_FREED: false,
+        ACT2_GOT_BEARING_1898: false,
+        ACT2_STAR_TEMPLATE_PLACED: false,
+        ACT2_CART_FIXED: false,
+        ACT2_GOT_MOTOR: false,
+        ACT2_KNOWS_HOOVER_CODE: false,
+        ACT2_GOT_WIRING_DIAGRAM: false,
+        ACT2_COMPLETED: false,
+        VISITED_ACT2_HOOVER_2026: false,
+        VISITED_ACT2_ZOLLINGER_1907: false,
+        VISITED_ACT2_AULTMAN_1907: false,
+        VISITED_ACT2_PALACE_1926: false,
+        VISITED_ACT2_MONUMENT_1907: false,
+        VISITED_ACT2_MONUMENT_2026: false,
       }
     };
   }
@@ -739,6 +761,36 @@ const Engine = (() => {
       dom.victoryHeading.textContent = `${pack.city_metadata.city_name}, ${pack.city_metadata.state_region} — Timeline Restored!`;
       dom.victorySummary.textContent = `The ${lm} shimmers back onto the ${pack.city_metadata.eras.present_year} skyline! You solved all four modular templates using real local history.`;
       dom.victoryHook.textContent = pack.act2_hook;
+      const btnAct2 = document.getElementById('btn-victory-act2');
+      if (btnAct2) {
+        const hasAct2 = Boolean(packMeta?.actsById?.act_2 && !packMeta.actsById.act_2.locked);
+        btnAct2.style.display = hasAct2 ? 'inline-flex' : 'none';
+      }
+      dom.victoryModal.classList.add('open');
+    });
+  }
+
+  function triggerAct2Victory() {
+    setFlag('ACT2_COMPLETED', true);
+    [
+      'item_tin_soapbox',
+      'item_electric_motor',
+      'item_broomstick_handle',
+      'item_linen_filter',
+      'item_hoover_wiring_diagram',
+    ].forEach(removeItem);
+    SFX.fanfare();
+    updateBadges();
+    const lines = pack.dialogue?.act2?.victory || [
+      { speaker: 'Narrator', text: 'Act 2 Complete! The Hoover Historical Center is restored and Act 3 is unlocked!' },
+    ];
+    queueLines(lines, () => {
+      goToScreen('act2_hoover_2026', true);
+      dom.victoryHeading.textContent = 'Act 2 Complete: The 1907 Dust Crisis Solved!';
+      dom.victorySummary.textContent = 'Spangler\'s 1907 Electric Suction Sweeper cleared the dust storm and restored the 2026 Hoover Historical Center from "Canton Manual Broom & Feather-Duster Emporium"!';
+      dom.victoryHook.textContent = packMeta?.actsById?.act_3?.teaser || 'Act 3 (The Centennial Horizon) is coming next!';
+      const btnAct2 = document.getElementById('btn-victory-act2');
+      if (btnAct2) btnAct2.style.display = 'none';
       dom.victoryModal.classList.add('open');
     });
   }
@@ -778,12 +830,66 @@ const Engine = (() => {
     dom.sentenceBar.textContent = text;
   }
 
+  function isActUnlocked(actObj) {
+    if (!actObj) return false;
+    if (actObj.act_number === 1) return true;
+    if (actObj.act_number === 2) return !actObj.locked && Boolean(state.flags.TIMELINE_RESTORED);
+    if (actObj.act_number === 3) return !actObj.locked && Boolean(state.flags.ACT2_COMPLETED);
+    return !actObj.locked;
+  }
+
+  function switchToAct(actId, opts = {}) {
+    const actObj = packMeta?.actsById?.[actId];
+    if (!actObj) return;
+    if (actObj.locked) {
+      previewActId = actId;
+      bannerDismissed = false;
+      renderActSelector();
+      updateBadges();
+      return;
+    }
+    previewActId = null;
+    bannerDismissed = false;
+    state.currentAct = actId;
+    renderActSelector();
+    const targetScreen = actObj.default_screen || actObj.screens?.[0];
+    if (targetScreen && packMeta.screensById[targetScreen]) {
+      goToScreen(targetScreen, Boolean(opts.silent));
+      if (actId === 'act_2' && pack.dialogue?.act2?.intro_banner && !state.flags.ACT2_COMPLETED) {
+        say('Narrator', pack.dialogue.act2.intro_banner);
+      }
+    } else {
+      updateBadges();
+    }
+  }
+
   function updateBadges() {
     const f = state.flags;
-    document.getElementById('badge-time').classList.toggle('done', f.CHRONO_UNLOCKED);
-    document.getElementById('badge-seating').classList.toggle('done', f.FLAG_SEATING_FIXED);
-    document.getElementById('badge-drinks').classList.toggle('done', f.FLAG_REFRESHMENTS_DELIVERED);
-    document.getElementById('badge-charter').classList.toggle('done', f.FLAG_CHARTER_RETRIEVED);
+    const isAct2 = state.currentAct === 'act_2';
+    const bTime = document.getElementById('badge-time');
+    const bSeat = document.getElementById('badge-seating');
+    const bDrink = document.getElementById('badge-drinks');
+    const bChart = document.getElementById('badge-charter');
+
+    if (isAct2) {
+      bTime.textContent = 'A: Aultman';
+      bSeat.textContent = 'B: Organ/Cart';
+      bDrink.textContent = 'C: 19-08-08';
+      bChart.textContent = 'D: Sweeper';
+      bTime.classList.toggle('done', f.ACT2_GOT_LINEN_FILTER);
+      bSeat.classList.toggle('done', f.ACT2_GOT_MOTOR);
+      bDrink.classList.toggle('done', f.ACT2_GOT_WIRING_DIAGRAM);
+      bChart.classList.toggle('done', f.ACT2_COMPLETED);
+    } else {
+      bTime.textContent = 'Chrono-Lock';
+      bSeat.textContent = 'Seating';
+      bDrink.textContent = 'Refreshments';
+      bChart.textContent = 'Charter';
+      bTime.classList.toggle('done', f.CHRONO_UNLOCKED);
+      bSeat.classList.toggle('done', f.FLAG_SEATING_FIXED);
+      bDrink.classList.toggle('done', f.FLAG_REFRESHMENTS_DELIVERED);
+      bChart.classList.toggle('done', f.FLAG_CHARTER_RETRIEVED);
+    }
 
     renderChronoDial();
     renderLocationPills();
@@ -794,6 +900,7 @@ const Engine = (() => {
 
   function isEraUnlocked(era, actObj) {
     if (actObj?.locked) return false;
+    if (actObj?.act_id === 'act_2') return true;
     if (era === packMeta.presentYear) return true;
     return Boolean(state.flags.CHRONO_UNLOCKED);
   }
@@ -831,7 +938,7 @@ const Engine = (() => {
       btn.onclick = () => {
         if (displayAct?.locked) {
           SFX.error();
-          return say('Sam', `${displayAct.title} (${era}) is coming soon! Complete Act 1 or return to Act 1 to keep playing.`);
+          return say('Sam', `${displayAct.title} (${era}) is coming soon!`);
         }
         if (!unlocked) {
           SFX.error();
@@ -855,12 +962,18 @@ const Engine = (() => {
       present_alley: `${packMeta.presentYear} Alley`,
       past_hub: `${packMeta.pastYear} Hub`,
       past_alley: `${packMeta.pastYear} Alley`,
+      act2_hoover_2026: '2026 Hoover',
+      act2_zollinger_1907: '1907 Zollinger',
+      act2_aultman_1907: '1907 Aultman',
+      act2_palace_1926: '1926 Palace',
+      act2_monument_1907: '1907 Steps',
+      act2_monument_2026: '2026 Rotunda',
     };
     dom.locationPills.innerHTML = '';
     screenIds.forEach(id => {
       const scr = packMeta.screensById[id];
       if (!scr) return;
-      const isLocked = scr.era < packMeta.presentYear && !f.CHRONO_UNLOCKED;
+      const isLocked = activeAct?.act_id === 'act_1' && scr.era < packMeta.presentYear && !f.CHRONO_UNLOCKED;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.id = `nav-${id}`;
@@ -879,7 +992,8 @@ const Engine = (() => {
     packMeta.acts.forEach(act => {
       const opt = document.createElement('option');
       opt.value = act.act_id;
-      opt.textContent = act.locked ? `🔒 ${act.title}` : act.title;
+      const unlocked = isActUnlocked(act);
+      opt.textContent = act.locked ? `🔒 ${act.title}` : (unlocked ? act.title : `🔒 ${act.title}`);
       const selectedId = previewActId || state.currentAct;
       if (act.act_id === selectedId) opt.selected = true;
       dom.actSelector.appendChild(opt);
@@ -892,7 +1006,7 @@ const Engine = (() => {
     if (previewAct && previewAct.locked) {
       dom.actBanner.style.display = 'flex';
       dom.actBannerText.innerHTML = `<strong>${esc(previewAct.title)}</strong> — ${esc(previewAct.teaser || previewAct.subtitle)} (Eras: ${previewAct.available_eras.join(', ')})`;
-      dom.btnActBannerAction.textContent = 'Return to Act 1';
+      dom.btnActBannerAction.textContent = `Return to Act ${state.currentAct === 'act_2' ? 2 : 1}`;
       dom.btnActBannerAction.onclick = () => {
         previewActId = null;
         renderActSelector();
@@ -901,14 +1015,28 @@ const Engine = (() => {
       return;
     }
 
-    if (state.flags.TIMELINE_RESTORED && !bannerDismissed) {
+    if (state.currentAct === 'act_1' && state.flags.TIMELINE_RESTORED && !bannerDismissed) {
       const act2 = packMeta.actsById.act_2;
       dom.actBanner.style.display = 'flex';
       dom.actBannerText.innerHTML = `<strong>Act 1 Complete!</strong> ${esc(act2?.teaser || pack.act2_hook)}`;
-      dom.btnActBannerAction.textContent = act2 ? 'Preview Act 2' : 'Inspect JSON';
+      if (act2 && !act2.locked) {
+        dom.btnActBannerAction.textContent = 'Start Act 2 ▶';
+        dom.btnActBannerAction.onclick = () => switchToAct('act_2');
+      } else {
+        dom.btnActBannerAction.textContent = 'Inspect JSON';
+        dom.btnActBannerAction.onclick = () => dom.jsonModal.classList.add('open');
+      }
+      return;
+    }
+
+    if (state.currentAct === 'act_2' && state.flags.ACT2_COMPLETED && !bannerDismissed) {
+      const act3 = packMeta.actsById.act_3;
+      dom.actBanner.style.display = 'flex';
+      dom.actBannerText.innerHTML = `<strong>Act 2 Complete!</strong> ${esc(act3?.teaser || 'Act 3 unlocked!')}`;
+      dom.btnActBannerAction.textContent = act3 ? 'Preview Act 3' : 'Inspect JSON';
       dom.btnActBannerAction.onclick = () => {
-        if (act2) {
-          previewActId = act2.act_id;
+        if (act3) {
+          previewActId = act3.act_id;
           renderActSelector();
           updateBadges();
         } else {
@@ -952,7 +1080,12 @@ const Engine = (() => {
   function goToScreen(screenId, silent = false) {
     const scr = packMeta.screensById[screenId];
     if (!scr) return;
-    if (scr.era < packMeta.presentYear && !state.flags.CHRONO_UNLOCKED) {
+    const ownerAct = packMeta.acts.find(a => Array.isArray(a.screens) && a.screens.includes(screenId));
+    if (ownerAct && ownerAct.act_id !== state.currentAct) {
+      state.currentAct = ownerAct.act_id;
+      renderActSelector();
+    }
+    if (state.currentAct === 'act_1' && scr.era < packMeta.presentYear && !state.flags.CHRONO_UNLOCKED) {
       SFX.error();
       say('Sam', `The Chrono-Booth is locked! I need a physical ${packMeta.pastYear} artifact (${pack.city_metadata.anchor_item_name}) to jump back in time.`);
       return;
@@ -1039,13 +1172,22 @@ const Engine = (() => {
     updateSentence();
   }
 
-  // Safe Modal Logic
-  function openSafeModal() {
-    const safeInfo = pack.templates.FOUNDING_EVENT_NODE.historical_payload.locked_container;
-    dom.safeModalTitle.textContent = `${safeInfo.name} (${safeInfo.local_connection})`;
-    dom.safeModalDesc.textContent = state.flags.KNOWS_SAFE_COMBO
-      ? `Estate Ledger Clue: Dial ${safeInfo.combination_code} (${safeInfo.combination_lore}).`
-      : `Locked solid! Clue: "${safeInfo.combination_lore}." (Find the estate lockbox in ${pack.city_metadata.eras.present_year} to get the exact numbers!)`;
+  // Safe Modal Logic (Act 1 Diebold Safe & Act 2 Hoover Patent Archive Safe)
+  function openSafeModal(mode = 'act1_diebold') {
+    activeSafeMode = mode;
+    safeDials = [0, 0, 0];
+    if (mode === 'act2_hoover') {
+      dom.safeModalTitle.textContent = 'Hoover Patent Archive Safe (North Canton)';
+      dom.safeModalDesc.textContent = state.flags.ACT2_KNOWS_HOOVER_CODE
+        ? 'Skylight Beam Code: Dial 19-08-08 (1908 Hoover suction sweeper patent & founding).'
+        : 'Locked solid! Focus the 45-star skylight beam in the 2026 McKinley Monument Rotunda to reveal the 6-digit Hoover Archive Code.';
+    } else {
+      const safeInfo = pack.templates.FOUNDING_EVENT_NODE.historical_payload.locked_container;
+      dom.safeModalTitle.textContent = `${safeInfo.name} (${safeInfo.local_connection})`;
+      dom.safeModalDesc.textContent = state.flags.KNOWS_SAFE_COMBO
+        ? `Estate Ledger Clue: Dial ${safeInfo.combination_code} (${safeInfo.combination_lore}).`
+        : `Locked solid! Clue: "${safeInfo.combination_lore}." (Find the estate lockbox in ${pack.city_metadata.eras.present_year} to get the exact numbers!)`;
+    }
     dom.safeFeedback.textContent = '';
     updateSafeDialDisplay();
     dom.safeModal.classList.add('open');
@@ -1058,6 +1200,20 @@ const Engine = (() => {
   }
 
   function trySafeCombo() {
+    if (activeSafeMode === 'act2_hoover') {
+      if (safeDials[0] === 19 && safeDials[1] === 8 && safeDials[2] === 8) {
+        dom.safeModal.classList.remove('open');
+        setFlag('ACT2_GOT_WIRING_DIAGRAM', true);
+        addItem('item_hoover_wiring_diagram');
+        updateBadges();
+        renderScene();
+        return say('Sam', `CLICK! The Hoover Patent Archive Safe swings open! Grabbed the ${itemName('item_hoover_wiring_diagram')}!`);
+      }
+      SFX.error();
+      dom.safeFeedback.textContent = 'CLUNK! Wrong combination — handle won\'t budge.';
+      return;
+    }
+
     const target = pack.templates.FOUNDING_EVENT_NODE.historical_payload.locked_container.combination_digits;
     if (safeDials[0] === target[0] && safeDials[1] === target[1] && safeDials[2] === target[2]) {
       dom.safeModal.classList.remove('open');
@@ -1319,6 +1475,254 @@ const Engine = (() => {
       }
       SFX.click();
       return say(wName, pack.dialogue.parks_worker.before_pin);
+    }
+
+    // --- ACT 2: THE 1907 DUST CRISIS ---
+    if (id === 'act2_exit_to_monument_2026') return goToScreen('act2_monument_2026');
+    if (id === 'act2_exit_to_aultman') return goToScreen('act2_aultman_1907');
+    if (id === 'act2_exit_to_monument_1907') return goToScreen('act2_monument_1907');
+    if (id === 'act2_exit_to_zollinger_from_mon') return goToScreen('act2_zollinger_1907');
+    if (id === 'act2_exit_to_hoover_2026') return goToScreen('act2_hoover_2026');
+
+    if (id === 'act2_museum_docent') {
+      SFX.click();
+      const dlg = pack.dialogue?.act2?.museum_docent || {};
+      return say('Hoover Docent', f.ACT2_COMPLETED ? dlg.restored : dlg.glitched);
+    }
+
+    if (id === 'act2_hoover_display') {
+      return say('Sam', f.ACT2_COMPLETED
+        ? 'Restored! A gleaming 1908 Hoover Model O Electric Suction Sweeper sits proudly on its velvet pedestal.'
+        : 'Temporal Glitch! The sign reads "Canton Manual Broom & Feather-Duster Emporium" — every vacuum turned into straw brooms!');
+    }
+
+    if (id === 'act2_hoover_archive_safe') {
+      if (f.ACT2_GOT_WIRING_DIAGRAM) {
+        return say('Sam', 'The Hoover Patent Archive Safe is already open—I retrieved the motor wiring diagram.');
+      }
+      SFX.click();
+      return openSafeModal('act2_hoover');
+    }
+
+    if (id === 'act2_oil_can') {
+      if (!f.ACT2_GOT_OIL_CAN) {
+        setFlag('ACT2_GOT_OIL_CAN', true);
+        addItem('item_oil_can');
+        renderScene();
+        return say('Sam', `Grabbed the ${itemName('item_oil_can')} by Zollinger's furnace. Great for seized machinery!`);
+      }
+      return;
+    }
+
+    if (id === 'act2_lost_found_bin') {
+      if (!f.ACT2_GOT_SILVER_DOLLAR) {
+        setFlag('ACT2_GOT_SILVER_DOLLAR', true);
+        addItem('item_silver_dollar');
+        renderScene();
+        return say('Sam', `Found an ${itemName('item_silver_dollar')} tucked inside Zollinger's lost-and-found bin!`);
+      }
+      return say('Sam', 'Nothing else left in the lost-and-found bin.');
+    }
+
+    if (id === 'act2_soapbox_shelf') {
+      if (!f.ACT2_GOT_SOAPBOX) {
+        setFlag('ACT2_GOT_SOAPBOX', true);
+        addItem('item_tin_soapbox');
+        addItem('item_soapbox_tray');
+        renderScene();
+        return say('Sam', `Grabbed a ${itemName('item_tin_soapbox')} for the sweeper chassis plus a ${itemName('item_soapbox_tray')}!`);
+      }
+      return say('Sam', 'Already grabbed the tin soapbox housing and spare tray.');
+    }
+
+    if (id === 'act2_broomstick_rack') {
+      if (!f.ACT2_GOT_BROOMSTICK) {
+        setFlag('ACT2_GOT_BROOMSTICK', true);
+        addItem('item_broomstick_handle');
+        renderScene();
+        return say('Sam', `Picked up a sturdy ${itemName('item_broomstick_handle')} leaning against the basement wall.`);
+      }
+      return;
+    }
+
+    if (id === 'act2_spangler') {
+      const dlg = pack.dialogue?.act2?.spangler || {};
+      SFX.click();
+      if (f.ACT2_COMPLETED) return say('James Murray Spangler', dlg.on_victory);
+      const hasAll = hasItem('item_tin_soapbox') && hasItem('item_electric_motor') && hasItem('item_broomstick_handle') && hasItem('item_linen_filter') && hasItem('item_hoover_wiring_diagram');
+      if (hasAll) {
+        return say('James Murray Spangler', 'You have every single component! Bring them to the assembly workbench right next to me!');
+      }
+      const anyProgress = f.ACT2_GOT_LINEN_FILTER || f.ACT2_GOT_MOTOR || f.ACT2_GOT_WIRING_DIAGRAM;
+      return say('James Murray Spangler', anyProgress ? dlg.greeting_progress : dlg.greeting_default);
+    }
+
+    if (id === 'act2_workbench') {
+      if (f.ACT2_COMPLETED) {
+        return say('Sam', 'The prototype Electric Suction Sweeper is running like a dream!');
+      }
+      const reqs = [
+        ['item_tin_soapbox', 'Tin Soapbox Housing'],
+        ['item_electric_motor', 'Electric Fan Motor'],
+        ['item_broomstick_handle', 'Broomstick Handle'],
+        ['item_linen_filter', 'Sterilized Linen Pillowcase Filter'],
+        ['item_hoover_wiring_diagram', 'Hoover Motor Wiring Diagram'],
+      ];
+      const missing = reqs.filter(([reqId]) => !hasItem(reqId)).map(([, label]) => label);
+      if (missing.length === 0) {
+        state.selectedItem = null;
+        return triggerAct2Victory();
+      }
+      SFX.error();
+      return say('Sam', `Still missing parts for Spangler's suction sweeper: ${missing.join(', ')}.`);
+    }
+
+    if (id === 'act2_intake_ledger') {
+      if (f.ACT2_PAID_AULTMAN) {
+        return say('Sam', 'The $1-a-day Aultman intake ledger is already paid and stamped.');
+      }
+      if (item === 'item_silver_dollar' || (v === 'smart' && hasItem('item_silver_dollar'))) {
+        removeItem('item_silver_dollar');
+        setFlag('ACT2_PAID_AULTMAN', true);
+        state.selectedItem = null;
+        SFX.pickup();
+        renderScene();
+        return say('Sam', 'Paid the $1-a-day intake fee with the 1890s Silver Dollar! Now talk to the Aultman student nurse for a sterilized linen filter.');
+      }
+      return say('Sam', 'Aultman Hospital 1907 intake ledger: "$1-a-day ward fee." Needs an 1890s Silver Dollar (or trade a tin soapbox tray to the nurse).');
+    }
+
+    if (id === 'act2_student_nurse') {
+      if (f.ACT2_GOT_LINEN_FILTER) {
+        return say('Student Nurse', 'That sterilized cotton-linen pillowcase from Emily B. Lewis\'s supply room will filter dust like magic!');
+      }
+      if (f.ACT2_PAID_AULTMAN) {
+        setFlag('ACT2_GOT_LINEN_FILTER', true);
+        addItem('item_linen_filter');
+        updateBadges();
+        return say('Student Nurse', 'Saw your $1-a-day stamp on the ledger! Here is one crisp Sterilized Linen Pillowcase Filter from Emily B. Lewis\'s Aultman School of Nursing.');
+      }
+      if (item === 'item_silver_dollar' || (v === 'smart' && hasItem('item_silver_dollar'))) {
+        removeItem('item_silver_dollar');
+        setFlag('ACT2_PAID_AULTMAN', true);
+        setFlag('ACT2_GOT_LINEN_FILTER', true);
+        state.selectedItem = null;
+        addItem('item_linen_filter');
+        updateBadges();
+        return say('Student Nurse', 'Thank you for the $1-a-day silver dollar! Here is a Sterilized Linen Pillowcase Filter for Mr. Spangler!');
+      }
+      if (item === 'item_soapbox_tray' || (v === 'smart' && hasItem('item_soapbox_tray'))) {
+        removeItem('item_soapbox_tray');
+        setFlag('ACT2_GOT_LINEN_FILTER', true);
+        state.selectedItem = null;
+        addItem('item_linen_filter');
+        updateBadges();
+        return say('Student Nurse', 'Ooh, a brand-new enameled tin soapbox tray from Zollinger\'s! Trade accepted—here is a Sterilized Linen Pillowcase Filter!');
+      }
+      SFX.click();
+      return say('Student Nurse', 'Welcome to Aultman Hospital (est. 1892)! Stamp the $1-a-day intake ledger with a Silver Dollar—or trade me a Spare Tin Soapbox Tray—for a sterilized linen pillowcase filter.');
+    }
+
+    if (id === 'act2_linen_cabinet') {
+      return say('Sam', 'Glass-front Aultman supply cabinet stacked with sterilized hospital linens and apothecary bottles.');
+    }
+
+    if (id === 'act2_stagehand') {
+      SFX.click();
+      return say('Palace Stagehand', f.ACT2_ORGAN_LIFT_FREED
+        ? 'Listen to that Kilgen Wonder Organ hum! Opening night 1926 is saved!'
+        : 'Welcome to the 1926 Canton Palace Theatre! Our Kilgen Wonder Organ lift is jammed tight in the orchestra pit—needs machine oil on the bearing housing!');
+    }
+
+    if (id === 'act2_star_gel') {
+      if (!f.ACT2_GOT_AMBER_STAR) {
+        setFlag('ACT2_GOT_AMBER_STAR', true);
+        addItem('item_amber_star');
+        renderScene();
+        return say('Sam', `Grabbed the ${itemName('item_amber_star')} from the stage lighting tray!`);
+      }
+      return;
+    }
+
+    if (id === 'act2_organ_lift') {
+      if (f.ACT2_ORGAN_LIFT_FREED) {
+        return say('Sam', 'The Kilgen Wonder Organ hydraulic lift rises smoothly under the starry Palace ceiling.');
+      }
+      if (item === 'item_oil_can' || (v === 'smart' && hasItem('item_oil_can'))) {
+        removeItem('item_oil_can');
+        setFlag('ACT2_ORGAN_LIFT_FREED', true);
+        setFlag('ACT2_GOT_BEARING_1898', true);
+        state.selectedItem = null;
+        addItem('item_bearing_1898');
+        SFX.fanfare();
+        updateBadges();
+        renderScene();
+        return say('Sam', `Oiled the seized lift gears! The Kilgen Wonder Organ rises with a warm chord and drops a spare ${itemName('item_bearing_1898')}!`);
+      }
+      SFX.error();
+      return say('Sam', 'The Kilgen Wonder Organ hydraulic lift is stuck in the pit—needs a Machine Oil Can to free the drive bearing.');
+    }
+
+    if (id === 'act2_drafting_table') {
+      if (f.ACT2_STAR_TEMPLATE_PLACED) {
+        return say('Sam', 'The amber glass star template is seated in Magonigle\'s 1907 skylight blueprints. Check the 2026 Monument Rotunda!');
+      }
+      if (item === 'item_amber_star' || (v === 'smart' && hasItem('item_amber_star'))) {
+        removeItem('item_amber_star');
+        setFlag('ACT2_STAR_TEMPLATE_PLACED', true);
+        state.selectedItem = null;
+        SFX.pickup();
+        renderScene();
+        return say('Sam', 'Slipped the Amber Glass Star Template into Harold Van Buren Magonigle\'s 1907 skylight blueprints! Jump to the 2026 Monument Rotunda to see the aligned beam!');
+      }
+      return say('Sam', 'Architect Harold Van Buren Magonigle\'s 1907 skylight blueprints—there is a star-shaped optical calibration slot missing an Amber Glass Star Template.');
+    }
+
+    if (id === 'act2_mason') {
+      SFX.click();
+      return say('Master Mason', f.ACT2_CART_FIXED
+        ? 'That 1898 Timken bearing rolled that electric fan motor straight up all 108 granite steps!'
+        : 'We\'re prepping McKinley National Memorial for the Sept 30, 1907 dedication! That wooden handcart at the foot of the 108 steps snapped its axle bearing.');
+    }
+
+    if (id === 'act2_jammed_handcart') {
+      if (f.ACT2_CART_FIXED) {
+        return say('Sam', 'The wooden handcart rolled smoothly up the 108 steps—motor already delivered!');
+      }
+      if (item === 'item_bearing_1898' || (v === 'smart' && hasItem('item_bearing_1898'))) {
+        removeItem('item_bearing_1898');
+        setFlag('ACT2_CART_FIXED', true);
+        setFlag('ACT2_GOT_MOTOR', true);
+        state.selectedItem = null;
+        addItem('item_electric_motor');
+        updateBadges();
+        renderScene();
+        return say('Sam', `Fitted the ${itemName('item_bearing_1898')} onto the jammed handcart, hauled the crate up the 108 steps, and collected the ${itemName('item_electric_motor')}!`);
+      }
+      SFX.error();
+      return say('Sam', 'A heavy boxed Electric Fan Motor sits on a jammed wooden handcart at the foot of the 108 steps. Needs a sturdy Timken roller bearing.');
+    }
+
+    if (id === 'act2_rotunda_ranger') {
+      SFX.click();
+      return say('Park Ranger', f.ACT2_KNOWS_HOOVER_CODE
+        ? 'Whoa! That golden star beam from the 1976 45-star skylight is projecting "19-08-08" onto the marble floor!'
+        : 'Look up at the 1976 Bicentennial 45-star stained-glass skylight! Legend says Magonigle hid a prism alignment slot in his 1907 blueprints.');
+    }
+
+    if (id === 'act2_sarcophagus') {
+      return say('Sam', 'Twin green Milford granite sarcophagi of President William McKinley and First Lady Ida Saxton McKinley beneath the 75-foot rotunda dome.');
+    }
+
+    if (id === 'act2_skylight_beam') {
+      if (!f.ACT2_STAR_TEMPLATE_PLACED) {
+        SFX.error();
+        return say('Sam', 'Sunlight filters softly through the 45-star stained-glass skylight, but one star prism is misaligned in the 1907 blueprints back at Monument Hill.');
+      }
+      setFlag('ACT2_KNOWS_HOOVER_CODE', true);
+      SFX.pickup();
+      renderScene();
+      return say('Narrator', 'GOLDEN BEAM FOCUSED! The 45-star skylight projects a crisp number onto the rotunda floor: HOOVER ARCHIVE CODE 19-08-08!');
     }
   }
 
@@ -1721,6 +2125,50 @@ const Engine = (() => {
       `;
     }
 
+    if (screenId === 'act2_hoover_2026') {
+      const restored = f.ACT2_COMPLETED;
+      return `
+        <defs>
+          <linearGradient id="hooverWall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${restored ? '#e8d8c3' : '#d6c1b8'}" />
+            <stop offset="100%" stop-color="${restored ? '#c9b093' : '#b39590'}" />
+          </linearGradient>
+          <linearGradient id="hooverFloor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8c542b" />
+            <stop offset="100%" stop-color="#5e3418" />
+          </linearGradient>
+        </defs>
+        <rect width="960" height="325" fill="url(#hooverWall)" />
+        <!-- Victorian Parlor Windows -->
+        <g stroke="${INK}" stroke-width="2">
+          <rect x="74" y="76" width="110" height="170" rx="8" fill="#bfe3f2" />
+          <line x1="129" y1="76" x2="129" y2="246" /><line x1="74" y1="160" x2="184" y2="160" />
+          <rect x="776" y="76" width="110" height="170" rx="8" fill="#bfe3f2" />
+          <line x1="831" y1="76" x2="831" y2="246" /><line x1="776" y1="160" x2="886" y2="160" />
+        </g>
+        <!-- Victorian Wainscoting -->
+        <rect x="0" y="255" width="960" height="70" fill="#6b3e22" stroke="${INK}" stroke-width="2" />
+        <!-- Brass Chandelier -->
+        <g stroke="${INK}" stroke-width="2">
+          <line x1="480" y1="0" x2="480" y2="54" />
+          <rect x="440" y="54" width="80" height="10" rx="4" fill="#f5b82e" />
+          <circle cx="448" cy="48" r="8" fill="#ffe08a" /><circle cx="480" cy="46" r="9" fill="#ffe08a" /><circle cx="512" cy="48" r="8" fill="#ffe08a" />
+        </g>
+        <!-- Museum Banner (Glitched vs Restored) -->
+        <rect x="255" y="76" width="450" height="44" rx="8" fill="#171226" stroke="${restored ? '#69db7c' : '#e94f8a'}" stroke-width="2.5" />
+        <text x="480" y="103" text-anchor="middle" fill="${restored ? '#69db7c' : '#f5b82e'}" font-size="13.5" font-weight="900">${restored ? 'HOOVER HISTORICAL CENTER — EST. 1908' : 'CANTON MANUAL BROOM & FEATHER-DUSTER EMPORIUM'}</text>
+        <!-- Hardwood Parlor Floor (y = 325..430) -->
+        <rect x="0" y="325" width="960" height="105" fill="url(#hooverFloor)" stroke="${INK}" stroke-width="2" />
+        <g stroke="#4a2810" stroke-width="1.5">
+          <line x1="160" y1="325" x2="40" y2="430" />
+          <line x1="360" y1="325" x2="290" y2="430" />
+          <line x1="560" y1="325" x2="620" y2="430" />
+          <line x1="780" y1="325" x2="900" y2="430" />
+          <line x1="0" y1="376" x2="960" y2="376" />
+        </g>
+      `;
+    }
+
     // past_alley
     let oldBricks = '';
     for (let row = 0; row < 7; row += 1) {
@@ -1979,20 +2427,168 @@ const Engine = (() => {
           <ellipse cx="32" cy="22" rx="28" ry="12" fill="${f.FLAG_PIN_CLEANED ? '#f5b82e' : '#3d2c1e'}" stroke="${INK}" stroke-width="2" />
           <text x="32" y="25" text-anchor="middle" fill="${f.FLAG_PIN_CLEANED ? INK : '#d6ccc2'}" font-size="9" font-weight="900">${f.FLAG_PIN_CLEANED ? founder.city_founder.founding_year + ' PIN' : 'MUD PLATE'}</text>
         `;
+      // --- ACT 2 SPRITES ---
+      case 'act2_museum_docent':
+        return renderCharacterSprite({
+          shirt: '#3b82f6', shirtShade: '#1d4ed8', hair: '#4a3525',
+          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.ACT2_COMPLETED ? '😄' : '😟',
+          label: 'Docent', badge: true, clipboard: true,
+        });
+      case 'act2_spangler':
+        return renderCharacterSprite({
+          shirt: '#6d597a', shirtShade: '#4a3b54', hair: '#7f8c8d',
+          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.ACT2_COMPLETED ? '🥳' : '🤧',
+          label: 'Spangler', apron: true,
+        });
+      case 'act2_student_nurse':
+        return renderCharacterSprite({
+          shirt: '#4ea8de', shirtShade: '#2d7ab0', hair: '#3d2817',
+          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.ACT2_GOT_LINEN_FILTER ? '😊' : '🩺',
+          label: 'Nurse', hatColor: '#f8f9fa', apron: true,
+        });
+      case 'act2_stagehand':
+        return renderCharacterSprite({
+          shirt: '#9b2226', shirtShade: '#6e1619', hair: '#2b2118',
+          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.ACT2_ORGAN_LIFT_FREED ? '🎶' : '🎭',
+          label: 'Stagehand', hatColor: '#1a1625',
+        });
+      case 'act2_mason':
+        return renderCharacterSprite({
+          shirt: '#bc6c25', shirtShade: '#8c4e18', hair: '#3b2c1e',
+          skin: '#e0a96d', skinShade: '#b88248', faceEmoji: f.ACT2_CART_FIXED ? '💪' : '🧱',
+          label: 'Mason', hatColor: '#d4a373', apron: true,
+        });
+      case 'act2_rotunda_ranger':
+        return renderCharacterSprite({
+          shirt: '#386641', shirtShade: '#24472b', hair: '#2f2219',
+          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.ACT2_KNOWS_HOOVER_CODE ? '✨' : '🧐',
+          label: 'Ranger', hatColor: '#6a994e', badge: true,
+        });
+      case 'act2_hoover_display':
+        return `
+          <ellipse cx="72" cy="127" rx="62" ry="6" fill="rgba(26,22,37,0.36)" />
+          <rect x="10" y="10" width="124" height="114" rx="8" fill="${f.ACT2_COMPLETED ? '#1b4332' : '#4a1c40'}" stroke="${INK}" stroke-width="2" />
+          <rect x="20" y="20" width="104" height="58" rx="6" fill="#171226" stroke="#f5b82e" stroke-width="2" />
+          <text x="72" y="57" text-anchor="middle" font-size="30">${f.ACT2_COMPLETED ? '🧹⚡' : '🪶'}</text>
+          <rect x="18" y="86" width="108" height="28" rx="4" fill="#14111f" stroke="${INK}" stroke-width="1.5" />
+          <text x="72" y="103" text-anchor="middle" fill="${f.ACT2_COMPLETED ? '#69db7c' : '#f5b82e'}" font-size="9" font-weight="900">${f.ACT2_COMPLETED ? 'MODEL O (1908)' : 'FEATHER DUSTERS'}</text>
+        `;
+      case 'act2_hoover_archive_safe':
+        return `
+          <ellipse cx="57" cy="127" rx="50" ry="6" fill="rgba(26,22,37,0.38)" />
+          <rect x="8" y="8" width="98" height="116" rx="8" fill="#3a404d" stroke="${INK}" stroke-width="2" />
+          <rect x="82" y="10" width="22" height="112" rx="4" fill="#272b35" />
+          <rect x="18" y="26" width="74" height="84" rx="4" fill="${f.ACT2_GOT_WIRING_DIAGRAM ? '#14111f' : '#4f5666'}" stroke="${INK}" stroke-width="2" />
+          <circle cx="55" cy="68" r="19" fill="${f.ACT2_GOT_WIRING_DIAGRAM ? '#69db7c' : '#f5b82e'}" stroke="${INK}" stroke-width="2" />
+          <text x="55" y="74" text-anchor="middle" font-size="16">${f.ACT2_GOT_WIRING_DIAGRAM ? '🔓' : '🔒'}</text>
+          <text x="57" y="21" text-anchor="middle" fill="#f4f1de" font-size="8.5" font-weight="900">HOOVER ARCHIVE</text>
+        `;
+      case 'act2_oil_can':
+        return `
+          <ellipse cx="23" cy="42" rx="18" ry="4" fill="rgba(26,22,37,0.34)" />
+          <rect x="8" y="12" width="30" height="28" rx="6" fill="#e9c46a" stroke="${INK}" stroke-width="2" />
+          <text x="23" y="32" text-anchor="middle" font-size="18">🛢️</text>
+        `;
+      case 'act2_workbench':
+        return `
+          <ellipse cx="98" cy="91" rx="86" ry="5" fill="rgba(26,22,37,0.34)" />
+          <rect x="10" y="14" width="176" height="58" rx="6" fill="rgba(111,69,24,0.75)" stroke="${INK}" stroke-width="2" />
+          <rect x="20" y="22" width="156" height="24" rx="4" fill="#171226" stroke="#f5b82e" stroke-width="1.5" />
+          <text x="98" y="38" text-anchor="middle" fill="${f.ACT2_COMPLETED ? '#69db7c' : '#f5b82e'}" font-size="9.5" font-weight="900">${f.ACT2_COMPLETED ? 'MODEL O COMPLETE!' : 'ASSEMBLY BENCH'}</text>
+          <text x="98" y="64" text-anchor="middle" font-size="18">${f.ACT2_COMPLETED ? '✨🧹' : '🔧📐'}</text>
+        `;
+      case 'act2_soapbox_shelf':
+        return `
+          <rect x="4" y="6" width="60" height="44" rx="5" fill="#d97f09" stroke="${INK}" stroke-width="2" />
+          <text x="34" y="34" text-anchor="middle" font-size="22">${f.ACT2_GOT_SOAPBOX ? '✅' : '🧰'}</text>
+        `;
+      case 'act2_broomstick_rack':
+        return `
+          <ellipse cx="27" cy="108" rx="18" ry="4" fill="rgba(26,22,37,0.34)" />
+          <line x1="27" y1="8" x2="27" y2="104" stroke="#deb887" stroke-width="8" stroke-linecap="round" />
+          <line x1="27" y1="8" x2="27" y2="104" stroke="${INK}" stroke-width="2" stroke-dasharray="1,0" opacity="0.4" />
+          <rect x="7" y="42" width="40" height="18" rx="4" fill="#171226" stroke="#f5b82e" stroke-width="1.5" />
+          <text x="27" y="54" text-anchor="middle" fill="#f5b82e" font-size="8.5" font-weight="900">HANDLE</text>
+        `;
+      case 'act2_lost_found_bin':
+        return `
+          <ellipse cx="32" cy="48" rx="26" ry="4" fill="rgba(26,22,37,0.36)" />
+          <rect x="6" y="8" width="52" height="38" rx="5" fill="#8f5319" stroke="${INK}" stroke-width="2" />
+          <text x="32" y="33" text-anchor="middle" font-size="20">${f.ACT2_GOT_SILVER_DOLLAR ? '📦' : '🪙'}</text>
+        `;
+      case 'act2_intake_ledger':
+        return `
+          <rect x="6" y="6" width="52" height="32" rx="4" fill="#f4f1de" stroke="${INK}" stroke-width="2" />
+          <text x="32" y="21" text-anchor="middle" fill="${INK}" font-size="8" font-weight="900">$1/DAY</text>
+          <text x="32" y="33" text-anchor="middle" fill="${f.ACT2_PAID_AULTMAN ? '#2b9348' : '#c92a42'}" font-size="8" font-weight="900">${f.ACT2_PAID_AULTMAN ? 'PAID ✓' : 'LEDGER'}</text>
+        `;
+      case 'act2_linen_cabinet':
+        return `
+          <rect x="6" y="6" width="56" height="76" rx="5" fill="rgba(244,241,222,0.22)" stroke="#f5b82e" stroke-width="2" />
+          <text x="34" y="48" text-anchor="middle" font-size="22">🛏️</text>
+        `;
+      case 'act2_organ_lift':
+        return `
+          <ellipse cx="70" cy="103" rx="60" ry="5" fill="rgba(26,22,37,0.36)" />
+          <rect x="8" y="14" width="124" height="82" rx="8" fill="#5e3023" stroke="${INK}" stroke-width="2" />
+          <rect x="20" y="22" width="100" height="32" rx="4" fill="#f5b82e" stroke="${INK}" stroke-width="2" />
+          <text x="70" y="44" text-anchor="middle" font-size="20">🎹</text>
+          <rect x="18" y="62" width="104" height="22" rx="4" fill="#171226" />
+          <text x="70" y="76" text-anchor="middle" fill="${f.ACT2_ORGAN_LIFT_FREED ? '#69db7c' : '#ff9f1c'}" font-size="8.5" font-weight="900">${f.ACT2_ORGAN_LIFT_FREED ? 'ORGAN FREED!' : 'STUCK ORGAN'}</text>
+        `;
+      case 'act2_star_gel':
+        return `
+          <ellipse cx="26" cy="42" rx="18" ry="4" fill="rgba(26,22,37,0.34)" />
+          <rect x="6" y="6" width="40" height="34" rx="6" fill="#2b213a" stroke="#f5b82e" stroke-width="2" />
+          <text x="26" y="29" text-anchor="middle" font-size="20">⭐</text>
+        `;
+      case 'act2_drafting_table':
+        return `
+          <rect x="4" y="4" width="108" height="88" rx="6" fill="rgba(23,18,38,0.45)" stroke="${f.ACT2_STAR_TEMPLATE_PLACED ? '#69db7c' : '#48e5c2'}" stroke-width="2" />
+          <text x="58" y="44" text-anchor="middle" font-size="24">${f.ACT2_STAR_TEMPLATE_PLACED ? '⭐📐' : '📐'}</text>
+          <text x="58" y="76" text-anchor="middle" fill="#f5b82e" font-size="8.5" font-weight="900">${f.ACT2_STAR_TEMPLATE_PLACED ? 'STAR LOCKED!' : 'BLUEPRINTS'}</text>
+        `;
+      case 'act2_jammed_handcart':
+        return `
+          <ellipse cx="69" cy="81" rx="58" ry="5" fill="rgba(26,22,37,0.36)" />
+          <rect x="14" y="14" width="110" height="50" rx="6" fill="#8f5319" stroke="${INK}" stroke-width="2" />
+          <circle cx="38" cy="70" r="12" fill="#171226" stroke="${f.ACT2_CART_FIXED ? '#69db7c' : '#ff595e'}" stroke-width="2.5" />
+          <circle cx="100" cy="70" r="12" fill="#171226" stroke="#f4f1de" stroke-width="2" />
+          <text x="69" y="45" text-anchor="middle" font-size="22">${f.ACT2_CART_FIXED ? '✅' : '⚡📦'}</text>
+        `;
+      case 'act2_skylight_beam':
+        return `
+          <circle cx="68" cy="36" r="32" fill="${f.ACT2_STAR_TEMPLATE_PLACED ? 'rgba(245,184,46,0.38)' : 'rgba(72,229,194,0.16)'}" stroke="#f5b82e" stroke-width="2" stroke-dasharray="6,4" />
+          <text x="68" y="42" text-anchor="middle" font-size="22">${f.ACT2_STAR_TEMPLATE_PLACED ? '🌟' : '✨'}</text>
+          ${f.ACT2_STAR_TEMPLATE_PLACED ? `
+            <polygon points="36,52 100,52 128,312 8,312" fill="rgba(245, 184, 46, 0.22)" />
+            <rect x="16" y="72" width="104" height="20" rx="4" fill="rgba(20,17,31,0.9)" stroke="#f5b82e" stroke-width="1.5" />
+            <text x="68" y="86" text-anchor="middle" fill="#48e5c2" font-size="9.5" font-weight="900">CODE: 19-08-08</text>
+          ` : ''}
+        `;
+      case 'act2_sarcophagus':
+        return `
+          <rect x="6" y="6" width="184" height="100" rx="8" fill="rgba(20,17,31,0.12)" stroke="rgba(245,184,46,0.45)" stroke-width="1.5" stroke-dasharray="6,4" />
+        `;
       default: {
         // Navigation Exit Signs
-        const isBack = ent.id.endsWith('plaza') || ent.id.endsWith('hub');
+        const isBack = ent.id.endsWith('plaza') || ent.id.endsWith('hub') || ent.id.includes('hoover_2026') || ent.id.includes('zollinger');
         const fill = isBack ? '#48e5c2' : '#f5b82e';
         const shade = isBack ? '#2bb89a' : '#d99a16';
         const label = ent.id === 'exit_to_present_alley' ? 'ALLEY ➔'
           : ent.id === 'exit_to_present_plaza' ? '⬅ PLAZA'
           : ent.id === 'exit_to_past_alley' ? `${meta.eras.past_year} ALLEY ➔`
+          : ent.id === 'act2_exit_to_monument_2026' ? 'ROTUNDA ➔'
+          : ent.id === 'act2_exit_to_aultman' ? 'AULTMAN ➔'
+          : ent.id === 'act2_exit_to_monument_1907' ? '108 STEPS ➔'
+          : ent.id === 'act2_exit_to_zollinger_from_mon' ? '⬅ WORKSHOP'
+          : ent.id === 'act2_exit_to_hoover_2026' ? '⬅ HOOVER'
           : '⬅ HUB';
         return `
           <ellipse cx="${ent.w / 2}" cy="${ent.h - 2}" rx="${ent.w / 2 - 8}" ry="5" fill="rgba(26,22,37,0.34)" />
           <rect x="2" y="2" width="${ent.w - 4}" height="${ent.h - 8}" rx="8" fill="${fill}" stroke="${INK}" stroke-width="2" />
           <rect x="4" y="${ent.h - 14}" width="${ent.w - 8}" height="6" rx="3" fill="${shade}" />
-          <text x="${ent.w / 2}" y="${ent.h / 2 + 2}" text-anchor="middle" fill="${INK}" font-size="12" font-weight="900">${esc(label)}</text>
+          <text x="${ent.w / 2}" y="${ent.h / 2 + 2}" text-anchor="middle" fill="${INK}" font-size="11" font-weight="900">${esc(label)}</text>
         `;
       }
     }
@@ -2255,6 +2851,22 @@ const Engine = (() => {
   function giveHint() {
     SFX.click();
     const f = state.flags;
+    if (state.currentAct === 'act_2') {
+      if (!f.ACT2_GOT_LINEN_FILTER) {
+        return say('Hint', 'Act 2 Branch A: Grab the 1890s Silver Dollar from Zollinger\'s lost-and-found bin (or the spare tin tray on the shelf) in 1907, then visit 1907 Aultman Hospital to get the Sterilized Linen Pillowcase Filter!');
+      }
+      if (!f.ACT2_GOT_MOTOR) {
+        return say('Hint', 'Act 2 Branch B: Grab the Machine Oil Can by Zollinger\'s furnace, jump to 1926 Palace Theatre to free the Kilgen Wonder Organ lift for the 1898 Timken Bearing, then fix the jammed handcart at 1907 McKinley Monument!');
+      }
+      if (!f.ACT2_GOT_WIRING_DIAGRAM) {
+        return say('Hint', 'Act 2 Branch C: Pick up the Amber Glass Star Template at 1926 Palace Theatre, place it in Magonigle\'s 1907 blueprints at Monument Hill, jump to 2026 Monument Rotunda for code 19-08-08, then unlock the Hoover Archive Safe!');
+      }
+      if (!f.ACT2_COMPLETED) {
+        return say('Hint', 'Act 2 Branch D: Grab the Tin Soapbox Housing and Broomstick Handle in 1907 Zollinger\'s Basement, then click Spangler\'s Assembly Workbench with all 5 parts!');
+      }
+      return say('Hint', 'Act 2 Complete! Act 3 preview is unlocked in the Act Selector and Street Map!');
+    }
+
     const hub = pack.templates.FOUNDING_EVENT_NODE.historical_payload;
     const biz = pack.templates.LONGEST_RUNNING_BIZ_CLUE.historical_payload;
     if (!f.CHRONO_UNLOCKED) {
@@ -2335,7 +2947,8 @@ const Engine = (() => {
 
     const pinsHtml = packMeta.mapNodes.map(node => {
       const isCurrent = node.node_id === currentNodeId;
-      const isActLocked = node.act_number > 1;
+      const nodeAct = packMeta.acts.find(a => a.act_number === node.act_number);
+      const isActLocked = !isActUnlocked(nodeAct);
       const isFlagLocked = Boolean(node.unlock_flag && !evalCondition(node.unlock_flag));
       const isLocked = isActLocked || isFlagLocked;
       const isRestored = !isLocked && Boolean(node.restored_flag && evalCondition(node.restored_flag));
@@ -2366,7 +2979,8 @@ const Engine = (() => {
       const nodeId = el.dataset.nodeId;
       const node = packMeta.mapNodes.find(n => n.node_id === nodeId);
       if (!node) return;
-      const isActLocked = node.act_number > 1;
+      const nodeAct = packMeta.acts.find(a => a.act_number === node.act_number);
+      const isActLocked = !isActUnlocked(nodeAct);
       const isFlagLocked = Boolean(node.unlock_flag && !evalCondition(node.unlock_flag));
       const isLocked = isActLocked || isFlagLocked;
       const isRestored = !isLocked && Boolean(node.restored_flag && evalCondition(node.restored_flag));
@@ -2418,8 +3032,9 @@ const Engine = (() => {
     const filterDefs = [
       { id: 'all', label: 'All Cards' },
       { id: 'act_1', label: 'Act 1' },
+      { id: 'act_2', label: 'Act 2' },
       { id: 'pre_1910', label: 'Pre-1910' },
-      { id: '1920', label: '1920 Era' },
+      { id: '1920', label: '1920s' },
       { id: 'modern', label: '1960s+' },
     ];
     dom.historyFilters.innerHTML = '';
@@ -2439,6 +3054,7 @@ const Engine = (() => {
     const filtered = cards.filter(c => {
       if (historyFilter === 'all') return true;
       if (historyFilter === 'act_1') return c.act_number === 1;
+      if (historyFilter === 'act_2') return c.act_number === 2;
       if (historyFilter === 'pre_1910') return c.year < 1910;
       if (historyFilter === '1920') return c.year >= 1910 && c.year <= 1930;
       if (historyFilter === 'modern') return c.year > 1930;
@@ -2714,12 +3330,22 @@ const Engine = (() => {
         SFX.click();
         updateBadges();
         say('Narrator', `${act.title}: ${act.teaser || act.subtitle}`);
+      } else if (chosenId === 'act_2' && !state.flags.TIMELINE_RESTORED) {
+        // Dev Act Selector jump to Act 2 unlocks Act 2 cleanly for testing
+        setFlag('TIMELINE_RESTORED', true);
+        switchToAct(chosenId);
       } else {
-        previewActId = null;
-        state.currentAct = chosenId;
-        updateBadges();
+        switchToAct(chosenId);
       }
     };
+
+    const btnVictoryAct2 = document.getElementById('btn-victory-act2');
+    if (btnVictoryAct2) {
+      btnVictoryAct2.onclick = () => {
+        dom.victoryModal.classList.remove('open');
+        switchToAct('act_2');
+      };
+    }
 
     document.getElementById('btn-hint').onclick = giveHint;
     document.getElementById('btn-hint-mobile').onclick = giveHint;

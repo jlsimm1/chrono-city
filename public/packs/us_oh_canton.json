@@ -45,15 +45,22 @@
     {
       "act_id": "act_2",
       "act_number": 2,
-      "title": "Act 2: The Front Porch & The Spire",
-      "subtitle": "Coming Soon — Monument Hill (1907) & McKinley Porch (1896)",
-      "default_screen": "present_plaza",
-      "available_eras": [2026, 1907, 1896],
-      "screens": [],
+      "title": "Act 2: The 1907 Dust Crisis",
+      "subtitle": "Spangler's Suction Sweeper, Aultman Hospital & Monument Hill",
+      "default_screen": "act2_hoover_2026",
+      "available_eras": [1907, 1926, 2026],
+      "screens": [
+        "act2_hoover_2026",
+        "act2_zollinger_1907",
+        "act2_aultman_1907",
+        "act2_palace_1926",
+        "act2_monument_1907",
+        "act2_monument_2026"
+      ],
       "completion_flag": "ACT2_COMPLETED",
       "next_act_id": "act_3",
-      "locked": true,
-      "teaser": "CHRONOMETER ALERT: 1907 Anomaly Detected at Zollinger's Department Store & McKinley Monument Hill!"
+      "locked": false,
+      "teaser": "CHRONOMETER ALERT: 1907 Anomaly at Zollinger's Department Store — Hoover Historical Center is fading into a Feather-Duster Emporium!"
     },
     {
       "act_id": "act_3",
@@ -323,6 +330,289 @@
           "stand_x": 696, "stand_y": 354
         }
       ]
+    },
+    {
+      "screen_id": "act2_hoover_2026",
+      "era": 2026,
+      "title": "Hoover Historical Center (2026)",
+      "subtitle": "North Canton Victorian Parlor — Sweeper Glitch Active",
+      "bg_asset": "assets/packs/us_oh_canton/bg_act2_hoover_2026.webp",
+      "map_node_id": "node_zollingers_hoover",
+      "sam_default": { "x": 165, "y": 356 },
+      "exits": [
+        {
+          "entity_id": "act2_exit_to_monument_2026",
+          "target_screen": "act2_monument_2026",
+          "label": "Visit 2026 Monument Rotunda",
+          "x": 22, "y": 342, "w": 124, "h": 50,
+          "stand_x": 162, "stand_y": 360
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "act2_museum_docent",
+          "name": "Hoover Museum Docent",
+          "sprite": "act2_museum_docent",
+          "interaction": "act2_museum_docent",
+          "x": 236, "y": 226, "w": 64, "h": 115,
+          "stand_x": 205, "stand_y": 354
+        },
+        {
+          "entity_id": "act2_hoover_display",
+          "name": "Hoover Model O Display Case",
+          "sprite": "act2_hoover_display",
+          "interaction": "act2_hoover_display",
+          "x": 420, "y": 206, "w": 144, "h": 132,
+          "stand_x": 492, "stand_y": 356
+        },
+        {
+          "entity_id": "act2_hoover_archive_safe",
+          "name": "Hoover Patent Archive Safe",
+          "sprite": "act2_hoover_archive_safe",
+          "interaction": "act2_hoover_archive_safe",
+          "x": 746, "y": 204, "w": 114, "h": 132,
+          "stand_x": 722, "stand_y": 354
+        }
+      ]
+    },
+    {
+      "screen_id": "act2_zollinger_1907",
+      "era": 1907,
+      "title": "Zollinger's Department Store Basement (1907)",
+      "subtitle": "James Murray Spangler's Midnight Workshop",
+      "bg_asset": "assets/packs/us_oh_canton/bg_act2_zollinger_1907.webp",
+      "map_node_id": "node_zollingers_hoover",
+      "sam_default": { "x": 572, "y": 356 },
+      "exits": [
+        {
+          "entity_id": "act2_exit_to_aultman",
+          "target_screen": "act2_aultman_1907",
+          "label": "Walk to Aultman Hospital (1907)",
+          "x": 822, "y": 344, "w": 122, "h": 50,
+          "stand_x": 800, "stand_y": 358
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "act2_oil_can",
+          "name": "Machine Oil Can",
+          "sprite": "act2_oil_can",
+          "interaction": "act2_oil_can",
+          "x": 100, "y": 294, "w": 46, "h": 46,
+          "stand_x": 136, "stand_y": 354,
+          "visible_if": "!ACT2_GOT_OIL_CAN"
+        },
+        {
+          "entity_id": "act2_spangler",
+          "name": "James Murray Spangler",
+          "sprite": "act2_spangler",
+          "interaction": "act2_spangler",
+          "x": 162, "y": 226, "w": 64, "h": 115,
+          "stand_x": 204, "stand_y": 356
+        },
+        {
+          "entity_id": "act2_workbench",
+          "name": "Spangler's Assembly Workbench",
+          "sprite": "act2_workbench",
+          "interaction": "act2_workbench",
+          "x": 242, "y": 242, "w": 196, "h": 96,
+          "stand_x": 340, "stand_y": 354
+        },
+        {
+          "entity_id": "act2_soapbox_shelf",
+          "name": "Tin Soapbox Crate & Trays",
+          "sprite": "act2_soapbox_shelf",
+          "interaction": "act2_soapbox_shelf",
+          "x": 468, "y": 262, "w": 68, "h": 56,
+          "stand_x": 502, "stand_y": 350
+        },
+        {
+          "entity_id": "act2_broomstick_rack",
+          "name": "Wooden Broomstick Handle",
+          "sprite": "act2_broomstick_rack",
+          "interaction": "act2_broomstick_rack",
+          "x": 604, "y": 224, "w": 54, "h": 112,
+          "stand_x": 630, "stand_y": 352,
+          "visible_if": "!ACT2_GOT_BROOMSTICK"
+        },
+        {
+          "entity_id": "act2_lost_found_bin",
+          "name": "Zollinger's Lost-and-Found Bin",
+          "sprite": "act2_lost_found_bin",
+          "interaction": "act2_lost_found_bin",
+          "x": 744, "y": 290, "w": 64, "h": 52,
+          "stand_x": 716, "stand_y": 356
+        }
+      ]
+    },
+    {
+      "screen_id": "act2_aultman_1907",
+      "era": 1907,
+      "title": "Aultman Hospital Reception Lobby (1907)",
+      "subtitle": "Emily B. Lewis School of Nursing",
+      "bg_asset": "assets/packs/us_oh_canton/bg_act2_aultman_1907.webp",
+      "map_node_id": "node_aultman_hospital",
+      "sam_default": { "x": 384, "y": 358 },
+      "exits": [
+        {
+          "entity_id": "act2_exit_to_monument_1907",
+          "target_screen": "act2_monument_1907",
+          "label": "Walk to Monument Hill (1907)",
+          "x": 822, "y": 344, "w": 122, "h": 50,
+          "stand_x": 800, "stand_y": 358
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "act2_intake_ledger",
+          "name": "$1-a-Day Intake Ledger",
+          "sprite": "act2_intake_ledger",
+          "interaction": "act2_intake_ledger",
+          "x": 218, "y": 256, "w": 64, "h": 44,
+          "stand_x": 250, "stand_y": 356
+        },
+        {
+          "entity_id": "act2_student_nurse",
+          "name": "Aultman Student Nurse",
+          "sprite": "act2_student_nurse",
+          "interaction": "act2_student_nurse",
+          "x": 448, "y": 224, "w": 64, "h": 115,
+          "stand_x": 418, "stand_y": 354
+        },
+        {
+          "entity_id": "act2_linen_cabinet",
+          "name": "Sterilized Linen Supply Cabinet",
+          "sprite": "act2_linen_cabinet",
+          "interaction": "act2_linen_cabinet",
+          "x": 790, "y": 236, "w": 68, "h": 88,
+          "stand_x": 762, "stand_y": 354
+        }
+      ]
+    },
+    {
+      "screen_id": "act2_palace_1926",
+      "era": 1926,
+      "title": "Canton Palace Theatre (1926)",
+      "subtitle": "Spanish Courtyard Auditorium — Opening Year",
+      "bg_asset": "assets/packs/us_oh_canton/bg_act2_palace_1926.webp",
+      "map_node_id": "node_palace_theatre",
+      "sam_default": { "x": 218, "y": 358 },
+      "exits": [],
+      "entities": [
+        {
+          "entity_id": "act2_stagehand",
+          "name": "Palace Theatre Stagehand",
+          "sprite": "act2_stagehand",
+          "interaction": "act2_stagehand",
+          "x": 258, "y": 228, "w": 64, "h": 115,
+          "stand_x": 296, "stand_y": 354
+        },
+        {
+          "entity_id": "act2_organ_lift",
+          "name": "Kilgen Wonder Organ Lift",
+          "sprite": "act2_organ_lift",
+          "interaction": "act2_organ_lift",
+          "x": 410, "y": 234, "w": 140, "h": 108,
+          "stand_x": 480, "stand_y": 356
+        },
+        {
+          "entity_id": "act2_star_gel",
+          "name": "Amber Glass Star Template",
+          "sprite": "act2_star_gel",
+          "interaction": "act2_star_gel",
+          "x": 656, "y": 288, "w": 52, "h": 46,
+          "stand_x": 632, "stand_y": 354,
+          "visible_if": "!ACT2_GOT_AMBER_STAR"
+        }
+      ]
+    },
+    {
+      "screen_id": "act2_monument_1907",
+      "era": 1907,
+      "title": "McKinley National Memorial (1907)",
+      "subtitle": "Dedication Staging & 108 Granite Steps",
+      "bg_asset": "assets/packs/us_oh_canton/bg_act2_monument_1907.webp",
+      "map_node_id": "node_mckinley_monument",
+      "sam_default": { "x": 340, "y": 358 },
+      "exits": [
+        {
+          "entity_id": "act2_exit_to_zollinger_from_mon",
+          "target_screen": "act2_zollinger_1907",
+          "label": "Back to Zollinger's Basement (1907)",
+          "x": 810, "y": 350, "w": 134, "h": 48,
+          "stand_x": 790, "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "act2_drafting_table",
+          "name": "Magonigle's 1907 Skylight Blueprints",
+          "sprite": "act2_drafting_table",
+          "interaction": "act2_drafting_table",
+          "x": 42, "y": 300, "w": 116, "h": 96,
+          "stand_x": 180, "stand_y": 362
+        },
+        {
+          "entity_id": "act2_mason",
+          "name": "Monument Master Mason",
+          "sprite": "act2_mason",
+          "interaction": "act2_mason",
+          "x": 540, "y": 234, "w": 64, "h": 115,
+          "stand_x": 508, "stand_y": 356
+        },
+        {
+          "entity_id": "act2_jammed_handcart",
+          "name": "Jammed Motor Handcart",
+          "sprite": "act2_jammed_handcart",
+          "interaction": "act2_jammed_handcart",
+          "x": 686, "y": 266, "w": 138, "h": 86,
+          "stand_x": 658, "stand_y": 356
+        }
+      ]
+    },
+    {
+      "screen_id": "act2_monument_2026",
+      "era": 2026,
+      "title": "McKinley Monument Rotunda (2026)",
+      "subtitle": "45-Star Stained-Glass Skylight",
+      "bg_asset": "assets/packs/us_oh_canton/bg_act2_monument_2026.webp",
+      "map_node_id": "node_mckinley_monument",
+      "sam_default": { "x": 185, "y": 356 },
+      "exits": [
+        {
+          "entity_id": "act2_exit_to_hoover_2026",
+          "target_screen": "act2_hoover_2026",
+          "label": "Back to Hoover Historical Center",
+          "x": 20, "y": 344, "w": 134, "h": 50,
+          "stand_x": 168, "stand_y": 360
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "act2_rotunda_ranger",
+          "name": "Monument Park Ranger",
+          "sprite": "act2_rotunda_ranger",
+          "interaction": "act2_rotunda_ranger",
+          "x": 244, "y": 226, "w": 64, "h": 115,
+          "stand_x": 282, "stand_y": 356
+        },
+        {
+          "entity_id": "act2_skylight_beam",
+          "name": "45-Star Stained-Glass Skylight",
+          "sprite": "act2_skylight_beam",
+          "interaction": "act2_skylight_beam",
+          "x": 412, "y": 18, "w": 136, "h": 96,
+          "stand_x": 480, "stand_y": 358
+        },
+        {
+          "entity_id": "act2_sarcophagus",
+          "name": "McKinley Memorial Sarcophagus",
+          "sprite": "act2_sarcophagus",
+          "interaction": "act2_sarcophagus",
+          "x": 382, "y": 228, "w": 196, "h": 112,
+          "stand_x": 356, "stand_y": 356
+        }
+      ]
     }
   ],
   "map_nodes": [
@@ -375,15 +665,18 @@
     {
       "node_id": "node_zollingers_hoover",
       "label": "Zollinger's / Hoover",
-      "district": "Tuscarawas St W",
+      "district": "Tuscarawas St W & North Canton",
       "x": 312,
       "y": 265,
       "act_number": 2,
-      "era_screens": {},
-      "unlock_flag": "ACT2_UNLOCKED",
-      "glitch_flag": null,
-      "restored_flag": null,
-      "description": "Coming in Act 2: James Murray Spangler's 1907 suction sweeper prototype and the Hoover connection."
+      "era_screens": {
+        "1907": "act2_zollinger_1907",
+        "2026": "act2_hoover_2026"
+      },
+      "unlock_flag": "TIMELINE_RESTORED",
+      "glitch_flag": "!ACT2_COMPLETED",
+      "restored_flag": "ACT2_COMPLETED",
+      "description": "James Murray Spangler's 1907 basement workshop and 2026 Hoover Historical Center."
     },
     {
       "node_id": "node_mckinley_monument",
@@ -392,11 +685,14 @@
       "x": 175,
       "y": 175,
       "act_number": 2,
-      "era_screens": {},
-      "unlock_flag": "ACT2_UNLOCKED",
-      "glitch_flag": null,
-      "restored_flag": null,
-      "description": "Coming in Act 2: Dedicated September 30, 1907 atop Monument Hill."
+      "era_screens": {
+        "1907": "act2_monument_1907",
+        "2026": "act2_monument_2026"
+      },
+      "unlock_flag": "TIMELINE_RESTORED",
+      "glitch_flag": "!ACT2_KNOWS_HOOVER_CODE",
+      "restored_flag": "ACT2_KNOWS_HOOVER_CODE",
+      "description": "1907 dedication steps & Magonigle blueprints; 2026 Rotunda 45-star skylight."
     },
     {
       "node_id": "node_aultman_hospital",
@@ -405,11 +701,13 @@
       "x": 165,
       "y": 388,
       "act_number": 2,
-      "era_screens": {},
-      "unlock_flag": "ACT2_UNLOCKED",
-      "glitch_flag": null,
-      "restored_flag": null,
-      "description": "Coming in Act 2: Canton's historic hospital corridor founded in 1892."
+      "era_screens": {
+        "1907": "act2_aultman_1907"
+      },
+      "unlock_flag": "TIMELINE_RESTORED",
+      "glitch_flag": "!ACT2_GOT_LINEN_FILTER",
+      "restored_flag": "ACT2_GOT_LINEN_FILTER",
+      "description": "1907 reception lobby and Emily B. Lewis School of Nursing."
     },
     {
       "node_id": "node_palace_theatre",
@@ -418,11 +716,13 @@
       "x": 495,
       "y": 108,
       "act_number": 2,
-      "era_screens": {},
-      "unlock_flag": "ACT2_UNLOCKED",
-      "glitch_flag": null,
-      "restored_flag": null,
-      "description": "Coming in Act 2: Atmospheric 1926 downtown movie palace."
+      "era_screens": {
+        "1926": "act2_palace_1926"
+      },
+      "unlock_flag": "TIMELINE_RESTORED",
+      "glitch_flag": "!ACT2_ORGAN_LIFT_FREED",
+      "restored_flag": "ACT2_ORGAN_LIFT_FREED",
+      "description": "1926 Spanish courtyard auditorium and Kilgen Wonder Organ lift."
     },
     {
       "node_id": "node_mckinley_porch",
@@ -563,6 +863,66 @@
       "summary": "Canton won the right to host the Pro Football Hall of Fame because the league was born there in 1920; the museum opened on September 7, 1963 with its iconic football-shaped dome.",
       "fun_fact": "Its inaugural 17-member Hall of Fame class included both Canton Bulldogs legend Jim Thorpe and Chicago Bears founder George Halas.",
       "unlock_flag": "TIMELINE_RESTORED"
+    },
+    {
+      "card_id": "card_spangler_sweeper",
+      "act_number": 2,
+      "year": 1907,
+      "title": "James Murray Spangler's 1907 Electric Suction Sweeper",
+      "landmark": "W.R. Zollinger & Co. Department Store, Canton",
+      "summary": "To relieve asthma triggered while sweeping floors at Zollinger's Department Store, janitor James Murray Spangler built an upright electric suction sweeper in 1907 from a tin soapbox, fan motor, broomstick, and pillowcase.",
+      "fun_fact": "Spangler received U.S. Patent 889,823 on June 2, 1908 before selling the patent to his cousin Susan's husband, W.H. 'Boss' Hoover.",
+      "unlock_flag": "VISITED_ACT2_ZOLLINGER_1907"
+    },
+    {
+      "card_id": "card_aultman_hospital",
+      "act_number": 2,
+      "year": 1892,
+      "title": "Aultman Hospital & Emily B. Lewis School of Nursing",
+      "landmark": "Aultman Hospital (6th St SW, Canton)",
+      "summary": "Founded in 1892 through a bequest from industrialist Cornelius Aultman's family, Aultman Hospital charged patients $1 a day in its early years and opened the Emily B. Lewis School of Nursing.",
+      "fun_fact": "Aultman became Stark County's largest hospital and trained generations of Canton nurses right off 6th Street SW.",
+      "unlock_flag": "VISITED_ACT2_AULTMAN_1907"
+    },
+    {
+      "card_id": "card_mckinley_108_steps",
+      "act_number": 2,
+      "year": 1907,
+      "title": "McKinley National Memorial: 1907 Dedication & 108 Steps",
+      "landmark": "800 Monument Rd NW (Monument Hill)",
+      "summary": "Designed by architect Harold Van Buren Magonigle in pink Milford granite, the McKinley National Memorial was dedicated on September 30, 1907 atop 108 monumental steps.",
+      "fun_fact": "A bronze statue of President William McKinley by sculptor Charles Henry Niehaus greets visitors midway up the grand staircase.",
+      "unlock_flag": "VISITED_ACT2_MONUMENT_1907"
+    },
+    {
+      "card_id": "card_mckinley_skylight_1976",
+      "act_number": 2,
+      "year": 1976,
+      "title": "The 1976 45-Star Stained-Glass Skylight",
+      "landmark": "McKinley National Memorial Rotunda",
+      "summary": "High inside the 75-foot domed marble rotunda shines a stained-glass oculus skylight displaying 45 stars—matching the number of U.S. states during McKinley's presidency—restored for America's 1976 Bicentennial.",
+      "fun_fact": "Sunlight streaming through the 45-star skylight illuminates the twin green granite sarcophagi of William and Ida McKinley below.",
+      "unlock_flag": "VISITED_ACT2_MONUMENT_2026"
+    },
+    {
+      "card_id": "card_palace_theatre_1926",
+      "act_number": 2,
+      "year": 1926,
+      "title": "Canton Palace Theatre & Kilgen Wonder Organ",
+      "landmark": "605 Market Ave N, Canton",
+      "summary": "Designed by architect John Eberson as an atmospheric Spanish courtyard under a starry ceiling, the Canton Palace Theatre opened in November 1926 featuring a custom Kilgen Wonder Organ on a hydraulic lift.",
+      "fun_fact": "The Palace Theatre's original Kilgen pipe organ still rises from the orchestra pit for concerts nearly a century later.",
+      "unlock_flag": "VISITED_ACT2_PALACE_1926"
+    },
+    {
+      "card_id": "card_boss_hoover",
+      "act_number": 2,
+      "year": 1908,
+      "title": "W.H. 'Boss' Hoover & The Hoover Historical Center",
+      "landmark": "North Canton / Hoover Historical Center",
+      "summary": "Leather-goods manufacturer W.H. 'Boss' Hoover purchased Spangler's 1908 suction-sweeper patent, launching The Hoover Company in North Canton and making 'hoovering' a household word worldwide.",
+      "fun_fact": "Hoover's 1853 Victorian family farmhouse in North Canton is preserved today as the Hoover Historical Center.",
+      "unlock_flag": "ACT2_COMPLETED"
     }
   ],
   "templates": {
@@ -769,6 +1129,66 @@
       "name": "Blank APFA Charter",
       "icon": "\ud83d\udcdc",
       "desc": "The official September 17, 1920 founding charter for the American Professional Football Association."
+    },
+    "item_silver_dollar": {
+      "id": "item_silver_dollar",
+      "name": "1890s Silver Dollar",
+      "icon": "\ud83e\ude99",
+      "desc": "A gleaming Morgan silver dollar found in Zollinger's lost-and-found bin—exact $1-a-day Aultman intake fee."
+    },
+    "item_tin_soapbox": {
+      "id": "item_tin_soapbox",
+      "name": "Tin Soapbox Housing",
+      "icon": "\ud83e\uddf0",
+      "desc": "A sturdy 1907 stamped tin soapbox—just the right intake chassis for Spangler's suction sweeper."
+    },
+    "item_soapbox_tray": {
+      "id": "item_soapbox_tray",
+      "name": "Spare Tin Soapbox Tray",
+      "icon": "\ud83e\udea6",
+      "desc": "An extra enameled tin soapbox tray from Zollinger's basement shelves—handy for hospital supply trades."
+    },
+    "item_broomstick_handle": {
+      "id": "item_broomstick_handle",
+      "name": "Broomstick Handle",
+      "icon": "\ud83e\uddf9",
+      "desc": "A smooth ash broomstick handle ready to steer Spangler's upright sweeper."
+    },
+    "item_oil_can": {
+      "id": "item_oil_can",
+      "name": "Machine Oil Can",
+      "icon": "\ud83d\udee2\ufe0f",
+      "desc": "A long-spout brass machine oiler from Zollinger's furnace corner."
+    },
+    "item_linen_filter": {
+      "id": "item_linen_filter",
+      "name": "Sterilized Linen Pillowcase Filter",
+      "icon": "\ud83d\udecf\ufe0f",
+      "desc": "Crisp woven cotton-linen pillowcase from Aultman's School of Nursing—captures fine dust while letting air flow."
+    },
+    "item_bearing_1898": {
+      "id": "item_bearing_1898",
+      "name": "1898 Timken Tapered Roller Bearing",
+      "icon": "\u2699\ufe0f",
+      "desc": "A heavy-duty 1898-patent Timken tapered roller bearing recovered from the Palace Theatre organ lift."
+    },
+    "item_amber_star": {
+      "id": "item_amber_star",
+      "name": "Amber Glass Star Template",
+      "icon": "\u2b50",
+      "desc": "A precision-cut amber glass star prism matching Magonigle's 1907 Monument skylight blueprints."
+    },
+    "item_electric_motor": {
+      "id": "item_electric_motor",
+      "name": "Electric Fan Motor",
+      "icon": "\u26a1",
+      "desc": "A compact brass-wound 1907 electric fan motor hauled from Monument Hill."
+    },
+    "item_hoover_wiring_diagram": {
+      "id": "item_hoover_wiring_diagram",
+      "name": "Hoover Motor Wiring Diagram",
+      "icon": "\ud83d\udcd0",
+      "desc": "Original 1908 Hoover patent motor-to-beater-bar wiring schematic unlocked via code 19-08-08."
     }
   },
   "dialogue": {
@@ -930,7 +1350,33 @@
         "speaker": "Sam",
         "text": "Give it two years, George. It'll catch on."
       }
-    ]
+    ],
+    "act2": {
+      "intro_banner": "DUST ALERT! The 1907 Dust Crisis has warped the Hoover Historical Center into the 'Canton Manual Broom & Feather-Duster Emporium'! Jump to 1907 Zollinger's Basement on the Chrono-Dial!",
+      "museum_docent": {
+        "glitched": "Unbelievable! Every vacuum cleaner in the Hoover Historical Center just turned into feather dusters and corn brooms\u2014the sign outside now says 'Canton Manual Broom & Feather-Duster Emporium'! James Murray Spangler's 1907 prototype in Zollinger's basement is in trouble!",
+        "restored": "Hooray! The Model O Electric Suction Sweeper is gleaming back in its case, and the Hoover Historical Center is saved!"
+      },
+      "spangler": {
+        "greeting_default": "*COUGH!* These basement dust clouds at Zollinger's are killing my asthma! I'm trying to build an upright electric suction sweeper\u2014I need a Tin Soapbox Housing, Broomstick Handle, Electric Fan Motor, Sterilized Linen Filter, and a Motor Wiring Diagram!",
+        "greeting_progress": "Keep gathering those parts! Once we've got the soapbox, broomstick, fan motor, linen filter, and wiring diagram, bring them straight to my workbench!",
+        "on_victory": "WHOOSH! Listen to that suction! The dust storm is cleared, my asthma is cured, and W.H. 'Boss' Hoover is already asking about the 1908 patent!"
+      },
+      "victory": [
+        {
+          "speaker": "James Murray Spangler",
+          "text": "By George, it works! Tin soapbox chassis, Aultman linen dust bag, 1907 fan motor, and broomstick handle\u2014we just invented the upright electric suction sweeper!"
+        },
+        {
+          "speaker": "Sam",
+          "text": "Wait until your cousin's husband W.H. 'Boss' Hoover hears about this in 1908!"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "The 2026 Hoover Historical Center snaps back from 'Canton Manual Broom & Feather-Duster Emporium'\u2014Act 2 Complete! Act 3 (The Centennial Horizon) is now unlocked!"
+        }
+      ]
+    }
   },
   "act2_hook": "CHRONOMETER ALERT: 1907 ANOMALY DETECTED \u2014 ZOLLINGER'S DEPARTMENT STORE ON MARKET AVE. DUST LEVELS CRITICAL! (Next Stop: James Murray Spangler & the Hoover Vacuum!)"
 }

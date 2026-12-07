@@ -1,16 +1,22 @@
-Sprint 2C Background Plate Drop-In Guide (us_oh_canton)
-======================================================
+Chrono-City Background Plate Drop-In Guide (us_oh_canton)
+============================================================
 
-engine.js automatically attempts to load a 960x430 WebP background plate
-for each screen before falling back to the procedural SVG backdrop.
+engine.js automatically attempts to load each screen's bg_asset (960x430 WebP)
+before falling back to the procedural SVG backdrop.
 
-Place transparent/opaque 960x430 .webp files in this directory using these
-exact filenames:
-
+Act 1 plates:
   - bg_present_plaza.webp
   - bg_present_alley.webp
   - bg_past_hub.webp
   - bg_past_alley.webp
+
+Act 2 plates:
+  - bg_act2_zollinger_1907.webp
+  - bg_act2_aultman_1907.webp
+  - bg_act2_monument_1907.webp
+  - bg_act2_monument_2026.webp
+  - bg_act2_palace_1926.webp
+  - bg_act2_hoover_2026.webp (optional — falls back to Victorian museum SVG until dropped in)
 
 Floor / Sidewalk Plane:
   - Keep the walkable floor/sidewalk horizon near y = 325..420 (within 960x430)
