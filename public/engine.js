@@ -985,37 +985,37 @@ const Engine = (() => {
           {
             id: 'chrono_booth',
             name: `Chrono-Booth (${meta.time_machine_core.historic_brand})`,
-            x: 42, y: 190, w: 92, h: 156, standX: 156, standY: 352,
+            x: 38, y: 196, w: 92, h: 156, standX: 150, standY: 354,
           },
           {
             id: 'tour_guide',
             name: `${meta.tour_guide_org} Tour Guide`,
-            x: 342, y: 226, w: 64, h: 115, standX: 312, standY: 352,
+            x: 334, y: 232, w: 64, h: 115, standX: 304, standY: 352,
           },
           {
             id: 'kiosk',
             name: `${invFix.local_manufacturer.kiosk_label} Kiosk`,
-            x: 446, y: 204, w: 138, h: 134, standX: 515, standY: 356,
+            x: 438, y: 210, w: 138, h: 134, standX: 507, standY: 356,
           },
           {
             id: 'archive_lockbox',
             name: founder.present_blocked_prop.name,
-            x: 682, y: 292, w: 66, h: 50, standX: 650, standY: 356,
+            x: 682, y: 298, w: 66, h: 50, standX: 650, standY: 356,
           },
           {
             id: 'buckeye_tree',
             name: `Giant ${founder.regional_tree_species}`,
-            x: f.WORLD_TREE_MOVED ? 172 : 632,
-            y: 156,
+            x: f.WORLD_TREE_MOVED ? 168 : 632,
+            y: 162,
             w: f.WORLD_TREE_MOVED ? 156 : 168,
             h: 184,
-            standX: f.WORLD_TREE_MOVED ? 250 : 608,
+            standX: f.WORLD_TREE_MOVED ? 246 : 608,
             standY: 354,
           },
           {
             id: 'exit_to_present_alley',
             name: `Walk to ${biz.business_name} Alley`,
-            x: 822, y: 318, w: 116, h: 52, standX: 800, standY: 356,
+            x: 822, y: 320, w: 116, h: 52, standX: 800, standY: 356,
           },
         ],
       };
@@ -1023,27 +1023,27 @@ const Engine = (() => {
 
     if (screenId === 'present_alley') {
       return {
-        samDefault: { x: 186, y: 358 },
+        samDefault: { x: 212, y: 360 },
         entities: [
           {
             id: 'exit_to_present_plaza',
             name: `Back to ${hub.modern_site_name}`,
-            x: 22, y: 336, w: 132, h: 52, standX: 176, standY: 362,
+            x: 20, y: 344, w: 126, h: 50, standX: 170, standY: 362,
           },
           {
             id: 'historic_menu',
             name: `Framed Historic Menu (${biz.established_year})`,
-            x: 172, y: 150, w: 128, h: 98, standX: 236, standY: 346,
+            x: 760, y: 120, w: 122, h: 94, standX: 734, standY: 354,
           },
           {
             id: 'shadowbox',
             name: `Rusted ${meta.eras.past_year} Shadowbox`,
-            x: 425, y: 148, w: 118, h: 102, standX: 484, standY: 346,
+            x: 274, y: 184, w: 112, h: 98, standX: 330, standY: 348,
           },
           {
             id: 'maintenance_cart',
             name: 'Street Maintenance Cart',
-            x: 682, y: 254, w: 136, h: 88, standX: 650, standY: 354,
+            x: 560, y: 262, w: 136, h: 88, standX: 530, standY: 354,
           },
         ],
       };
@@ -1051,91 +1051,91 @@ const Engine = (() => {
 
     if (screenId === 'past_hub') {
       return {
-        samDefault: { x: 196, y: 358 },
+        samDefault: { x: 292, y: 358 },
         entities: [
           {
             id: 'chrono_booth',
             name: `Return to ${meta.eras.present_year} Plaza`,
-            x: 18, y: 202, w: 80, h: 140, standX: 112, standY: 352,
+            x: 16, y: 208, w: 80, h: 140, standX: 112, standY: 354,
+          },
+          {
+            id: 'shop_rag',
+            name: itemName('item_oily_shop_rag'),
+            x: 114, y: 298, w: 48, h: 36, standX: 138, standY: 348,
+            visible: !f.HAS_TOOK_RAG,
           },
           {
             id: 'mechanic',
             name: invFix.mechanic_name,
-            x: 118, y: 226, w: 64, h: 115, standX: 150, standY: 358,
+            x: 186, y: 224, w: 64, h: 115, standX: 218, standY: 354,
           },
           {
             id: 'hupmobile',
             name: invFix.broken_prop_past.name,
-            x: f.FLAG_SEATING_FIXED ? 235 : 188,
+            x: f.FLAG_SEATING_FIXED ? 352 : 332,
             y: 238,
-            w: 190,
+            w: 184,
             h: 102,
-            standX: f.FLAG_SEATING_FIXED ? 330 : 280,
+            standX: f.FLAG_SEATING_FIXED ? 444 : 422,
             standY: 356,
           },
           {
             id: 'george_halas',
             name: hub.vip_npcs[1].name,
-            x: 440, y: f.FLAG_SEATING_FIXED ? 214 : 226, w: 64, h: 115, standX: 472, standY: 358,
+            x: 536, y: f.FLAG_SEATING_FIXED ? 216 : 224, w: 64, h: 115, standX: 568, standY: 356,
           },
           {
             id: 'jim_thorpe',
             name: hub.vip_npcs[0].name,
-            x: 518, y: f.FLAG_SEATING_FIXED ? 214 : 226, w: 64, h: 115, standX: 550, standY: 358,
+            x: 676, y: f.FLAG_SEATING_FIXED ? 216 : 224, w: 64, h: 115, standX: 708, standY: 356,
           },
           {
             id: 'ralph_hay',
             name: hub.host_npc.name,
-            x: 598, y: 226, w: 64, h: 115, standX: 630, standY: 358,
-          },
-          {
-            id: 'shop_rag',
-            name: itemName('item_oily_shop_rag'),
-            x: 682, y: 282, w: 48, h: 36, standX: 706, standY: 348,
-            visible: !f.HAS_TOOK_RAG,
+            x: 746, y: 224, w: 64, h: 115, standX: 778, standY: 356,
           },
           {
             id: 'diebold_safe',
             name: hub.locked_container.name,
-            x: 746, y: 198, w: 118, h: 134, standX: 734, standY: 350,
+            x: 824, y: 204, w: 114, h: 132, standX: 804, standY: 352,
           },
           {
             id: 'exit_to_past_alley',
             name: `Walk to ${meta.eras.past_year} Back Alley`,
-            x: 832, y: 344, w: 112, h: 48, standX: 814, standY: 362,
+            x: 832, y: 348, w: 112, h: 48, standX: 814, standY: 362,
           },
         ],
       };
     }
 
     return {
-      samDefault: { x: 184, y: 358 },
+      samDefault: { x: 248, y: 358 },
       entities: [
         {
           id: 'exit_to_past_hub',
           name: `Back to ${hub.venue_name}`,
-          x: 20, y: 338, w: 126, h: 50, standX: 168, standY: 362,
+          x: 18, y: 344, w: 122, h: 50, standX: 162, standY: 362,
         },
         {
           id: 'speakeasy_door',
           name: `${biz.business_name} Speakeasy Back Door`,
-          x: 146, y: 150, w: 116, h: 178, standX: 286, standY: 350,
+          x: 136, y: 162, w: 86, h: 174, standX: 244, standY: 350,
         },
         {
           id: 'mop_pail',
           name: itemName('item_empty_mop_pail'),
-          x: 306, y: 284, w: 52, h: 52, standX: 290, standY: 350,
+          x: 258, y: 292, w: 52, h: 52, standX: 284, standY: 352,
           visible: !f.HAS_TOOK_PAIL,
         },
         {
           id: 'muddy_plate',
           name: f.FLAG_PIN_CLEANED ? founder.past_trigger_objects.revealed_object_name : 'Muddy Metal Plate',
-          x: 562, y: 332, w: 64, h: 38, standX: 540, standY: 356,
+          x: 562, y: 334, w: 64, h: 38, standX: 540, standY: 356,
         },
         {
           id: 'parks_worker',
           name: founder.past_trigger_objects.worker_name,
-          x: 720, y: 226, w: 64, h: 115, standX: 696, standY: 354,
+          x: 720, y: 228, w: 64, h: 115, standX: 696, standY: 354,
         },
       ],
     };
@@ -1435,7 +1435,7 @@ const Engine = (() => {
         return renderCharacterSprite({
           shirt: '#2b59c3', shirtShade: '#1d3f8f', hair: '#3b2820',
           skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.FLAG_SEATING_FIXED ? '😎' : '🔧',
-          label: invFix.mechanic_name.split(' ')[0], hatColor: '#3a404d', apron: true,
+          label: 'Mechanic', hatColor: '#3a404d', apron: true,
         });
       case 'ralph_hay':
         return renderCharacterSprite({
@@ -1468,7 +1468,7 @@ const Engine = (() => {
           <rect x="106" y="14" width="22" height="110" rx="4" fill="#d99a16" />
           <rect x="16" y="20" width="106" height="40" rx="5" fill="#171226" stroke="${INK}" stroke-width="2" />
           <text x="69" y="36" text-anchor="middle" fill="#48e5c2" font-size="9.5" font-weight="900">MADE IN ${esc(meta.city_name.toUpperCase())}</text>
-          <text x="69" y="51" text-anchor="middle" fill="#f5b82e" font-size="9.5" font-weight="900">${esc(invFix.local_manufacturer.company_name.slice(0, 16))}</text>
+          <text x="69" y="51" text-anchor="middle" fill="#f5b82e" font-size="8.5" font-weight="900">${esc(invFix.local_manufacturer.company_name)}</text>
           <rect x="22" y="68" width="94" height="42" rx="6" fill="#fff3bf" stroke="${INK}" stroke-width="2" />
           <text x="69" y="96" text-anchor="middle" font-size="22">${f.HAS_TOOK_BEARING ? '✅' : '⚙️'}</text>
         `;
@@ -1496,20 +1496,20 @@ const Engine = (() => {
       }
       case 'historic_menu':
         return `
-          <rect x="4" y="4" width="120" height="90" rx="6" fill="#f4f1de" stroke="#f5b82e" stroke-width="3" />
-          <rect x="4" y="4" width="120" height="90" rx="6" fill="none" stroke="${INK}" stroke-width="2" />
-          <text x="64" y="26" text-anchor="middle" fill="${INK}" font-size="11" font-weight="900">HISTORIC MENU</text>
-          <line x1="16" y1="34" x2="112" y2="34" stroke="#8d3b3b" stroke-width="2" />
-          <text x="64" y="54" text-anchor="middle" fill="#4a1c5e" font-size="10" font-weight="800">${esc(meta.eras.past_year)} Lore</text>
-          <text x="64" y="72" text-anchor="middle" fill="${INK}" font-size="9">Secret Password</text>
+          <rect x="4" y="4" width="114" height="86" rx="6" fill="#f4f1de" stroke="#f5b82e" stroke-width="3" />
+          <rect x="4" y="4" width="114" height="86" rx="6" fill="none" stroke="${INK}" stroke-width="2" />
+          <text x="61" y="25" text-anchor="middle" fill="${INK}" font-size="10.5" font-weight="900">HISTORIC MENU</text>
+          <line x1="15" y1="33" x2="107" y2="33" stroke="#8d3b3b" stroke-width="2" />
+          <text x="61" y="52" text-anchor="middle" fill="#4a1c5e" font-size="10" font-weight="800">${esc(meta.eras.past_year)} Lore</text>
+          <text x="61" y="70" text-anchor="middle" fill="${INK}" font-size="9">Secret Password</text>
         `;
       case 'shadowbox':
         return `
-          <rect x="4" y="4" width="110" height="94" rx="6" fill="#3a2f2d" stroke="${f.SHADOWBOX_GREASED ? '#48e5c2' : '#c96b2c'}" stroke-width="4" />
-          <rect x="4" y="4" width="110" height="94" rx="6" fill="none" stroke="${INK}" stroke-width="2" />
-          <rect x="16" y="16" width="86" height="62" rx="4" fill="#1f1a30" stroke="${INK}" stroke-width="2" />
-          <text x="59" y="56" text-anchor="middle" font-size="30">${f.HAS_TOOK_EMBLEM ? '⬜' : '🛡️'}</text>
-          <text x="59" y="91" text-anchor="middle" fill="#f4f1de" font-size="9" font-weight="900">${f.HAS_TOOK_EMBLEM ? 'EMPTY' : f.SHADOWBOX_GREASED ? 'GREASED' : 'RUSTED'}</text>
+          <rect x="4" y="4" width="104" height="90" rx="6" fill="#3a2f2d" stroke="${f.SHADOWBOX_GREASED ? '#48e5c2' : '#c96b2c'}" stroke-width="4" />
+          <rect x="4" y="4" width="104" height="90" rx="6" fill="none" stroke="${INK}" stroke-width="2" />
+          <rect x="15" y="15" width="82" height="60" rx="4" fill="#1f1a30" stroke="${INK}" stroke-width="2" />
+          <text x="56" y="54" text-anchor="middle" font-size="28">${f.HAS_TOOK_EMBLEM ? '⬜' : '🛡️'}</text>
+          <text x="56" y="88" text-anchor="middle" fill="#f4f1de" font-size="9" font-weight="900">${f.HAS_TOOK_EMBLEM ? 'EMPTY' : f.SHADOWBOX_GREASED ? 'GREASED' : 'RUSTED'}</text>
         `;
       case 'maintenance_cart':
         return `
@@ -1522,32 +1522,32 @@ const Engine = (() => {
         `;
       case 'hupmobile':
         return `
-          <ellipse cx="95" cy="96" rx="84" ry="6" fill="rgba(26,22,37,0.36)" />
-          <g transform="${f.FLAG_SEATING_FIXED ? '' : 'rotate(-3 95 70)'}">
-            <rect x="40" y="12" width="105" height="38" rx="8" fill="#9cc5a1" stroke="${INK}" stroke-width="2" />
-            <rect x="52" y="18" width="36" height="22" rx="3" fill="#d8f3dc" stroke="${INK}" stroke-width="1.5" />
-            <rect x="96" y="18" width="36" height="22" rx="3" fill="#d8f3dc" stroke="${INK}" stroke-width="1.5" />
-            <rect x="12" y="42" width="166" height="36" rx="10" fill="#216869" stroke="${INK}" stroke-width="2" />
-            <rect x="12" y="60" width="166" height="16" rx="6" fill="#17494a" />
-            <rect x="26" y="72" width="138" height="10" rx="3" fill="#f5b82e" stroke="${INK}" stroke-width="2" />
-            <circle cx="46" cy="82" r="16" fill="#171226" stroke="#f4f1de" stroke-width="2.5" />
-            <circle cx="144" cy="82" r="16" fill="#171226" stroke="${f.FLAG_SEATING_FIXED ? '#69db7c' : '#ff595e'}" stroke-width="3" />
-            <text x="95" y="58" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="900">${f.FLAG_SEATING_FIXED ? 'LUXURY SEATING' : 'JAMMED AXLE'}</text>
+          <ellipse cx="92" cy="96" rx="80" ry="6" fill="rgba(26,22,37,0.36)" />
+          <g transform="${f.FLAG_SEATING_FIXED ? '' : 'rotate(-3 92 70)'}">
+            <rect x="38" y="12" width="102" height="38" rx="8" fill="#9cc5a1" stroke="${INK}" stroke-width="2" />
+            <rect x="50" y="18" width="35" height="22" rx="3" fill="#d8f3dc" stroke="${INK}" stroke-width="1.5" />
+            <rect x="93" y="18" width="35" height="22" rx="3" fill="#d8f3dc" stroke="${INK}" stroke-width="1.5" />
+            <rect x="10" y="42" width="164" height="36" rx="10" fill="#216869" stroke="${INK}" stroke-width="2" />
+            <rect x="10" y="60" width="164" height="16" rx="6" fill="#17494a" />
+            <rect x="24" y="72" width="136" height="10" rx="3" fill="#f5b82e" stroke="${INK}" stroke-width="2" />
+            <circle cx="44" cy="82" r="16" fill="#171226" stroke="#f4f1de" stroke-width="2.5" />
+            <circle cx="140" cy="82" r="16" fill="#171226" stroke="${f.FLAG_SEATING_FIXED ? '#69db7c' : '#ff595e'}" stroke-width="3" />
+            <text x="92" y="58" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="900">${f.FLAG_SEATING_FIXED ? 'LUXURY SEATING' : 'JAMMED AXLE'}</text>
           </g>
         `;
       case 'diebold_safe':
         return `
-          <ellipse cx="59" cy="129" rx="52" ry="6" fill="rgba(26,22,37,0.38)" />
-          <rect x="8" y="8" width="102" height="118" rx="8" fill="#3a404d" stroke="${INK}" stroke-width="2" />
-          <rect x="86" y="10" width="22" height="114" rx="4" fill="#272b35" />
+          <ellipse cx="57" cy="127" rx="50" ry="6" fill="rgba(26,22,37,0.38)" />
+          <rect x="8" y="8" width="98" height="116" rx="8" fill="#3a404d" stroke="${INK}" stroke-width="2" />
+          <rect x="82" y="10" width="22" height="112" rx="4" fill="#272b35" />
           ${f.FLAG_CHARTER_RETRIEVED
-            ? `<rect x="20" y="28" width="66" height="82" rx="4" fill="#14111f" stroke="${INK}" stroke-width="2" />
-               <line x1="22" y1="68" x2="84" y2="68" stroke="#4f5666" stroke-width="2" />
-               <text x="53" y="54" text-anchor="middle" font-size="18">🔓</text>`
-            : `<rect x="20" y="26" width="76" height="86" rx="4" fill="#4f5666" stroke="${INK}" stroke-width="2" />
-               <circle cx="58" cy="68" r="20" fill="#f5b82e" stroke="${INK}" stroke-width="2" />
-               <text x="58" y="74" text-anchor="middle" font-size="16">🔒</text>`}
-          <text x="59" y="21" text-anchor="middle" fill="#f4f1de" font-size="8.5" font-weight="900">${esc(hub.locked_container.name.slice(0, 14).toUpperCase())}</text>
+            ? `<rect x="18" y="28" width="64" height="80" rx="4" fill="#14111f" stroke="${INK}" stroke-width="2" />
+               <line x1="20" y1="68" x2="80" y2="68" stroke="#4f5666" stroke-width="2" />
+               <text x="50" y="54" text-anchor="middle" font-size="18">🔓</text>`
+            : `<rect x="18" y="26" width="74" height="84" rx="4" fill="#4f5666" stroke="${INK}" stroke-width="2" />
+               <circle cx="55" cy="68" r="19" fill="#f5b82e" stroke="${INK}" stroke-width="2" />
+               <text x="55" y="74" text-anchor="middle" font-size="16">🔒</text>`}
+          <text x="57" y="21" text-anchor="middle" fill="#f4f1de" font-size="8.5" font-weight="900">${esc(hub.locked_container.name.slice(0, 14).toUpperCase())}</text>
         `;
       case 'shop_rag':
         return `
@@ -1557,14 +1557,13 @@ const Engine = (() => {
         `;
       case 'speakeasy_door':
         return `
-          <ellipse cx="58" cy="173" rx="52" ry="5" fill="rgba(26,22,37,0.36)" />
-          <rect x="8" y="18" width="100" height="154" rx="6" fill="#4a2e1d" stroke="${INK}" stroke-width="2" />
-          <rect x="82" y="20" width="24" height="150" rx="4" fill="#362013" />
-          <rect x="30" y="46" width="56" height="24" rx="4" fill="#14111f" stroke="#f5b82e" stroke-width="2" />
-          <text x="58" y="64" text-anchor="middle" font-size="15">👀</text>
-          <circle cx="90" cy="104" r="5" fill="#f5b82e" stroke="${INK}" stroke-width="1.5" />
-          <rect x="14" y="0" width="88" height="16" rx="4" fill="#171226" stroke="#f5b82e" stroke-width="1.5" />
-          <text x="58" y="11" text-anchor="middle" fill="#f5b82e" font-size="8.5" font-weight="900">SPEAKEASY</text>
+          <ellipse cx="43" cy="170" rx="38" ry="5" fill="rgba(26,22,37,0.36)" />
+          <rect x="6" y="18" width="74" height="150" rx="5" fill="rgba(54,32,19,0.55)" stroke="${INK}" stroke-width="2" />
+          <rect x="18" y="44" width="50" height="22" rx="4" fill="#14111f" stroke="#f5b82e" stroke-width="2" />
+          <text x="43" y="61" text-anchor="middle" font-size="14">👀</text>
+          <circle cx="69" cy="100" r="4.5" fill="#f5b82e" stroke="${INK}" stroke-width="1.5" />
+          <rect x="5" y="0" width="76" height="16" rx="4" fill="#171226" stroke="#f5b82e" stroke-width="1.5" />
+          <text x="43" y="11" text-anchor="middle" fill="#f5b82e" font-size="8" font-weight="900">SPEAKEASY</text>
         `;
       case 'mop_pail':
         return `
@@ -1669,6 +1668,39 @@ const Engine = (() => {
     `;
   }
 
+  function renderHallOfFameDomeGlitch() {
+    if (!pack || pack.pack_id !== 'us_oh_canton' || state.screen !== 'present_plaza' || state.flags.TIMELINE_RESTORED) {
+      return '';
+    }
+    const glitchTitle = pack.city_metadata?.threatened_modern_landmark?.glitched_name || 'Pro Croquet Hall of Fame';
+    return `
+      <g id="dome-glitch-overlay" transform="translate(604, 62)">
+        <defs>
+          <pattern id="dome-scan-pat" width="8" height="6" patternUnits="userSpaceOnUse">
+            <rect width="8" height="2" fill="rgba(72, 229, 194, 0.34)" />
+            <rect y="3" width="8" height="1.5" fill="rgba(245, 184, 46, 0.28)" />
+          </pattern>
+        </defs>
+        <g class="dome-glitch-overlay">
+          <ellipse cx="68" cy="60" rx="64" ry="50" fill="url(#dome-scan-pat)" stroke="#48e5c2" stroke-width="2" stroke-dasharray="7,4" />
+          <g class="dome-glitch-scanlines">
+            <rect x="8" y="28" width="120" height="5" rx="2" fill="rgba(72, 229, 194, 0.48)" />
+            <rect x="16" y="46" width="106" height="4" rx="2" fill="rgba(245, 184, 46, 0.48)" />
+            <rect x="10" y="64" width="116" height="5" rx="2" fill="rgba(233, 79, 138, 0.38)" />
+          </g>
+          <!-- Croquet Mallet Hologram Icon -->
+          <g transform="translate(52, 20)">
+            <line x1="14" y1="6" x2="14" y2="34" stroke="#f5b82e" stroke-width="3.5" stroke-linecap="round" />
+            <rect x="4" y="30" width="20" height="8" rx="3" fill="#48e5c2" stroke="${INK}" stroke-width="1.8" />
+            <circle cx="28" cy="34" r="4.5" fill="#e94f8a" stroke="${INK}" stroke-width="1.5" />
+          </g>
+          <rect x="-18" y="88" width="172" height="22" rx="5" fill="rgba(20, 17, 31, 0.92)" stroke="#f5b82e" stroke-width="1.8" />
+          <text x="68" y="103" text-anchor="middle" fill="#48e5c2" font-size="9.5" font-weight="900">${esc(glitchTitle.toUpperCase())}</text>
+        </g>
+      </g>
+    `;
+  }
+
   function renderScene() {
     const scr = pack.screens[state.screen];
     dom.sceneTitle.textContent = scr.title;
@@ -1728,6 +1760,7 @@ const Engine = (() => {
     dom.sceneSvg.innerHTML = `
       <g id="layer-0-backdrop">${renderBackdrop(state.screen)}</g>
       <g id="layer-1-sprites">
+        ${renderHallOfFameDomeGlitch()}
         ${renderPastAlleySapling()}
         ${propSpritesHtml}
         ${samHtml}

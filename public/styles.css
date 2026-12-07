@@ -262,6 +262,40 @@ button:active { transform: translateY(1px); }
   filter: drop-shadow(0 0 8px rgba(245, 184, 46, 0.85));
 }
 
+.dome-glitch-overlay {
+  pointer-events: none;
+  animation: dome-glitch-flicker 2.6s ease-in-out infinite;
+}
+
+.dome-glitch-scanlines {
+  animation: dome-scan-shift 1.4s steps(4, end) infinite;
+}
+
+@keyframes dome-glitch-flicker {
+  0%, 92%, 100% {
+    opacity: 0.92;
+    transform: translate(0, 0);
+  }
+  94% {
+    opacity: 0.65;
+    transform: translate(-2px, 0);
+  }
+  96% {
+    opacity: 0.96;
+    transform: translate(2px, -1px);
+  }
+  98% {
+    opacity: 0.78;
+    transform: translate(-1px, 1px);
+  }
+}
+
+@keyframes dome-scan-shift {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(2px); }
+  100% { transform: translateY(0); }
+}
+
 .scene-label-overlay {
   position: absolute;
   top: 10px;
