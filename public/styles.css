@@ -49,6 +49,22 @@ body {
   border-bottom: 2px solid var(--border);
 }
 
+.top-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.top-bar-actions-mobile {
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.mobile-only { display: none; }
+.menu-toggle-btn { display: none; }
+
 .brand-group {
   display: flex;
   flex-direction: column;
@@ -208,6 +224,68 @@ button:active { transform: translateY(1px); }
   color: var(--text-muted);
 }
 
+.magnify-btn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 5;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(23, 18, 38, 0.9);
+  border: 2px solid var(--accent-gold);
+  font-size: 1rem;
+  line-height: 1;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+}
+
+.magnify-btn.active {
+  background: var(--accent-gold);
+  color: #171226;
+  box-shadow: 0 0 14px rgba(245, 184, 46, 0.85);
+}
+
+#scene-svg.magnified .hotspot {
+  filter: drop-shadow(0 0 8px #f5b82e);
+}
+
+.hotspot-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+
+.hotspot-tag {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(20, 17, 31, 0.92);
+  border: 2px solid var(--accent-gold);
+  color: var(--accent-gold);
+  font-size: 0.72rem;
+  font-weight: 900;
+  white-space: nowrap;
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: hotspot-pulse 0.85s ease-in-out infinite alternate;
+}
+
+@keyframes hotspot-pulse {
+  from {
+    transform: translate(-50%, -50%) scale(0.97);
+    box-shadow: 0 0 6px rgba(245, 184, 46, 0.55);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.04);
+    box-shadow: 0 0 16px rgba(245, 184, 46, 0.95);
+  }
+}
+
 /* Subtitle / Speech Banner */
 .speech-box {
   min-height: 70px;
@@ -290,6 +368,16 @@ button:active { transform: translateY(1px); }
 }
 
 .verb-btn.selected {
+  background: var(--accent-magenta);
+  border-color: #ff9ec2;
+  color: #fff;
+}
+
+.mobile-verb-strip {
+  display: none;
+}
+
+.mobile-verb-btn.selected {
   background: var(--accent-magenta);
   border-color: #ff9ec2;
   color: #fff;
@@ -410,6 +498,49 @@ button:active { transform: translateY(1px); }
   color: var(--accent-gold);
 }
 
+.modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.modal-card-sm {
+  max-width: 440px;
+}
+
+.reset-modal-desc {
+  margin: 0 0 16px;
+  color: var(--text-main);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.modal-actions-end {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-danger {
+  background: #c92a42;
+  border-color: #ff6b81;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #e0314b;
+  border-color: #ffa8b5;
+}
+
+.copy-debug-feedback {
+  min-height: 18px;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-green);
+}
+
 /* Diebold Safe Dial */
 .safe-dials {
   display: flex;
@@ -465,3 +596,271 @@ button:active { transform: translateY(1px); }
 }
 
 .cors-banner.show { display: block; }
+
+/* Mobile & Touch SCUMM UX (< 680px) */
+@media (max-width: 679px) {
+  body {
+    padding: 0;
+  }
+
+  .game-shell {
+    border-radius: 0;
+    border-width: 2px;
+    min-height: 100vh;
+  }
+
+  .top-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .top-bar-actions-mobile {
+    display: flex;
+  }
+
+  .mobile-only {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .desktop-only {
+    display: none;
+  }
+
+  .menu-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 1.2rem;
+    padding: 6px 10px;
+  }
+
+  .toolbar-controls {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  .toolbar-controls.open {
+    display: flex;
+  }
+
+  .toolbar-controls > * {
+    min-height: 44px;
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .status-strip {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .location-pills {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+    gap: 6px;
+  }
+
+  .loc-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+  }
+
+  .quest-pills {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .quest-badge {
+    flex: 0 0 auto;
+  }
+
+  .scene-label-overlay {
+    top: 8px;
+    left: 8px;
+    right: 60px;
+    padding: 4px 8px;
+  }
+
+  .scene-label-title {
+    font-size: 0.8rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .scene-label-sub {
+    font-size: 0.68rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .magnify-btn {
+    top: 8px;
+    right: 8px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .hotspot-tag {
+    font-size: 0.66rem;
+    padding: 2px 6px;
+    max-width: 130px;
+  }
+
+  .speech-box {
+    min-height: 58px;
+    padding: 8px 10px;
+  }
+
+  .speech-text {
+    font-size: 0.9rem;
+  }
+
+  .next-line-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .sentence-bar {
+    font-size: 0.8rem;
+    padding: 5px 8px;
+  }
+
+  .scumm-deck {
+    grid-template-columns: 1fr;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .verb-grid {
+    display: none;
+  }
+
+  .mobile-verb-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .mobile-verb-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 6px;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    background: #261f3d;
+  }
+
+  .inventory-panel {
+    padding: 8px;
+  }
+
+  .inventory-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .inv-item {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 10px;
+  }
+
+  .inv-item.selected {
+    position: sticky;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    box-shadow: 0 0 0 2px #110d1c, 0 0 10px rgba(245, 184, 46, 0.55);
+  }
+
+  .dialogue-drawer {
+    padding: 10px;
+  }
+
+  .dialogue-option {
+    min-height: 44px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+  }
+
+  .modal-backdrop {
+    padding: 10px;
+  }
+
+  .modal-card {
+    padding: 14px;
+  }
+
+  .modal-header button,
+  .modal-actions-end button,
+  #btn-try-safe {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .safe-dials {
+    flex-direction: column;
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  .dial-box {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .dial-val {
+    margin: 0;
+    font-size: 1.5rem;
+    min-width: 40px;
+  }
+
+  .dial-controls {
+    gap: 6px;
+  }
+
+  .dial-controls button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 10px;
+  }
+}

@@ -17,20 +17,26 @@
 
     <!-- Top Bar -->
     <header class="top-bar">
-      <div class="brand-group">
-        <div id="brand-title" class="brand-title">CHRONO-CITY</div>
-        <div id="brand-sub" class="brand-sub">Loading city pack...</div>
+      <div class="top-bar-head">
+        <div class="brand-group">
+          <div id="brand-title" class="brand-title">CHRONO-CITY</div>
+          <div id="brand-sub" class="brand-sub">Loading city pack...</div>
+        </div>
+        <div class="top-bar-actions-mobile">
+          <button id="btn-hint-mobile" type="button" class="btn-gold mobile-only" aria-label="Show hint">Hint</button>
+          <button id="btn-menu-toggle" type="button" class="menu-toggle-btn" aria-expanded="false" aria-controls="toolbar-controls" aria-label="Open menu">☰</button>
+        </div>
       </div>
-      <div class="toolbar-controls">
-        <select id="pack-selector" title="Switch City Pack"></select>
+      <div id="toolbar-controls" class="toolbar-controls">
+        <select id="pack-selector" title="Switch City Pack" aria-label="Switch City Pack"></select>
         <label class="file-btn" title="Load a custom city pack JSON file">
           Load JSON Pack
           <input type="file" id="custom-pack-input" accept=".json" />
         </label>
         <button id="btn-inspect-json" type="button">Inspect JSON</button>
-        <button id="btn-hint" type="button" class="btn-gold">Hint</button>
+        <button id="btn-hint" type="button" class="btn-gold desktop-only">Hint</button>
         <button id="btn-sfx" type="button">SFX: ON</button>
-        <button id="btn-reset" type="button">Reset</button>
+        <button id="btn-reset" type="button">Reset Progress</button>
       </div>
     </header>
 
@@ -51,12 +57,14 @@
     </div>
 
     <!-- Animated SVG Cartoon Stage -->
-    <div class="stage-wrapper">
+    <div id="stage-wrapper" class="stage-wrapper">
       <svg id="scene-svg" viewBox="0 0 960 430" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div id="hotspot-overlay" class="hotspot-overlay" aria-hidden="true"></div>
       <div class="scene-label-overlay">
         <div id="scene-title" class="scene-label-title">Loading...</div>
         <div id="scene-sub" class="scene-label-sub"></div>
       </div>
+      <button id="btn-magnify" type="button" class="magnify-btn" title="Highlight interactive hotspots (3s)" aria-label="Highlight hotspots">🔍</button>
     </div>
 
     <!-- Subtitle & Speech Bar -->
@@ -82,6 +90,12 @@
         <button class="verb-btn" data-verb="open">Open</button>
         <button class="verb-btn" data-verb="give">Give</button>
         <button class="verb-btn" data-verb="combine">Combine</button>
+      </div>
+
+      <div class="mobile-verb-strip" id="mobile-verb-strip" role="group" aria-label="Touch action modes">
+        <button type="button" class="mobile-verb-btn" data-verb="look">👁️ Look</button>
+        <button type="button" class="mobile-verb-btn" data-verb="talk">💬 Talk</button>
+        <button type="button" class="mobile-verb-btn" data-verb="combine">🔗 Combine</button>
       </div>
 
       <div class="inventory-panel">
@@ -143,12 +157,33 @@
     <div class="modal-card">
       <div class="modal-header">
         <div id="json-modal-title" class="modal-title">Active City Pack JSON</div>
-        <button type="button" id="btn-close-json">Close</button>
+        <div class="modal-header-actions">
+          <button type="button" id="btn-copy-debug-state" class="btn-gold">Copy Debug State</button>
+          <button type="button" id="btn-close-json">Close</button>
+        </div>
       </div>
       <p style="margin-top:0;font-size:0.84rem;color:var(--text-muted);">
         Every NPC name, landmark, safe combination, speakeasy password, and dialogue line in this scene is loaded live from this JSON pack.
       </p>
+      <div id="copy-debug-feedback" class="copy-debug-feedback" aria-live="polite"></div>
       <pre id="json-viewer" class="json-viewer"></pre>
+    </div>
+  </div>
+
+  <!-- Reset Progress Confirmation Modal -->
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div id="reset-modal-title" class="modal-title">Reset City Progress?</div>
+        <button type="button" id="btn-close-reset">Close</button>
+      </div>
+      <p id="reset-modal-desc" class="reset-modal-desc">
+        This clears saved progress only for the active city and restarts from the beginning. Progress in other cities stays intact.
+      </p>
+      <div class="modal-actions-end">
+        <button type="button" id="btn-cancel-reset">Cancel</button>
+        <button type="button" id="btn-confirm-reset" class="btn-danger">Reset Progress</button>
+      </div>
     </div>
   </div>
 

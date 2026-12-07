@@ -62,18 +62,28 @@ const SFX = (() => {
 })();
 
 const Engine = (() => {
+  const SAVE_VERSION = 1;
+  const SAVE_KEY_PREFIX = 'chrono_city_save_v1::';
+
   let pack = null;
   let state = null;
   let speechQueue = [];
   let safeDials = [0, 0, 0];
+  let magnifyTimer = null;
+  let copyFeedbackTimer = null;
 
   const dom = {
     corsBanner: document.getElementById('cors-banner'),
     brandTitle: document.getElementById('brand-title'),
     brandSub: document.getElementById('brand-sub'),
+    toolbarControls: document.getElementById('toolbar-controls'),
+    btnMenuToggle: document.getElementById('btn-menu-toggle'),
     packSelector: document.getElementById('pack-selector'),
     customPackInput: document.getElementById('custom-pack-input'),
+    stageWrapper: document.getElementById('stage-wrapper'),
     sceneSvg: document.getElementById('scene-svg'),
+    hotspotOverlay: document.getElementById('hotspot-overlay'),
+    btnMagnify: document.getElementById('btn-magnify'),
     sceneTitle: document.getElementById('scene-title'),
     sceneSub: document.getElementById('scene-sub'),
     speechText: document.getElementById('speech-text'),
@@ -81,6 +91,7 @@ const Engine = (() => {
     dialogueDrawer: document.getElementById('dialogue-drawer'),
     sentenceBar: document.getElementById('sentence-bar'),
     verbGrid: document.getElementById('verb-grid'),
+    mobileVerbStrip: document.getElementById('mobile-verb-strip'),
     inventoryGrid: document.getElementById('inventory-grid'),
     invHint: document.getElementById('inv-hint'),
     safeModal: document.getElementById('safe-modal'),
@@ -89,6 +100,9 @@ const Engine = (() => {
     safeFeedback: document.getElementById('safe-feedback'),
     jsonModal: document.getElementById('json-modal'),
     jsonViewer: document.getElementById('json-viewer'),
+    copyDebugFeedback: document.getElementById('copy-debug-feedback'),
+    resetModal: document.getElementById('reset-modal'),
+    resetModalDesc: document.getElementById('reset-modal-desc'),
     victoryModal: document.getElementById('victory-modal'),
     victoryHeading: document.getElementById('victory-heading'),
     victorySummary: document.getElementById('victory-summary'),
@@ -122,6 +136,95 @@ const Engine = (() => {
     };
   }
 
+  function getSaveKey(packId) {
+    return `${SAVE_KEY_PREFIX}${packId}`;
+  }
+
+  function buildSavePayload() {
+    return {
+      save_version: SAVE_VERSION,
+      pack_id: pack.pack_id,
+      updated_at: new Date().toISOString(),
+      screen: state.screen,
+      inventory: state.inventory.slice(),
+      flags: { ...state.flags },
+    };
+  }
+
+  function saveState() {
+    if (!pack || !state || !pack.pack_id) return;
+    try {
+      localStorage.setItem(getSaveKey(pack.pack_id), JSON.stringify(buildSavePayload()));
+    } catch (err) {
+      console.warn('Unable to save progress:', err);
+    }
+  }
+
+  function loadSavedState(loadedPack) {
+    const fresh = createFreshState();
+    if (!loadedPack || !loadedPack.pack_id) {
+      return { state: fresh, restored: false };
+    }
+    try {
+      const raw = localStorage.getItem(getSaveKey(loadedPack.pack_id));
+      if (!raw) return { state: fresh, restored: false };
+      const saved = JSON.parse(raw);
+      if (!saved || typeof saved !== 'object') return { state: fresh, restored: false };
+      if (saved.pack_id && saved.pack_id !== loadedPack.pack_id) {
+        return { state: fresh, restored: false };
+      }
+
+      const savedFlags = saved.flags && typeof saved.flags === 'object' && !Array.isArray(saved.flags)
+        ? saved.flags
+        : {};
+      const mergedFlags = { ...fresh.flags, ...savedFlags };
+
+      const validItems = loadedPack.items || {};
+      let mergedInventory = fresh.inventory.filter(id => Object.prototype.hasOwnProperty.call(validItems, id));
+      if (Array.isArray(saved.inventory)) {
+        const seen = new Set();
+        mergedInventory = saved.inventory.filter(id => {
+          if (typeof id !== 'string' || !Object.prototype.hasOwnProperty.call(validItems, id) || seen.has(id)) {
+            return false;
+          }
+          seen.add(id);
+          return true;
+        });
+      }
+
+      const validScreens = loadedPack.screens || {};
+      let mergedScreen = Object.prototype.hasOwnProperty.call(validScreens, fresh.screen)
+        ? fresh.screen
+        : Object.keys(validScreens)[0] || fresh.screen;
+      if (typeof saved.screen === 'string' && Object.prototype.hasOwnProperty.call(validScreens, saved.screen)) {
+        mergedScreen = saved.screen;
+      }
+      if (mergedScreen.startsWith('past_') && !mergedFlags.CHRONO_UNLOCKED) {
+        mergedScreen = Object.prototype.hasOwnProperty.call(validScreens, 'present_plaza')
+          ? 'present_plaza'
+          : Object.keys(validScreens)[0] || fresh.screen;
+      }
+
+      return {
+        state: {
+          ...fresh,
+          screen: mergedScreen,
+          inventory: mergedInventory,
+          flags: mergedFlags,
+        },
+        restored: true,
+      };
+    } catch (err) {
+      console.warn('Invalid saved progress; starting fresh:', err);
+      return { state: fresh, restored: false };
+    }
+  }
+
+  function setFlag(flagName, value = true) {
+    state.flags[flagName] = value;
+    saveState();
+  }
+
   function esc(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -139,6 +242,7 @@ const Engine = (() => {
       state.inventory.push(id);
       SFX.pickup();
       renderInventory();
+      saveState();
     }
   }
 
@@ -146,6 +250,7 @@ const Engine = (() => {
     state.inventory = state.inventory.filter(x => x !== id);
     if (state.selectedItem === id) state.selectedItem = null;
     renderInventory();
+    saveState();
   }
 
   function itemName(id) {
@@ -242,7 +347,7 @@ const Engine = (() => {
   }
 
   function triggerVictory() {
-    state.flags.TIMELINE_RESTORED = true;
+    setFlag('TIMELINE_RESTORED', true);
     removeItem('item_blank_charter');
     SFX.fanfare();
     updateBadges();
@@ -261,7 +366,7 @@ const Engine = (() => {
     if (v !== 'use' && v !== 'give' && v !== 'combine') {
       state.selectedItem = null;
     }
-    document.querySelectorAll('.verb-btn').forEach(b => {
+    document.querySelectorAll('.verb-btn, .mobile-verb-btn').forEach(b => {
       b.classList.toggle('selected', b.dataset.verb === v);
     });
     renderInventory();
@@ -321,6 +426,7 @@ const Engine = (() => {
     }
     const eraChanged = (state.screen.startsWith('past_') !== screenId.startsWith('past_'));
     state.screen = screenId;
+    clearHotspotMagnifier();
     closeDialogue();
     if (!silent) {
       if (eraChanged) SFX.warp();
@@ -333,6 +439,7 @@ const Engine = (() => {
       state.flags.SEEN_SHOWROOM_INTRO = true;
       queueLines(pack.dialogue.showroom_intro);
     }
+    saveState();
   }
 
   function renderInventory() {
@@ -410,7 +517,7 @@ const Engine = (() => {
     const target = pack.templates.FOUNDING_EVENT_NODE.historical_payload.locked_container.combination_digits;
     if (safeDials[0] === target[0] && safeDials[1] === target[1] && safeDials[2] === target[2]) {
       dom.safeModal.classList.remove('open');
-      state.flags.FLAG_CHARTER_RETRIEVED = true;
+      setFlag('FLAG_CHARTER_RETRIEVED', true);
       addItem('item_blank_charter');
       updateBadges();
       renderScene();
@@ -451,7 +558,7 @@ const Engine = (() => {
       if (!f.CHRONO_UNLOCKED) {
         if (item === 'item_hupmobile_emblem' || (v === 'smart' && hasItem('item_hupmobile_emblem'))) {
           removeItem('item_hupmobile_emblem');
-          f.CHRONO_UNLOCKED = true;
+          setFlag('CHRONO_UNLOCKED', true);
           updateBadges();
           say('Narrator', `ZAP! The ${meta.anchor_item_name} snaps into the chronometer slot — jumping to ${hub.event_date}!`);
           return goToScreen('past_hub');
@@ -472,7 +579,7 @@ const Engine = (() => {
         return say('Sam', `A '${invFix.local_manufacturer.kiosk_label}' display celebrating ${invFix.local_manufacturer.founder_name}. There's a tray of free souvenir parts.`);
       }
       if (!f.HAS_TOOK_BEARING) {
-        f.HAS_TOOK_BEARING = true;
+        setFlag('HAS_TOOK_BEARING', true);
         addItem('item_timken_bearing');
         renderScene();
         return say('Sam', `Score! Pocketed a free ${itemName('item_timken_bearing')} from the ${invFix.local_manufacturer.company_name} kiosk.`);
@@ -485,7 +592,7 @@ const Engine = (() => {
         SFX.error();
         return say('Sam', `${founder.present_blocked_prop.name}: ${founder.present_blocked_prop.blocker_description} If only someone had planted that ${founder.regional_tree_species} somewhere else back in ${meta.eras.past_year}!`);
       }
-      f.KNOWS_SAFE_COMBO = true;
+      setFlag('KNOWS_SAFE_COMBO', true);
       SFX.pickup();
       return say('Sam', `The lockbox is completely uncrushed! Inside ${hub.host_npc.name}'s ledger is the safe combination: ${hub.locked_container.combination_code} (${hub.locked_container.combination_lore})!`);
     }
@@ -499,7 +606,7 @@ const Engine = (() => {
     // --- 2026 ALLEY ---
     if (id === 'maintenance_cart') {
       if (!f.HAS_TOOK_GREASE) {
-        f.HAS_TOOK_GREASE = true;
+        setFlag('HAS_TOOK_GREASE', true);
         addItem('item_timken_grease');
         renderScene();
         return say('Sam', `Picked up a ${itemName('item_timken_grease')} from the maintenance cart. Great for rusted screws and vintage machinery.`);
@@ -513,7 +620,7 @@ const Engine = (() => {
       }
       if (!f.SHADOWBOX_GREASED) {
         if (item === 'item_timken_grease' || (v === 'smart' && hasItem('item_timken_grease'))) {
-          f.SHADOWBOX_GREASED = true;
+          setFlag('SHADOWBOX_GREASED', true);
           state.selectedItem = null;
           SFX.pickup();
           renderScene();
@@ -523,7 +630,7 @@ const Engine = (() => {
         return say('Sam', `An outdoor shadowbox holding an original ${meta.anchor_item_name}, sealed tight by a century of rusted screws. Needs heavy lubricant.`);
       }
       if (item === 'item_quarter' || v === 'smart' || v === 'open' || v === 'pickup') {
-        f.HAS_TOOK_EMBLEM = true;
+        setFlag('HAS_TOOK_EMBLEM', true);
         state.selectedItem = null;
         addItem('item_hupmobile_emblem');
         renderScene();
@@ -533,7 +640,7 @@ const Engine = (() => {
     }
 
     if (id === 'historic_menu') {
-      f.KNOWS_SPEAKEASY_PASSWORD = true;
+      setFlag('KNOWS_SPEAKEASY_PASSWORD', true);
       SFX.pickup();
       return say('Narrator', `FRAMED MENU (${biz.business_name}, est. ${biz.established_year}): "${biz.present_clue_object.clue_text}"`);
     }
@@ -556,7 +663,7 @@ const Engine = (() => {
       }
       if (!f.FLAG_REFRESHMENTS_DELIVERED && (item === 'item_beer_pail' || (v === 'smart' && hasItem('item_beer_pail')))) {
         removeItem('item_beer_pail');
-        f.FLAG_REFRESHMENTS_DELIVERED = true;
+        setFlag('FLAG_REFRESHMENTS_DELIVERED', true);
         state.selectedItem = null;
         SFX.pickup();
         updateBadges();
@@ -579,7 +686,7 @@ const Engine = (() => {
       }
       if (item === 'item_greased_bearing' || (v === 'smart' && hasItem('item_greased_bearing'))) {
         removeItem('item_greased_bearing');
-        f.FLAG_SEATING_FIXED = true;
+        setFlag('FLAG_SEATING_FIXED', true);
         state.selectedItem = null;
         SFX.pickup();
         updateBadges();
@@ -604,7 +711,7 @@ const Engine = (() => {
 
     if (id === 'shop_rag') {
       if (!f.HAS_TOOK_RAG) {
-        f.HAS_TOOK_RAG = true;
+        setFlag('HAS_TOOK_RAG', true);
         addItem('item_oily_shop_rag');
         renderScene();
         return say('Sam', `Grabbed the ${itemName('item_oily_shop_rag')} off the counter.`);
@@ -615,7 +722,7 @@ const Engine = (() => {
     // --- 1920 ALLEY ---
     if (id === 'mop_pail') {
       if (!f.HAS_TOOK_PAIL) {
-        f.HAS_TOOK_PAIL = true;
+        setFlag('HAS_TOOK_PAIL', true);
         addItem('item_empty_mop_pail');
         renderScene();
         return say('Sam', `Picked up the ${itemName('item_empty_mop_pail')}. Clean enough for 1920 Prohibition logistics.`);
@@ -646,7 +753,7 @@ const Engine = (() => {
         return say('Sam', `Gleaming in the dirt: "${founder.past_trigger_objects.revealed_object_name} — Official Town Boundary."`);
       }
       if (item === 'item_oily_shop_rag' || (v === 'smart' && hasItem('item_oily_shop_rag'))) {
-        f.FLAG_PIN_CLEANED = true;
+        setFlag('FLAG_PIN_CLEANED', true);
         state.selectedItem = null;
         SFX.pickup();
         renderScene();
@@ -661,7 +768,7 @@ const Engine = (() => {
         return say(wName, pack.dialogue.parks_worker.after_pin);
       }
       if (f.FLAG_PIN_CLEANED) {
-        f.WORLD_TREE_MOVED = true;
+        setFlag('WORLD_TREE_MOVED', true);
         SFX.warp();
         renderScene();
         return say(wName, pack.dialogue.parks_worker.on_pin);
@@ -991,9 +1098,128 @@ const Engine = (() => {
     return say('Hint', `Timeline restored! Try switching cities in the top dropdown (e.g., Akron) to see the exact same engine run on a new JSON pack!`);
   }
 
-  function bootPack(loadedPack) {
+  function clearHotspotMagnifier() {
+    if (magnifyTimer) {
+      clearTimeout(magnifyTimer);
+      magnifyTimer = null;
+    }
+    dom.sceneSvg.classList.remove('magnified');
+    dom.btnMagnify.classList.remove('active');
+    dom.hotspotOverlay.innerHTML = '';
+  }
+
+  function triggerHotspotMagnifier() {
+    SFX.click();
+    clearHotspotMagnifier();
+    const stageRect = dom.stageWrapper.getBoundingClientRect();
+    if (!stageRect.width || !stageRect.height) return;
+
+    dom.sceneSvg.classList.add('magnified');
+    dom.btnMagnify.classList.add('active');
+
+    dom.sceneSvg.querySelectorAll('.hotspot').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (!rect.width && !rect.height) return;
+      const cx = rect.left + rect.width / 2 - stageRect.left;
+      const cy = rect.top + rect.height / 2 - stageRect.top;
+      const xPct = Math.min(88, Math.max(12, (cx / stageRect.width) * 100));
+      const yPct = Math.min(88, Math.max(16, (cy / stageRect.height) * 100));
+
+      const tag = document.createElement('span');
+      tag.className = 'hotspot-tag';
+      tag.textContent = el.dataset.name || el.dataset.id;
+      tag.style.left = `${xPct}%`;
+      tag.style.top = `${yPct}%`;
+      dom.hotspotOverlay.appendChild(tag);
+    });
+
+    magnifyTimer = setTimeout(clearHotspotMagnifier, 3000);
+  }
+
+  function closeMobileMenu() {
+    dom.toolbarControls.classList.remove('open');
+    dom.btnMenuToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  function toggleMobileMenu() {
+    SFX.click();
+    const isOpen = dom.toolbarControls.classList.toggle('open');
+    dom.btnMenuToggle.setAttribute('aria-expanded', String(isOpen));
+  }
+
+  function openResetModal() {
+    if (!pack) return;
+    SFX.click();
+    closeMobileMenu();
+    dom.resetModalDesc.textContent = `Clear saved progress for ${pack.city_metadata.city_name} (${pack.pack_id}) and restart from the beginning? Progress saved for other cities will not be affected.`;
+    dom.resetModal.classList.add('open');
+  }
+
+  function resetActivePack() {
+    if (!pack) return;
+    SFX.click();
+    try {
+      localStorage.removeItem(getSaveKey(pack.pack_id));
+    } catch (err) {
+      console.warn('Unable to clear saved progress:', err);
+    }
+    dom.resetModal.classList.remove('open');
+    bootPack(pack, { skipLoad: true });
+  }
+
+  async function copyDebugState() {
+    if (!pack || !state) return;
+    SFX.click();
+    const snapshot = {
+      ...buildSavePayload(),
+      verb: state.verb,
+      selectedItem: state.selectedItem,
+    };
+    const text = JSON.stringify(snapshot, null, 2);
+    let copied = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch (_) {
+      copied = false;
+    }
+    if (!copied) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      ta.style.top = '0';
+      dom.jsonModal.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      try {
+        copied = document.execCommand('copy');
+      } catch (_) {
+        copied = false;
+      }
+      dom.jsonModal.removeChild(ta);
+    }
+    if (copyFeedbackTimer) clearTimeout(copyFeedbackTimer);
+    dom.copyDebugFeedback.textContent = copied
+      ? 'Debug state copied to clipboard!'
+      : 'Copy blocked by browser; check console or permissions.';
+    copyFeedbackTimer = setTimeout(() => {
+      dom.copyDebugFeedback.textContent = '';
+    }, 2500);
+  }
+
+  function bootPack(loadedPack, options = {}) {
     pack = loadedPack;
-    state = createFreshState();
+    clearHotspotMagnifier();
+    closeDialogue();
+    const loaded = options.skipLoad
+      ? { state: createFreshState(), restored: false }
+      : loadSavedState(loadedPack);
+    state = loaded.state;
     safeDials = [0, 0, 0];
     dom.corsBanner.classList.remove('show');
     dom.brandTitle.textContent = `CHRONO-${pack.city_metadata.city_name.toUpperCase()}`;
@@ -1003,7 +1229,12 @@ const Engine = (() => {
     renderScene();
     updateBadges();
     setVerb('smart');
-    say('Narrator', pack.dialogue.intro_banner);
+    if (loaded.restored) {
+      const scrTitle = pack.screens[state.screen]?.title || state.screen;
+      say('Narrator', `Resumed saved ${pack.city_metadata.city_name} progress in ${scrTitle}.`);
+    } else {
+      say('Narrator', pack.dialogue.intro_banner);
+    }
   }
 
   async function loadPackByUrl(url) {
@@ -1028,25 +1259,45 @@ const Engine = (() => {
       };
     });
 
+    dom.mobileVerbStrip.querySelectorAll('.mobile-verb-btn').forEach(btn => {
+      btn.onclick = () => {
+        SFX.click();
+        const nextVerb = state.verb === btn.dataset.verb ? 'smart' : btn.dataset.verb;
+        setVerb(nextVerb);
+      };
+    });
+
+    dom.btnMenuToggle.onclick = toggleMobileMenu;
+    dom.btnMagnify.onclick = triggerHotspotMagnifier;
+
     ['present_plaza', 'present_alley', 'past_hub', 'past_alley'].forEach(id => {
       document.getElementById(`nav-${id}`).onclick = () => goToScreen(id);
     });
 
     document.getElementById('btn-hint').onclick = giveHint;
-    document.getElementById('btn-reset').onclick = () => { if (pack) bootPack(pack); };
+    document.getElementById('btn-hint-mobile').onclick = giveHint;
+    document.getElementById('btn-reset').onclick = openResetModal;
+    document.getElementById('btn-close-reset').onclick = () => dom.resetModal.classList.remove('open');
+    document.getElementById('btn-cancel-reset').onclick = () => dom.resetModal.classList.remove('open');
+    document.getElementById('btn-confirm-reset').onclick = resetActivePack;
     document.getElementById('btn-sfx').onclick = (e) => {
       const on = SFX.toggle();
       e.target.textContent = `SFX: ${on ? 'ON' : 'OFF'}`;
     };
 
-    document.getElementById('btn-inspect-json').onclick = () => dom.jsonModal.classList.add('open');
+    document.getElementById('btn-inspect-json').onclick = () => {
+      closeMobileMenu();
+      dom.copyDebugFeedback.textContent = '';
+      dom.jsonModal.classList.add('open');
+    };
+    document.getElementById('btn-copy-debug-state').onclick = copyDebugState;
     document.getElementById('btn-close-json').onclick = () => dom.jsonModal.classList.remove('open');
     document.getElementById('btn-close-safe').onclick = () => dom.safeModal.classList.remove('open');
     document.getElementById('btn-try-safe').onclick = trySafeCombo;
     document.getElementById('btn-close-victory').onclick = () => dom.victoryModal.classList.remove('open');
     document.getElementById('btn-play-again').onclick = () => {
       dom.victoryModal.classList.remove('open');
-      if (pack) bootPack(pack);
+      if (pack) resetActivePack();
     };
 
     document.querySelectorAll('[data-dial]').forEach(btn => {
@@ -1092,7 +1343,10 @@ const Engine = (() => {
         }
         dom.packSelector.appendChild(opt);
       });
-      dom.packSelector.onchange = () => loadPackByUrl(`./${dom.packSelector.value}`);
+      dom.packSelector.onchange = () => {
+        closeMobileMenu();
+        loadPackByUrl(`./${dom.packSelector.value}`);
+      };
       await loadPackByUrl(`./${dom.packSelector.value}`);
     } catch (err) {
       // Fallback directly to us_oh_canton.json if manifest missing
