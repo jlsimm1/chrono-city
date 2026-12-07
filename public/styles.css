@@ -136,6 +136,88 @@ button:active { transform: translateY(1px); }
   font-size: 0.82rem;
 }
 
+.history-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.unread-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent-magenta);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.act-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  background: linear-gradient(90deg, #271b45 0%, #1c2e4a 100%);
+  border-bottom: 2px solid var(--accent-cyan);
+  font-size: 0.84rem;
+  color: var(--text-main);
+}
+
+.act-banner-text {
+  flex: 1;
+  min-width: 200px;
+}
+
+.act-banner-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.nav-and-dial {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.chrono-dial {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 5px;
+  background: #141022;
+  border: 1.5px solid var(--accent-gold);
+  border-radius: 999px;
+}
+
+.era-btn {
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.era-btn.active {
+  background: var(--accent-gold);
+  color: #171226;
+  border-color: #ffe08a;
+}
+
+.era-btn.locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .location-pills, .quest-pills {
   display: flex;
   flex-wrap: wrap;
@@ -607,6 +689,205 @@ button:active { transform: translateY(1px); }
   max-width: 440px;
 }
 
+.modal-card-lg {
+  max-width: 820px;
+}
+
+.json-act-status {
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #120e1e;
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-cyan);
+}
+
+/* Interactive Street Map Modal */
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-current { background: var(--accent-gold); box-shadow: 0 0 6px var(--accent-gold); }
+.dot-glitched { background: var(--accent-cyan); }
+.dot-restored { background: var(--accent-green); }
+.dot-locked { background: #645c80; }
+
+.map-canvas-wrap {
+  position: relative;
+  background: #120e1e;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#street-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.map-pin {
+  cursor: pointer;
+}
+
+.map-pin.locked {
+  cursor: help;
+}
+
+.map-pin-ring {
+  animation: map-ring-pulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes map-ring-pulse {
+  from { r: 16; opacity: 0.95; }
+  to { r: 21; opacity: 0.45; }
+}
+
+.map-tooltip {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(17, 13, 30, 0.94);
+  border: 1.5px solid var(--accent-gold);
+  color: var(--text-main);
+  font-size: 0.82rem;
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+/* Real History Notebook Modal */
+.history-progress-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.history-progress-text {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--accent-cyan);
+}
+
+.history-progress-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: #120e1e;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.history-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-gold), var(--accent-green));
+  transition: width 0.25s ease;
+}
+
+.history-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.history-filter-btn.active {
+  background: var(--accent-cyan);
+  color: #120e1e;
+  border-color: #a8fff0;
+}
+
+.history-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.history-card {
+  background: #161124;
+  border: 1.5px solid var(--accent-gold);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.history-card.locked {
+  border-style: dashed;
+  border-color: var(--border);
+  background: #120e1d;
+  opacity: 0.78;
+}
+
+.history-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+}
+
+.history-year-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-gold);
+  color: #171226;
+  font-weight: 900;
+}
+
+.history-card-title {
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: var(--text-main);
+}
+
+.history-card-landmark {
+  font-size: 0.76rem;
+  color: var(--accent-cyan);
+  font-weight: 700;
+}
+
+.history-card-summary {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.history-card-fact {
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: #ffe08a;
+  background: rgba(245, 184, 46, 0.08);
+  border-left: 3px solid var(--accent-gold);
+  padding: 6px 8px;
+  border-radius: 4px;
+}
+
 .reset-modal-desc {
   margin: 0 0 16px;
   color: var(--text-main);
@@ -716,6 +997,18 @@ button:active { transform: translateY(1px); }
 
   .top-bar-actions-mobile {
     display: flex;
+    flex-shrink: 0;
+  }
+
+  .brand-group {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .brand-sub {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .mobile-only {
@@ -726,8 +1019,13 @@ button:active { transform: translateY(1px); }
     min-width: 44px;
   }
 
+  .icon-pill-btn {
+    padding: 6px 8px;
+    font-size: 1rem;
+  }
+
   .desktop-only {
-    display: none;
+    display: none !important;
   }
 
   .menu-toggle-btn {
@@ -767,11 +1065,50 @@ button:active { transform: translateY(1px); }
     gap: 6px;
   }
 
+  .nav-and-dial {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .chrono-dial {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .era-btn {
+    flex: 1;
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .location-pills {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     width: 100%;
     gap: 6px;
+  }
+
+  .history-filter-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .history-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .map-canvas-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #street-map-svg {
+    min-width: 680px;
   }
 
   .loc-btn {

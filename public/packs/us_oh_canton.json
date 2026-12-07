@@ -1,5 +1,6 @@
 {
-  "$schema": "./schema-v1.json",
+  "$schema": "./schema-v2.json",
+  "schema_version": 2,
   "pack_id": "us_oh_canton",
   "city_metadata": {
     "city_name": "Canton",
@@ -12,7 +13,9 @@
     },
     "eras": {
       "present_year": 2026,
-      "past_year": 1920
+      "past_year": 1920,
+      "past_years": [1920, 1907, 1896],
+      "future_year": 2126
     },
     "time_machine_core": {
       "historic_brand": "Dueber-Hampden Watch Works",
@@ -26,24 +29,542 @@
     "anchor_item_name": "1920 Hupmobile Brass Emblem",
     "tour_guide_org": "Visit Canton"
   },
-  "screens": {
-    "present_plaza": {
-      "title": "Centennial Plaza (2026)",
-      "subtitle": "Downtown Canton, Ohio \u2014 Market Ave & 4th St"
+  "acts": [
+    {
+      "act_id": "act_1",
+      "act_number": 1,
+      "title": "Act 1: Kickoff at Auto Row",
+      "subtitle": "Ralph Hay's 1920 Hupmobile Showroom & Centennial Plaza",
+      "default_screen": "present_plaza",
+      "available_eras": [2026, 1920],
+      "screens": ["present_plaza", "present_alley", "past_hub", "past_alley"],
+      "completion_flag": "TIMELINE_RESTORED",
+      "next_act_id": "act_2",
+      "locked": false
     },
-    "present_alley": {
-      "title": "Bender's Tavern & Alley (2026)",
-      "subtitle": "137 Court Ave SW \u2014 Operating Since 1902"
+    {
+      "act_id": "act_2",
+      "act_number": 2,
+      "title": "Act 2: The Front Porch & The Spire",
+      "subtitle": "Coming Soon — Monument Hill (1907) & McKinley Porch (1896)",
+      "default_screen": "present_plaza",
+      "available_eras": [2026, 1907, 1896],
+      "screens": [],
+      "completion_flag": "ACT2_COMPLETED",
+      "next_act_id": "act_3",
+      "locked": true,
+      "teaser": "CHRONOMETER ALERT: 1907 Anomaly Detected at Zollinger's Department Store & McKinley Monument Hill!"
     },
-    "past_hub": {
-      "title": "Ralph Hay's Hupmobile Showroom (Sept 17, 1920)",
-      "subtitle": "Canton Auto Row \u2014 The Day Pro Football Was Born"
-    },
-    "past_alley": {
-      "title": "Bender's Tavern Back Alley (Sept 17, 1920)",
-      "subtitle": "Early Prohibition Era \u2014 Eight Months Dry"
+    {
+      "act_id": "act_3",
+      "act_number": 3,
+      "title": "Act 3: The Centennial Horizon",
+      "subtitle": "Coming Soon — Dueber-Hampden, Palace Theatre & 2126 Future Canton",
+      "default_screen": "present_plaza",
+      "available_eras": [2126, 2026, 1926],
+      "screens": [],
+      "completion_flag": "ACT3_COMPLETED",
+      "next_act_id": null,
+      "locked": true,
+      "teaser": "FUTURE HORIZON: Stabilize Dueber-Hampden Watch Works and unlock 2126 Centennial Skybridge!"
     }
-  },
+  ],
+  "screens": [
+    {
+      "screen_id": "present_plaza",
+      "era": 2026,
+      "title": "Centennial Plaza (2026)",
+      "subtitle": "Downtown Canton, Ohio \u2014 Market Ave & 4th St",
+      "bg_asset": "assets/packs/us_oh_canton/bg_present_plaza.webp",
+      "map_node_id": "node_centennial_plaza",
+      "sam_default": { "x": 224, "y": 356 },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_alley",
+          "target_screen": "present_alley",
+          "label": "Walk to Bender's Tavern Alley",
+          "x": 822, "y": 320, "w": 116, "h": 52,
+          "stand_x": 800, "stand_y": 356
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Chrono-Booth (Dueber-Hampden Watch Works)",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 38, "y": 196, "w": 92, "h": 156,
+          "stand_x": 150, "stand_y": 354
+        },
+        {
+          "entity_id": "tour_guide",
+          "name": "Visit Canton Tour Guide",
+          "sprite": "tour_guide",
+          "interaction": "tour_guide",
+          "x": 334, "y": 232, "w": 64, "h": 115,
+          "stand_x": 304, "stand_y": 352
+        },
+        {
+          "entity_id": "kiosk",
+          "name": "MADE IN CANTON: TIMKEN (1901) Kiosk",
+          "sprite": "kiosk",
+          "interaction": "kiosk",
+          "x": 438, "y": 210, "w": 138, "h": 134,
+          "stand_x": 507, "stand_y": 356
+        },
+        {
+          "entity_id": "archive_lockbox",
+          "name": "Ralph Hay Estate Lockbox",
+          "sprite": "archive_lockbox",
+          "interaction": "archive_lockbox",
+          "x": 682, "y": 298, "w": 66, "h": 50,
+          "stand_x": 650, "stand_y": 356
+        },
+        {
+          "entity_id": "buckeye_tree",
+          "name": "Giant Ohio Buckeye Tree",
+          "sprite": "buckeye_tree",
+          "interaction": "buckeye_tree",
+          "x": 632, "y": 162, "w": 168, "h": 184,
+          "stand_x": 608, "stand_y": 354,
+          "state_overrides": {
+            "WORLD_TREE_MOVED": { "x": 168, "w": 156, "stand_x": 246 }
+          }
+        }
+      ]
+    },
+    {
+      "screen_id": "present_alley",
+      "era": 2026,
+      "title": "Bender's Tavern & Alley (2026)",
+      "subtitle": "137 Court Ave SW \u2014 Operating Since 1902",
+      "bg_asset": "assets/packs/us_oh_canton/bg_present_alley.webp",
+      "map_node_id": "node_benders_tavern",
+      "sam_default": { "x": 212, "y": 360 },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_plaza",
+          "target_screen": "present_plaza",
+          "label": "Back to Centennial Plaza",
+          "x": 20, "y": 344, "w": 126, "h": 50,
+          "stand_x": 170, "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "historic_menu",
+          "name": "Framed Historic Menu (1902)",
+          "sprite": "historic_menu",
+          "interaction": "historic_menu",
+          "x": 760, "y": 120, "w": 122, "h": 94,
+          "stand_x": 734, "stand_y": 354
+        },
+        {
+          "entity_id": "shadowbox",
+          "name": "Rusted 1920 Shadowbox",
+          "sprite": "shadowbox",
+          "interaction": "shadowbox",
+          "x": 274, "y": 184, "w": 112, "h": 98,
+          "stand_x": 330, "stand_y": 348
+        },
+        {
+          "entity_id": "maintenance_cart",
+          "name": "Street Maintenance Cart",
+          "sprite": "maintenance_cart",
+          "interaction": "maintenance_cart",
+          "x": 560, "y": 262, "w": 136, "h": 88,
+          "stand_x": 530, "stand_y": 354
+        }
+      ]
+    },
+    {
+      "screen_id": "past_hub",
+      "era": 1920,
+      "title": "Ralph Hay's Hupmobile Showroom (Sept 17, 1920)",
+      "subtitle": "Canton Auto Row \u2014 The Day Pro Football Was Born",
+      "bg_asset": "assets/packs/us_oh_canton/bg_past_hub.webp",
+      "map_node_id": "node_auto_row_showroom",
+      "sam_default": { "x": 292, "y": 358 },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_alley",
+          "target_screen": "past_alley",
+          "label": "Walk to 1920 Back Alley",
+          "x": 832, "y": 348, "w": 112, "h": 48,
+          "stand_x": 814, "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Return to 2026 Plaza",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 16, "y": 208, "w": 80, "h": 140,
+          "stand_x": 112, "stand_y": 354
+        },
+        {
+          "entity_id": "shop_rag",
+          "name": "Oily Shop Rag",
+          "sprite": "shop_rag",
+          "interaction": "shop_rag",
+          "x": 114, "y": 298, "w": 48, "h": 36,
+          "stand_x": 138, "stand_y": 348,
+          "visible_if": "!HAS_TOOK_RAG"
+        },
+        {
+          "entity_id": "mechanic",
+          "name": "Showroom Mechanic",
+          "sprite": "mechanic",
+          "interaction": "mechanic",
+          "x": 186, "y": 224, "w": 64, "h": 115,
+          "stand_x": 218, "stand_y": 354
+        },
+        {
+          "entity_id": "hupmobile",
+          "name": "1920 Hupmobile Touring Car",
+          "sprite": "hupmobile",
+          "interaction": "hupmobile",
+          "x": 332, "y": 238, "w": 184, "h": 102,
+          "stand_x": 422, "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": { "x": 352, "stand_x": 444 }
+          }
+        },
+        {
+          "entity_id": "george_halas",
+          "name": "George Halas",
+          "sprite": "george_halas",
+          "interaction": "george_halas",
+          "x": 536, "y": 224, "w": 64, "h": 115,
+          "stand_x": 568, "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": { "y": 216 }
+          }
+        },
+        {
+          "entity_id": "jim_thorpe",
+          "name": "Jim Thorpe",
+          "sprite": "jim_thorpe",
+          "interaction": "jim_thorpe",
+          "x": 676, "y": 224, "w": 64, "h": 115,
+          "stand_x": 708, "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": { "y": 216 }
+          }
+        },
+        {
+          "entity_id": "ralph_hay",
+          "name": "Ralph Hay",
+          "sprite": "ralph_hay",
+          "interaction": "ralph_hay",
+          "x": 746, "y": 224, "w": 64, "h": 115,
+          "stand_x": 778, "stand_y": 356
+        },
+        {
+          "entity_id": "diebold_safe",
+          "name": "Diebold Steel Safe",
+          "sprite": "diebold_safe",
+          "interaction": "diebold_safe",
+          "x": 824, "y": 204, "w": 114, "h": 132,
+          "stand_x": 804, "stand_y": 352
+        }
+      ]
+    },
+    {
+      "screen_id": "past_alley",
+      "era": 1920,
+      "title": "Bender's Tavern Back Alley (Sept 17, 1920)",
+      "subtitle": "Early Prohibition Era \u2014 Eight Months Dry",
+      "bg_asset": "assets/packs/us_oh_canton/bg_past_alley.webp",
+      "map_node_id": "node_benders_tavern",
+      "sam_default": { "x": 248, "y": 358 },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_hub",
+          "target_screen": "past_hub",
+          "label": "Back to Ralph Hay's Showroom",
+          "x": 18, "y": 344, "w": 122, "h": 50,
+          "stand_x": 162, "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "speakeasy_door",
+          "name": "Bender's Tavern Speakeasy Back Door",
+          "sprite": "speakeasy_door",
+          "interaction": "speakeasy_door",
+          "x": 136, "y": 162, "w": 86, "h": 174,
+          "stand_x": 244, "stand_y": 350
+        },
+        {
+          "entity_id": "mop_pail",
+          "name": "Empty Tin Mop Pail",
+          "sprite": "mop_pail",
+          "interaction": "mop_pail",
+          "x": 258, "y": 292, "w": 52, "h": 52,
+          "stand_x": 284, "stand_y": 352,
+          "visible_if": "!HAS_TOOK_PAIL"
+        },
+        {
+          "entity_id": "muddy_plate",
+          "name": "Muddy Metal Plate",
+          "sprite": "muddy_plate",
+          "interaction": "muddy_plate",
+          "x": 562, "y": 334, "w": 64, "h": 38,
+          "stand_x": 540, "stand_y": 356
+        },
+        {
+          "entity_id": "parks_worker",
+          "name": "Canton Parks Worker",
+          "sprite": "parks_worker",
+          "interaction": "parks_worker",
+          "x": 720, "y": 228, "w": 64, "h": 115,
+          "stand_x": 696, "stand_y": 354
+        }
+      ]
+    }
+  ],
+  "map_nodes": [
+    {
+      "node_id": "node_centennial_plaza",
+      "label": "Centennial Plaza",
+      "district": "Market Ave & 4th St",
+      "x": 495,
+      "y": 228,
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_plaza"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Civic plaza anchor housing Sam's Chrono-Booth, Timken kiosk, and the Ralph Hay estate lockbox."
+    },
+    {
+      "node_id": "node_benders_tavern",
+      "label": "Bender's Tavern",
+      "district": "137 Court Ave SW",
+      "x": 405,
+      "y": 326,
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_alley",
+        "1920": "past_alley"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!FLAG_REFRESHMENTS_DELIVERED",
+      "restored_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "description": "Historic 1902 Canton tavern whose back alley hides a 1920 Prohibition speakeasy door."
+    },
+    {
+      "node_id": "node_auto_row_showroom",
+      "label": "Ralph Hay's Showroom",
+      "district": "Market Ave N (Auto Row)",
+      "x": 605,
+      "y": 224,
+      "act_number": 1,
+      "era_screens": {
+        "1920": "past_hub"
+      },
+      "unlock_flag": "CHRONO_UNLOCKED",
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Site of the September 17, 1920 meeting that founded the NFL."
+    },
+    {
+      "node_id": "node_zollingers_hoover",
+      "label": "Zollinger's / Hoover",
+      "district": "Tuscarawas St W",
+      "x": 312,
+      "y": 265,
+      "act_number": 2,
+      "era_screens": {},
+      "unlock_flag": "ACT2_UNLOCKED",
+      "glitch_flag": null,
+      "restored_flag": null,
+      "description": "Coming in Act 2: James Murray Spangler's 1907 suction sweeper prototype and the Hoover connection."
+    },
+    {
+      "node_id": "node_mckinley_monument",
+      "label": "President McKinley's Monument",
+      "district": "Monument Hill (800 Monument Rd NW)",
+      "x": 175,
+      "y": 175,
+      "act_number": 2,
+      "era_screens": {},
+      "unlock_flag": "ACT2_UNLOCKED",
+      "glitch_flag": null,
+      "restored_flag": null,
+      "description": "Coming in Act 2: Dedicated September 30, 1907 atop Monument Hill."
+    },
+    {
+      "node_id": "node_aultman_hospital",
+      "label": "Aultman Hospital",
+      "district": "Aultman Corridor (6th St SW)",
+      "x": 165,
+      "y": 388,
+      "act_number": 2,
+      "era_screens": {},
+      "unlock_flag": "ACT2_UNLOCKED",
+      "glitch_flag": null,
+      "restored_flag": null,
+      "description": "Coming in Act 2: Canton's historic hospital corridor founded in 1892."
+    },
+    {
+      "node_id": "node_palace_theatre",
+      "label": "Canton Palace Theatre",
+      "district": "605 Market Ave N",
+      "x": 495,
+      "y": 108,
+      "act_number": 2,
+      "era_screens": {},
+      "unlock_flag": "ACT2_UNLOCKED",
+      "glitch_flag": null,
+      "restored_flag": null,
+      "description": "Coming in Act 2: Atmospheric 1926 downtown movie palace."
+    },
+    {
+      "node_id": "node_mckinley_porch",
+      "label": "McKinley Front Porch",
+      "district": "821 Market Ave N",
+      "x": 645,
+      "y": 118,
+      "act_number": 2,
+      "era_screens": {},
+      "unlock_flag": "ACT2_UNLOCKED",
+      "glitch_flag": null,
+      "restored_flag": null,
+      "description": "Coming in Act 2: William McKinley's 1896 Front Porch Presidential Campaign."
+    },
+    {
+      "node_id": "node_dueber_hampden",
+      "label": "Dueber-Hampden Watch Works",
+      "district": "West Tuscarawas St",
+      "x": 90,
+      "y": 290,
+      "act_number": 3,
+      "era_screens": {},
+      "unlock_flag": "ACT3_UNLOCKED",
+      "glitch_flag": null,
+      "restored_flag": null,
+      "description": "Coming in Act 3: Canton's precision watchmaker and the heart of Sam's chronometer."
+    },
+    {
+      "node_id": "node_pro_football_hof",
+      "label": "Pro Football Hall of Fame",
+      "district": "Hall of Fame Hill (2121 George Halas Dr NW)",
+      "x": 145,
+      "y": 76,
+      "act_number": 3,
+      "era_screens": {},
+      "unlock_flag": "ACT3_UNLOCKED",
+      "glitch_flag": null,
+      "restored_flag": null,
+      "description": "Coming in Act 3: Opened September 7, 1963 to honor pro football's Canton roots."
+    },
+    {
+      "node_id": "node_mckinley_grand",
+      "label": "McKinley Grand Hotel",
+      "district": "320 Market Ave S",
+      "x": 530,
+      "y": 384,
+      "act_number": 3,
+      "era_screens": {},
+      "unlock_flag": "ACT3_UNLOCKED",
+      "glitch_flag": null,
+      "restored_flag": null,
+      "description": "Coming in Act 3: Downtown Canton hospitality landmark on Market Ave S."
+    },
+    {
+      "node_id": "node_georges_lounge",
+      "label": "George's Lounge",
+      "district": "229 Cleveland Ave NW",
+      "x": 372,
+      "y": 130,
+      "act_number": 3,
+      "era_screens": {},
+      "unlock_flag": "ACT3_UNLOCKED",
+      "glitch_flag": null,
+      "restored_flag": null,
+      "description": "Coming in Act 3: Classic Cleveland Ave NW cultural landmark."
+    },
+    {
+      "node_id": "node_future_canton_2126",
+      "label": "2126 Future Canton",
+      "district": "Centennial Skybridge",
+      "x": 700,
+      "y": 315,
+      "act_number": 3,
+      "era_screens": {},
+      "unlock_flag": "ACT3_UNLOCKED",
+      "glitch_flag": null,
+      "restored_flag": null,
+      "description": "Coming in Act 3: Future Canton horizon unlocked after restoring Acts 1 and 2."
+    }
+  ],
+  "history_cards": [
+    {
+      "card_id": "card_centennial_plaza",
+      "act_number": 1,
+      "year": 1805,
+      "title": "Centennial Plaza & Market Ave",
+      "landmark": "Market Ave & 4th St, Downtown Canton",
+      "summary": "Laid out by surveyor Bezaleel Wells in 1805, Canton's Market Avenue corridor grew from a frontier courthouse square into the civic hub now anchored by Centennial Plaza.",
+      "fun_fact": "Bezaleel Wells platted Canton in 1805 and named it after the Chinese port city of Canton (Guangzhou).",
+      "unlock_flag": "VISITED_PRESENT_PLAZA"
+    },
+    {
+      "card_id": "card_benders_tavern",
+      "act_number": 1,
+      "year": 1902,
+      "title": "Bender's Tavern (Est. 1902)",
+      "landmark": "137 Court Ave SW",
+      "summary": "Opened by Edward Bender in 1902, Bender's Tavern is Canton's oldest continuously operating restaurant, surviving Prohibition and more than a century of downtown history.",
+      "fun_fact": "Its signature oak bar and turtle soup have drawn presidents, Hall of Famers, and locals for over 120 years.",
+      "unlock_flag": "VISITED_PRESENT_ALLEY"
+    },
+    {
+      "card_id": "card_nfl_founding",
+      "act_number": 1,
+      "year": 1920,
+      "title": "1920 NFL Founding Meeting",
+      "landmark": "Ralph Hay's Hupmobile Showroom",
+      "summary": "On September 17, 1920, ten team representatives—including Ralph Hay, Jim Thorpe, and George Halas—met in Hay's Canton auto showroom to form the APFA, renamed the NFL in 1922.",
+      "fun_fact": "With no chairs in the showroom, attendees famously sat on the running boards and fenders of Hupmobile touring cars.",
+      "unlock_flag": "VISITED_PAST_HUB"
+    },
+    {
+      "card_id": "card_mckinley_monument",
+      "act_number": 1,
+      "year": 1907,
+      "title": "President McKinley's Monument",
+      "landmark": "McKinley National Memorial (Monument Hill)",
+      "summary": "Dedicated on September 30, 1907 before a crowd led by President Theodore Roosevelt, the granite domed memorial honors 25th U.S. President William McKinley, who lived and campaigned in Canton.",
+      "fun_fact": "The monument rises at the top of 108 granite steps overlooking McKinley's adopted hometown.",
+      "unlock_flag": "KNOWS_SAFE_COMBO"
+    },
+    {
+      "card_id": "card_diebold_safe",
+      "act_number": 1,
+      "year": 1872,
+      "title": "Diebold Safe & Lock Co.",
+      "landmark": "Canton Manufacturing Corridor",
+      "summary": "Originally founded in Cincinnati in 1859, Diebold moved its manufacturing headquarters to Canton in 1872, making Canton famous worldwide for bank vaults and steel safes.",
+      "fun_fact": "Following the Great Chicago Fire of 1871, all 878 Diebold safes in the fire zone reportedly protected their contents.",
+      "unlock_flag": "FLAG_CHARTER_RETRIEVED"
+    },
+    {
+      "card_id": "card_pro_football_hof",
+      "act_number": 1,
+      "year": 1963,
+      "title": "Pro Football Hall of Fame",
+      "landmark": "Hall of Fame Hill, Canton",
+      "summary": "Canton won the right to host the Pro Football Hall of Fame because the league was born there in 1920; the museum opened on September 7, 1963 with its iconic football-shaped dome.",
+      "fun_fact": "Its inaugural 17-member Hall of Fame class included both Canton Bulldogs legend Jim Thorpe and Chicago Bears founder George Halas.",
+      "unlock_flag": "TIMELINE_RESTORED"
+    }
+  ],
   "templates": {
     "FOUNDING_EVENT_NODE": {
       "template_type": "HUB_CRISIS_RULE_OF_THREE",

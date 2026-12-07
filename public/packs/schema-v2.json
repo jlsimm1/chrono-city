@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://chrono-city.local/schemas/city-pack-v2.json",
+  "title": "Chrono-City Adventure Pack v2",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "pack_id",
+    "city_metadata",
+    "acts",
+    "screens",
+    "map_nodes",
+    "history_cards",
+    "templates",
+    "items",
+    "dialogue",
+    "act2_hook"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "pack_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "city_metadata": {
+      "type": "object",
+      "required": [
+        "city_name",
+        "state_region",
+        "coordinates",
+        "eras",
+        "time_machine_core",
+        "threatened_modern_landmark"
+      ],
+      "properties": {
+        "city_name": { "type": "string" },
+        "state_region": { "type": "string" },
+        "act_title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "coordinates": {
+          "type": "object",
+          "required": ["lat", "lng"],
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "eras": {
+          "type": "object",
+          "required": ["present_year", "past_years"],
+          "properties": {
+            "present_year": { "type": "integer" },
+            "past_year": { "type": "integer" },
+            "past_years": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "integer" }
+            },
+            "future_year": { "type": "integer" }
+          }
+        },
+        "time_machine_core": {
+          "type": "object",
+          "required": ["historic_brand", "flavor_text"],
+          "properties": {
+            "historic_brand": { "type": "string" },
+            "flavor_text": { "type": "string" }
+          }
+        },
+        "threatened_modern_landmark": {
+          "type": "object",
+          "required": ["real_name", "glitched_name"],
+          "properties": {
+            "real_name": { "type": "string" },
+            "glitched_name": { "type": "string" },
+            "osm_node_id": { "type": "string" }
+          }
+        }
+      }
+    },
+    "acts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "act_id",
+          "act_number",
+          "title",
+          "subtitle",
+          "default_screen",
+          "available_eras",
+          "screens",
+          "completion_flag",
+          "next_act_id"
+        ],
+        "properties": {
+          "act_id": { "type": "string" },
+          "act_number": { "type": "integer", "minimum": 1 },
+          "title": { "type": "string" },
+          "subtitle": { "type": "string" },
+          "default_screen": { "type": "string" },
+          "available_eras": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "integer" }
+          },
+          "screens": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "completion_flag": { "type": "string" },
+          "next_act_id": { "type": ["string", "null"] },
+          "locked": { "type": "boolean" },
+          "teaser": { "type": "string" }
+        }
+      }
+    },
+    "screens": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "screen_id",
+          "era",
+          "title",
+          "bg_asset",
+          "map_node_id",
+          "exits",
+          "entities"
+        ],
+        "properties": {
+          "screen_id": { "type": "string" },
+          "era": { "type": "integer" },
+          "title": { "type": "string" },
+          "subtitle": { "type": "string" },
+          "bg_asset": { "type": ["string", "null"] },
+          "map_node_id": { "type": "string" },
+          "sam_default": {
+            "type": "object",
+            "required": ["x", "y"],
+            "properties": {
+              "x": { "type": "number" },
+              "y": { "type": "number" }
+            }
+          },
+          "exits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["entity_id", "target_screen", "label", "x", "y", "w", "h"],
+              "properties": {
+                "entity_id": { "type": "string" },
+                "target_screen": { "type": "string" },
+                "label": { "type": "string" },
+                "x": { "type": "number" },
+                "y": { "type": "number" },
+                "w": { "type": "number", "minimum": 1 },
+                "h": { "type": "number", "minimum": 1 },
+                "stand_x": { "type": "number" },
+                "stand_y": { "type": "number" },
+                "unlock_flag": { "type": ["string", "null"] }
+              }
+            }
+          },
+          "entities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["entity_id", "name", "sprite", "x", "y", "w", "h"],
+              "properties": {
+                "entity_id": { "type": "string" },
+                "name": { "type": "string" },
+                "sprite": { "type": "string" },
+                "interaction": { "type": "string" },
+                "x": { "type": "number" },
+                "y": { "type": "number" },
+                "w": { "type": "number", "minimum": 1 },
+                "h": { "type": "number", "minimum": 1 },
+                "stand_x": { "type": "number" },
+                "stand_y": { "type": "number" },
+                "visible_if": { "type": ["string", "null"] },
+                "state_overrides": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "map_nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "node_id",
+          "label",
+          "district",
+          "x",
+          "y",
+          "act_number",
+          "era_screens",
+          "unlock_flag",
+          "glitch_flag",
+          "restored_flag"
+        ],
+        "properties": {
+          "node_id": { "type": "string" },
+          "label": { "type": "string" },
+          "district": { "type": "string" },
+          "x": { "type": "number" },
+          "y": { "type": "number" },
+          "act_number": { "type": "integer", "minimum": 1 },
+          "era_screens": {
+            "type": "object",
+            "additionalProperties": { "type": "string" }
+          },
+          "unlock_flag": { "type": ["string", "null"] },
+          "glitch_flag": { "type": ["string", "null"] },
+          "restored_flag": { "type": ["string", "null"] },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "history_cards": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "card_id",
+          "act_number",
+          "year",
+          "title",
+          "landmark",
+          "summary",
+          "fun_fact",
+          "unlock_flag"
+        ],
+        "properties": {
+          "card_id": { "type": "string" },
+          "act_number": { "type": "integer", "minimum": 1 },
+          "year": { "type": "integer" },
+          "title": { "type": "string" },
+          "landmark": { "type": "string" },
+          "summary": { "type": "string" },
+          "fun_fact": { "type": "string" },
+          "unlock_flag": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "templates": {
+      "type": "object",
+      "required": [
+        "FOUNDING_EVENT_NODE",
+        "LOCAL_INVENTION_FIX",
+        "LONGEST_RUNNING_BIZ_CLUE",
+        "FOUNDER_RIPPLE_BLOCKER"
+      ]
+    },
+    "items": { "type": "object" },
+    "dialogue": { "type": "object" },
+    "act2_hook": { "type": "string" }
+  }
+}

@@ -216,10 +216,11 @@ const SFX = (() => {
 })();
 
 const Engine = (() => {
-  const SAVE_VERSION = 1;
+  const SAVE_VERSION = 2;
   const SAVE_KEY_PREFIX = 'chrono_city_save_v1::';
 
   let pack = null;
+  let packMeta = null;
   let state = null;
   let speechQueue = [];
   let safeDials = [0, 0, 0];
@@ -227,6 +228,9 @@ const Engine = (() => {
   let copyFeedbackTimer = null;
   let chronoFlashTimer = null;
   let walkAnim = null;
+  let previewActId = null;
+  let bannerDismissed = false;
+  let historyFilter = 'all';
   const sam = { x: 224, y: 356, dir: 1, frame: 'idle', screen: null };
 
   const dom = {
@@ -236,6 +240,13 @@ const Engine = (() => {
     toolbarControls: document.getElementById('toolbar-controls'),
     btnMenuToggle: document.getElementById('btn-menu-toggle'),
     packSelector: document.getElementById('pack-selector'),
+    actSelector: document.getElementById('act-selector'),
+    actBanner: document.getElementById('act-banner'),
+    actBannerText: document.getElementById('act-banner-text'),
+    btnActBannerAction: document.getElementById('btn-act-banner-action'),
+    btnActBannerDismiss: document.getElementById('btn-act-banner-dismiss'),
+    chronoDial: document.getElementById('chrono-dial'),
+    locationPills: document.getElementById('location-pills'),
     customPackInput: document.getElementById('custom-pack-input'),
     stageWrapper: document.getElementById('stage-wrapper'),
     bgPlateImg: document.getElementById('bg-plate-img'),
@@ -258,8 +269,19 @@ const Engine = (() => {
     safeModalDesc: document.getElementById('safe-modal-desc'),
     safeFeedback: document.getElementById('safe-feedback'),
     jsonModal: document.getElementById('json-modal'),
+    jsonActStatus: document.getElementById('json-act-status'),
     jsonViewer: document.getElementById('json-viewer'),
     copyDebugFeedback: document.getElementById('copy-debug-feedback'),
+    mapModal: document.getElementById('map-modal'),
+    streetMapSvg: document.getElementById('street-map-svg'),
+    mapTooltip: document.getElementById('map-tooltip'),
+    historyModal: document.getElementById('history-modal'),
+    historyProgressText: document.getElementById('history-progress-text'),
+    historyProgressFill: document.getElementById('history-progress-fill'),
+    historyFilters: document.getElementById('history-filters'),
+    historyCardsGrid: document.getElementById('history-cards-grid'),
+    historyBadge: document.getElementById('history-badge'),
+    historyBadgeMobile: document.getElementById('history-badge-mobile'),
     resetModal: document.getElementById('reset-modal'),
     resetModalDesc: document.getElementById('reset-modal-desc'),
     victoryModal: document.getElementById('victory-modal'),
@@ -268,12 +290,19 @@ const Engine = (() => {
     victoryHook: document.getElementById('victory-hook'),
   };
 
-  function createFreshState() {
+  function createFreshState(meta = packMeta) {
+    const presentYear = meta?.presentYear || 2026;
+    const defaultAct = meta?.acts?.[0]?.act_id || 'act_1';
+    const defaultScreen = meta?.acts?.[0]?.default_screen || 'present_plaza';
     return {
-      screen: 'present_plaza',
+      currentAct: defaultAct,
+      currentEra: presentYear,
+      screen: defaultScreen,
       verb: 'smart',
       selectedItem: null,
       inventory: ['item_quarter'],
+      unlockedCards: [],
+      seenCards: [],
       flags: {
         SHADOWBOX_GREASED: false,
         HAS_TOOK_GREASE: false,
@@ -291,8 +320,128 @@ const Engine = (() => {
         FLAG_REFRESHMENTS_DELIVERED: false,
         FLAG_CHARTER_RETRIEVED: false,
         TIMELINE_RESTORED: false,
+        VISITED_PRESENT_PLAZA: true,
+        VISITED_PRESENT_ALLEY: false,
+        VISITED_PAST_HUB: false,
+        VISITED_PAST_ALLEY: false,
       }
     };
+  }
+
+  function normalizePack(rawPack) {
+    const eras = rawPack.city_metadata?.eras || { present_year: 2026, past_year: 1920 };
+    const presentYear = eras.present_year || 2026;
+    const pastYear = eras.past_year || (Array.isArray(eras.past_years) ? eras.past_years[0] : 1920);
+    const isV2 = rawPack.schema_version === 2 && Array.isArray(rawPack.screens);
+
+    const screensById = {};
+    if (isV2) {
+      rawPack.screens.forEach(s => {
+        screensById[s.screen_id] = s;
+      });
+    } else {
+      const rawScreens = rawPack.screens || {};
+      const v1Defs = [
+        { id: 'present_plaza', era: presentYear, node: 'node_centennial_plaza' },
+        { id: 'present_alley', era: presentYear, node: 'node_benders_tavern' },
+        { id: 'past_hub', era: pastYear, node: 'node_auto_row_showroom' },
+        { id: 'past_alley', era: pastYear, node: 'node_benders_tavern' },
+      ];
+      v1Defs.forEach(d => {
+        const entry = rawScreens[d.id] || { title: d.id, subtitle: '' };
+        screensById[d.id] = {
+          screen_id: d.id,
+          era: d.era,
+          title: entry.title,
+          subtitle: entry.subtitle || '',
+          bg_asset: null,
+          map_node_id: d.node,
+          exits: [],
+          entities: null,
+        };
+      });
+    }
+
+    const acts = Array.isArray(rawPack.acts) && rawPack.acts.length
+      ? rawPack.acts
+      : [{
+          act_id: 'act_1',
+          act_number: 1,
+          title: rawPack.city_metadata?.act_title || 'Act 1',
+          subtitle: rawPack.city_metadata?.subtitle || '',
+          default_screen: 'present_plaza',
+          available_eras: [presentYear, pastYear],
+          screens: Object.keys(screensById),
+          completion_flag: 'TIMELINE_RESTORED',
+          next_act_id: null,
+          locked: false,
+        }];
+
+    const actsById = Object.fromEntries(acts.map(a => [a.act_id, a]));
+    const hub = rawPack.templates?.FOUNDING_EVENT_NODE?.historical_payload;
+    const biz = rawPack.templates?.LONGEST_RUNNING_BIZ_CLUE?.historical_payload;
+    const mapNodes = Array.isArray(rawPack.map_nodes) && rawPack.map_nodes.length
+      ? rawPack.map_nodes
+      : [
+          {
+            node_id: 'node_centennial_plaza',
+            label: hub?.modern_site_name || 'Main Plaza',
+            district: rawPack.city_metadata?.city_name || 'Downtown',
+            x: 495, y: 228, act_number: 1,
+            era_screens: { [String(presentYear)]: 'present_plaza' },
+            unlock_flag: null, glitch_flag: '!TIMELINE_RESTORED', restored_flag: 'TIMELINE_RESTORED',
+            description: 'Modern plaza hub.',
+          },
+          {
+            node_id: 'node_benders_tavern',
+            label: biz?.business_name || 'Historic Alley',
+            district: biz?.street_address || 'Historic District',
+            x: 405, y: 326, act_number: 1,
+            era_screens: { [String(presentYear)]: 'present_alley', [String(pastYear)]: 'past_alley' },
+            unlock_flag: null, glitch_flag: '!FLAG_REFRESHMENTS_DELIVERED', restored_flag: 'FLAG_REFRESHMENTS_DELIVERED',
+            description: 'Historic tavern alley.',
+          },
+          {
+            node_id: 'node_auto_row_showroom',
+            label: hub?.venue_name || '1920 Hub',
+            district: `${pastYear} Historic Site`,
+            x: 605, y: 224, act_number: 1,
+            era_screens: { [String(pastYear)]: 'past_hub' },
+            unlock_flag: 'CHRONO_UNLOCKED', glitch_flag: '!TIMELINE_RESTORED', restored_flag: 'TIMELINE_RESTORED',
+            description: 'Past founding hub.',
+          },
+        ];
+
+    const historyCards = Array.isArray(rawPack.history_cards) ? rawPack.history_cards : [];
+
+    return {
+      isV2,
+      presentYear,
+      pastYear,
+      acts,
+      actsById,
+      screensById,
+      mapNodes,
+      historyCards,
+    };
+  }
+
+  function visitedFlagForScreen(screenId) {
+    return `VISITED_${String(screenId || '').toUpperCase()}`;
+  }
+
+  function evalCondition(expr, flagsObj = state?.flags) {
+    if (!expr) return true;
+    const f = flagsObj || {};
+    if (expr.startsWith('!')) {
+      return !Boolean(f[expr.slice(1)]);
+    }
+    return Boolean(f[expr]);
+  }
+
+  function getActiveAct() {
+    if (!packMeta) return null;
+    return packMeta.actsById[state?.currentAct] || packMeta.acts[0];
   }
 
   function getSaveKey(packId) {
@@ -304,9 +453,13 @@ const Engine = (() => {
       save_version: SAVE_VERSION,
       pack_id: pack.pack_id,
       updated_at: new Date().toISOString(),
+      current_act: state.currentAct,
+      current_era: state.currentEra,
       screen: state.screen,
       inventory: state.inventory.slice(),
       flags: { ...state.flags },
+      unlocked_cards: state.unlockedCards.slice(),
+      seen_cards: state.seenCards.slice(),
     };
   }
 
@@ -319,20 +472,21 @@ const Engine = (() => {
     }
   }
 
-  function loadSavedState(loadedPack) {
-    const fresh = createFreshState();
+  function loadSavedState(loadedPack, meta) {
+    const fresh = createFreshState(meta);
     if (!loadedPack || !loadedPack.pack_id) {
-      return { state: fresh, restored: false };
+      return { state: fresh, restored: false, migrated: false };
     }
     try {
       const raw = localStorage.getItem(getSaveKey(loadedPack.pack_id));
-      if (!raw) return { state: fresh, restored: false };
+      if (!raw) return { state: fresh, restored: false, migrated: false };
       const saved = JSON.parse(raw);
-      if (!saved || typeof saved !== 'object') return { state: fresh, restored: false };
+      if (!saved || typeof saved !== 'object') return { state: fresh, restored: false, migrated: false };
       if (saved.pack_id && saved.pack_id !== loadedPack.pack_id) {
-        return { state: fresh, restored: false };
+        return { state: fresh, restored: false, migrated: false };
       }
 
+      const isV1Save = !saved.save_version || saved.save_version === 1;
       const savedFlags = saved.flags && typeof saved.flags === 'object' && !Array.isArray(saved.flags)
         ? saved.flags
         : {};
@@ -351,7 +505,7 @@ const Engine = (() => {
         });
       }
 
-      const validScreens = loadedPack.screens || {};
+      const validScreens = meta.screensById || {};
       let mergedScreen = Object.prototype.hasOwnProperty.call(validScreens, fresh.screen)
         ? fresh.screen
         : Object.keys(validScreens)[0] || fresh.screen;
@@ -364,23 +518,92 @@ const Engine = (() => {
           : Object.keys(validScreens)[0] || fresh.screen;
       }
 
+      mergedFlags[visitedFlagForScreen(mergedScreen)] = true;
+      if (isV1Save && mergedFlags.SEEN_SHOWROOM_INTRO) {
+        mergedFlags.VISITED_PAST_HUB = true;
+      }
+
+      const mergedAct = (typeof saved.current_act === 'string' && meta.actsById[saved.current_act] && !meta.actsById[saved.current_act].locked)
+        ? saved.current_act
+        : fresh.currentAct;
+      const screenEra = validScreens[mergedScreen]?.era;
+      const mergedEra = typeof saved.current_era === 'number'
+        ? saved.current_era
+        : (screenEra || fresh.currentEra);
+
+      const validCardIds = new Set(meta.historyCards.map(c => c.card_id));
+      const unlockedSet = new Set(
+        Array.isArray(saved.unlocked_cards)
+          ? saved.unlocked_cards.filter(id => validCardIds.has(id))
+          : []
+      );
+      meta.historyCards.forEach(card => {
+        if (evalCondition(card.unlock_flag, mergedFlags)) {
+          unlockedSet.add(card.card_id);
+        }
+      });
+      const unlockedCards = Array.from(unlockedSet);
+
+      const seenCards = Array.isArray(saved.seen_cards)
+        ? saved.seen_cards.filter(id => unlockedSet.has(id))
+        : (isV1Save ? [] : unlockedCards.slice());
+
       return {
         state: {
           ...fresh,
+          currentAct: mergedAct,
+          currentEra: mergedEra,
           screen: mergedScreen,
           inventory: mergedInventory,
           flags: mergedFlags,
+          unlockedCards,
+          seenCards,
         },
         restored: true,
+        migrated: isV1Save,
       };
     } catch (err) {
       console.warn('Invalid saved progress; starting fresh:', err);
-      return { state: fresh, restored: false };
+      return { state: fresh, restored: false, migrated: false };
     }
+  }
+
+  function evaluateHistoryCards(options = {}) {
+    if (!packMeta || !state) return;
+    let newlyUnlocked = 0;
+    packMeta.historyCards.forEach(card => {
+      if (!state.unlockedCards.includes(card.card_id) && evalCondition(card.unlock_flag)) {
+        state.unlockedCards.push(card.card_id);
+        newlyUnlocked += 1;
+      }
+    });
+    updateHistoryBadges();
+    if (newlyUnlocked > 0 && !options.skipSave) {
+      saveState();
+    }
+  }
+
+  function updateHistoryBadges() {
+    if (!state || !dom.historyBadge || !dom.historyBadgeMobile) return;
+    const total = packMeta?.historyCards?.length || 0;
+    const seenSet = new Set(state.seenCards);
+    const unreadCount = total > 0
+      ? state.unlockedCards.filter(id => !seenSet.has(id)).length
+      : 0;
+    [dom.historyBadge, dom.historyBadgeMobile].forEach(el => {
+      if (!el) return;
+      if (unreadCount > 0) {
+        el.textContent = `+${unreadCount}`;
+        el.style.display = 'inline-flex';
+      } else {
+        el.style.display = 'none';
+      }
+    });
   }
 
   function setFlag(flagName, value = true) {
     state.flags[flagName] = value;
+    evaluateHistoryCards({ skipSave: true });
     saveState();
   }
 
@@ -562,19 +785,148 @@ const Engine = (() => {
     document.getElementById('badge-drinks').classList.toggle('done', f.FLAG_REFRESHMENTS_DELIVERED);
     document.getElementById('badge-charter').classList.toggle('done', f.FLAG_CHARTER_RETRIEVED);
 
-    const pastYear = pack.city_metadata.eras.past_year;
-    const presentYear = pack.city_metadata.eras.present_year;
-    document.getElementById('nav-present_plaza').textContent = `${presentYear} Plaza`;
-    document.getElementById('nav-present_alley').textContent = `${presentYear} Alley`;
-    document.getElementById('nav-past_hub').textContent = `${f.CHRONO_UNLOCKED ? '⏱ ' : '🔒 '}${pastYear} Hub`;
-    document.getElementById('nav-past_alley').textContent = `${f.CHRONO_UNLOCKED ? '⏱ ' : '🔒 '}${pastYear} Alley`;
+    renderChronoDial();
+    renderLocationPills();
+    updateActBanner();
+    updateJsonActStatus();
+    updateHistoryBadges();
+  }
 
-    ['present_plaza', 'present_alley', 'past_hub', 'past_alley'].forEach(id => {
-      const btn = document.getElementById(`nav-${id}`);
-      btn.classList.toggle('active', state.screen === id);
-      const isPast = id.startsWith('past_');
-      btn.classList.toggle('locked', isPast && !f.CHRONO_UNLOCKED);
+  function isEraUnlocked(era, actObj) {
+    if (actObj?.locked) return false;
+    if (era === packMeta.presentYear) return true;
+    return Boolean(state.flags.CHRONO_UNLOCKED);
+  }
+
+  function findScreenForEra(targetEra) {
+    const activeAct = getActiveAct();
+    const actScreens = (activeAct?.screens || []).map(id => packMeta.screensById[id]).filter(Boolean);
+    const currentScreenObj = packMeta.screensById[state.screen];
+    if (currentScreenObj?.map_node_id) {
+      const node = packMeta.mapNodes.find(n => n.node_id === currentScreenObj.map_node_id);
+      const mapped = node?.era_screens?.[String(targetEra)];
+      if (mapped && packMeta.screensById[mapped]) return mapped;
+    }
+    const wantAlley = state.screen.includes('alley');
+    const matchAlley = actScreens.find(s => s.era === targetEra && s.screen_id.includes('alley') === wantAlley);
+    if (matchAlley) return matchAlley.screen_id;
+    const firstInEra = actScreens.find(s => s.era === targetEra);
+    return firstInEra ? firstInEra.screen_id : null;
+  }
+
+  function renderChronoDial() {
+    if (!dom.chronoDial || !packMeta) return;
+    const displayAct = previewActId ? (packMeta.actsById[previewActId] || getActiveAct()) : getActiveAct();
+    const eras = displayAct?.available_eras || [packMeta.presentYear, packMeta.pastYear];
+    dom.chronoDial.innerHTML = '';
+    eras.forEach(era => {
+      const unlocked = isEraUnlocked(era, displayAct);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'era-btn'
+        + (!displayAct?.locked && state.currentEra === era ? ' active' : '')
+        + (!unlocked ? ' locked' : '');
+      btn.dataset.era = String(era);
+      btn.textContent = `${unlocked ? '⏱' : '🔒'} ${era}`;
+      btn.onclick = () => {
+        if (displayAct?.locked) {
+          SFX.error();
+          return say('Sam', `${displayAct.title} (${era}) is coming soon! Complete Act 1 or return to Act 1 to keep playing.`);
+        }
+        if (!unlocked) {
+          SFX.error();
+          return say('Sam', `The ${era} Chrono-Dial setting is locked! Find a ${packMeta.pastYear} artifact (${pack.city_metadata.anchor_item_name}) first.`);
+        }
+        if (state.currentEra === era) return;
+        const targetScreen = findScreenForEra(era);
+        if (targetScreen) goToScreen(targetScreen);
+      };
+      dom.chronoDial.appendChild(btn);
     });
+  }
+
+  function renderLocationPills() {
+    if (!dom.locationPills || !packMeta) return;
+    const f = state.flags;
+    const activeAct = getActiveAct();
+    const screenIds = activeAct?.screens?.length ? activeAct.screens : ['present_plaza', 'present_alley', 'past_hub', 'past_alley'];
+    const shortNames = {
+      present_plaza: `${packMeta.presentYear} Plaza`,
+      present_alley: `${packMeta.presentYear} Alley`,
+      past_hub: `${packMeta.pastYear} Hub`,
+      past_alley: `${packMeta.pastYear} Alley`,
+    };
+    dom.locationPills.innerHTML = '';
+    screenIds.forEach(id => {
+      const scr = packMeta.screensById[id];
+      if (!scr) return;
+      const isLocked = scr.era < packMeta.presentYear && !f.CHRONO_UNLOCKED;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = `nav-${id}`;
+      btn.dataset.screen = id;
+      btn.className = 'loc-btn' + (state.screen === id ? ' active' : '') + (isLocked ? ' locked' : '');
+      const label = shortNames[id] || scr.title;
+      btn.textContent = isLocked ? `🔒 ${label}` : (scr.era < packMeta.presentYear ? `⏱ ${label}` : label);
+      btn.onclick = () => goToScreen(id);
+      dom.locationPills.appendChild(btn);
+    });
+  }
+
+  function renderActSelector() {
+    if (!dom.actSelector || !packMeta) return;
+    dom.actSelector.innerHTML = '';
+    packMeta.acts.forEach(act => {
+      const opt = document.createElement('option');
+      opt.value = act.act_id;
+      opt.textContent = act.locked ? `🔒 ${act.title}` : act.title;
+      const selectedId = previewActId || state.currentAct;
+      if (act.act_id === selectedId) opt.selected = true;
+      dom.actSelector.appendChild(opt);
+    });
+  }
+
+  function updateActBanner() {
+    if (!dom.actBanner || !packMeta) return;
+    const previewAct = previewActId ? packMeta.actsById[previewActId] : null;
+    if (previewAct && previewAct.locked) {
+      dom.actBanner.style.display = 'flex';
+      dom.actBannerText.innerHTML = `<strong>${esc(previewAct.title)}</strong> — ${esc(previewAct.teaser || previewAct.subtitle)} (Eras: ${previewAct.available_eras.join(', ')})`;
+      dom.btnActBannerAction.textContent = 'Return to Act 1';
+      dom.btnActBannerAction.onclick = () => {
+        previewActId = null;
+        renderActSelector();
+        updateBadges();
+      };
+      return;
+    }
+
+    if (state.flags.TIMELINE_RESTORED && !bannerDismissed) {
+      const act2 = packMeta.actsById.act_2;
+      dom.actBanner.style.display = 'flex';
+      dom.actBannerText.innerHTML = `<strong>Act 1 Complete!</strong> ${esc(act2?.teaser || pack.act2_hook)}`;
+      dom.btnActBannerAction.textContent = act2 ? 'Preview Act 2' : 'Inspect JSON';
+      dom.btnActBannerAction.onclick = () => {
+        if (act2) {
+          previewActId = act2.act_id;
+          renderActSelector();
+          updateBadges();
+        } else {
+          dom.jsonModal.classList.add('open');
+        }
+      };
+      return;
+    }
+
+    dom.actBanner.style.display = 'none';
+  }
+
+  function updateJsonActStatus() {
+    if (!dom.jsonActStatus || !packMeta || !state) return;
+    const act = getActiveAct();
+    const totalCards = packMeta.historyCards.length;
+    const unlockedCount = state.unlockedCards.length;
+    dom.jsonActStatus.textContent = `Schema v${packMeta.isV2 ? 2 : 1} | Active Act: ${act?.act_id || state.currentAct} (${act?.available_eras?.join('/')}) | Current Era: ${state.currentEra} | History Cards: ${unlockedCount}/${totalCards} | Act 1 Restored: ${state.flags.TIMELINE_RESTORED ? 'Yes' : 'No'}`;
   }
 
   function triggerChronoFlash() {
@@ -598,18 +950,24 @@ const Engine = (() => {
   }
 
   function goToScreen(screenId, silent = false) {
-    if (screenId.startsWith('past_') && !state.flags.CHRONO_UNLOCKED) {
+    const scr = packMeta.screensById[screenId];
+    if (!scr) return;
+    if (scr.era < packMeta.presentYear && !state.flags.CHRONO_UNLOCKED) {
       SFX.error();
-      say('Sam', `The Chrono-Booth is locked! I need a physical ${pack.city_metadata.eras.past_year} artifact (${pack.city_metadata.anchor_item_name}) to jump back in time.`);
+      say('Sam', `The Chrono-Booth is locked! I need a physical ${packMeta.pastYear} artifact (${pack.city_metadata.anchor_item_name}) to jump back in time.`);
       return;
     }
     cancelWalk();
-    const eraChanged = (state.screen.startsWith('past_') !== screenId.startsWith('past_'));
+    const prevEra = state.currentEra;
+    const nextEra = scr.era;
+    const eraChanged = prevEra !== nextEra;
     state.screen = screenId;
+    state.currentEra = nextEra;
+    state.flags[visitedFlagForScreen(screenId)] = true;
     sam.screen = null;
     clearHotspotMagnifier();
     closeDialogue();
-    SFX.setEra(screenId.startsWith('past_') ? 'past' : 'present');
+    SFX.setEra(nextEra < packMeta.presentYear ? 'past' : 'present');
     if (eraChanged) {
       triggerChronoFlash();
     }
@@ -618,6 +976,7 @@ const Engine = (() => {
       else SFX.click();
     }
     renderScene();
+    evaluateHistoryCards({ skipSave: true });
     updateBadges();
 
     if (screenId === 'past_hub' && !state.flags.SEEN_SHOWROOM_INTRO) {
@@ -972,6 +1331,49 @@ const Engine = (() => {
 
   function getScreenLayout(screenId) {
     const f = state.flags;
+    const scr = packMeta?.screensById?.[screenId];
+    if (scr && Array.isArray(scr.entities)) {
+      const entities = [];
+      scr.entities.forEach(rawEnt => {
+        if (rawEnt.visible_if && !evalCondition(rawEnt.visible_if)) return;
+        let resolved = { ...rawEnt };
+        if (rawEnt.state_overrides) {
+          Object.entries(rawEnt.state_overrides).forEach(([flagName, patch]) => {
+            if (f[flagName]) {
+              resolved = { ...resolved, ...patch };
+            }
+          });
+        }
+        entities.push({
+          id: resolved.entity_id,
+          name: resolved.name,
+          x: resolved.x,
+          y: resolved.y,
+          w: resolved.w,
+          h: resolved.h,
+          standX: resolved.stand_x ?? (resolved.x + resolved.w / 2),
+          standY: resolved.stand_y ?? 354,
+        });
+      });
+      (scr.exits || []).forEach(ex => {
+        if (ex.unlock_flag && !evalCondition(ex.unlock_flag)) return;
+        entities.push({
+          id: ex.entity_id,
+          name: ex.label,
+          x: ex.x,
+          y: ex.y,
+          w: ex.w,
+          h: ex.h,
+          standX: ex.stand_x ?? (ex.x + ex.w / 2),
+          standY: ex.stand_y ?? 356,
+        });
+      });
+      return {
+        samDefault: scr.sam_default || { x: 224, y: 356 },
+        entities,
+      };
+    }
+
     const meta = pack.city_metadata;
     const hub = pack.templates.FOUNDING_EVENT_NODE.historical_payload;
     const invFix = pack.templates.LOCAL_INVENTION_FIX.historical_payload;
@@ -1702,7 +2104,7 @@ const Engine = (() => {
   }
 
   function renderScene() {
-    const scr = pack.screens[state.screen];
+    const scr = packMeta.screensById[state.screen];
     dom.sceneTitle.textContent = scr.title;
     dom.sceneSub.textContent = scr.subtitle;
 
@@ -1717,24 +2119,31 @@ const Engine = (() => {
 
     const visibleEntities = layout.entities.filter(e => e.visible !== false);
 
-    // Layer 0: Attempt WebP background plate, fallback to procedural SVG backdrop
-    const plateUrl = `./assets/packs/${pack.pack_id}/bg_${state.screen}.webp`;
+    // Layer 0: Attempt data-driven bg_asset WebP plate, fallback cleanly to procedural SVG when absent/failed
+    const plateUrl = scr.bg_asset ? `./${scr.bg_asset}` : null;
     if (dom.bgPlateImg) {
-      dom.bgPlateImg.dataset.expectedSrc = plateUrl;
-      dom.bgPlateImg.onload = () => {
-        if (dom.bgPlateImg.dataset.expectedSrc !== plateUrl) return;
-        dom.bgPlateImg.classList.add('loaded');
-        const backdrop = document.getElementById('layer-0-backdrop');
-        if (backdrop) backdrop.style.display = 'none';
-      };
-      dom.bgPlateImg.onerror = () => {
-        if (dom.bgPlateImg.dataset.expectedSrc !== plateUrl) return;
+      dom.bgPlateImg.dataset.expectedSrc = plateUrl || '';
+      if (plateUrl) {
+        dom.bgPlateImg.onload = () => {
+          if (dom.bgPlateImg.dataset.expectedSrc !== plateUrl) return;
+          dom.bgPlateImg.classList.add('loaded');
+          const backdrop = document.getElementById('layer-0-backdrop');
+          if (backdrop) backdrop.style.display = 'none';
+        };
+        dom.bgPlateImg.onerror = () => {
+          if (dom.bgPlateImg.dataset.expectedSrc !== plateUrl) return;
+          dom.bgPlateImg.classList.remove('loaded');
+          const backdrop = document.getElementById('layer-0-backdrop');
+          if (backdrop) backdrop.style.display = '';
+        };
         dom.bgPlateImg.classList.remove('loaded');
-        const backdrop = document.getElementById('layer-0-backdrop');
-        if (backdrop) backdrop.style.display = '';
-      };
-      dom.bgPlateImg.classList.remove('loaded');
-      dom.bgPlateImg.src = plateUrl;
+        dom.bgPlateImg.src = plateUrl;
+      } else {
+        dom.bgPlateImg.onload = null;
+        dom.bgPlateImg.onerror = null;
+        dom.bgPlateImg.classList.remove('loaded');
+        dom.bgPlateImg.removeAttribute('src');
+      }
     }
 
     // Layer 1: Scaled sprites + Walking Sam
@@ -1866,6 +2275,222 @@ const Engine = (() => {
     return say('Hint', `Timeline restored! Try switching cities in the top dropdown (e.g., Akron) to see the exact same engine run on a new JSON pack!`);
   }
 
+  // Interactive Downtown Street Map Modal
+  function resolveMapPinTarget(node) {
+    const eraKey = String(state.currentEra);
+    if (node.era_screens?.[eraKey] && packMeta.screensById[node.era_screens[eraKey]]) {
+      return node.era_screens[eraKey];
+    }
+    const fallbackScreens = Object.values(node.era_screens || {});
+    for (const scrId of fallbackScreens) {
+      if (packMeta.screensById[scrId]) return scrId;
+    }
+    return null;
+  }
+
+  function showMapTooltip(text) {
+    if (!dom.mapTooltip) return;
+    if (!text) {
+      dom.mapTooltip.style.display = 'none';
+      dom.mapTooltip.textContent = '';
+      return;
+    }
+    dom.mapTooltip.textContent = text;
+    dom.mapTooltip.style.display = 'block';
+  }
+
+  function renderStreetMap() {
+    if (!dom.streetMapSvg || !packMeta) return;
+    const currentScreenObj = packMeta.screensById[state.screen];
+    const currentNodeId = currentScreenObj?.map_node_id || null;
+
+    const baseMap = `
+      <rect width="800" height="460" fill="#181328" />
+      <!-- Subtle Map Grid -->
+      <g stroke="rgba(255,255,255,0.04)" stroke-width="1">
+        <line x1="0" y1="115" x2="800" y2="115" /><line x1="0" y1="230" x2="800" y2="230" /><line x1="0" y1="345" x2="800" y2="345" />
+        <line x1="200" y1="0" x2="200" y2="460" /><line x1="400" y1="0" x2="400" y2="460" /><line x1="600" y1="0" x2="600" y2="460" />
+      </g>
+      <!-- Nimishillen Creek -->
+      <path d="M740,0 Q715,120 755,235 T730,460" fill="none" stroke="#28588f" stroke-width="18" opacity="0.55" />
+      <!-- Hall of Fame Hill & Monument Hill Contours -->
+      <ellipse cx="145" cy="76" rx="108" ry="52" fill="#23322c" stroke="#3c5e4b" stroke-width="2" />
+      <ellipse cx="175" cy="175" rx="95" ry="50" fill="#23382c" stroke="#477057" stroke-width="2" />
+      <!-- Streets: Aultman Corridor, Tuscarawas St, Cleveland Ave NW, Market Ave -->
+      <path d="M50,435 L290,265" stroke="#433a61" stroke-width="14" stroke-linecap="round" />
+      <path d="M20,265 L780,265" stroke="#352d4f" stroke-width="18" />
+      <path d="M372,20 L372,440" stroke="#352d4f" stroke-width="14" />
+      <path d="M495,20 L495,440" stroke="#4a3f6e" stroke-width="22" />
+      <path d="M405,326 L495,326" stroke="#3c3359" stroke-width="12" />
+      <!-- Street & Hill Labels -->
+      <g fill="#9d95ba" font-size="10.5" font-weight="800" letter-spacing="0.8">
+        <text x="145" y="42" text-anchor="middle" fill="#7ec9a0">HALL OF FAME HILL</text>
+        <text x="175" y="142" text-anchor="middle" fill="#7ec9a0">MONUMENT HILL</text>
+        <text x="235" y="254" text-anchor="middle">TUSCARAWAS ST</text>
+        <text x="495" y="18" text-anchor="middle" fill="#f5b82e">MARKET AVE</text>
+        <text x="364" y="446" text-anchor="end">CLEVELAND AVE NW</text>
+        <text x="122" y="424" text-anchor="start">AULTMAN CORRIDOR</text>
+      </g>
+    `;
+
+    const pinsHtml = packMeta.mapNodes.map(node => {
+      const isCurrent = node.node_id === currentNodeId;
+      const isActLocked = node.act_number > 1;
+      const isFlagLocked = Boolean(node.unlock_flag && !evalCondition(node.unlock_flag));
+      const isLocked = isActLocked || isFlagLocked;
+      const isRestored = !isLocked && Boolean(node.restored_flag && evalCondition(node.restored_flag));
+      const isGlitched = !isLocked && !isRestored && Boolean(node.glitch_flag && evalCondition(node.glitch_flag));
+
+      const fill = isLocked ? '#443c5e' : isRestored ? '#2b9348' : isGlitched ? '#e94f8a' : '#3a86ff';
+      const stroke = isCurrent ? '#f5b82e' : isGlitched ? '#48e5c2' : '#1A1625';
+      const badge = isLocked ? '🔒' : isRestored ? '✓' : isGlitched ? '⚡' : '★';
+      const subTag = isLocked ? (isActLocked ? `Act ${node.act_number}` : 'Locked') : '';
+
+      return `
+        <g class="map-pin${isLocked ? ' locked' : ''}" data-node-id="${esc(node.node_id)}">
+          <circle cx="${node.x}" cy="${node.y}" r="28" fill="transparent" />
+          ${isCurrent ? `<circle class="map-pin-ring" cx="${node.x}" cy="${node.y}" r="18" fill="none" stroke="#f5b82e" stroke-width="3" />` : ''}
+          <circle cx="${node.x}" cy="${node.y}" r="13" fill="${fill}" stroke="${stroke}" stroke-width="2.5" />
+          <text x="${node.x}" y="${node.y + 4.5}" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">${badge}</text>
+          <rect x="${node.x - 56}" y="${node.y + 16}" width="112" height="16" rx="4" fill="rgba(16,13,26,0.9)" stroke="rgba(245,184,46,0.35)" stroke-width="1" />
+          <text x="${node.x}" y="${node.y + 27}" text-anchor="middle" fill="${isLocked ? '#9e97b8' : '#f4f1de'}" font-size="9" font-weight="800">${esc(node.label.slice(0, 20))}</text>
+          ${subTag ? `<text x="${node.x}" y="${node.y - 16}" text-anchor="middle" fill="#f5b82e" font-size="8.5" font-weight="900">${esc(subTag.toUpperCase())}</text>` : ''}
+        </g>
+      `;
+    }).join('\n');
+
+    dom.streetMapSvg.innerHTML = baseMap + pinsHtml;
+    showMapTooltip('Tap or hover any landmark pin to inspect or travel.');
+
+    dom.streetMapSvg.querySelectorAll('.map-pin').forEach(el => {
+      const nodeId = el.dataset.nodeId;
+      const node = packMeta.mapNodes.find(n => n.node_id === nodeId);
+      if (!node) return;
+      const isActLocked = node.act_number > 1;
+      const isFlagLocked = Boolean(node.unlock_flag && !evalCondition(node.unlock_flag));
+      const isLocked = isActLocked || isFlagLocked;
+      const isRestored = !isLocked && Boolean(node.restored_flag && evalCondition(node.restored_flag));
+      const statusLabel = isActLocked
+        ? `Coming in Act ${node.act_number}`
+        : isFlagLocked
+          ? `Locked — Unlock Chrono-Booth (${packMeta.pastYear} artifact) first`
+          : isRestored
+            ? 'Restored'
+            : 'Active / Glitched';
+
+      el.addEventListener('mouseenter', () => {
+        showMapTooltip(`${node.label} (${node.district}) — ${statusLabel}. ${node.description || ''}`);
+      });
+      el.addEventListener('click', () => {
+        if (isLocked) {
+          SFX.error();
+          showMapTooltip(`🔒 ${node.label} (${node.district}) — ${statusLabel}. ${node.description || ''}`);
+          return;
+        }
+        const targetScreen = resolveMapPinTarget(node);
+        if (targetScreen) {
+          dom.mapModal.classList.remove('open');
+          goToScreen(targetScreen);
+        }
+      });
+    });
+  }
+
+  function openMapModal() {
+    if (!packMeta) return;
+    SFX.click();
+    closeMobileMenu();
+    renderStreetMap();
+    dom.mapModal.classList.add('open');
+  }
+
+  // Real History Notebook Modal
+  function renderHistoryNotebook() {
+    if (!dom.historyCardsGrid || !packMeta) return;
+    const cards = packMeta.historyCards;
+    const unlockedSet = new Set(state.unlockedCards);
+    const total = cards.length;
+    const discovered = cards.filter(c => unlockedSet.has(c.card_id)).length;
+
+    dom.historyProgressText.textContent = `${discovered} / ${total} Real History Cards Discovered`;
+    dom.historyProgressFill.style.width = total > 0 ? `${Math.round((discovered / total) * 100)}%` : '0%';
+
+    const filterDefs = [
+      { id: 'all', label: 'All Cards' },
+      { id: 'act_1', label: 'Act 1' },
+      { id: 'pre_1910', label: 'Pre-1910' },
+      { id: '1920', label: '1920 Era' },
+      { id: 'modern', label: '1960s+' },
+    ];
+    dom.historyFilters.innerHTML = '';
+    filterDefs.forEach(fd => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'history-filter-btn' + (historyFilter === fd.id ? ' active' : '');
+      btn.textContent = fd.label;
+      btn.onclick = () => {
+        SFX.click();
+        historyFilter = fd.id;
+        renderHistoryNotebook();
+      };
+      dom.historyFilters.appendChild(btn);
+    });
+
+    const filtered = cards.filter(c => {
+      if (historyFilter === 'all') return true;
+      if (historyFilter === 'act_1') return c.act_number === 1;
+      if (historyFilter === 'pre_1910') return c.year < 1910;
+      if (historyFilter === '1920') return c.year >= 1910 && c.year <= 1930;
+      if (historyFilter === 'modern') return c.year > 1930;
+      return true;
+    });
+
+    if (!filtered.length) {
+      dom.historyCardsGrid.innerHTML = '<p style="color:var(--text-muted);font-size:0.86rem;">No history cards match this filter yet.</p>';
+      return;
+    }
+
+    dom.historyCardsGrid.innerHTML = filtered.map(c => {
+      const unlocked = unlockedSet.has(c.card_id);
+      if (!unlocked) {
+        return `
+          <div class="history-card locked">
+            <div class="history-card-top">
+              <span class="history-year-pill">${c.year}</span>
+              <span style="color:var(--text-muted);">Act ${c.act_number} · 🔒 Locked</span>
+            </div>
+            <div class="history-card-title">??? — Undiscovered Landmark</div>
+            <div class="history-card-landmark">Explore ${esc(pack.city_metadata.city_name)} or solve puzzles to unlock this historical card.</div>
+          </div>
+        `;
+      }
+      return `
+        <div class="history-card">
+          <div class="history-card-top">
+            <span class="history-year-pill">${c.year}</span>
+            <span style="color:var(--accent-green);font-weight:800;">Act ${c.act_number} · ✓ Discovered</span>
+          </div>
+          <div class="history-card-title">${esc(c.title)}</div>
+          <div class="history-card-landmark">${esc(c.landmark)}</div>
+          <p class="history-card-summary">${esc(c.summary)}</p>
+          <div class="history-card-fact"><strong>Real History:</strong> ${esc(c.fun_fact)}</div>
+        </div>
+      `;
+    }).join('\n');
+  }
+
+  function openHistoryModal() {
+    if (!packMeta) return;
+    SFX.click();
+    closeMobileMenu();
+    evaluateHistoryCards({ skipSave: true });
+    state.seenCards = state.unlockedCards.slice();
+    saveState();
+    updateHistoryBadges();
+    renderHistoryNotebook();
+    dom.historyModal.classList.add('open');
+  }
+
   function clearHotspotMagnifier() {
     if (magnifyTimer) {
       clearTimeout(magnifyTimer);
@@ -1982,26 +2607,35 @@ const Engine = (() => {
 
   function bootPack(loadedPack, options = {}) {
     pack = loadedPack;
+    packMeta = normalizePack(loadedPack);
+    previewActId = null;
+    bannerDismissed = false;
+    historyFilter = 'all';
     cancelWalk();
     sam.screen = null;
     clearHotspotMagnifier();
     closeDialogue();
     const loaded = options.skipLoad
-      ? { state: createFreshState(), restored: false }
-      : loadSavedState(loadedPack);
+      ? { state: createFreshState(packMeta), restored: false, migrated: false }
+      : loadSavedState(loadedPack, packMeta);
     state = loaded.state;
-    SFX.setEra(state.screen.startsWith('past_') ? 'past' : 'present');
+    evaluateHistoryCards({ skipSave: !loaded.migrated });
+    if (loaded.migrated) {
+      saveState();
+    }
+    SFX.setEra(state.currentEra < packMeta.presentYear ? 'past' : 'present');
     safeDials = [0, 0, 0];
     dom.corsBanner.classList.remove('show');
     dom.brandTitle.textContent = `CHRONO-${pack.city_metadata.city_name.toUpperCase()}`;
     dom.brandSub.textContent = `${pack.city_metadata.act_title} (${pack.pack_id}.json)`;
     dom.jsonViewer.textContent = JSON.stringify(pack, null, 2);
+    renderActSelector();
     renderInventory();
     renderScene();
     updateBadges();
     setVerb('smart');
     if (loaded.restored) {
-      const scrTitle = pack.screens[state.screen]?.title || state.screen;
+      const scrTitle = packMeta.screensById[state.screen]?.title || state.screen;
       say('Narrator', `Resumed saved ${pack.city_metadata.city_name} progress in ${scrTitle}.`);
     } else {
       say('Narrator', pack.dialogue.intro_banner);
@@ -2050,9 +2684,42 @@ const Engine = (() => {
     dom.btnMenuToggle.onclick = toggleMobileMenu;
     dom.btnMagnify.onclick = triggerHotspotMagnifier;
 
-    ['present_plaza', 'present_alley', 'past_hub', 'past_alley'].forEach(id => {
-      document.getElementById(`nav-${id}`).onclick = () => goToScreen(id);
-    });
+    document.getElementById('btn-map').onclick = openMapModal;
+    document.getElementById('btn-map-mobile').onclick = openMapModal;
+    document.getElementById('btn-close-map').onclick = () => dom.mapModal.classList.remove('open');
+
+    document.getElementById('btn-history').onclick = openHistoryModal;
+    document.getElementById('btn-history-mobile').onclick = openHistoryModal;
+    document.getElementById('btn-close-history').onclick = () => dom.historyModal.classList.remove('open');
+
+    dom.btnActBannerDismiss.onclick = () => {
+      bannerDismissed = true;
+      if (previewActId) {
+        previewActId = null;
+        renderActSelector();
+        updateBadges();
+      } else {
+        dom.actBanner.style.display = 'none';
+      }
+    };
+
+    dom.actSelector.onchange = (e) => {
+      const chosenId = e.target.value;
+      const act = packMeta?.actsById?.[chosenId];
+      closeMobileMenu();
+      if (!act) return;
+      if (act.locked) {
+        previewActId = chosenId;
+        bannerDismissed = false;
+        SFX.click();
+        updateBadges();
+        say('Narrator', `${act.title}: ${act.teaser || act.subtitle}`);
+      } else {
+        previewActId = null;
+        state.currentAct = chosenId;
+        updateBadges();
+      }
+    };
 
     document.getElementById('btn-hint').onclick = giveHint;
     document.getElementById('btn-hint-mobile').onclick = giveHint;
@@ -2067,6 +2734,7 @@ const Engine = (() => {
 
     document.getElementById('btn-inspect-json').onclick = () => {
       closeMobileMenu();
+      updateJsonActStatus();
       dom.copyDebugFeedback.textContent = '';
       dom.jsonModal.classList.add('open');
     };

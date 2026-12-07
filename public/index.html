@@ -23,12 +23,17 @@
           <div id="brand-sub" class="brand-sub">Loading city pack...</div>
         </div>
         <div class="top-bar-actions-mobile">
+          <button id="btn-map-mobile" type="button" class="mobile-only icon-pill-btn" title="Downtown Street Map" aria-label="Open Street Map">🗺️</button>
+          <button id="btn-history-mobile" type="button" class="mobile-only icon-pill-btn history-btn" title="Real History Notebook" aria-label="Open History Notebook">📖<span id="history-badge-mobile" class="unread-badge" style="display:none;"></span></button>
           <button id="btn-hint-mobile" type="button" class="btn-gold mobile-only" aria-label="Show hint">Hint</button>
           <button id="btn-menu-toggle" type="button" class="menu-toggle-btn" aria-expanded="false" aria-controls="toolbar-controls" aria-label="Open menu">☰</button>
         </div>
       </div>
       <div id="toolbar-controls" class="toolbar-controls">
         <select id="pack-selector" title="Switch City Pack" aria-label="Switch City Pack"></select>
+        <select id="act-selector" title="Act Selector" aria-label="Select Act"></select>
+        <button id="btn-map" type="button" class="desktop-only" title="Downtown Street Map">🗺️ Map</button>
+        <button id="btn-history" type="button" class="desktop-only history-btn" title="Real History Notebook">📖 History<span id="history-badge" class="unread-badge" style="display:none;"></span></button>
         <label class="file-btn" title="Load a custom city pack JSON file">
           Load JSON Pack
           <input type="file" id="custom-pack-input" accept=".json" />
@@ -40,13 +45,25 @@
       </div>
     </header>
 
-    <!-- Navigation & Objective Strip -->
+    <!-- Act Progression Banner (Shown on Act 1 Completion or Act 2/3 Preview) -->
+    <div id="act-banner" class="act-banner" style="display:none;">
+      <div id="act-banner-text" class="act-banner-text"></div>
+      <div class="act-banner-actions">
+        <button id="btn-act-banner-action" type="button" class="btn-gold">Return to Act 1</button>
+        <button id="btn-act-banner-dismiss" type="button">Dismiss</button>
+      </div>
+    </div>
+
+    <!-- Navigation, Multi-Era Chrono-Dial & Objective Strip -->
     <div class="status-strip">
-      <div class="location-pills">
-        <button class="loc-btn" data-screen="present_plaza" id="nav-present_plaza">2026 Plaza</button>
-        <button class="loc-btn" data-screen="present_alley" id="nav-present_alley">2026 Alley</button>
-        <button class="loc-btn locked" data-screen="past_hub" id="nav-past_hub">🔒 1920 Hub</button>
-        <button class="loc-btn locked" data-screen="past_alley" id="nav-past_alley">🔒 1920 Alley</button>
+      <div class="nav-and-dial">
+        <div id="chrono-dial" class="chrono-dial" role="group" aria-label="Multi-Era Chrono-Dial"></div>
+        <div id="location-pills" class="location-pills">
+          <button class="loc-btn" data-screen="present_plaza" id="nav-present_plaza">2026 Plaza</button>
+          <button class="loc-btn" data-screen="present_alley" id="nav-present_alley">2026 Alley</button>
+          <button class="loc-btn locked" data-screen="past_hub" id="nav-past_hub">🔒 1920 Hub</button>
+          <button class="loc-btn locked" data-screen="past_alley" id="nav-past_alley">🔒 1920 Alley</button>
+        </div>
       </div>
       <div class="quest-pills">
         <span id="badge-time" class="quest-badge">Chrono-Lock</span>
@@ -167,8 +184,45 @@
       <p style="margin-top:0;font-size:0.84rem;color:var(--text-muted);">
         Every NPC name, landmark, safe combination, speakeasy password, and dialogue line in this scene is loaded live from this JSON pack.
       </p>
+      <div id="json-act-status" class="json-act-status"></div>
       <div id="copy-debug-feedback" class="copy-debug-feedback" aria-live="polite"></div>
       <pre id="json-viewer" class="json-viewer"></pre>
+    </div>
+  </div>
+
+  <!-- Interactive Downtown Street Map Modal -->
+  <div id="map-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="map-modal-title">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <div id="map-modal-title" class="modal-title">🗺️ Downtown Street Map</div>
+        <button type="button" id="btn-close-map">Close</button>
+      </div>
+      <div id="map-legend" class="map-legend">
+        <span class="legend-chip"><span class="dot dot-current"></span> Current</span>
+        <span class="legend-chip"><span class="dot dot-glitched"></span> Glitched</span>
+        <span class="legend-chip"><span class="dot dot-restored"></span> Restored</span>
+        <span class="legend-chip"><span class="dot dot-locked"></span> Act 2 / Act 3</span>
+      </div>
+      <div class="map-canvas-wrap">
+        <svg id="street-map-svg" viewBox="0 0 800 460" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div id="map-tooltip" class="map-tooltip" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Real History Notebook Modal -->
+  <div id="history-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <div id="history-modal-title" class="modal-title">📖 Real History Notebook</div>
+        <button type="button" id="btn-close-history">Close</button>
+      </div>
+      <div class="history-progress-row">
+        <span id="history-progress-text" class="history-progress-text">0 / 0 Real History Cards Discovered</span>
+        <div class="history-progress-bar"><div id="history-progress-fill" class="history-progress-fill"></div></div>
+      </div>
+      <div id="history-filters" class="history-filters" role="tablist" aria-label="Filter history cards"></div>
+      <div id="history-cards-grid" class="history-cards-grid"></div>
     </div>
   </div>
 
