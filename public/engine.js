@@ -7,19 +7,128 @@
 const SFX = (() => {
   let ctx = null;
   let enabled = true;
+  let unlocked = false;
+  let currentEra = 'present';
+  let ambientGain = null;
+  let ambientNodes = [];
+  let ragTimer = null;
 
-  function ensure() {
-    if (!enabled) return null;
-    if (!ctx) {
+  function ensure(allowCreate = true) {
+    if (!ctx && allowCreate) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (AudioCtx) ctx = new AudioCtx();
     }
-    if (ctx && ctx.state === 'suspended') ctx.resume();
+    if (ctx && ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
     return ctx;
   }
 
+  function stopAmbient() {
+    if (ragTimer) {
+      clearInterval(ragTimer);
+      ragTimer = null;
+    }
+    ambientNodes.forEach(n => {
+      try { if (n.stop) n.stop(); } catch (_) {}
+      try { n.disconnect(); } catch (_) {}
+    });
+    ambientNodes = [];
+    if (ambientGain && ctx) {
+      try {
+        ambientGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.04);
+      } catch (_) {}
+    }
+  }
+
+  function startAmbient() {
+    stopAmbient();
+    if (!enabled || !unlocked) return;
+    const c = ensure(true);
+    if (!c) return;
+
+    if (!ambientGain) {
+      ambientGain = c.createGain();
+      ambientGain.gain.setValueAtTime(0.0001, c.currentTime);
+      ambientGain.connect(c.destination);
+    }
+
+    if (currentEra === 'present') {
+      const filter = c.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(310, c.currentTime);
+      filter.connect(ambientGain);
+
+      const osc1 = c.createOscillator();
+      osc1.type = 'sine';
+      osc1.frequency.setValueAtTime(110, c.currentTime);
+
+      const osc2 = c.createOscillator();
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(165, c.currentTime);
+
+      const subGain = c.createGain();
+      subGain.gain.setValueAtTime(0.45, c.currentTime);
+
+      const lfo = c.createOscillator();
+      const lfoGain = c.createGain();
+      lfo.frequency.setValueAtTime(0.22, c.currentTime);
+      lfoGain.gain.setValueAtTime(0.004, c.currentTime);
+      lfo.connect(lfoGain);
+      lfoGain.connect(ambientGain.gain);
+
+      osc1.connect(filter);
+      osc2.connect(subGain);
+      subGain.connect(filter);
+      osc1.start();
+      osc2.start();
+      lfo.start();
+
+      ambientGain.gain.setTargetAtTime(0.014, c.currentTime, 0.15);
+      ambientNodes = [osc1, osc2, lfo, lfoGain, subGain, filter];
+    } else {
+      const filter = c.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(680, c.currentTime);
+      filter.connect(ambientGain);
+
+      const hum = c.createOscillator();
+      hum.type = 'sine';
+      hum.frequency.setValueAtTime(130.81, c.currentTime);
+      const humGain = c.createGain();
+      humGain.gain.setValueAtTime(0.38, c.currentTime);
+      hum.connect(humGain);
+      humGain.connect(filter);
+      hum.start();
+
+      ambientGain.gain.setTargetAtTime(0.016, c.currentTime, 0.15);
+      ambientNodes = [hum, humGain, filter];
+
+      const ragNotes = [261.63, 329.63, 392.0, 440.0, 349.23, 293.66, 392.0, 246.94];
+      let stepIdx = 0;
+      const playStrideNote = () => {
+        if (!enabled || !unlocked || currentEra !== 'past') return;
+        const nOsc = c.createOscillator();
+        const nGain = c.createGain();
+        nOsc.type = 'triangle';
+        nOsc.frequency.setValueAtTime(ragNotes[stepIdx % ragNotes.length], c.currentTime);
+        stepIdx += 1;
+        nGain.gain.setValueAtTime(0.0001, c.currentTime);
+        nGain.gain.linearRampToValueAtTime(0.55, c.currentTime + 0.02);
+        nGain.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.32);
+        nOsc.connect(nGain);
+        nGain.connect(filter);
+        nOsc.start(c.currentTime);
+        nOsc.stop(c.currentTime + 0.34);
+      };
+      playStrideNote();
+      ragTimer = setInterval(playStrideNote, 420);
+    }
+  }
+
   function tone(freq, dur, type = 'square', vol = 0.06, delay = 0) {
-    const c = ensure();
+    if (!enabled) return;
+    const c = ensure(true);
     if (!c) return;
     const osc = c.createOscillator();
     const gain = c.createGain();
@@ -34,8 +143,25 @@ const SFX = (() => {
   }
 
   return {
+    unlock() {
+      unlocked = true;
+      ensure(true);
+      if (enabled) startAmbient();
+    },
+    setEra(era) {
+      const normalized = era === 'past' ? 'past' : 'present';
+      if (currentEra === normalized && ambientNodes.length > 0) return;
+      currentEra = normalized;
+      if (unlocked && enabled) startAmbient();
+    },
     toggle() {
       enabled = !enabled;
+      if (enabled) {
+        unlocked = true;
+        startAmbient();
+      } else {
+        stopAmbient();
+      }
       return enabled;
     },
     click() { tone(520, 0.05, 'triangle', 0.05); },
@@ -49,10 +175,38 @@ const SFX = (() => {
       tone(150, 0.18, 'sawtooth', 0.06, 0.1);
     },
     warp() {
-      tone(220, 0.09, 'sine', 0.07, 0);
-      tone(440, 0.09, 'sine', 0.07, 0.07);
-      tone(880, 0.12, 'sine', 0.07, 0.14);
-      tone(660, 0.16, 'triangle', 0.06, 0.24);
+      if (!enabled) return;
+      const c = ensure(true);
+      if (!c) return;
+      const t = c.currentTime;
+
+      const osc1 = c.createOscillator();
+      const gain1 = c.createGain();
+      osc1.type = 'sine';
+      osc1.frequency.setValueAtTime(180, t);
+      osc1.frequency.exponentialRampToValueAtTime(1240, t + 0.22);
+      osc1.frequency.exponentialRampToValueAtTime(330, t + 0.45);
+      gain1.gain.setValueAtTime(0.001, t);
+      gain1.gain.linearRampToValueAtTime(0.08, t + 0.04);
+      gain1.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+      osc1.connect(gain1);
+      gain1.connect(c.destination);
+      osc1.start(t);
+      osc1.stop(t + 0.46);
+
+      const osc2 = c.createOscillator();
+      const gain2 = c.createGain();
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(360, t);
+      osc2.frequency.exponentialRampToValueAtTime(1760, t + 0.22);
+      osc2.frequency.exponentialRampToValueAtTime(440, t + 0.45);
+      gain2.gain.setValueAtTime(0.001, t);
+      gain2.gain.linearRampToValueAtTime(0.045, t + 0.05);
+      gain2.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+      osc2.connect(gain2);
+      gain2.connect(c.destination);
+      osc2.start(t);
+      osc2.stop(t + 0.46);
     },
     fanfare() {
       const notes = [523, 659, 784, 1046];
@@ -71,6 +225,9 @@ const Engine = (() => {
   let safeDials = [0, 0, 0];
   let magnifyTimer = null;
   let copyFeedbackTimer = null;
+  let chronoFlashTimer = null;
+  let walkAnim = null;
+  const sam = { x: 224, y: 356, dir: 1, frame: 'idle', screen: null };
 
   const dom = {
     corsBanner: document.getElementById('cors-banner'),
@@ -81,7 +238,9 @@ const Engine = (() => {
     packSelector: document.getElementById('pack-selector'),
     customPackInput: document.getElementById('custom-pack-input'),
     stageWrapper: document.getElementById('stage-wrapper'),
+    bgPlateImg: document.getElementById('bg-plate-img'),
     sceneSvg: document.getElementById('scene-svg'),
+    chronoFlash: document.getElementById('chrono-flash'),
     hotspotOverlay: document.getElementById('hotspot-overlay'),
     btnMagnify: document.getElementById('btn-magnify'),
     sceneTitle: document.getElementById('scene-title'),
@@ -418,16 +577,42 @@ const Engine = (() => {
     });
   }
 
+  function triggerChronoFlash() {
+    if (!dom.chronoFlash) return;
+    if (chronoFlashTimer) clearTimeout(chronoFlashTimer);
+    dom.chronoFlash.classList.remove('active');
+    void dom.chronoFlash.offsetWidth;
+    dom.chronoFlash.classList.add('active');
+    chronoFlashTimer = setTimeout(() => {
+      dom.chronoFlash.classList.remove('active');
+      chronoFlashTimer = null;
+    }, 460);
+  }
+
+  function cancelWalk() {
+    if (walkAnim && walkAnim.rafId) {
+      cancelAnimationFrame(walkAnim.rafId);
+    }
+    walkAnim = null;
+    sam.frame = 'idle';
+  }
+
   function goToScreen(screenId, silent = false) {
     if (screenId.startsWith('past_') && !state.flags.CHRONO_UNLOCKED) {
       SFX.error();
       say('Sam', `The Chrono-Booth is locked! I need a physical ${pack.city_metadata.eras.past_year} artifact (${pack.city_metadata.anchor_item_name}) to jump back in time.`);
       return;
     }
+    cancelWalk();
     const eraChanged = (state.screen.startsWith('past_') !== screenId.startsWith('past_'));
     state.screen = screenId;
+    sam.screen = null;
     clearHotspotMagnifier();
     closeDialogue();
+    SFX.setEra(screenId.startsWith('past_') ? 'past' : 'present');
+    if (eraChanged) {
+      triggerChronoFlash();
+    }
     if (!silent) {
       if (eraChanged) SFX.warp();
       else SFX.click();
@@ -778,300 +963,850 @@ const Engine = (() => {
     }
   }
 
-  // Dynamic Cartoon SVG Renderer
-  function renderScene() {
-    const f = state.flags;
-    const scr = pack.screens[state.screen];
-    dom.sceneTitle.textContent = scr.title;
-    dom.sceneSub.textContent = scr.subtitle;
+  // 3-Layer Adventure Stage Architecture (960x430)
+  const INK = '#1A1625';
 
+  function clamp(val, min, max) {
+    return Math.min(max, Math.max(min, val));
+  }
+
+  function getScreenLayout(screenId) {
+    const f = state.flags;
     const meta = pack.city_metadata;
     const hub = pack.templates.FOUNDING_EVENT_NODE.historical_payload;
     const invFix = pack.templates.LOCAL_INVENTION_FIX.historical_payload;
     const biz = pack.templates.LONGEST_RUNNING_BIZ_CLUE.historical_payload;
     const founder = pack.templates.FOUNDER_RIPPLE_BLOCKER.historical_payload;
 
-    let svg = '';
+    if (screenId === 'present_plaza') {
+      return {
+        samDefault: { x: 224, y: 356 },
+        entities: [
+          {
+            id: 'chrono_booth',
+            name: `Chrono-Booth (${meta.time_machine_core.historic_brand})`,
+            x: 42, y: 190, w: 92, h: 156, standX: 156, standY: 352,
+          },
+          {
+            id: 'tour_guide',
+            name: `${meta.tour_guide_org} Tour Guide`,
+            x: 342, y: 226, w: 64, h: 115, standX: 312, standY: 352,
+          },
+          {
+            id: 'kiosk',
+            name: `${invFix.local_manufacturer.kiosk_label} Kiosk`,
+            x: 446, y: 204, w: 138, h: 134, standX: 515, standY: 356,
+          },
+          {
+            id: 'archive_lockbox',
+            name: founder.present_blocked_prop.name,
+            x: 682, y: 292, w: 66, h: 50, standX: 650, standY: 356,
+          },
+          {
+            id: 'buckeye_tree',
+            name: `Giant ${founder.regional_tree_species}`,
+            x: f.WORLD_TREE_MOVED ? 172 : 632,
+            y: 156,
+            w: f.WORLD_TREE_MOVED ? 156 : 168,
+            h: 184,
+            standX: f.WORLD_TREE_MOVED ? 250 : 608,
+            standY: 354,
+          },
+          {
+            id: 'exit_to_present_alley',
+            name: `Walk to ${biz.business_name} Alley`,
+            x: 822, y: 318, w: 116, h: 52, standX: 800, standY: 356,
+          },
+        ],
+      };
+    }
 
-    if (state.screen === 'present_plaza') {
+    if (screenId === 'present_alley') {
+      return {
+        samDefault: { x: 186, y: 358 },
+        entities: [
+          {
+            id: 'exit_to_present_plaza',
+            name: `Back to ${hub.modern_site_name}`,
+            x: 22, y: 336, w: 132, h: 52, standX: 176, standY: 362,
+          },
+          {
+            id: 'historic_menu',
+            name: `Framed Historic Menu (${biz.established_year})`,
+            x: 172, y: 150, w: 128, h: 98, standX: 236, standY: 346,
+          },
+          {
+            id: 'shadowbox',
+            name: `Rusted ${meta.eras.past_year} Shadowbox`,
+            x: 425, y: 148, w: 118, h: 102, standX: 484, standY: 346,
+          },
+          {
+            id: 'maintenance_cart',
+            name: 'Street Maintenance Cart',
+            x: 682, y: 254, w: 136, h: 88, standX: 650, standY: 354,
+          },
+        ],
+      };
+    }
+
+    if (screenId === 'past_hub') {
+      return {
+        samDefault: { x: 196, y: 358 },
+        entities: [
+          {
+            id: 'chrono_booth',
+            name: `Return to ${meta.eras.present_year} Plaza`,
+            x: 18, y: 202, w: 80, h: 140, standX: 112, standY: 352,
+          },
+          {
+            id: 'mechanic',
+            name: invFix.mechanic_name,
+            x: 118, y: 226, w: 64, h: 115, standX: 150, standY: 358,
+          },
+          {
+            id: 'hupmobile',
+            name: invFix.broken_prop_past.name,
+            x: f.FLAG_SEATING_FIXED ? 235 : 188,
+            y: 238,
+            w: 190,
+            h: 102,
+            standX: f.FLAG_SEATING_FIXED ? 330 : 280,
+            standY: 356,
+          },
+          {
+            id: 'george_halas',
+            name: hub.vip_npcs[1].name,
+            x: 440, y: f.FLAG_SEATING_FIXED ? 214 : 226, w: 64, h: 115, standX: 472, standY: 358,
+          },
+          {
+            id: 'jim_thorpe',
+            name: hub.vip_npcs[0].name,
+            x: 518, y: f.FLAG_SEATING_FIXED ? 214 : 226, w: 64, h: 115, standX: 550, standY: 358,
+          },
+          {
+            id: 'ralph_hay',
+            name: hub.host_npc.name,
+            x: 598, y: 226, w: 64, h: 115, standX: 630, standY: 358,
+          },
+          {
+            id: 'shop_rag',
+            name: itemName('item_oily_shop_rag'),
+            x: 682, y: 282, w: 48, h: 36, standX: 706, standY: 348,
+            visible: !f.HAS_TOOK_RAG,
+          },
+          {
+            id: 'diebold_safe',
+            name: hub.locked_container.name,
+            x: 746, y: 198, w: 118, h: 134, standX: 734, standY: 350,
+          },
+          {
+            id: 'exit_to_past_alley',
+            name: `Walk to ${meta.eras.past_year} Back Alley`,
+            x: 832, y: 344, w: 112, h: 48, standX: 814, standY: 362,
+          },
+        ],
+      };
+    }
+
+    return {
+      samDefault: { x: 184, y: 358 },
+      entities: [
+        {
+          id: 'exit_to_past_hub',
+          name: `Back to ${hub.venue_name}`,
+          x: 20, y: 338, w: 126, h: 50, standX: 168, standY: 362,
+        },
+        {
+          id: 'speakeasy_door',
+          name: `${biz.business_name} Speakeasy Back Door`,
+          x: 146, y: 150, w: 116, h: 178, standX: 286, standY: 350,
+        },
+        {
+          id: 'mop_pail',
+          name: itemName('item_empty_mop_pail'),
+          x: 306, y: 284, w: 52, h: 52, standX: 290, standY: 350,
+          visible: !f.HAS_TOOK_PAIL,
+        },
+        {
+          id: 'muddy_plate',
+          name: f.FLAG_PIN_CLEANED ? founder.past_trigger_objects.revealed_object_name : 'Muddy Metal Plate',
+          x: 562, y: 332, w: 64, h: 38, standX: 540, standY: 356,
+        },
+        {
+          id: 'parks_worker',
+          name: founder.past_trigger_objects.worker_name,
+          x: 720, y: 226, w: 64, h: 115, standX: 696, standY: 354,
+        },
+      ],
+    };
+  }
+
+  function renderBackdrop(screenId) {
+    const f = state.flags;
+    const meta = pack.city_metadata;
+    const hub = pack.templates.FOUNDING_EVENT_NODE.historical_payload;
+    const biz = pack.templates.LONGEST_RUNNING_BIZ_CLUE.historical_payload;
+
+    if (screenId === 'present_plaza') {
       const lmName = f.TIMELINE_RESTORED
         ? meta.threatened_modern_landmark.real_name
         : meta.threatened_modern_landmark.glitched_name;
-      const skyTop = f.TIMELINE_RESTORED ? '#2b59c3' : '#4a1c5e';
-      const skyBot = f.TIMELINE_RESTORED ? '#85c7f2' : '#d65db1';
+      const skyTop = f.TIMELINE_RESTORED ? '#2148a8' : '#3d1552';
+      const skyMid = f.TIMELINE_RESTORED ? '#4c86d6' : '#7b2978';
+      const skyBot = f.TIMELINE_RESTORED ? '#99d5f5' : '#de6cb6';
 
-      svg = `
+      return `
         <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id="plazaSky" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="${skyTop}" />
+            <stop offset="55%" stop-color="${skyMid}" />
             <stop offset="100%" stop-color="${skyBot}" />
           </linearGradient>
+          <linearGradient id="plazaWalk" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#76708a" />
+            <stop offset="100%" stop-color="#4e495e" />
+          </linearGradient>
         </defs>
-        <rect width="960" height="430" fill="url(#sky)" />
-        <!-- City Skyline -->
-        <polygon points="0,280 0,140 95,125 130,280" fill="#231c3d" />
-        <polygon points="120,280 140,100 240,110 250,280" fill="#2e254f" />
-        <polygon points="690,280 710,120 820,105 840,280" fill="#271f42" />
-        <polygon points="830,280 850,145 960,135 960,280" fill="#1e1736" />
-
+        <rect width="960" height="430" fill="url(#plazaSky)" />
+        <!-- Horizon Haze & Distant Cityscape -->
+        <rect x="0" y="215" width="960" height="110" fill="rgba(255,255,255,0.06)" />
+        <g stroke="${INK}" stroke-width="2">
+          <rect x="0" y="148" width="92" height="177" fill="#231c3d" />
+          <rect x="92" y="108" width="118" height="217" fill="#2d244d" />
+          <rect x="210" y="168" width="100" height="157" fill="#352a59" />
+          <rect x="655" y="156" width="102" height="169" fill="#322854" />
+          <rect x="757" y="114" width="112" height="211" fill="#271f42" />
+          <rect x="869" y="144" width="91" height="181" fill="#1e1736" />
+        </g>
+        <!-- Architectural Windows -->
+        <g fill="rgba(245, 184, 46, 0.28)">
+          <rect x="110" y="128" width="16" height="20" /><rect x="142" y="128" width="16" height="20" /><rect x="174" y="128" width="16" height="20" />
+          <rect x="110" y="162" width="16" height="20" /><rect x="142" y="162" width="16" height="20" /><rect x="174" y="162" width="16" height="20" />
+          <rect x="774" y="132" width="16" height="20" /><rect x="804" y="132" width="16" height="20" /><rect x="834" y="132" width="16" height="20" />
+          <rect x="774" y="168" width="16" height="20" /><rect x="804" y="168" width="16" height="20" /><rect x="834" y="168" width="16" height="20" />
+        </g>
         <!-- Threatened Modern Landmark Dome / Glitch -->
-        <g transform="translate(320, 46)">
+        <g transform="translate(335, 30)">
           ${f.TIMELINE_RESTORED
-            ? `<ellipse cx="160" cy="140" rx="115" ry="70" fill="#f5b82e" stroke="#1b1429" stroke-width="5"/>
-               <rect x="45" y="135" width="230" height="80" fill="#e8e2d0" stroke="#1b1429" stroke-width="4"/>
-               <text x="160" y="115" text-anchor="middle" font-size="32">🏈</text>`
-            : `<rect x="40" y="90" width="240" height="120" rx="12" fill="#ff6b9d" stroke="#1b1429" stroke-width="5" stroke-dasharray="10,6"/>
-               <text x="160" y="140" text-anchor="middle" font-size="38">🏏</text>
-               <text x="160" y="172" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">TEMPORAL GLITCH!</text>`}
-          <rect x="10" y="185" width="300" height="34" rx="6" fill="#171226" stroke="#f5b82e" stroke-width="3"/>
-          <text x="160" y="207" text-anchor="middle" fill="#f5b82e" font-size="14" font-weight="900">${esc(lmName.toUpperCase())}</text>
+            ? `<ellipse cx="145" cy="116" rx="108" ry="60" fill="#f5b82e" stroke="${INK}" stroke-width="2.5" />
+               <path d="M55,112 A90,48 0 0,1 235,112" fill="none" stroke="#fff3bf" stroke-width="3" opacity="0.7" />
+               <rect x="37" y="112" width="216" height="72" fill="#e8e2d0" stroke="${INK}" stroke-width="2.5" />
+               <rect x="37" y="112" width="216" height="14" fill="#d3cbb8" />
+               <text x="145" y="96" text-anchor="middle" font-size="28">🏈</text>`
+            : `<rect x="42" y="72" width="206" height="110" rx="10" fill="#d94884" stroke="${INK}" stroke-width="2.5" stroke-dasharray="8,5" />
+               <rect x="52" y="82" width="186" height="90" rx="6" fill="#ff75ad" opacity="0.45" />
+               <text x="145" y="122" text-anchor="middle" font-size="32">🏏</text>
+               <text x="145" y="152" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">TEMPORAL GLITCH!</text>`}
+          <rect x="0" y="168" width="290" height="30" rx="6" fill="#171226" stroke="#f5b82e" stroke-width="2" />
+          <text x="145" y="188" text-anchor="middle" fill="#f5b82e" font-size="12" font-weight="900">${esc(lmName.toUpperCase())}</text>
         </g>
-
-        <!-- Plaza Ground -->
-        <polygon points="0,275 960,275 960,430 0,430" fill="#706b82" stroke="#1b1429" stroke-width="4" />
-        <line x1="0" y1="330" x2="960" y2="330" stroke="#575266" stroke-width="3" />
-
-        <!-- Chrono-Booth -->
-        <g class="hotspot" data-id="chrono_booth" data-name="Chrono-Booth (${esc(meta.time_machine_core.historic_brand)})">
-          <rect x="65" y="180" width="102" height="185" rx="10" fill="#3a86ff" stroke="#14111f" stroke-width="5"/>
-          <rect x="80" y="198" width="72" height="72" rx="6" fill="${f.CHRONO_UNLOCKED ? '#48e5c2' : '#ff595e'}" stroke="#14111f" stroke-width="3"/>
-          <text x="116" y="242" text-anchor="middle" font-size="30">${f.CHRONO_UNLOCKED ? '⏱️' : '🔒'}</text>
-          <rect x="75" y="282" width="82" height="24" rx="4" fill="#171226"/>
-          <text x="116" y="298" text-anchor="middle" fill="#f5b82e" font-size="11" font-weight="900">${f.CHRONO_UNLOCKED ? 'JUMP ' + meta.eras.past_year : 'LOCKED'}</text>
+        <!-- Streetlamps on Horizon -->
+        <g stroke="${INK}" stroke-width="2">
+          <rect x="314" y="218" width="6" height="107" fill="#3a3352" />
+          <circle cx="317" cy="212" r="10" fill="#ffe08a" />
+          <rect x="614" y="218" width="6" height="107" fill="#3a3352" />
+          <circle cx="617" cy="212" r="10" fill="#ffe08a" />
         </g>
-
-        <!-- Tour Guide -->
-        <g class="hotspot" data-id="tour_guide" data-name="${esc(meta.tour_guide_org)} Tour Guide">
-          <ellipse cx="265" cy="368" rx="28" ry="10" fill="rgba(0,0,0,0.35)"/>
-          <rect x="246" y="268" width="38" height="86" rx="12" fill="#e94f8a" stroke="#14111f" stroke-width="4"/>
-          <circle cx="265" cy="244" r="22" fill="#ffd6a5" stroke="#14111f" stroke-width="4"/>
-          <rect x="278" y="286" width="22" height="28" fill="#f4f1de" stroke="#14111f" stroke-width="3"/>
-          <text x="265" y="250" text-anchor="middle" font-size="16">${f.TIMELINE_RESTORED ? '😄' : '😱'}</text>
-          <text x="265" y="392" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">Tour Guide</text>
-        </g>
-
-        <!-- Made in City Kiosk -->
-        <g class="hotspot" data-id="kiosk" data-name="${esc(invFix.local_manufacturer.kiosk_label)} Kiosk">
-          <rect x="385" y="220" width="155" height="145" rx="8" fill="#f5b82e" stroke="#14111f" stroke-width="5"/>
-          <rect x="396" y="232" width="133" height="50" rx="4" fill="#171226"/>
-          <text x="462" y="253" text-anchor="middle" fill="#48e5c2" font-size="11" font-weight="900">MADE IN ${esc(meta.city_name.toUpperCase())}</text>
-          <text x="462" y="272" text-anchor="middle" fill="#f5b82e" font-size="11" font-weight="900">${esc(invFix.local_manufacturer.company_name)}</text>
-          <rect x="405" y="294" width="115" height="44" rx="5" fill="#fff3bf" stroke="#14111f" stroke-width="3"/>
-          <text x="462" y="322" text-anchor="middle" font-size="22">${f.HAS_TOOK_BEARING ? '✅' : '⚙️'}</text>
-        </g>
-
-        <!-- Archive Lockbox -->
-        <g class="hotspot" data-id="archive_lockbox" data-name="${esc(founder.present_blocked_prop.name)}">
-          <rect x="655" y="318" width="90" height="58" rx="6" fill="#5c677d" stroke="#14111f" stroke-width="4"/>
-          <rect x="688" y="338" width="24" height="16" rx="3" fill="#f5b82e" stroke="#14111f" stroke-width="2"/>
-          <text x="700" y="394" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">Archive Lockbox</text>
-        </g>
-
-        <!-- Giant Regional Tree (Moves via Past Ripple!) -->
-        <g class="hotspot" data-id="buckeye_tree" data-name="Giant ${esc(founder.regional_tree_species)}" transform="translate(${f.WORLD_TREE_MOVED ? -495 : 0}, 0)">
-          <path d="M685,345 Q665,375 640,380 M715,345 Q735,375 760,380" stroke="#5c3a21" stroke-width="10" fill="none" stroke-linecap="round"/>
-          <rect x="682" y="220" width="38" height="135" fill="#6f4518" stroke="#14111f" stroke-width="4"/>
-          <circle cx="700" cy="185" r="68" fill="#2b9348" stroke="#14111f" stroke-width="5"/>
-          <circle cx="655" cy="215" r="46" fill="#55a630" stroke="#14111f" stroke-width="4"/>
-          <circle cx="748" cy="215" r="46" fill="#55a630" stroke="#14111f" stroke-width="4"/>
-          <text x="700" y="192" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">${f.WORLD_TREE_MOVED ? 'MOVED TREE!' : 'CRUSHING ROOTS!'}</text>
-        </g>
-
-        <!-- Exit Sign to Alley -->
-        <g class="hotspot" data-id="exit_to_present_alley" data-name="Walk to ${esc(biz.business_name)} Alley">
-          <rect x="830" y="305" width="115" height="52" rx="8" fill="#f5b82e" stroke="#14111f" stroke-width="4"/>
-          <text x="887" y="328" text-anchor="middle" fill="#14111f" font-size="13" font-weight="900">TO ALLEY ➔</text>
-          <text x="887" y="346" text-anchor="middle" fill="#14111f" font-size="10" font-weight="800">${esc(biz.business_name)}</text>
-        </g>
-      `;
-    } else if (state.screen === 'present_alley') {
-      svg = `
-        <rect width="960" height="430" fill="#2b213a" />
-        <!-- Brick Tavern Wall -->
-        <rect x="40" y="25" width="880" height="280" fill="#8d3b3b" stroke="#14111f" stroke-width="5"/>
-        <rect x="260" y="42" width="440" height="48" rx="8" fill="#171226" stroke="#f5b82e" stroke-width="4"/>
-        <text x="480" y="72" text-anchor="middle" fill="#f5b82e" font-size="20" font-weight="900">${esc(biz.business_name.toUpperCase())} — EST. ${esc(biz.established_year)}</text>
-
-        <!-- Alley Pavement -->
-        <rect x="0" y="305" width="960" height="125" fill="#4f4a5c" stroke="#14111f" stroke-width="4"/>
-
-        <!-- Framed Historic Menu -->
-        <g class="hotspot" data-id="historic_menu" data-name="Framed Historic Menu (${esc(biz.established_year)})">
-          <rect x="130" y="122" width="180" height="135" rx="6" fill="#f4f1de" stroke="#f5b82e" stroke-width="6"/>
-          <text x="220" y="152" text-anchor="middle" fill="#14111f" font-size="13" font-weight="900">HISTORIC MENU</text>
-          <line x1="150" y1="164" x2="290" y2="164" stroke="#8d3b3b" stroke-width="3"/>
-          <text x="220" y="190" text-anchor="middle" fill="#4a1c5e" font-size="12" font-weight="800">1920 Speakeasy Lore</text>
-          <text x="220" y="216" text-anchor="middle" fill="#14111f" font-size="11">Click to read secret</text>
-          <text x="220" y="234" text-anchor="middle" fill="#14111f" font-size="11">Prohibition password!</text>
-        </g>
-
-        <!-- Rusted 1920 Shadowbox -->
-        <g class="hotspot" data-id="shadowbox" data-name="Rusted ${meta.eras.past_year} Shadowbox">
-          <rect x="425" y="130" width="150" height="120" rx="6" fill="#3a2f2d" stroke="${f.SHADOWBOX_GREASED ? '#48e5c2' : '#c96b2c'}" stroke-width="6"/>
-          <rect x="442" y="146" width="116" height="88" fill="#1f1a30" stroke="#14111f" stroke-width="3"/>
-          <text x="500" y="200" text-anchor="middle" font-size="38">${f.HAS_TOOK_EMBLEM ? '⬜' : '🛡️'}</text>
-          <text x="500" y="270" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">${f.HAS_TOOK_EMBLEM ? 'Empty Shadowbox' : f.SHADOWBOX_GREASED ? 'Greased! Use Quarter' : 'Rusted Shadowbox'}</text>
-        </g>
-
-        <!-- Maintenance Cart -->
-        <g class="hotspot" data-id="maintenance_cart" data-name="Street Maintenance Cart">
-          <rect x="680" y="255" width="150" height="82" rx="8" fill="#ff9f1c" stroke="#14111f" stroke-width="4"/>
-          <circle cx="710" cy="348" r="16" fill="#171226" stroke="#f4f1de" stroke-width="3"/>
-          <circle cx="800" cy="348" r="16" fill="#171226" stroke="#f4f1de" stroke-width="3"/>
-          <text x="755" y="305" text-anchor="middle" font-size="30">${f.HAS_TOOK_GREASE ? '🧰' : '🛢️'}</text>
-          <text x="755" y="384" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">${f.HAS_TOOK_GREASE ? 'Maintenance Cart' : 'Cart (+Bearing Grease)'}</text>
-        </g>
-
-        <!-- Exit back to Plaza -->
-        <g class="hotspot" data-id="exit_to_present_plaza" data-name="Back to ${esc(hub.modern_site_name)}">
-          <rect x="24" y="340" width="145" height="52" rx="8" fill="#48e5c2" stroke="#14111f" stroke-width="4"/>
-          <text x="96" y="371" text-anchor="middle" fill="#14111f" font-size="13" font-weight="900">⬅ BACK TO PLAZA</text>
-        </g>
-      `;
-    } else if (state.screen === 'past_hub') {
-      svg = `
-        <!-- Wacky 1920 Showroom Interior -->
-        <rect width="960" height="430" fill="#d9a05b" />
-        <polygon points="0,0 960,0 960,275 0,275" fill="#e6be8a" stroke="#14111f" stroke-width="4"/>
-        <!-- Checkered Showroom Floor -->
-        <polygon points="0,275 960,275 960,430 0,430" fill="#b5651d" stroke="#14111f" stroke-width="4"/>
-        <line x1="0" y1="325" x2="960" y2="325" stroke="#8a4710" stroke-width="3"/>
-        <line x1="0" y1="378" x2="960" y2="378" stroke="#8a4710" stroke-width="3"/>
-
-        <!-- Banner -->
-        <polygon points="180,22 780,12 770,68 190,74" fill="#8d1b3d" stroke="#14111f" stroke-width="4"/>
-        <text x="480" y="49" text-anchor="middle" fill="#f5b82e" font-size="17" font-weight="900">${esc(hub.venue_name.toUpperCase())} — ${esc(hub.event_date.toUpperCase())}</text>
-
-        <!-- Diebold Safe -->
-        <g class="hotspot" data-id="diebold_safe" data-name="${esc(hub.locked_container.name)}">
-          <rect x="745" y="135" width="135" height="150" rx="10" fill="#3a404d" stroke="#14111f" stroke-width="5"/>
-          <circle cx="812" cy="208" r="28" fill="${f.FLAG_CHARTER_RETRIEVED ? '#69db7c' : '#f5b82e'}" stroke="#14111f" stroke-width="4"/>
-          <text x="812" y="216" text-anchor="middle" font-size="22">${f.FLAG_CHARTER_RETRIEVED ? '🔓' : '🔒'}</text>
-          <text x="812" y="158" text-anchor="middle" fill="#f4f1de" font-size="11" font-weight="900">${esc(hub.locked_container.name.toUpperCase())}</text>
-        </g>
-
-        <!-- Jammed / Fixed 1920 Hupmobile -->
-        <g class="hotspot" data-id="hupmobile" data-name="${esc(invFix.broken_prop_past.name)}" transform="translate(${f.FLAG_SEATING_FIXED ? 210 : 0}, 0)">
-          <rect x="40" y="195" width="245" height="90" rx="16" fill="#216869" stroke="#14111f" stroke-width="5"/>
-          <rect x="85" y="150" width="145" height="52" rx="10" fill="#9cc5a1" stroke="#14111f" stroke-width="4"/>
-          <!-- Wide Running Board -->
-          <rect x="52" y="276" width="220" height="16" rx="4" fill="#f5b82e" stroke="#14111f" stroke-width="3"/>
-          <circle cx="95" cy="296" r="28" fill="#171226" stroke="#f4f1de" stroke-width="4"/>
-          <circle cx="235" cy="296" r="28" fill="#171226" stroke="${f.FLAG_SEATING_FIXED ? '#69db7c' : '#ff595e'}" stroke-width="5"/>
-          <text x="162" y="248" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">${f.FLAG_SEATING_FIXED ? 'ROLLING LUXURY SEATING!' : 'JAMMED AXLE!'}</text>
-        </g>
-
-        <!-- Showroom Mechanic -->
-        <g class="hotspot" data-id="mechanic" data-name="${esc(invFix.mechanic_name)}">
-          <rect x="288" y="268" width="40" height="72" rx="10" fill="#2b59c3" stroke="#14111f" stroke-width="4"/>
-          <circle cx="308" cy="246" r="20" fill="#ffd6a5" stroke="#14111f" stroke-width="4"/>
-          <text x="308" y="252" text-anchor="middle" font-size="15">${f.FLAG_SEATING_FIXED ? '😎' : '🔧'}</text>
-          <text x="308" y="360" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">${esc(invFix.mechanic_name)}</text>
-        </g>
-
-        <!-- Ralph Hay (Host) -->
-        <g class="hotspot" data-id="ralph_hay" data-name="${esc(hub.host_npc.name)}">
-          <rect x="620" y="232" width="48" height="106" rx="12" fill="#7209b7" stroke="#14111f" stroke-width="4"/>
-          <circle cx="644" cy="206" r="24" fill="#ffd6a5" stroke="#14111f" stroke-width="4"/>
-          <text x="644" y="214" text-anchor="middle" font-size="18">😅</text>
-          <text x="644" y="358" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">${esc(hub.host_npc.name)}</text>
-        </g>
-
-        <!-- Jim Thorpe (VIP 1) -->
-        <g class="hotspot" data-id="jim_thorpe" data-name="${esc(hub.vip_npcs[0].name)}">
-          <rect x="520" y="${f.FLAG_SEATING_FIXED ? 215 : 238}" width="48" height="102" rx="12" fill="#b5179e" stroke="#14111f" stroke-width="4"/>
-          <circle cx="544" cy="${f.FLAG_SEATING_FIXED ? 190 : 213}" r="24" fill="#e0a96d" stroke="#14111f" stroke-width="4"/>
-          <text x="544" y="${f.FLAG_SEATING_FIXED ? 198 : 221}" text-anchor="middle" font-size="18">${f.FLAG_REFRESHMENTS_DELIVERED ? '🍺' : '😐'}</text>
-          <text x="544" y="362" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">${esc(hub.vip_npcs[0].name)}</text>
-        </g>
-
-        <!-- George Halas (VIP 2) -->
-        <g class="hotspot" data-id="george_halas" data-name="${esc(hub.vip_npcs[1].name)}">
-          <rect x="420" y="${f.FLAG_SEATING_FIXED ? 215 : 244}" width="46" height="96" rx="12" fill="#1d3557" stroke="#14111f" stroke-width="4"/>
-          <circle cx="443" cy="${f.FLAG_SEATING_FIXED ? 190 : 219}" r="23" fill="#ffd6a5" stroke="#14111f" stroke-width="4"/>
-          <text x="443" y="${f.FLAG_SEATING_FIXED ? 198 : 227}" text-anchor="middle" font-size="18">${f.FLAG_SEATING_FIXED ? '😁' : '😤'}</text>
-          <text x="443" y="362" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">${esc(hub.vip_npcs[1].name)}</text>
-        </g>
-
-        <!-- Oily Shop Rag on Counter -->
-        ${!f.HAS_TOOK_RAG ? `
-          <g class="hotspot" data-id="shop_rag" data-name="${esc(itemName('item_oily_shop_rag'))}">
-            <rect x="695" y="295" width="46" height="32" rx="6" fill="#f4f1de" stroke="#14111f" stroke-width="3"/>
-            <text x="718" y="317" text-anchor="middle" font-size="20">🧻</text>
-            <text x="718" y="344" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">Shop Rag</text>
-          </g>
-        ` : ''}
-
-        <!-- Portal back to 2026 & Exit to 1920 Alley -->
-        <g class="hotspot" data-id="chrono_booth" data-name="Return to ${meta.eras.present_year} Plaza">
-          <rect x="16" y="355" width="150" height="50" rx="8" fill="#3a86ff" stroke="#14111f" stroke-width="4"/>
-          <text x="91" y="385" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">⏱ JUMP TO ${meta.eras.present_year}</text>
-        </g>
-        <g class="hotspot" data-id="exit_to_past_alley" data-name="Walk to ${meta.eras.past_year} Back Alley">
-          <rect x="795" y="355" width="148" height="50" rx="8" fill="#f5b82e" stroke="#14111f" stroke-width="4"/>
-          <text x="869" y="385" text-anchor="middle" fill="#14111f" font-size="13" font-weight="900">${meta.eras.past_year} ALLEY ➔</text>
-        </g>
-      `;
-    } else if (state.screen === 'past_alley') {
-      svg = `
-        <rect width="960" height="430" fill="#2c241b" />
-        <!-- 1920 Brick Alley Wall -->
-        <rect x="30" y="24" width="900" height="270" fill="#7a3e2e" stroke="#14111f" stroke-width="5"/>
-        <rect x="0" y="294" width="960" height="136" fill="#594a3c" stroke="#14111f" stroke-width="4"/>
-
-        <!-- Prohibition Speakeasy Door -->
-        <g class="hotspot" data-id="speakeasy_door" data-name="${esc(biz.business_name)} Speakeasy Back Door">
-          <rect x="115" y="95" width="135" height="200" rx="6" fill="#3b2618" stroke="#14111f" stroke-width="5"/>
-          <rect x="150" y="135" width="65" height="28" rx="4" fill="#14111f" stroke="#f5b82e" stroke-width="3"/>
-          <text x="182" y="155" text-anchor="middle" font-size="18">👀</text>
-          <text x="182" y="82" text-anchor="middle" fill="#f5b82e" font-size="13" font-weight="900">SPEAKEASY DOOR</text>
-        </g>
-
-        <!-- Empty Tin Mop Pail -->
-        ${!f.HAS_TOOK_PAIL ? `
-          <g class="hotspot" data-id="mop_pail" data-name="${esc(itemName('item_empty_mop_pail'))}">
-            <rect x="290" y="268" width="64" height="56" rx="8" fill="#adb5bd" stroke="#14111f" stroke-width="4"/>
-            <text x="322" y="304" text-anchor="middle" font-size="26">🪣</text>
-            <text x="322" y="344" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">Tin Mop Pail</text>
-          </g>
-        ` : ''}
-
-        <!-- Muddy Plate / Founder Survey Pin -->
-        <g class="hotspot" data-id="muddy_plate" data-name="${f.FLAG_PIN_CLEANED ? esc(founder.past_trigger_objects.revealed_object_name) : 'Muddy Metal Plate'}">
-          <ellipse cx="645" cy="356" rx="48" ry="18" fill="${f.FLAG_PIN_CLEANED ? '#f5b82e' : '#3d2c1e'}" stroke="#14111f" stroke-width="4"/>
-          <text x="645" y="361" text-anchor="middle" fill="${f.FLAG_PIN_CLEANED ? '#14111f' : '#d6ccc2'}" font-size="11" font-weight="900">${f.FLAG_PIN_CLEANED ? founder.city_founder.founding_year + ' PIN!' : 'MUDDY PLATE'}</text>
-        </g>
-
-        <!-- Sapling (Moves across alley once founder pin shown!) -->
-        <g transform="translate(${f.WORLD_TREE_MOVED ? -215 : 0}, 0)">
-          <line x1="690" y1="340" x2="690" y2="270" stroke="#6f4518" stroke-width="8" stroke-linecap="round"/>
-          <circle cx="690" cy="255" r="28" fill="#55a630" stroke="#14111f" stroke-width="4"/>
-          <text x="690" y="220" text-anchor="middle" fill="#a8f0c6" font-size="11" font-weight="900">${f.WORLD_TREE_MOVED ? 'REPLANTED SAPLING' : 'BUCKEYE SAPLING'}</text>
-        </g>
-
-        <!-- Parks Worker -->
-        <g class="hotspot" data-id="parks_worker" data-name="${esc(founder.past_trigger_objects.worker_name)}">
-          <rect x="745" y="242" width="48" height="96" rx="12" fill="#2b9348" stroke="#14111f" stroke-width="4"/>
-          <circle cx="769" cy="216" r="23" fill="#ffd6a5" stroke="#14111f" stroke-width="4"/>
-          <text x="769" y="224" text-anchor="middle" font-size="18">${f.WORLD_TREE_MOVED ? '🫡' : '🧑‍🌾'}</text>
-          <text x="769" y="358" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">Parks Worker</text>
-        </g>
-
-        <!-- Exit back to 1920 Hub -->
-        <g class="hotspot" data-id="exit_to_past_hub" data-name="Back to ${esc(hub.venue_name)}">
-          <rect x="24" y="350" width="165" height="50" rx="8" fill="#48e5c2" stroke="#14111f" stroke-width="4"/>
-          <text x="106" y="380" text-anchor="middle" fill="#14111f" font-size="13" font-weight="900">⬅ BACK TO HUB</text>
+        <!-- Clearly Separated Sidewalk / Plaza Floor Plane (y = 325..430) -->
+        <rect x="0" y="325" width="960" height="105" fill="url(#plazaWalk)" stroke="${INK}" stroke-width="2" />
+        <line x1="0" y1="333" x2="960" y2="333" stroke="#9992ad" stroke-width="2" />
+        <g stroke="#565069" stroke-width="1.5">
+          <line x1="160" y1="333" x2="40" y2="430" />
+          <line x1="320" y1="333" x2="230" y2="430" />
+          <line x1="480" y1="333" x2="480" y2="430" />
+          <line x1="640" y1="333" x2="730" y2="430" />
+          <line x1="800" y1="333" x2="920" y2="430" />
+          <line x1="0" y1="368" x2="960" y2="368" />
+          <line x1="0" y1="402" x2="960" y2="402" />
         </g>
       `;
     }
 
-    dom.sceneSvg.innerHTML = svg;
+    if (screenId === 'present_alley') {
+      let bricks = '';
+      for (let row = 0; row < 8; row += 1) {
+        const yy = 44 + row * 34;
+        const offset = (row % 2) * 32;
+        for (let col = 0; col < 14; col += 1) {
+          const xx = 42 + col * 64 + offset;
+          if (xx < 880) {
+            bricks += `<rect x="${xx}" y="${yy}" width="46" height="16" rx="2" fill="#782f2f" opacity="0.55" />`;
+          }
+        }
+      }
+      return `
+        <defs>
+          <linearGradient id="alleySky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1d162b" />
+            <stop offset="100%" stop-color="#3a284f" />
+          </linearGradient>
+          <linearGradient id="alleyFloor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#595366" />
+            <stop offset="100%" stop-color="#3c3747" />
+          </linearGradient>
+        </defs>
+        <rect width="960" height="430" fill="url(#alleySky)" />
+        <!-- Brick Tavern Wall -->
+        <rect x="28" y="24" width="904" height="301" fill="#8f3d3d" stroke="${INK}" stroke-width="2" />
+        <rect x="28" y="24" width="904" height="16" fill="#6b2b2b" stroke="${INK}" stroke-width="2" />
+        ${bricks}
+        <!-- Alley Pipes & Fire Escape Trim -->
+        <rect x="336" y="40" width="14" height="285" fill="#463f54" stroke="${INK}" stroke-width="2" />
+        <rect x="614" y="40" width="14" height="285" fill="#463f54" stroke="${INK}" stroke-width="2" />
+        <!-- Business Signage -->
+        <rect x="275" y="44" width="410" height="44" rx="8" fill="#171226" stroke="#f5b82e" stroke-width="2" />
+        <text x="480" y="72" text-anchor="middle" fill="#f5b82e" font-size="18" font-weight="900">${esc(biz.business_name.toUpperCase())} — EST. ${esc(biz.established_year)}</text>
+        <!-- Alley Lamp -->
+        <g stroke="${INK}" stroke-width="2">
+          <rect x="854" y="135" width="12" height="190" fill="#2e293d" />
+          <circle cx="860" cy="128" r="14" fill="#ffe08a" />
+        </g>
+        <!-- Sidewalk / Alley Pavement (y = 325..430) -->
+        <rect x="0" y="325" width="960" height="105" fill="url(#alleyFloor)" stroke="${INK}" stroke-width="2" />
+        <line x1="0" y1="333" x2="960" y2="333" stroke="#7d768f" stroke-width="2" />
+        <g stroke="#433e4f" stroke-width="1.5">
+          <line x1="180" y1="333" x2="60" y2="430" />
+          <line x1="380" y1="333" x2="310" y2="430" />
+          <line x1="580" y1="333" x2="650" y2="430" />
+          <line x1="780" y1="333" x2="900" y2="430" />
+          <line x1="0" y1="376" x2="960" y2="376" />
+        </g>
+      `;
+    }
 
-    // Bind hotspot listeners
+    if (screenId === 'past_hub') {
+      return `
+        <defs>
+          <linearGradient id="showroomWall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f0cfa0" />
+            <stop offset="100%" stop-color="#d4a36a" />
+          </linearGradient>
+          <linearGradient id="showroomFloor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b86b24" />
+            <stop offset="100%" stop-color="#874913" />
+          </linearGradient>
+        </defs>
+        <rect width="960" height="325" fill="url(#showroomWall)" />
+        <!-- Showroom Tall Arched Windows -->
+        <g stroke="${INK}" stroke-width="2">
+          <rect x="64" y="84" width="150" height="165" rx="8" fill="#bfe3f2" />
+          <line x1="139" y1="84" x2="139" y2="249" />
+          <line x1="64" y1="166" x2="214" y2="166" />
+          <rect x="278" y="84" width="160" height="165" rx="8" fill="#bfe3f2" />
+          <line x1="358" y1="84" x2="358" y2="249" />
+          <line x1="278" y1="166" x2="438" y2="166" />
+          <rect x="502" y="84" width="160" height="165" rx="8" fill="#bfe3f2" />
+          <line x1="582" y1="84" x2="582" y2="249" />
+          <line x1="502" y1="166" x2="662" y2="166" />
+        </g>
+        <!-- Wood Wainscot Trim -->
+        <rect x="0" y="255" width="960" height="70" fill="#8f4d1e" stroke="${INK}" stroke-width="2" />
+        <rect x="668" y="294" width="74" height="31" rx="3" fill="#6b3814" stroke="${INK}" stroke-width="2" />
+        <!-- Showroom Banner -->
+        <polygon points="245,16 715,12 708,62 252,66" fill="#8d1b3d" stroke="${INK}" stroke-width="2" />
+        <text x="480" y="45" text-anchor="middle" fill="#f5b82e" font-size="15" font-weight="900">${esc(hub.venue_name.toUpperCase())} — ${esc(hub.event_date.toUpperCase())}</text>
+        <!-- Showroom Floor Plane (y = 325..430) -->
+        <rect x="0" y="325" width="960" height="105" fill="url(#showroomFloor)" stroke="${INK}" stroke-width="2" />
+        <g stroke="#70380a" stroke-width="1.5">
+          <line x1="160" y1="325" x2="30" y2="430" />
+          <line x1="320" y1="325" x2="240" y2="430" />
+          <line x1="480" y1="325" x2="480" y2="430" />
+          <line x1="640" y1="325" x2="720" y2="430" />
+          <line x1="800" y1="325" x2="930" y2="430" />
+          <line x1="0" y1="358" x2="960" y2="358" />
+          <line x1="0" y1="392" x2="960" y2="392" />
+        </g>
+      `;
+    }
+
+    // past_alley
+    let oldBricks = '';
+    for (let row = 0; row < 7; row += 1) {
+      const yy = 42 + row * 38;
+      const offset = (row % 2) * 34;
+      for (let col = 0; col < 13; col += 1) {
+        const xx = 42 + col * 68 + offset;
+        if (xx < 880) {
+          oldBricks += `<rect x="${xx}" y="${yy}" width="48" height="18" rx="2" fill="#632e20" opacity="0.5" />`;
+        }
+      }
+    }
+    return `
+      <defs>
+        <linearGradient id="pastAlleySky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#211913" />
+          <stop offset="100%" stop-color="#423022" />
+        </linearGradient>
+        <linearGradient id="pastAlleyGround" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#695645" />
+          <stop offset="100%" stop-color="#47382b" />
+        </linearGradient>
+      </defs>
+      <rect width="960" height="430" fill="url(#pastAlleySky)" />
+      <rect x="26" y="24" width="908" height="301" fill="#7d3f2e" stroke="${INK}" stroke-width="2" />
+      <rect x="26" y="24" width="908" height="16" fill="#5e2d20" stroke="${INK}" stroke-width="2" />
+      ${oldBricks}
+      <!-- Vintage Alley Wall Sign & Lamppost -->
+      <rect x="330" y="54" width="300" height="36" rx="6" fill="#2b1e14" stroke="#f5b82e" stroke-width="2" />
+      <text x="480" y="77" text-anchor="middle" fill="#f5b82e" font-size="14" font-weight="900">${esc(meta.eras.past_year)} SERVICE ALLEY</text>
+      <g stroke="${INK}" stroke-width="2">
+        <rect x="846" y="138" width="10" height="187" fill="#2f261e" />
+        <polygon points="838,138 864,138 858,116 844,116" fill="#ffe08a" />
+      </g>
+      <!-- Soil & Cobblestone Plane (y = 325..430) -->
+      <rect x="0" y="325" width="960" height="105" fill="url(#pastAlleyGround)" stroke="${INK}" stroke-width="2" />
+      <line x1="0" y1="333" x2="960" y2="333" stroke="#85705d" stroke-width="2" />
+      <g stroke="#524234" stroke-width="1.5">
+        <line x1="170" y1="333" x2="50" y2="430" />
+        <line x1="370" y1="333" x2="300" y2="430" />
+        <line x1="570" y1="333" x2="640" y2="430" />
+        <line x1="770" y1="333" x2="890" y2="430" />
+        <line x1="0" y1="376" x2="960" y2="376" />
+      </g>
+    `;
+  }
+
+  function renderCharacterSprite(opts) {
+    const {
+      shirt, shirtShade, hair, skin, skinShade, faceEmoji, label,
+      hatColor = null, apron = false, badge = false, clipboard = false,
+      offsetY = 0,
+    } = opts;
+    return `
+      <ellipse cx="32" cy="110" rx="22" ry="5.5" fill="rgba(26,22,37,0.36)" />
+      <g transform="translate(0, ${offsetY})">
+        <!-- Legs -->
+        <rect x="20" y="79" width="9" height="27" rx="3" fill="#262b44" stroke="${INK}" stroke-width="2" />
+        <rect x="35" y="79" width="9" height="27" rx="3" fill="#1c2033" stroke="${INK}" stroke-width="2" />
+        <!-- Shoes -->
+        <rect x="17" y="101" width="13" height="7" rx="3" fill="#1a1625" stroke="${INK}" stroke-width="2" />
+        <rect x="34" y="101" width="13" height="7" rx="3" fill="#1a1625" stroke="${INK}" stroke-width="2" />
+        <!-- Torso (2-tone cel shaded) -->
+        <rect x="16" y="43" width="32" height="40" rx="8" fill="${shirt}" stroke="${INK}" stroke-width="2" />
+        <path d="M36,44 H42 A6,6 0 0,1 48,50 V76 A6,6 0 0,1 42,82 H36 Z" fill="${shirtShade}" />
+        ${apron ? `<rect x="21" y="54" width="22" height="28" rx="3" fill="#e9ecef" stroke="${INK}" stroke-width="2" />` : ''}
+        ${badge ? `<circle cx="24" cy="56" r="4" fill="#f5b82e" stroke="${INK}" stroke-width="1.5" />` : ''}
+        <!-- Arms -->
+        <rect x="10" y="47" width="8" height="25" rx="4" fill="${shirt}" stroke="${INK}" stroke-width="2" />
+        <rect x="46" y="47" width="8" height="25" rx="4" fill="${shirtShade}" stroke="${INK}" stroke-width="2" />
+        ${clipboard ? `<rect x="44" y="58" width="14" height="18" rx="2" fill="#f4f1de" stroke="${INK}" stroke-width="2" />` : ''}
+        <!-- Head -->
+        <circle cx="32" cy="26" r="16" fill="${skin}" stroke="${INK}" stroke-width="2" />
+        <path d="M32,10 A16,16 0 0,1 32,42 A11,16 0 0,0 32,10 Z" fill="${skinShade}" opacity="0.45" />
+        <path d="M16,22 Q32,7 48,22 Q45,10 32,10 Q19,10 16,22 Z" fill="${hair}" stroke="${INK}" stroke-width="2" />
+        ${hatColor ? `<rect x="16" y="12" width="32" height="7" rx="3" fill="${hatColor}" stroke="${INK}" stroke-width="2" /><rect x="21" y="5" width="22" height="9" rx="3" fill="${hatColor}" stroke="${INK}" stroke-width="2" />` : ''}
+        <text x="32" y="32" text-anchor="middle" font-size="13">${faceEmoji}</text>
+      </g>
+      <rect x="2" y="96" width="60" height="16" rx="4" fill="rgba(20,17,31,0.82)" />
+      <text x="32" y="107" text-anchor="middle" fill="#f4f1de" font-size="9.5" font-weight="800">${esc(label)}</text>
+    `;
+  }
+
+  function renderEntitySprite(ent) {
+    const f = state.flags;
+    const meta = pack.city_metadata;
+    const hub = pack.templates.FOUNDING_EVENT_NODE.historical_payload;
+    const invFix = pack.templates.LOCAL_INVENTION_FIX.historical_payload;
+    const founder = pack.templates.FOUNDER_RIPPLE_BLOCKER.historical_payload;
+
+    switch (ent.id) {
+      case 'chrono_booth': {
+        const unlocked = f.CHRONO_UNLOCKED;
+        const isReturn = state.screen === 'past_hub';
+        return `
+          <ellipse cx="44" cy="${ent.h - 4}" rx="38" ry="6" fill="rgba(26,22,37,0.38)" />
+          <rect x="6" y="10" width="${ent.w - 12}" height="${ent.h - 18}" rx="10" fill="#2b6cb0" stroke="${INK}" stroke-width="2" />
+          <rect x="${ent.w - 28}" y="12" width="16" height="${ent.h - 22}" rx="6" fill="#1e4e8c" />
+          <rect x="14" y="20" width="${ent.w - 28}" height="52" rx="6" fill="${unlocked ? '#48e5c2' : '#ff595e'}" stroke="${INK}" stroke-width="2" />
+          <circle cx="${ent.w / 2}" cy="46" r="16" fill="rgba(26,22,37,0.22)" />
+          <text x="${ent.w / 2}" y="53" text-anchor="middle" font-size="22">${unlocked ? '⏱️' : '🔒'}</text>
+          <rect x="14" y="82" width="${ent.w - 28}" height="24" rx="4" fill="#171226" stroke="${INK}" stroke-width="2" />
+          <text x="${ent.w / 2}" y="98" text-anchor="middle" fill="#f5b82e" font-size="10" font-weight="900">${isReturn ? 'TO ' + meta.eras.present_year : (unlocked ? 'JUMP ' + meta.eras.past_year : 'LOCKED')}</text>
+          <rect x="20" y="114" width="${ent.w - 40}" height="10" rx="3" fill="#f5b82e" stroke="${INK}" stroke-width="2" />
+        `;
+      }
+      case 'tour_guide':
+        return renderCharacterSprite({
+          shirt: '#e94f8a', shirtShade: '#b83265', hair: '#4a2c2a',
+          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.TIMELINE_RESTORED ? '😄' : '😱',
+          label: 'Guide', badge: true, clipboard: true,
+        });
+      case 'mechanic':
+        return renderCharacterSprite({
+          shirt: '#2b59c3', shirtShade: '#1d3f8f', hair: '#3b2820',
+          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.FLAG_SEATING_FIXED ? '😎' : '🔧',
+          label: invFix.mechanic_name.split(' ')[0], hatColor: '#3a404d', apron: true,
+        });
+      case 'ralph_hay':
+        return renderCharacterSprite({
+          shirt: '#7209b7', shirtShade: '#4f0582', hair: '#2d232e',
+          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.TIMELINE_RESTORED ? '🥳' : '😅',
+          label: hub.host_npc.name.split(' ')[0], hatColor: '#3a2d28',
+        });
+      case 'jim_thorpe':
+        return renderCharacterSprite({
+          shirt: '#b5179e', shirtShade: '#820f72', hair: '#1a1625',
+          skin: '#e0a96d', skinShade: '#b88248', faceEmoji: f.FLAG_REFRESHMENTS_DELIVERED ? '🍺' : '😐',
+          label: hub.vip_npcs[0].name.split(' ')[0], offsetY: f.FLAG_SEATING_FIXED ? -8 : 0,
+        });
+      case 'george_halas':
+        return renderCharacterSprite({
+          shirt: '#1d3557', shirtShade: '#122238', hair: '#2c221e',
+          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.FLAG_SEATING_FIXED ? '😁' : '😤',
+          label: hub.vip_npcs[1].name.split(' ')[0], offsetY: f.FLAG_SEATING_FIXED ? -8 : 0,
+        });
+      case 'parks_worker':
+        return renderCharacterSprite({
+          shirt: '#2b9348', shirtShade: '#1d6b33', hair: '#4a3525',
+          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.WORLD_TREE_MOVED ? '🫡' : '🧑‍🌾',
+          label: 'Parks', hatColor: '#c9973b',
+        });
+      case 'kiosk':
+        return `
+          <ellipse cx="69" cy="129" rx="58" ry="6" fill="rgba(26,22,37,0.36)" />
+          <rect x="8" y="12" width="122" height="114" rx="8" fill="#f5b82e" stroke="${INK}" stroke-width="2" />
+          <rect x="106" y="14" width="22" height="110" rx="4" fill="#d99a16" />
+          <rect x="16" y="20" width="106" height="40" rx="5" fill="#171226" stroke="${INK}" stroke-width="2" />
+          <text x="69" y="36" text-anchor="middle" fill="#48e5c2" font-size="9.5" font-weight="900">MADE IN ${esc(meta.city_name.toUpperCase())}</text>
+          <text x="69" y="51" text-anchor="middle" fill="#f5b82e" font-size="9.5" font-weight="900">${esc(invFix.local_manufacturer.company_name.slice(0, 16))}</text>
+          <rect x="22" y="68" width="94" height="42" rx="6" fill="#fff3bf" stroke="${INK}" stroke-width="2" />
+          <text x="69" y="96" text-anchor="middle" font-size="22">${f.HAS_TOOK_BEARING ? '✅' : '⚙️'}</text>
+        `;
+      case 'archive_lockbox':
+        return `
+          <ellipse cx="33" cy="46" rx="28" ry="5" fill="rgba(26,22,37,0.36)" />
+          <rect x="5" y="10" width="56" height="34" rx="5" fill="#5c677d" stroke="${INK}" stroke-width="2" />
+          <rect x="44" y="12" width="15" height="30" rx="3" fill="#434b5c" />
+          <rect x="25" y="22" width="16" height="11" rx="2" fill="${f.WORLD_TREE_MOVED ? '#69db7c' : '#f5b82e'}" stroke="${INK}" stroke-width="1.5" />
+          ${f.WORLD_TREE_MOVED ? '<rect x="12" y="4" width="42" height="7" rx="2" fill="#f4f1de" stroke="' + INK + '" stroke-width="1.5" />' : ''}
+        `;
+      case 'buckeye_tree': {
+        const cx = ent.w / 2;
+        return `
+          <ellipse cx="${cx}" cy="179" rx="56" ry="7" fill="rgba(26,22,37,0.36)" />
+          <path d="M${cx - 12},160 Q${cx - 34},178 ${cx - 52},180 M${cx + 12},160 Q${cx + 34},178 ${cx + 52},180" stroke="#5c3a21" stroke-width="7" fill="none" stroke-linecap="round" />
+          <rect x="${cx - 14}" y="82" width="28" height="90" rx="4" fill="#6f4518" stroke="${INK}" stroke-width="2" />
+          <rect x="${cx + 2}" y="84" width="10" height="86" fill="#523210" />
+          <circle cx="${cx}" cy="60" r="46" fill="#2b9348" stroke="${INK}" stroke-width="2" />
+          <circle cx="${cx - 32}" cy="84" r="32" fill="#55a630" stroke="${INK}" stroke-width="2" />
+          <circle cx="${cx + 32}" cy="84" r="32" fill="#237a3b" stroke="${INK}" stroke-width="2" />
+          <rect x="${cx - 46}" y="52" width="92" height="18" rx="5" fill="rgba(20,17,31,0.82)" />
+          <text x="${cx}" y="64" text-anchor="middle" fill="#a8f0c6" font-size="9.5" font-weight="900">${f.WORLD_TREE_MOVED ? 'MOVED TREE' : 'CRUSHING ROOTS'}</text>
+        `;
+      }
+      case 'historic_menu':
+        return `
+          <rect x="4" y="4" width="120" height="90" rx="6" fill="#f4f1de" stroke="#f5b82e" stroke-width="3" />
+          <rect x="4" y="4" width="120" height="90" rx="6" fill="none" stroke="${INK}" stroke-width="2" />
+          <text x="64" y="26" text-anchor="middle" fill="${INK}" font-size="11" font-weight="900">HISTORIC MENU</text>
+          <line x1="16" y1="34" x2="112" y2="34" stroke="#8d3b3b" stroke-width="2" />
+          <text x="64" y="54" text-anchor="middle" fill="#4a1c5e" font-size="10" font-weight="800">${esc(meta.eras.past_year)} Lore</text>
+          <text x="64" y="72" text-anchor="middle" fill="${INK}" font-size="9">Secret Password</text>
+        `;
+      case 'shadowbox':
+        return `
+          <rect x="4" y="4" width="110" height="94" rx="6" fill="#3a2f2d" stroke="${f.SHADOWBOX_GREASED ? '#48e5c2' : '#c96b2c'}" stroke-width="4" />
+          <rect x="4" y="4" width="110" height="94" rx="6" fill="none" stroke="${INK}" stroke-width="2" />
+          <rect x="16" y="16" width="86" height="62" rx="4" fill="#1f1a30" stroke="${INK}" stroke-width="2" />
+          <text x="59" y="56" text-anchor="middle" font-size="30">${f.HAS_TOOK_EMBLEM ? '⬜' : '🛡️'}</text>
+          <text x="59" y="91" text-anchor="middle" fill="#f4f1de" font-size="9" font-weight="900">${f.HAS_TOOK_EMBLEM ? 'EMPTY' : f.SHADOWBOX_GREASED ? 'GREASED' : 'RUSTED'}</text>
+        `;
+      case 'maintenance_cart':
+        return `
+          <ellipse cx="68" cy="83" rx="54" ry="5" fill="rgba(26,22,37,0.36)" />
+          <rect x="12" y="16" width="112" height="48" rx="6" fill="#ff9f1c" stroke="${INK}" stroke-width="2" />
+          <rect x="94" y="18" width="28" height="44" rx="4" fill="#d97f09" />
+          <circle cx="34" cy="70" r="12" fill="#171226" stroke="#f4f1de" stroke-width="2" />
+          <circle cx="102" cy="70" r="12" fill="#171226" stroke="#f4f1de" stroke-width="2" />
+          <text x="68" y="47" text-anchor="middle" font-size="24">${f.HAS_TOOK_GREASE ? '🧰' : '🛢️'}</text>
+        `;
+      case 'hupmobile':
+        return `
+          <ellipse cx="95" cy="96" rx="84" ry="6" fill="rgba(26,22,37,0.36)" />
+          <g transform="${f.FLAG_SEATING_FIXED ? '' : 'rotate(-3 95 70)'}">
+            <rect x="40" y="12" width="105" height="38" rx="8" fill="#9cc5a1" stroke="${INK}" stroke-width="2" />
+            <rect x="52" y="18" width="36" height="22" rx="3" fill="#d8f3dc" stroke="${INK}" stroke-width="1.5" />
+            <rect x="96" y="18" width="36" height="22" rx="3" fill="#d8f3dc" stroke="${INK}" stroke-width="1.5" />
+            <rect x="12" y="42" width="166" height="36" rx="10" fill="#216869" stroke="${INK}" stroke-width="2" />
+            <rect x="12" y="60" width="166" height="16" rx="6" fill="#17494a" />
+            <rect x="26" y="72" width="138" height="10" rx="3" fill="#f5b82e" stroke="${INK}" stroke-width="2" />
+            <circle cx="46" cy="82" r="16" fill="#171226" stroke="#f4f1de" stroke-width="2.5" />
+            <circle cx="144" cy="82" r="16" fill="#171226" stroke="${f.FLAG_SEATING_FIXED ? '#69db7c' : '#ff595e'}" stroke-width="3" />
+            <text x="95" y="58" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="900">${f.FLAG_SEATING_FIXED ? 'LUXURY SEATING' : 'JAMMED AXLE'}</text>
+          </g>
+        `;
+      case 'diebold_safe':
+        return `
+          <ellipse cx="59" cy="129" rx="52" ry="6" fill="rgba(26,22,37,0.38)" />
+          <rect x="8" y="8" width="102" height="118" rx="8" fill="#3a404d" stroke="${INK}" stroke-width="2" />
+          <rect x="86" y="10" width="22" height="114" rx="4" fill="#272b35" />
+          ${f.FLAG_CHARTER_RETRIEVED
+            ? `<rect x="20" y="28" width="66" height="82" rx="4" fill="#14111f" stroke="${INK}" stroke-width="2" />
+               <line x1="22" y1="68" x2="84" y2="68" stroke="#4f5666" stroke-width="2" />
+               <text x="53" y="54" text-anchor="middle" font-size="18">🔓</text>`
+            : `<rect x="20" y="26" width="76" height="86" rx="4" fill="#4f5666" stroke="${INK}" stroke-width="2" />
+               <circle cx="58" cy="68" r="20" fill="#f5b82e" stroke="${INK}" stroke-width="2" />
+               <text x="58" y="74" text-anchor="middle" font-size="16">🔒</text>`}
+          <text x="59" y="21" text-anchor="middle" fill="#f4f1de" font-size="8.5" font-weight="900">${esc(hub.locked_container.name.slice(0, 14).toUpperCase())}</text>
+        `;
+      case 'shop_rag':
+        return `
+          <ellipse cx="24" cy="32" rx="20" ry="4" fill="rgba(26,22,37,0.3)" />
+          <rect x="4" y="4" width="40" height="26" rx="5" fill="#f4f1de" stroke="${INK}" stroke-width="2" />
+          <text x="24" y="22" text-anchor="middle" font-size="16">🧻</text>
+        `;
+      case 'speakeasy_door':
+        return `
+          <ellipse cx="58" cy="173" rx="52" ry="5" fill="rgba(26,22,37,0.36)" />
+          <rect x="8" y="18" width="100" height="154" rx="6" fill="#4a2e1d" stroke="${INK}" stroke-width="2" />
+          <rect x="82" y="20" width="24" height="150" rx="4" fill="#362013" />
+          <rect x="30" y="46" width="56" height="24" rx="4" fill="#14111f" stroke="#f5b82e" stroke-width="2" />
+          <text x="58" y="64" text-anchor="middle" font-size="15">👀</text>
+          <circle cx="90" cy="104" r="5" fill="#f5b82e" stroke="${INK}" stroke-width="1.5" />
+          <rect x="14" y="0" width="88" height="16" rx="4" fill="#171226" stroke="#f5b82e" stroke-width="1.5" />
+          <text x="58" y="11" text-anchor="middle" fill="#f5b82e" font-size="8.5" font-weight="900">SPEAKEASY</text>
+        `;
+      case 'mop_pail':
+        return `
+          <ellipse cx="26" cy="48" rx="22" ry="4.5" fill="rgba(26,22,37,0.36)" />
+          <rect x="6" y="10" width="40" height="36" rx="6" fill="#adb5bd" stroke="${INK}" stroke-width="2" />
+          <rect x="34" y="12" width="10" height="32" rx="3" fill="#868e96" />
+          <text x="26" y="34" text-anchor="middle" font-size="20">🪣</text>
+        `;
+      case 'muddy_plate':
+        return `
+          <ellipse cx="32" cy="22" rx="28" ry="12" fill="${f.FLAG_PIN_CLEANED ? '#f5b82e' : '#3d2c1e'}" stroke="${INK}" stroke-width="2" />
+          <text x="32" y="25" text-anchor="middle" fill="${f.FLAG_PIN_CLEANED ? INK : '#d6ccc2'}" font-size="9" font-weight="900">${f.FLAG_PIN_CLEANED ? founder.city_founder.founding_year + ' PIN' : 'MUD PLATE'}</text>
+        `;
+      default: {
+        // Navigation Exit Signs
+        const isBack = ent.id.endsWith('plaza') || ent.id.endsWith('hub');
+        const fill = isBack ? '#48e5c2' : '#f5b82e';
+        const shade = isBack ? '#2bb89a' : '#d99a16';
+        const label = ent.id === 'exit_to_present_alley' ? 'ALLEY ➔'
+          : ent.id === 'exit_to_present_plaza' ? '⬅ PLAZA'
+          : ent.id === 'exit_to_past_alley' ? `${meta.eras.past_year} ALLEY ➔`
+          : '⬅ HUB';
+        return `
+          <ellipse cx="${ent.w / 2}" cy="${ent.h - 2}" rx="${ent.w / 2 - 8}" ry="5" fill="rgba(26,22,37,0.34)" />
+          <rect x="2" y="2" width="${ent.w - 4}" height="${ent.h - 8}" rx="8" fill="${fill}" stroke="${INK}" stroke-width="2" />
+          <rect x="4" y="${ent.h - 14}" width="${ent.w - 8}" height="6" rx="3" fill="${shade}" />
+          <text x="${ent.w / 2}" y="${ent.h / 2 + 2}" text-anchor="middle" fill="${INK}" font-size="12" font-weight="900">${esc(label)}</text>
+        `;
+      }
+    }
+  }
+
+  function renderSamPoseMarkup(frame) {
+    const bob = frame === 'idle' ? 0 : -1.5;
+    const leftLeg = frame === 'walk-1' ? 'rotate(-16 24 80)' : frame === 'walk-2' ? 'rotate(14 24 80)' : '';
+    const rightLeg = frame === 'walk-1' ? 'rotate(14 38 80)' : frame === 'walk-2' ? 'rotate(-16 38 80)' : '';
+    const leftArm = frame === 'walk-1' ? 'rotate(16 16 50)' : frame === 'walk-2' ? 'rotate(-14 16 50)' : '';
+    const rightArm = frame === 'walk-1' ? 'rotate(-16 48 50)' : frame === 'walk-2' ? 'rotate(14 48 50)' : '';
+
+    return `
+      <ellipse cx="32" cy="110" rx="20" ry="5.5" fill="rgba(26,22,37,0.4)" />
+      <g transform="translate(0, ${bob})">
+        <!-- Satchel -->
+        <rect x="11" y="54" width="12" height="22" rx="4" fill="#8f5319" stroke="${INK}" stroke-width="2" />
+        <!-- Legs -->
+        <g transform="${leftLeg}">
+          <rect x="21" y="79" width="9" height="26" rx="3" fill="#2b3a67" stroke="${INK}" stroke-width="2" />
+          <rect x="18" y="100" width="14" height="7" rx="3" fill="#f4f1de" stroke="${INK}" stroke-width="2" />
+        </g>
+        <g transform="${rightLeg}">
+          <rect x="34" y="79" width="9" height="26" rx="3" fill="#1e294a" stroke="${INK}" stroke-width="2" />
+          <rect x="33" y="100" width="14" height="7" rx="3" fill="#e94f8a" stroke="${INK}" stroke-width="2" />
+        </g>
+        <!-- Back Arm -->
+        <g transform="${leftArm}">
+          <rect x="12" y="47" width="8" height="24" rx="4" fill="#2aa88c" stroke="${INK}" stroke-width="2" />
+        </g>
+        <!-- Jacket Torso (2-tone cel shaded) -->
+        <rect x="17" y="43" width="30" height="39" rx="8" fill="#48e5c2" stroke="${INK}" stroke-width="2" />
+        <path d="M35,44 H41 A6,6 0 0,1 47,50 V75 A6,6 0 0,1 41,81 H35 Z" fill="#2bb89a" />
+        <rect x="28" y="46" width="8" height="34" rx="2" fill="#171226" />
+        <!-- Front Arm + Chrono Wristwatch -->
+        <g transform="${rightArm}">
+          <rect x="44" y="47" width="8" height="24" rx="4" fill="#48e5c2" stroke="${INK}" stroke-width="2" />
+          <rect x="44" y="64" width="8" height="5" rx="1.5" fill="#f5b82e" stroke="${INK}" stroke-width="1.5" />
+        </g>
+        <!-- Head -->
+        <circle cx="32" cy="26" r="15.5" fill="#ffd6a5" stroke="${INK}" stroke-width="2" />
+        <path d="M16,22 Q24,6 42,12 Q49,15 47,23 Q34,14 16,22 Z" fill="#5c3317" stroke="${INK}" stroke-width="2" />
+        <circle cx="37" cy="26" r="2.2" fill="${INK}" />
+        <circle cx="28" cy="26" r="2.2" fill="${INK}" />
+        <path d="M29,33 Q33,36 38,33" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" />
+      </g>
+    `;
+  }
+
+  function updateSamVisual() {
+    const samEl = document.getElementById('sam-actor');
+    if (!samEl) return;
+    samEl.setAttribute('transform', `translate(${Math.round(sam.x - 32)}, ${Math.round(sam.y - 108)})`);
+    const flipEl = samEl.querySelector('.sam-flip');
+    if (flipEl) {
+      flipEl.setAttribute('transform', sam.dir < 0 ? 'translate(64, 0) scale(-1, 1)' : '');
+    }
+    samEl.querySelectorAll('.sam-frame').forEach(el => {
+      el.setAttribute('display', el.dataset.frame === sam.frame ? 'inline' : 'none');
+    });
+  }
+
+  function renderPastAlleySapling() {
+    if (state.screen !== 'past_alley') return '';
+    const f = state.flags;
+    const sx = f.WORLD_TREE_MOVED ? 420 : 615;
+    return `
+      <g class="sprite-entity" transform="translate(${sx - 34}, 218)">
+        <ellipse cx="34" cy="112" rx="18" ry="4.5" fill="rgba(26,22,37,0.34)" />
+        <line x1="34" y1="110" x2="34" y2="54" stroke="#6f4518" stroke-width="7" stroke-linecap="round" />
+        <circle cx="34" cy="44" r="24" fill="#55a630" stroke="${INK}" stroke-width="2" />
+        <rect x="-14" y="0" width="96" height="16" rx="4" fill="rgba(20,17,31,0.82)" />
+        <text x="34" y="11" text-anchor="middle" fill="#a8f0c6" font-size="8.5" font-weight="900">${f.WORLD_TREE_MOVED ? 'REPLANTED SAPLING' : 'SAPLING'}</text>
+      </g>
+    `;
+  }
+
+  function renderScene() {
+    const scr = pack.screens[state.screen];
+    dom.sceneTitle.textContent = scr.title;
+    dom.sceneSub.textContent = scr.subtitle;
+
+    const layout = getScreenLayout(state.screen);
+    if (sam.screen !== state.screen) {
+      sam.x = layout.samDefault.x;
+      sam.y = layout.samDefault.y;
+      sam.dir = 1;
+      sam.frame = 'idle';
+      sam.screen = state.screen;
+    }
+
+    const visibleEntities = layout.entities.filter(e => e.visible !== false);
+
+    // Layer 0: Attempt WebP background plate, fallback to procedural SVG backdrop
+    const plateUrl = `./assets/packs/${pack.pack_id}/bg_${state.screen}.webp`;
+    if (dom.bgPlateImg) {
+      dom.bgPlateImg.dataset.expectedSrc = plateUrl;
+      dom.bgPlateImg.onload = () => {
+        if (dom.bgPlateImg.dataset.expectedSrc !== plateUrl) return;
+        dom.bgPlateImg.classList.add('loaded');
+        const backdrop = document.getElementById('layer-0-backdrop');
+        if (backdrop) backdrop.style.display = 'none';
+      };
+      dom.bgPlateImg.onerror = () => {
+        if (dom.bgPlateImg.dataset.expectedSrc !== plateUrl) return;
+        dom.bgPlateImg.classList.remove('loaded');
+        const backdrop = document.getElementById('layer-0-backdrop');
+        if (backdrop) backdrop.style.display = '';
+      };
+      dom.bgPlateImg.classList.remove('loaded');
+      dom.bgPlateImg.src = plateUrl;
+    }
+
+    // Layer 1: Scaled sprites + Walking Sam
+    const propSpritesHtml = visibleEntities
+      .map(ent => `<g class="sprite-entity" data-sprite-id="${ent.id}" transform="translate(${ent.x}, ${ent.y})">${renderEntitySprite(ent)}</g>`)
+      .join('\n');
+
+    const samHtml = `
+      <g id="sam-actor" class="sprite-entity" transform="translate(${Math.round(sam.x - 32)}, ${Math.round(sam.y - 108)})">
+        <g class="sam-flip" transform="${sam.dir < 0 ? 'translate(64, 0) scale(-1, 1)' : ''}">
+          <g class="sam-frame" data-frame="idle" display="${sam.frame === 'idle' ? 'inline' : 'none'}">${renderSamPoseMarkup('idle')}</g>
+          <g class="sam-frame" data-frame="walk-1" display="${sam.frame === 'walk-1' ? 'inline' : 'none'}">${renderSamPoseMarkup('walk-1')}</g>
+          <g class="sam-frame" data-frame="walk-2" display="${sam.frame === 'walk-2' ? 'inline' : 'none'}">${renderSamPoseMarkup('walk-2')}</g>
+        </g>
+      </g>
+    `;
+
+    // Layer 2: Invisible SVG hitbox polygons/rects from exact (x, y, w, h) bounds
+    const hotspotsHtml = visibleEntities
+      .map(ent => `<rect class="hotspot" data-id="${ent.id}" data-name="${esc(ent.name)}" x="${ent.x}" y="${ent.y}" width="${ent.w}" height="${ent.h}" rx="6" />`)
+      .join('\n');
+
+    dom.sceneSvg.innerHTML = `
+      <g id="layer-0-backdrop">${renderBackdrop(state.screen)}</g>
+      <g id="layer-1-sprites">
+        ${renderPastAlleySapling()}
+        ${propSpritesHtml}
+        ${samHtml}
+      </g>
+      <g id="layer-2-hotspots">
+        ${hotspotsHtml}
+      </g>
+    `;
+
+    // Bind Layer 2 hotspot listeners + Walking Sam interaction timing
+    const entityById = Object.fromEntries(visibleEntities.map(e => [e.id, e]));
     dom.sceneSvg.querySelectorAll('.hotspot').forEach(el => {
-      el.addEventListener('mouseenter', () => updateSentence(el.dataset.name));
-      el.addEventListener('mouseleave', () => updateSentence());
-      el.addEventListener('click', () => handleHotspot(el.dataset.id));
+      const id = el.dataset.id;
+      const spriteEl = dom.sceneSvg.querySelector(`[data-sprite-id="${id}"]`);
+      el.addEventListener('mouseenter', () => {
+        el.classList.add('hovered');
+        if (spriteEl) spriteEl.classList.add('hovered');
+        updateSentence(el.dataset.name);
+      });
+      el.addEventListener('mouseleave', () => {
+        el.classList.remove('hovered');
+        if (spriteEl) spriteEl.classList.remove('hovered');
+        updateSentence();
+      });
+      el.addEventListener('click', () => {
+        const ent = entityById[id];
+        if (!ent) return handleHotspot(id);
+
+        const tx = clamp(ent.standX ?? (ent.x + ent.w / 2), 48, 912);
+        const ty = clamp(ent.standY ?? 354, 330, 365);
+        const entCx = ent.x + ent.w / 2;
+
+        // Second click on same walking target snaps immediately
+        if (walkAnim && walkAnim.targetId === id) {
+          cancelWalk();
+          sam.x = tx;
+          sam.y = ty;
+          sam.dir = entCx < sam.x ? -1 : 1;
+          updateSamVisual();
+          return handleHotspot(id);
+        }
+
+        const dist = Math.hypot(tx - sam.x, ty - sam.y);
+        if (dist < 18) {
+          cancelWalk();
+          sam.dir = entCx < sam.x ? -1 : 1;
+          updateSamVisual();
+          return handleHotspot(id);
+        }
+
+        cancelWalk();
+        const startX = sam.x;
+        const startY = sam.y;
+        const duration = clamp((dist / 290) * 1000, 180, 820);
+        const startTime = performance.now();
+        sam.dir = tx < startX ? -1 : 1;
+
+        const step = (now) => {
+          const t = Math.min(1, (now - startTime) / duration);
+          sam.x = startX + (tx - startX) * t;
+          sam.y = startY + (ty - startY) * t;
+          sam.frame = Math.floor((now - startTime) / 115) % 2 === 0 ? 'walk-1' : 'walk-2';
+          updateSamVisual();
+
+          if (t < 1) {
+            walkAnim.rafId = requestAnimationFrame(step);
+          } else {
+            walkAnim = null;
+            sam.x = tx;
+            sam.y = ty;
+            sam.dir = entCx < sam.x ? -1 : 1;
+            sam.frame = 'idle';
+            updateSamVisual();
+            handleHotspot(id);
+          }
+        };
+
+        walkAnim = { targetId: id, rafId: requestAnimationFrame(step) };
+      });
     });
   }
 
@@ -1214,12 +1949,15 @@ const Engine = (() => {
 
   function bootPack(loadedPack, options = {}) {
     pack = loadedPack;
+    cancelWalk();
+    sam.screen = null;
     clearHotspotMagnifier();
     closeDialogue();
     const loaded = options.skipLoad
       ? { state: createFreshState(), restored: false }
       : loadSavedState(loadedPack);
     state = loaded.state;
+    SFX.setEra(state.screen.startsWith('past_') ? 'past' : 'present');
     safeDials = [0, 0, 0];
     dom.corsBanner.classList.remove('show');
     dom.brandTitle.textContent = `CHRONO-${pack.city_metadata.city_name.toUpperCase()}`;
@@ -1251,6 +1989,15 @@ const Engine = (() => {
   }
 
   async function init() {
+    // Unlock procedural Web Audio ambient/SFX safely on first user gesture
+    const unlockOnce = () => {
+      SFX.unlock();
+      window.removeEventListener('pointerdown', unlockOnce);
+      window.removeEventListener('keydown', unlockOnce);
+    };
+    window.addEventListener('pointerdown', unlockOnce, { passive: true });
+    window.addEventListener('keydown', unlockOnce, { passive: true });
+
     // Wire up UI controls
     dom.verbGrid.querySelectorAll('.verb-btn').forEach(btn => {
       btn.onclick = () => {
