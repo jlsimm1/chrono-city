@@ -218,6 +218,9 @@ const SFX = (() => {
 const Engine = (() => {
   const SAVE_VERSION = 2;
   const SAVE_KEY_PREFIX = 'chrono_city_save_v1::';
+  const WALK_SPEED_PX_PER_SEC = 155;
+  const WALK_FRAME_INTERVAL_MS = 200;
+  const DEFAULT_WALK_BOX = { minX: 48, maxX: 912, minY: 325, maxY: 410 };
 
   let pack = null;
   let packMeta = null;
@@ -227,6 +230,7 @@ const Engine = (() => {
   let magnifyTimer = null;
   let copyFeedbackTimer = null;
   let chronoFlashTimer = null;
+  let walkRippleTimer = null;
   let walkAnim = null;
   let previewActId = null;
   let bannerDismissed = false;
@@ -3451,10 +3455,161 @@ const Engine = (() => {
     `;
   }
 
+  function getWalkBox(screenId = state?.screen) {
+    const raw = packMeta?.screensById?.[screenId]?.walk_box;
+    if (!raw || typeof raw !== 'object') {
+      return { ...DEFAULT_WALK_BOX, polygon: null };
+    }
+    const minX = Number.isFinite(raw.minX) ? raw.minX : DEFAULT_WALK_BOX.minX;
+    const maxX = Number.isFinite(raw.maxX) ? raw.maxX : DEFAULT_WALK_BOX.maxX;
+    const minY = Number.isFinite(raw.minY) ? raw.minY : DEFAULT_WALK_BOX.minY;
+    const maxY = Number.isFinite(raw.maxY) ? raw.maxY : DEFAULT_WALK_BOX.maxY;
+    const polygon = Array.isArray(raw.polygon) && raw.polygon.length >= 3 ? raw.polygon : null;
+    return {
+      minX: Math.min(minX, maxX),
+      maxX: Math.max(minX, maxX),
+      minY: Math.min(minY, maxY),
+      maxY: Math.max(minY, maxY),
+      polygon,
+    };
+  }
+
+  function pointInPolygon(x, y, poly) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xi, yi] = poly[i];
+      const [xj, yj] = poly[j];
+      const intersect = ((yi > y) !== (yj > y)) && (x < ((xj - xi) * (y - yi)) / ((yj - yi) || 1e-9) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  function clampToWalkBox(rawX, rawY, walkBox = getWalkBox()) {
+    const cx = clamp(rawX, walkBox.minX, walkBox.maxX);
+    const cy = clamp(rawY, walkBox.minY, walkBox.maxY);
+    if (!walkBox.polygon || pointInPolygon(cx, cy, walkBox.polygon)) {
+      return { x: cx, y: cy };
+    }
+    // Project onto closest point on polygon boundary when outside custom polygon
+    let best = { x: cx, y: cy, distSq: Infinity };
+    const poly = walkBox.polygon;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [ax, ay] = poly[j];
+      const [bx, by] = poly[i];
+      const abx = bx - ax;
+      const aby = by - ay;
+      const lenSq = abx * abx + aby * aby || 1;
+      const t = clamp(((cx - ax) * abx + (cy - ay) * aby) / lenSq, 0, 1);
+      const px = ax + abx * t;
+      const py = ay + aby * t;
+      const dSq = (px - cx) * (px - cx) + (py - cy) * (py - cy);
+      if (dSq < best.distSq) {
+        best = { x: px, y: py, distSq: dSq };
+      }
+    }
+    return { x: best.x, y: best.y };
+  }
+
+  function getSamDepthScale(y, walkBox = getWalkBox()) {
+    const span = Math.max(1, walkBox.maxY - walkBox.minY);
+    const t = clamp((y - walkBox.minY) / span, 0, 1);
+    return Number((0.88 + t * 0.16).toFixed(3));
+  }
+
+  function clientToStageCoords(clientX, clientY) {
+    const svg = dom.sceneSvg;
+    if (!svg) return { x: sam.x, y: sam.y };
+    if (typeof svg.createSVGPoint === 'function' && typeof svg.getScreenCTM === 'function') {
+      const ctm = svg.getScreenCTM();
+      if (ctm) {
+        const pt = svg.createSVGPoint();
+        pt.x = clientX;
+        pt.y = clientY;
+        const local = pt.matrixTransform(ctm.inverse());
+        return { x: local.x, y: local.y };
+      }
+    }
+    const rect = svg.getBoundingClientRect();
+    return {
+      x: ((clientX - rect.left) / Math.max(1, rect.width)) * 960,
+      y: ((clientY - rect.top) / Math.max(1, rect.height)) * 430,
+    };
+  }
+
+  function showWalkRipple(x, y) {
+    const layer = document.getElementById('walk-ripple-layer');
+    if (!layer) return;
+    if (walkRippleTimer) clearTimeout(walkRippleTimer);
+    layer.innerHTML = `
+      <g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
+        <ellipse class="walk-ripple-outer" cx="0" cy="0" rx="18" ry="6.5" />
+        <ellipse class="walk-ripple-inner" cx="0" cy="0" rx="7" ry="2.8" />
+      </g>
+    `;
+    walkRippleTimer = setTimeout(() => {
+      const cur = document.getElementById('walk-ripple-layer');
+      if (cur) cur.innerHTML = '';
+      walkRippleTimer = null;
+    }, 540);
+  }
+
+  function walkTo(tx, ty, options = {}) {
+    const { targetId = null, snapThreshold = 8, snap = false, finalFacingTargetX = null, onArrive = null } = options;
+    const faceTarget = finalFacingTargetX ?? tx;
+    const finishWalk = () => {
+      walkAnim = null;
+      sam.x = tx;
+      sam.y = ty;
+      if (Math.abs(faceTarget - sam.x) >= 2) {
+        sam.dir = faceTarget < sam.x ? -1 : 1;
+      }
+      sam.frame = 'idle';
+      updateSamVisual();
+      if (onArrive) onArrive();
+    };
+
+    const dist = Math.hypot(tx - sam.x, ty - sam.y);
+    if (snap || dist < snapThreshold) {
+      cancelWalk();
+      finishWalk();
+      return;
+    }
+
+    cancelWalk();
+    const startX = sam.x;
+    const startY = sam.y;
+    const duration = Math.max(60, (dist / WALK_SPEED_PX_PER_SEC) * 1000);
+    const startTime = performance.now();
+    if (Math.abs(tx - startX) >= 2) {
+      sam.dir = tx < startX ? -1 : 1;
+    }
+    sam.frame = 'walk-1';
+    updateSamVisual();
+
+    const step = (now) => {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      sam.x = startX + (tx - startX) * t;
+      sam.y = startY + (ty - startY) * t;
+      sam.frame = Math.floor(elapsed / WALK_FRAME_INTERVAL_MS) % 2 === 0 ? 'walk-1' : 'walk-2';
+      updateSamVisual();
+
+      if (t < 1) {
+        walkAnim.rafId = requestAnimationFrame(step);
+      } else {
+        finishWalk();
+      }
+    };
+
+    walkAnim = { targetId, tx, ty, rafId: requestAnimationFrame(step) };
+  }
+
   function updateSamVisual() {
     const samEl = document.getElementById('sam-actor');
     if (!samEl) return;
-    samEl.setAttribute('transform', `translate(${Math.round(sam.x - 32)}, ${Math.round(sam.y - 108)})`);
+    const scale = getSamDepthScale(sam.y);
+    samEl.setAttribute('transform', `translate(${sam.x.toFixed(1)}, ${sam.y.toFixed(1)}) scale(${scale}) translate(-32, -108)`);
     const flipEl = samEl.querySelector('.sam-flip');
     if (flipEl) {
       flipEl.setAttribute('transform', sam.dir < 0 ? 'translate(64, 0) scale(-1, 1)' : '');
@@ -3560,8 +3715,9 @@ const Engine = (() => {
       .map(ent => `<g class="sprite-entity" data-sprite-id="${ent.id}" transform="translate(${ent.x}, ${ent.y})">${renderEntitySprite(ent)}</g>`)
       .join('\n');
 
+    const initialScale = getSamDepthScale(sam.y);
     const samHtml = `
-      <g id="sam-actor" class="sprite-entity" transform="translate(${Math.round(sam.x - 32)}, ${Math.round(sam.y - 108)})">
+      <g id="sam-actor" class="sprite-entity" transform="translate(${sam.x.toFixed(1)}, ${sam.y.toFixed(1)}) scale(${initialScale}) translate(-32, -108)">
         <g class="sam-flip" transform="${sam.dir < 0 ? 'translate(64, 0) scale(-1, 1)' : ''}">
           <g class="sam-frame" data-frame="idle" display="${sam.frame === 'idle' ? 'inline' : 'none'}">${renderSamPoseMarkup('idle')}</g>
           <g class="sam-frame" data-frame="walk-1" display="${sam.frame === 'walk-1' ? 'inline' : 'none'}">${renderSamPoseMarkup('walk-1')}</g>
@@ -3570,7 +3726,7 @@ const Engine = (() => {
       </g>
     `;
 
-    // Layer 2: Invisible SVG hitbox polygons/rects from exact (x, y, w, h) bounds
+    // Layer 2: Walk-floor catcher + invisible SVG hitbox polygons/rects from exact (x, y, w, h) bounds
     const hotspotsHtml = visibleEntities
       .map(ent => `<rect class="hotspot" data-id="${ent.id}" data-name="${esc(ent.name)}" x="${ent.x}" y="${ent.y}" width="${ent.w}" height="${ent.h}" rx="6" />`)
       .join('\n');
@@ -3580,13 +3736,33 @@ const Engine = (() => {
       <g id="layer-1-sprites">
         ${renderHallOfFameDomeGlitch()}
         ${renderPastAlleySapling()}
+        <g id="walk-ripple-layer" pointer-events="none"></g>
         ${propSpritesHtml}
         ${samHtml}
       </g>
       <g id="layer-2-hotspots">
+        <rect id="walk-floor-catcher" x="0" y="0" width="960" height="430" fill="transparent" />
         ${hotspotsHtml}
       </g>
     `;
+
+    const walkBox = getWalkBox(state.screen);
+    const walkFloorCatcher = document.getElementById('walk-floor-catcher');
+    if (walkFloorCatcher) {
+      walkFloorCatcher.addEventListener('click', (ev) => {
+        const raw = clientToStageCoords(ev.clientX, ev.clientY);
+        const dest = clampToWalkBox(raw.x, raw.y, walkBox);
+        const isRepeatClick = walkAnim && walkAnim.targetId === null && Math.hypot(dest.x - walkAnim.tx, dest.y - walkAnim.ty) < 24;
+        showWalkRipple(dest.x, dest.y);
+        walkTo(dest.x, dest.y, { snap: isRepeatClick, snapThreshold: 8 });
+      });
+      walkFloorCatcher.addEventListener('dblclick', (ev) => {
+        const raw = clientToStageCoords(ev.clientX, ev.clientY);
+        const dest = clampToWalkBox(raw.x, raw.y, walkBox);
+        showWalkRipple(dest.x, dest.y);
+        walkTo(dest.x, dest.y, { snap: true });
+      });
+    }
 
     // Bind Layer 2 hotspot listeners + Walking Sam interaction timing
     const entityById = Object.fromEntries(visibleEntities.map(e => [e.id, e]));
@@ -3603,60 +3779,35 @@ const Engine = (() => {
         if (spriteEl) spriteEl.classList.remove('hovered');
         updateSentence();
       });
-      el.addEventListener('click', () => {
+      el.addEventListener('click', (ev) => {
+        ev.stopPropagation();
         const ent = entityById[id];
         if (!ent) return handleHotspot(id);
 
-        const tx = clamp(ent.standX ?? (ent.x + ent.w / 2), 48, 912);
-        const ty = clamp(ent.standY ?? 354, 330, 365);
+        const standDest = clampToWalkBox(ent.standX ?? (ent.x + ent.w / 2), ent.standY ?? 354, walkBox);
         const entCx = ent.x + ent.w / 2;
+        const isRepeatHotspotClick = Boolean(walkAnim && walkAnim.targetId === id);
 
-        // Second click on same walking target snaps immediately
-        if (walkAnim && walkAnim.targetId === id) {
-          cancelWalk();
-          sam.x = tx;
-          sam.y = ty;
-          sam.dir = entCx < sam.x ? -1 : 1;
-          updateSamVisual();
-          return handleHotspot(id);
-        }
-
-        const dist = Math.hypot(tx - sam.x, ty - sam.y);
-        if (dist < 18) {
-          cancelWalk();
-          sam.dir = entCx < sam.x ? -1 : 1;
-          updateSamVisual();
-          return handleHotspot(id);
-        }
-
-        cancelWalk();
-        const startX = sam.x;
-        const startY = sam.y;
-        const duration = clamp((dist / 290) * 1000, 180, 820);
-        const startTime = performance.now();
-        sam.dir = tx < startX ? -1 : 1;
-
-        const step = (now) => {
-          const t = Math.min(1, (now - startTime) / duration);
-          sam.x = startX + (tx - startX) * t;
-          sam.y = startY + (ty - startY) * t;
-          sam.frame = Math.floor((now - startTime) / 115) % 2 === 0 ? 'walk-1' : 'walk-2';
-          updateSamVisual();
-
-          if (t < 1) {
-            walkAnim.rafId = requestAnimationFrame(step);
-          } else {
-            walkAnim = null;
-            sam.x = tx;
-            sam.y = ty;
-            sam.dir = entCx < sam.x ? -1 : 1;
-            sam.frame = 'idle';
-            updateSamVisual();
-            handleHotspot(id);
-          }
-        };
-
-        walkAnim = { targetId: id, rafId: requestAnimationFrame(step) };
+        walkTo(standDest.x, standDest.y, {
+          targetId: id,
+          snapThreshold: 18,
+          snap: isRepeatHotspotClick,
+          finalFacingTargetX: entCx,
+          onArrive: () => handleHotspot(id),
+        });
+      });
+      el.addEventListener('dblclick', (ev) => {
+        ev.stopPropagation();
+        const ent = entityById[id];
+        if (!ent) return handleHotspot(id);
+        const standDest = clampToWalkBox(ent.standX ?? (ent.x + ent.w / 2), ent.standY ?? 354, walkBox);
+        const entCx = ent.x + ent.w / 2;
+        walkTo(standDest.x, standDest.y, {
+          targetId: id,
+          snap: true,
+          finalFacingTargetX: entCx,
+          onArrive: () => handleHotspot(id),
+        });
       });
     });
   }

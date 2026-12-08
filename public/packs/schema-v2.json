@@ -147,6 +147,25 @@
               "y": { "type": "number" }
             }
           },
+          "walk_box": {
+            "type": "object",
+            "properties": {
+              "minX": { "type": "number" },
+              "maxX": { "type": "number" },
+              "minY": { "type": "number" },
+              "maxY": { "type": "number" },
+              "polygon": {
+                "type": "array",
+                "minItems": 3,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": { "type": "number" }
+                }
+              }
+            }
+          },
           "exits": {
             "type": "array",
             "items": {

@@ -275,6 +275,47 @@ button:active { transform: translateY(1px); }
   height: 100%;
   display: block;
   user-select: none;
+  touch-action: manipulation;
+}
+
+.walk-ripple-outer {
+  fill: none;
+  stroke: var(--accent-cyan);
+  stroke-width: 2.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: walk-tap-ripple 520ms ease-out forwards;
+}
+
+.walk-ripple-inner {
+  fill: rgba(245, 184, 46, 0.35);
+  stroke: var(--accent-gold);
+  stroke-width: 1.8;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: walk-tap-dot 520ms ease-out forwards;
+}
+
+@keyframes walk-tap-ripple {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes walk-tap-dot {
+  0% {
+    opacity: 1;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
 }
 
 .bg-plate-img {
