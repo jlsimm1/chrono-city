@@ -35,7 +35,7 @@
     "city_name": "North Canton",
     "state_region": "Ohio",
     "act_title": "Act 1: The North Canton Charter Crisis",
-    "subtitle": "The Hoover Company Founding (1908) (1908) & Hoover Company Historic District",
+    "subtitle": "The Hoover Company Founding (1908) & Hoover Company Historic District",
     "coordinates": {
       "lat": 40.875891,
       "lng": -81.4023356
@@ -79,7 +79,7 @@
       "act_id": "act_1",
       "act_number": 1,
       "title": "Act 1: The North Canton Charter Crisis",
-      "subtitle": "The Hoover Company Founding (1908) (1908) & Hoover Company Historic District",
+      "subtitle": "The Hoover Company Founding (1908) & Hoover Company Historic District",
       "default_screen": "present_plaza",
       "available_eras": [
         2026,
@@ -190,7 +190,13 @@
             }
           }
         }
-      ]
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
     },
     {
       "screen_id": "present_alley",
@@ -254,7 +260,13 @@
           "stand_x": 530,
           "stand_y": 354
         }
-      ]
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
     },
     {
       "screen_id": "past_hub",
@@ -395,7 +407,13 @@
           "stand_x": 804,
           "stand_y": 352
         }
-      ]
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
     },
     {
       "screen_id": "past_alley",
@@ -472,7 +490,13 @@
           "stand_x": 696,
           "stand_y": 354
         }
-      ]
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
     }
   ],
   "map_nodes": [
@@ -698,13 +722,13 @@
         "era_obstacle": "Historic Alley Gatekeeper (1908)",
         "present_clue_object": {
           "object_id": "obj_framed_historic_menu",
-          "clue_text": "1908 Local Lore: Regulars whispered 'North Canton North Sarsaparilla' at the alley door for a cold tin pail of North Canton brew.",
+          "clue_text": "1908 Local Lore: Regulars whispered 'North Canton Library Sarsaparilla' at the alley door for a cold tin pail of North Canton brew.",
           "unlocks_knowledge_flag": "KNOWS_SPEAKEASY_PASSWORD"
         },
         "past_gatekeeper": {
           "npc_id": "npc_benders_bartender",
           "name": "Alley Bartender",
-          "correct_password": "North Canton North Sarsaparilla",
+          "correct_password": "North Canton Library Sarsaparilla",
           "required_container_item_id": "item_empty_mop_pail",
           "reward_item_id": "item_beer_pail",
           "reward_display_name": "Pail of North Canton Brew"
@@ -864,7 +888,7 @@
     },
     "jim_thorpe": {
       "before_beer": "Bring me a cold tin pail from North Canton Public Library Alley and I'll stay for the vote!",
-      "on_beer": "Now THAT tastes like genuine 'North Canton North Sarsaparilla'! We're staying!",
+      "on_beer": "Now THAT tastes like genuine 'North Canton Library Sarsaparilla'! We're staying!",
       "after_beer": "Refreshing! Now get that iron safe open!"
     },
     "george_halas": {
@@ -878,7 +902,7 @@
     },
     "bartender": {
       "no_password": "Back-alley rule, kid. No secret password, no pour!",
-      "need_pail": "You know 'North Canton North Sarsaparilla'! Bring me an empty tin pail to fill.",
+      "need_pail": "You know 'North Canton Library Sarsaparilla'! Bring me an empty tin pail to fill.",
       "on_pour": "One cold tin pail coming up\u2014keep it discreet!",
       "after_pour": "Good luck over at The Hoover Company Founding (1908), kid."
     },

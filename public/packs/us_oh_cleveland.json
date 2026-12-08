@@ -237,7 +237,13 @@
             }
           }
         }
-      ]
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
     },
     {
       "screen_id": "present_alley",
@@ -301,7 +307,13 @@
           "stand_x": 530,
           "stand_y": 354
         }
-      ]
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
     },
     {
       "screen_id": "past_hub",
@@ -442,7 +454,13 @@
           "stand_x": 804,
           "stand_y": 352
         }
-      ]
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
     },
     {
       "screen_id": "past_alley",
@@ -519,7 +537,13 @@
           "stand_x": 696,
           "stand_y": 354
         }
-      ]
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
     },
     {
       "screen_id": "act2_present_site",
@@ -612,7 +636,13 @@
             "restored_text": "Restored! Gen. Moses Cleaveland (1888) stands preserved in Cleveland's timeline!"
           }
         }
-      ]
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
     },
     {
       "screen_id": "act2_past_site",
@@ -726,7 +756,13 @@
             "success_text": "Restored Gen. Moses Cleaveland (1888) across Cleveland!"
           }
         }
-      ]
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
     },
     {
       "screen_id": "act2_past_archive",
@@ -801,7 +837,13 @@
             "done_text": "Already recovered the 1888 Archive Seal Key from James A. Garfield Memorial."
           }
         }
-      ]
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
     },
     {
       "screen_id": "act3_present_hub",
@@ -873,7 +915,13 @@
             "already_text": "Already decoded the 1964/1796 coordinates."
           }
         }
-      ]
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
     },
     {
       "screen_id": "act3_early_origin",
@@ -951,7 +999,13 @@
             "done_text": "Already forged the 1964 City Origin Seal."
           }
         }
-      ]
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
     },
     {
       "screen_id": "act3_midcentury_hub",
@@ -1029,7 +1083,13 @@
             "done_text": "Already claimed the 1796 Civic Beacon."
           }
         }
-      ]
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
     },
     {
       "screen_id": "act3_future_finale",
@@ -1113,7 +1173,13 @@
             "success_text": "CHRONO-CLEVELAND COMPLETE! All 3 Acts restored!"
           }
         }
-      ]
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
     }
   ],
   "map_nodes": [

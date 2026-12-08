@@ -211,7 +211,13 @@
             }
           }
         }
-      ]
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
     },
     {
       "screen_id": "present_alley",
@@ -275,7 +281,13 @@
           "stand_x": 530,
           "stand_y": 354
         }
-      ]
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
     },
     {
       "screen_id": "past_hub",
@@ -416,7 +428,13 @@
           "stand_x": 804,
           "stand_y": 352
         }
-      ]
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
     },
     {
       "screen_id": "past_alley",
@@ -493,7 +511,13 @@
           "stand_x": 696,
           "stand_y": 354
         }
-      ]
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
     },
     {
       "screen_id": "act2_present_site",
@@ -586,7 +610,13 @@
             "restored_text": "Restored! Becker Lumber and Manufacturing Company (1901) stands preserved in Marietta's timeline!"
           }
         }
-      ]
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
     },
     {
       "screen_id": "act2_past_site",
@@ -700,7 +730,13 @@
             "success_text": "Restored Becker Lumber and Manufacturing Company (1901) across Marietta!"
           }
         }
-      ]
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
     },
     {
       "screen_id": "act2_past_archive",
@@ -775,7 +811,13 @@
             "done_text": "Already recovered the 1901 Archive Seal Key from John Kaiser House."
           }
         }
-      ]
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
     }
   ],
   "map_nodes": [
@@ -1065,13 +1107,13 @@
         "era_obstacle": "Historic Alley Gatekeeper (1902)",
         "present_clue_object": {
           "object_id": "obj_framed_historic_menu",
-          "clue_text": "1902 Local Lore: Regulars whispered 'Marietta Marietta Sarsaparilla' at the alley door for a cold tin pail of Marietta brew.",
+          "clue_text": "1902 Local Lore: Regulars whispered 'Marietta Times Sarsaparilla' at the alley door for a cold tin pail of Marietta brew.",
           "unlocks_knowledge_flag": "KNOWS_SPEAKEASY_PASSWORD"
         },
         "past_gatekeeper": {
           "npc_id": "npc_benders_bartender",
           "name": "Alley Bartender",
-          "correct_password": "Marietta Marietta Sarsaparilla",
+          "correct_password": "Marietta Times Sarsaparilla",
           "required_container_item_id": "item_empty_mop_pail",
           "reward_item_id": "item_beer_pail",
           "reward_display_name": "Pail of Marietta Brew"
@@ -1255,7 +1297,7 @@
     },
     "jim_thorpe": {
       "before_beer": "Bring me a cold tin pail from Marietta Times Alley and I'll stay for the vote!",
-      "on_beer": "Now THAT tastes like genuine 'Marietta Marietta Sarsaparilla'! We're staying!",
+      "on_beer": "Now THAT tastes like genuine 'Marietta Times Sarsaparilla'! We're staying!",
       "after_beer": "Refreshing! Now get that iron safe open!"
     },
     "george_halas": {
@@ -1269,7 +1311,7 @@
     },
     "bartender": {
       "no_password": "Back-alley rule, kid. No secret password, no pour!",
-      "need_pail": "You know 'Marietta Marietta Sarsaparilla'! Bring me an empty tin pail to fill.",
+      "need_pail": "You know 'Marietta Times Sarsaparilla'! Bring me an empty tin pail to fill.",
       "on_pour": "One cold tin pail coming up\u2014keep it discreet!",
       "after_pour": "Good luck over at Washington County Courthouse, kid."
     },

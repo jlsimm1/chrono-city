@@ -15,7 +15,7 @@ if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
 try:
-    from compile_pack import verify_pack_solvability
+    from verify_graph import verify_pack_solvability
 except ImportError:
     verify_pack_solvability = None
 

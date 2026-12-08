@@ -18,6 +18,7 @@ sys.path.insert(0, str(PIPELINE_DIR))
 
 import compile_pack  # noqa: E402
 import ingest_city  # noqa: E402
+import verify_graph  # noqa: E402
 
 
 class TestCompilePack(unittest.TestCase):
@@ -81,12 +82,60 @@ class TestCompilePack(unittest.TestCase):
         ok, errs = compile_pack.verify_pack_solvability(pack)
         self.assertTrue(ok, msg=f"Sparse solvability failed: {errs}")
 
-        # Also verify forced --acts 3 on a sparse dossier synthesizes solvable multi-act graph
+        # Also verify forced --acts 2 and --acts 3 on a sparse dossier synthesize solvable multi-act graphs
+        pack2, diag2 = compile_pack.compile_and_verify(dossier, acts="2")
+        self.assertTrue(diag2["initial_passed"])
+        self.assertEqual([a["act_number"] for a in pack2["acts"]], [1, 2])
+        ok2, errs2 = verify_graph.verify_pack_solvability(pack2)
+        self.assertTrue(ok2, msg=f"Forced 2-act sparse solvability failed: {errs2}")
+
         pack3, diag3 = compile_pack.compile_and_verify(dossier, acts="3")
         self.assertTrue(diag3["initial_passed"])
         self.assertEqual([a["act_number"] for a in pack3["acts"]], [1, 2, 3])
-        ok3, errs3 = compile_pack.verify_pack_solvability(pack3)
+        ok3, errs3 = verify_graph.verify_pack_solvability(pack3)
         self.assertTrue(ok3, msg=f"Forced 3-act sparse solvability failed: {errs3}")
+
+    def test_osm_map_pin_bounds_clamping_and_walk_box_defaults(self) -> None:
+        dossier = ingest_city.harvest_city(
+            city="Marietta",
+            state="OH",
+            country="US",
+            acts="2",
+            offline_mock=True,
+            mock_profile="rich",
+        )
+        # Inject extreme regional outlier coordinates and coincident pins
+        dossier["act1_slots"]["THREATENED_MODERN_LANDMARK"]["lat"] = 48.0
+        dossier["act1_slots"]["THREATENED_MODERN_LANDMARK"]["lng"] = -120.0
+        dossier["act1_slots"]["FOUNDING_EVENT_NODE"]["lat"] = 10.0
+        dossier["act1_slots"]["FOUNDING_EVENT_NODE"]["lng"] = -20.0
+        pack, diag = compile_pack.compile_and_verify(dossier, acts="2")
+        self.assertTrue(diag["initial_passed"])
+        self.assertEqual([a["act_number"] for a in pack["acts"]], [1, 2])
+        for scr in pack["screens"]:
+            self.assertIn("walk_box", scr)
+            wb = scr["walk_box"]
+            self.assertLess(wb["minX"], wb["maxX"])
+            self.assertLess(wb["minY"], wb["maxY"])
+        for mn in pack["map_nodes"]:
+            self.assertGreaterEqual(mn["x"], compile_pack.MAP_X_MIN - 1)
+            self.assertLessEqual(mn["x"], compile_pack.MAP_X_MAX + 1)
+            self.assertGreaterEqual(mn["y"], compile_pack.MAP_Y_MIN - 1)
+            self.assertLessEqual(mn["y"], compile_pack.MAP_Y_MAX + 1)
+
+    def test_citation_enforcement_rejects_missing_source_url(self) -> None:
+        dossier = ingest_city.harvest_city(
+            city="Cleveland",
+            state="OH",
+            acts="1",
+            offline_mock=True,
+            mock_profile="rich",
+        )
+        pack = compile_pack.compile_dossier_to_pack(dossier, acts="1")
+        pack["history_cards"][0]["source_url"] = ""
+        ok, errs = verify_graph.verify_pack_solvability(pack)
+        self.assertFalse(ok)
+        self.assertTrue(any("citation URL" in e for e in errs))
 
     def test_solvability_gate_rejects_broken_graph_and_triggers_fallback_retry(self) -> None:
         dossier = ingest_city.harvest_city(
@@ -168,11 +217,24 @@ class TestCompilePack(unittest.TestCase):
             self.assertIn("us_oh_canton", ids)
             self.assertIn("us_oh_cleveland", ids)
 
-    def test_existing_live_canton_passes_solvability_gate(self) -> None:
-        canton_path = REPO_ROOT / "public" / "packs" / "us_oh_canton.json"
-        canton = json.loads(canton_path.read_text(encoding="utf-8"))
-        ok, errs = compile_pack.verify_pack_solvability(canton)
-        self.assertTrue(ok, msg=errs)
+    def test_live_city_packs_pass_solvability_gate(self) -> None:
+        for pack_file, expected_acts in (
+            ("us_oh_canton.json", [1, 2, 3]),
+            ("us_oh_cleveland.json", [1, 2, 3]),
+            ("us_oh_marietta.json", [1, 2]),
+            ("us_oh_north_canton.json", [1]),
+        ):
+            p = REPO_ROOT / "public" / "packs" / pack_file
+            self.assertTrue(p.exists(), msg=f"Missing pack {p}")
+            data = json.loads(p.read_text(encoding="utf-8"))
+            self.assertEqual([a["act_number"] for a in data["acts"]], expected_acts, msg=pack_file)
+            ok, errs = verify_graph.verify_pack_solvability(data)
+            self.assertTrue(ok, msg=f"{pack_file} failed solvability: {errs}")
+
+        akron_path = REPO_ROOT / "public" / "packs" / "us_oh_akron.json"
+        akron = json.loads(akron_path.read_text(encoding="utf-8"))
+        ok_akron, errs_akron = verify_graph.verify_pack_solvability(akron)
+        self.assertTrue(ok_akron, msg=f"us_oh_akron.json failed: {errs_akron}")
 
 
 if __name__ == "__main__":
