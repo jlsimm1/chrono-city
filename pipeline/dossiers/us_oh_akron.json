@@ -1,0 +1,1316 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_oh_akron",
+  "generated_at": "2026-12-08T15:39:15.110355+00:00",
+  "city_profile": {
+    "city_name": "Akron",
+    "state_abbr": "OH",
+    "state_name": "Ohio",
+    "country_code": "US",
+    "county": "Summit County",
+    "wikidata_qid": "Q163132",
+    "population": 190469,
+    "founding_year": 1825,
+    "founder": null,
+    "regional_tree": "Ohio Buckeye Tree",
+    "coordinates": {
+      "lat": 41.083064,
+      "lng": -81.518485
+    },
+    "downtown_bbox": {
+      "south": 41.071587,
+      "north": 41.09731,
+      "west": -81.528485,
+      "east": -81.508485
+    },
+    "wikipedia_summary": "Akron is a city in Summit County, Ohio, United States, and its county seat. It is located in Northeast Ohio along the Little Cuyahoga River, approximately 40 miles (64 km) south of Cleveland. Akron had a population of 190,469 at the 2020 census, making it the fifth-most populous city in Ohio. The Akron metropolitan area has an estimated 702,000 residents.",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Akron%2C_Ohio",
+      "wikidata": "https://www.wikidata.org/wiki/Q163132",
+      "openstreetmap": "https://www.openstreetmap.org/relation/182644"
+    }
+  },
+  "richness_score": 86,
+  "richness_breakdown": {
+    "core_metadata_pts": 10,
+    "companies_inventions_pts": 20,
+    "heritage_landmarks_pts": 25,
+    "osm_density_oldest_biz_pts": 6,
+    "nrhp_newspapers_pts": 10,
+    "distinct_eras_pts": 15,
+    "distinct_era_count": 4,
+    "verified_landmark_count": 25,
+    "verified_company_count": 6,
+    "osm_oldest_biz_count": 0,
+    "nrhp_count": 20,
+    "wikipedia_summary_count": 10
+  },
+  "recommended_acts": 3,
+  "auto_recommended_acts": 3,
+  "acts_requested": "auto",
+  "architectural_theme": "rust_belt_brick",
+  "theme_metadata": {
+    "architectural_theme": "rust_belt_brick",
+    "theme_label": "Rust Belt Brick & Steel",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Akron Civic Theatre",
+      "year": 1929,
+      "summary": "The Akron Civic Theatre is a theater in Akron, Ohio that opened in 1929. It is one of only five remaining atmospheric theatres designed by John Eberson in the United States and is an excellent example of the great movie palaces of the...",
+      "lat": 41.0808,
+      "lng": -81.5203,
+      "source_url": "https://en.wikipedia.org/wiki/Akron_Civic_Theatre",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "heritage_site",
+        "nrhp_ref": "73001537",
+        "osm_node_id": null
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Akron Public Library",
+      "year": 1904,
+      "summary": "The Akron Public Library is located on the north-east corners of East Market Street and South High Street in downtown Akron, Ohio, United States. Also known as the Carnegie Building, it was built in 1904 using a donation of $82,000 from...",
+      "lat": 41.084814,
+      "lng": -81.51545,
+      "source_url": "https://en.wikipedia.org/wiki/Akron_Public_Library",
+      "confidence": "high",
+      "source": "wikipedia",
+      "details": {
+        "milestone_kind": "heritage_site",
+        "era_window": "1870-1945"
+      },
+      "fallback_used": false
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Goodyear Tire and Rubber Company \u2014 tire",
+      "year": 1898,
+      "summary": "The Goodyear Tire & Rubber Company, commonly known as Goodyear, is an American multinational tire manufacturer headquartered in Akron, Ohio. It develops tires for automobiles, motorcycles, trucks, recreational vehicles, heavy off-road...",
+      "lat": 41.083064,
+      "lng": -81.518485,
+      "source_url": "https://en.wikipedia.org/wiki/Goodyear_Tire_and_Rubber_Company",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Goodyear Tire and Rubber Company",
+        "product": "tire",
+        "founder": "Frank Seiberling"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Akron Beacon Journal",
+      "year": 1839,
+      "summary": "Historic local newspaper 'Akron Beacon Journal' archiving early Akron business advertisements and civic notices.",
+      "lat": 41.083064,
+      "lng": -81.518485,
+      "source_url": "https://en.wikipedia.org/wiki/Akron_Beacon_Journal",
+      "confidence": "medium",
+      "source": "wikidata",
+      "fallback_used": true,
+      "details": {
+        "fallback_rule": "Carnegie Public Library / Historic Newspaper"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "19th-Century Akron Surveyor Marker & Ohio Buckeye Tree",
+      "year": 1825,
+      "summary": "Fallback 19th-century brass surveyor marker (1825) entangled beneath a native Ohio Buckeye Tree.",
+      "lat": 41.0875,
+      "lng": -81.516388888,
+      "source_url": "https://en.wikipedia.org/wiki/Akron%2C_Ohio",
+      "confidence": "fallback",
+      "source": "fallback",
+      "fallback_used": true,
+      "details": {
+        "founder": "Akron Town Surveyor",
+        "founding_year": 1825,
+        "regional_tree": "Ohio Buckeye Tree",
+        "monument": "Matthews Hotel Monument",
+        "fallback_rule": "19th-century surveyor marker + native shade tree"
+      }
+    }
+  },
+  "expansion_eras": [
+    {
+      "act_number": 2,
+      "era_bucket": "industrial_boom_1870_1909",
+      "era_year": 1905,
+      "era_label": "Gilded & Industrial Boom (1870\u20131909)",
+      "anchor_name": "Summit County Courthouse",
+      "anchor_kind": "landmark",
+      "anchor_summary": "Summit County Courthouse, (1905-1908) located at 209 South High Street, Akron, Ohio was designed in the Second Renaissance Style by Cleveland architect J. Milton Dyer. The seated figures of Justice and Law were created by Cleveland...",
+      "lat": 41.0796,
+      "lng": -81.5171,
+      "source_url": "https://en.wikipedia.org/wiki/Summit_County_Courthouse_(Ohio)",
+      "supporting_candidates": [
+        {
+          "name": "Byron W. Robinson House",
+          "kind": "landmark",
+          "year": 1906,
+          "source_url": "https://www.wikidata.org/wiki/Q138691033"
+        },
+        {
+          "name": "Edward P. Werner House",
+          "kind": "landmark",
+          "year": 1905,
+          "source_url": "https://www.wikidata.org/wiki/Q138687736"
+        },
+        {
+          "name": "Hower Mansion",
+          "kind": "landmark",
+          "year": 1871,
+          "source_url": "https://www.wikidata.org/wiki/Q138689904"
+        },
+        {
+          "name": "Lewis Miller House",
+          "kind": "landmark",
+          "year": 1870,
+          "source_url": "https://www.wikidata.org/wiki/Q104283651"
+        }
+      ]
+    },
+    {
+      "act_number": 3,
+      "era_bucket": "midcentury_modern_1946_2005",
+      "era_year": 1997,
+      "era_label": "Mid-Century & Modern Cultural Era (1946\u20132005)",
+      "anchor_name": "FirstEnergy",
+      "anchor_kind": "company",
+      "anchor_summary": "FirstEnergy Corp. is an American electric utility headquartered in Akron, Ohio. It was established when Ohio Edison merged with Centerior Energy in 1997.",
+      "lat": null,
+      "lng": null,
+      "source_url": "https://en.wikipedia.org/wiki/FirstEnergy",
+      "supporting_candidates": []
+    },
+    {
+      "act_number": 3,
+      "era_bucket": "early_founding_pre_1870",
+      "era_year": 1860,
+      "era_label": "Frontier & Canal Origins (Pre-1870)",
+      "anchor_name": "Wells E. Merriman House",
+      "anchor_kind": "landmark",
+      "anchor_summary": "Wells E. Merriman House (1860) anchor for Frontier & Canal Origins (Pre-1870).",
+      "lat": 41.0945,
+      "lng": -81.53782,
+      "source_url": "https://www.wikidata.org/wiki/Q138690662",
+      "supporting_candidates": []
+    }
+  ],
+  "history_card_seeds": [
+    {
+      "title": "Akron Civic Theatre",
+      "year": 1929,
+      "summary": "The Akron Civic Theatre is a theater in Akron, Ohio that opened in 1929. It is one of only five remaining atmospheric theatres designed by John Eberson in the United States and is an excellent example of the great movie palaces of the...",
+      "lat": 41.0808,
+      "lng": -81.5203,
+      "source_url": "https://en.wikipedia.org/wiki/Akron_Civic_Theatre",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Akron Public Library",
+      "year": 1904,
+      "summary": "The Akron Public Library is located on the north-east corners of East Market Street and South High Street in downtown Akron, Ohio, United States. Also known as the Carnegie Building, it was built in 1904 using a donation of $82,000 from...",
+      "lat": 41.084814,
+      "lng": -81.51545,
+      "source_url": "https://en.wikipedia.org/wiki/Akron_Public_Library",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Goodyear Tire and Rubber Company \u2014 tire",
+      "year": 1898,
+      "summary": "The Goodyear Tire & Rubber Company, commonly known as Goodyear, is an American multinational tire manufacturer headquartered in Akron, Ohio. It develops tires for automobiles, motorcycles, trucks, recreational vehicles, heavy off-road...",
+      "lat": 41.083064,
+      "lng": -81.518485,
+      "source_url": "https://en.wikipedia.org/wiki/Goodyear_Tire_and_Rubber_Company",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Akron Beacon Journal",
+      "year": 1839,
+      "summary": "Historic local newspaper 'Akron Beacon Journal' archiving early Akron business advertisements and civic notices.",
+      "lat": 41.083064,
+      "lng": -81.518485,
+      "source_url": "https://en.wikipedia.org/wiki/Akron_Beacon_Journal",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "medium"
+    },
+    {
+      "title": "19th-Century Akron Surveyor Marker & Ohio Buckeye Tree",
+      "year": 1825,
+      "summary": "Fallback 19th-century brass surveyor marker (1825) entangled beneath a native Ohio Buckeye Tree.",
+      "lat": 41.0875,
+      "lng": -81.516388888,
+      "source_url": "https://en.wikipedia.org/wiki/Akron%2C_Ohio",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "fallback"
+    },
+    {
+      "title": "Summit County Courthouse",
+      "year": 1905,
+      "summary": "Summit County Courthouse, (1905-1908) located at 209 South High Street, Akron, Ohio was designed in the Second Renaissance Style by Cleveland architect J. Milton Dyer. The seated figures of Justice and Law were created by Cleveland...",
+      "lat": 41.0796,
+      "lng": -81.5171,
+      "source_url": "https://en.wikipedia.org/wiki/Summit_County_Courthouse_(Ohio)",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Akron Jewish Center",
+      "year": 1929,
+      "summary": "The Akron Jewish Center is a historic building in Akron, Ohio, in the United States. It was built in 1929 and expanded in 1951 as a synagogue, Jewish community center, and headquarters for the organization with the same name for over 45...",
+      "lat": 41.086622,
+      "lng": -81.534225,
+      "source_url": "https://en.wikipedia.org/wiki/Akron_Jewish_Center",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Akron Post Office and Federal Building",
+      "year": 1929,
+      "summary": "Akron Post Office and Federal Building is a historic former post office building in Akron, Ohio. It was listed in the National Register of Historic Places in 1983.",
+      "lat": 41.083539,
+      "lng": -81.512442,
+      "source_url": "https://en.wikipedia.org/wiki/Akron_Post_Office_and_Federal_Building",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Akron YMCA Building",
+      "year": 1931,
+      "summary": "Akron YMCA Building is a registered historic building in Akron, Ohio, listed in the National Register on October 31, 1980. Although the YMCA is still in the building for which it is named, they no longer own the building, and now lease...",
+      "lat": 41.080917,
+      "lng": -81.523986,
+      "source_url": "https://en.wikipedia.org/wiki/Akron_YMCA_Building",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Byron R. Barder House",
+      "year": 1919,
+      "summary": "Verified Akron landmark (heritage_site).",
+      "lat": 41.10045,
+      "lng": -81.55016,
+      "source_url": "https://www.wikidata.org/wiki/Q138690998",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "medium"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [
+      {
+        "osm_id": "node/8986998697",
+        "name": "1936 Akron Rubber Strike",
+        "category": "memorial",
+        "lat": 41.0822368,
+        "lng": -81.5162436,
+        "address": "Downtown Akron",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/8986998697"
+      },
+      {
+        "osm_id": "way/305101135",
+        "name": "Akron Art Museum",
+        "category": "museum",
+        "lat": 41.0842553,
+        "lng": -81.5152486,
+        "address": "Downtown Akron",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": "Q420869",
+        "source_url": "https://www.openstreetmap.org/way/305101135"
+      },
+      {
+        "osm_id": "node/13574253789",
+        "name": "Akron Children's Museum",
+        "category": "museum",
+        "lat": 41.0797036,
+        "lng": -81.5216985,
+        "address": "Downtown Akron",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/13574253789"
+      },
+      {
+        "osm_id": "node/13160669113",
+        "name": "Akron Children\u2019s Museum",
+        "category": "museum",
+        "lat": 41.079869,
+        "lng": -81.5217292,
+        "address": "Downtown Akron",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/13160669113"
+      },
+      {
+        "osm_id": "way/305101131",
+        "name": "Akron Civic Theatre",
+        "category": "theatre",
+        "lat": 41.0807387,
+        "lng": -81.5203203,
+        "address": "182 South Main Street",
+        "street": "South Main Street",
+        "start_year": null,
+        "wikidata_qid": "Q4701674",
+        "source_url": "https://www.openstreetmap.org/way/305101131"
+      },
+      {
+        "osm_id": "node/8987001229",
+        "name": "Akron Community Service Center Urban League",
+        "category": "memorial",
+        "lat": 41.0821602,
+        "lng": -81.5095327,
+        "address": "Downtown Akron",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/8987001229"
+      },
+      {
+        "osm_id": "node/13160565128",
+        "name": "Akron History Center",
+        "category": "museum",
+        "lat": 41.0806525,
+        "lng": -81.5196236,
+        "address": "172 South Main Street",
+        "street": "South Main Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/13160565128"
+      },
+      {
+        "osm_id": "node/13160668822",
+        "name": "Akron Soul Train",
+        "category": "gallery",
+        "lat": 41.080149,
+        "lng": -81.5193396,
+        "address": "191 South Main Street",
+        "street": "South Main Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/13160668822"
+      },
+      {
+        "osm_id": "way/305101132",
+        "name": "Akron-Summit County Public Library",
+        "category": "library",
+        "lat": 41.0833038,
+        "lng": -81.5168181,
+        "address": "60 South High Street",
+        "street": "South High Street",
+        "start_year": null,
+        "wikidata_qid": "Q4701659",
+        "source_url": "https://www.openstreetmap.org/way/305101132"
+      },
+      {
+        "osm_id": "node/13160687306",
+        "name": "Art X Love",
+        "category": "gallery",
+        "lat": 41.0839907,
+        "lng": -81.5169558,
+        "address": "35 South Main Street",
+        "street": "South Main Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/13160687306"
+      },
+      {
+        "osm_id": "way/85872596",
+        "name": "Bierce Library",
+        "category": "library",
+        "lat": 41.076927,
+        "lng": -81.510233,
+        "address": "302 Buchtel Common",
+        "street": "Buchtel Common",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/85872596"
+      },
+      {
+        "osm_id": "node/4735475785",
+        "name": "Charles M. Knight",
+        "category": "memorial",
+        "lat": 41.0766686,
+        "lng": -81.5150198,
+        "address": "Downtown Akron",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/4735475785"
+      },
+      {
+        "osm_id": "node/13160668820",
+        "name": "Clayton Bailey\u2019s World Of Wonders",
+        "category": "museum",
+        "lat": 41.0790363,
+        "lng": -81.5200599,
+        "address": "225 South Main Street",
+        "street": "South Main Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/13160668820"
+      },
+      {
+        "osm_id": "way/86402225",
+        "name": "Cummings Center for the History of Psychology",
+        "category": "museum",
+        "lat": 41.0806339,
+        "lng": -81.5106376,
+        "address": "Downtown Akron",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/86402225"
+      },
+      {
+        "osm_id": "way/90153403",
+        "name": "Cuyahoga Valley Scenic Railroad",
+        "category": "attraction",
+        "lat": 41.0973095,
+        "lng": -81.5247055,
+        "address": "Downtown Akron",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/90153403"
+      },
+      {
+        "osm_id": "node/4735475778",
+        "name": "Frank J. Horn Memorial",
+        "category": "memorial",
+        "lat": 41.0747058,
+        "lng": -81.5108535,
+        "address": "Downtown Akron",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/4735475778"
+      },
+      {
+        "osm_id": "node/4735475779",
+        "name": "John R. Buchtel",
+        "category": "memorial",
+        "lat": 41.0764258,
+        "lng": -81.5111556,
+        "address": "Downtown Akron",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/4735475779"
+      },
+      {
+        "osm_id": "node/5312301153",
+        "name": "John W. Heisman",
+        "category": "memorial",
+        "lat": 41.0715875,
+        "lng": -81.5092101,
+        "address": "Downtown Akron",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/5312301153"
+      },
+      {
+        "osm_id": "node/4735475776",
+        "name": "Korean War Memorial",
+        "category": "memorial",
+        "lat": 41.0768118,
+        "lng": -81.5095513,
+        "address": "Downtown Akron",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/4735475776"
+      },
+      {
+        "osm_id": "way/548038102",
+        "name": "Lewis C. Turner Memorial Ampitheater",
+        "category": "theatre",
+        "lat": 41.0775541,
+        "lng": -81.5102132,
+        "address": "Downtown Akron",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/548038102"
+      },
+      {
+        "osm_id": "way/542855200",
+        "name": "Matthews Hotel Monument",
+        "category": "artwork",
+        "lat": 41.0875303,
+        "lng": -81.516523,
+        "address": "Downtown Akron",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": "Q96483299",
+        "source_url": "https://www.openstreetmap.org/way/542855200"
+      },
+      {
+        "osm_id": "way/963830483",
+        "name": "Old Stone School",
+        "category": "museum",
+        "lat": 41.0767064,
+        "lng": -81.5185029,
+        "address": "301 South Broadway Street",
+        "street": "South Broadway Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/963830483"
+      },
+      {
+        "osm_id": "way/322334312",
+        "name": "Summit County Courthouse",
+        "category": "courthouse",
+        "lat": 41.0794939,
+        "lng": -81.5175924,
+        "address": "Downtown Akron",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": "Q16976070",
+        "source_url": "https://www.openstreetmap.org/way/322334312"
+      },
+      {
+        "osm_id": "node/5326304468",
+        "name": "Zippy",
+        "category": "memorial",
+        "lat": 41.0730343,
+        "lng": -81.513764,
+        "address": "Downtown Akron",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/5326304468"
+      }
+    ],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": [
+      {
+        "name": "Smith, Dr. Robert, House",
+        "resource_type": "building",
+        "address": "855 Ardmore Ave.",
+        "city": "Akron",
+        "county": "Summit",
+        "cert_year": 1985,
+        "nris_refnum": "85003411",
+        "is_nhl": true,
+        "lat": 41.09599117000005,
+        "lng": -81.54876805599997,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991657"
+      },
+      {
+        "name": "Old Akron Post Office",
+        "resource_type": "building",
+        "address": "70 E. Market St.",
+        "city": "Akron",
+        "county": "Summit",
+        "cert_year": 1972,
+        "nris_refnum": "72001046",
+        "is_nhl": false,
+        "lat": 41.084436769000035,
+        "lng": -81.51497816099999,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991515"
+      },
+      {
+        "name": "Summit County Courthouse and Annex",
+        "resource_type": "building",
+        "address": "209 S. High St.",
+        "city": "Akron",
+        "county": "Summit",
+        "cert_year": 1974,
+        "nris_refnum": "74001625",
+        "is_nhl": false,
+        "lat": 41.08028459500008,
+        "lng": -81.51685059299996,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991607"
+      },
+      {
+        "name": "Jackson, Andrew, House",
+        "resource_type": "building",
+        "address": "277 E. Mill St.",
+        "city": "Akron",
+        "county": "Summit",
+        "cert_year": 1975,
+        "nris_refnum": "75001537",
+        "is_nhl": false,
+        "lat": 41.08013894800007,
+        "lng": -81.50911109599997,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991563"
+      },
+      {
+        "name": "Miller, Lewis, House",
+        "resource_type": "building",
+        "address": "142 King Dr.",
+        "city": "Akron",
+        "county": "Summit",
+        "cert_year": 1976,
+        "nris_refnum": "76001531",
+        "is_nhl": false,
+        "lat": 41.084580937000055,
+        "lng": -81.52295628199994,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991597"
+      },
+      {
+        "name": "St. Paul's Sunday School and Parish House",
+        "resource_type": "building",
+        "address": "E. Market and Forge Sts.",
+        "city": "Akron",
+        "county": "Summit",
+        "cert_year": 1976,
+        "nris_refnum": "76001532",
+        "is_nhl": false,
+        "lat": 41.08087009500008,
+        "lng": -81.50673567599995,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991575"
+      },
+      {
+        "name": "Werner Company Building",
+        "resource_type": "building",
+        "address": "109 N. Union",
+        "city": "Akron",
+        "county": "Summit",
+        "cert_year": 1976,
+        "nris_refnum": "76001533",
+        "is_nhl": false,
+        "lat": 41.084118180000075,
+        "lng": -81.50557002699998,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991557"
+      },
+      {
+        "name": "Quaker Oats Cereal Factory",
+        "resource_type": "building",
+        "address": "120 E. Mill St.",
+        "city": "Akron",
+        "county": "Summit",
+        "cert_year": 1978,
+        "nris_refnum": "78002195",
+        "is_nhl": false,
+        "lat": 41.08119446100005,
+        "lng": -81.51483380799993,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991619"
+      },
+      {
+        "name": "Akron Rural Cemetery Buildings",
+        "resource_type": "building",
+        "address": "150 Glendale Ave.",
+        "city": "Akron",
+        "county": "Summit",
+        "cert_year": 1980,
+        "nris_refnum": "80003236",
+        "is_nhl": false,
+        "lat": 41.08483977900005,
+        "lng": -81.52545859599996,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991545"
+      },
+      {
+        "name": "Akron Y.M.C.A. Building",
+        "resource_type": "building",
+        "address": "80 W. Center St.",
+        "city": "Akron",
+        "county": "Summit",
+        "cert_year": 1980,
+        "nris_refnum": "80003237",
+        "is_nhl": false,
+        "lat": 41.080346692000035,
+        "lng": -81.52304178399999,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991497"
+      },
+      {
+        "name": "Eagles Temple",
+        "resource_type": "building",
+        "address": "131-137 E. Market St.",
+        "city": "Akron",
+        "county": "Summit",
+        "cert_year": 1982,
+        "nris_refnum": "82003656",
+        "is_nhl": false,
+        "lat": 41.084265655000024,
+        "lng": -81.51295282099994,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991601"
+      },
+      {
+        "name": "Young Woman's Christian Association",
+        "resource_type": "building",
+        "address": "146 S. High St.",
+        "city": "Akron",
+        "county": "Summit",
+        "cert_year": 1982,
+        "nris_refnum": "82001491",
+        "is_nhl": false,
+        "lat": 41.08118270800003,
+        "lng": -81.51745289399997,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991599"
+      },
+      {
+        "name": "Akron Post Office and Federal Building",
+        "resource_type": "building",
+        "address": "168 E. Market St.",
+        "city": "Akron",
+        "county": "Summit",
+        "cert_year": 1983,
+        "nris_refnum": "83002059",
+        "is_nhl": false,
+        "lat": 41.08345282000005,
+        "lng": -81.51342273399996,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991567"
+      },
+      {
+        "name": "Akron Public Library",
+        "resource_type": "building",
+        "address": "69 E. Market St.",
+        "city": "Akron",
+        "county": "Summit",
+        "cert_year": 1983,
+        "nris_refnum": "83002060",
+        "is_nhl": false,
+        "lat": 41.08497990600006,
+        "lng": -81.51438709699994,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991571"
+      },
+      {
+        "name": "Merriman, Wells E., House",
+        "resource_type": "building",
+        "address": "641 W. Market St.",
+        "city": "Akron",
+        "county": "Summit",
+        "cert_year": 1983,
+        "nris_refnum": "83002061",
+        "is_nhl": false,
+        "lat": 41.09424246000003,
+        "lng": -81.53756026599996,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991559"
+      },
+      {
+        "name": "Carkhuff, Stacy G., House",
+        "resource_type": "building",
+        "address": "1225 W. Market St.",
+        "city": "Akron",
+        "county": "Summit",
+        "cert_year": 1984,
+        "nris_refnum": "84003804",
+        "is_nhl": false,
+        "lat": 41.09452537800007,
+        "lng": -81.55387619499999,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991583"
+      },
+      {
+        "name": "Gayer, Jacob M., House",
+        "resource_type": "building",
+        "address": "406 Sumner St.",
+        "city": "Akron",
+        "county": "Summit",
+        "cert_year": 1984,
+        "nris_refnum": "84003442",
+        "is_nhl": false,
+        "lat": 41.072459458000026,
+        "lng": -81.51417049799994,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991521"
+      },
+      {
+        "name": "Grace Reformed Church",
+        "resource_type": "building",
+        "address": "172 W. Bowery St.",
+        "city": "Akron",
+        "county": "Summit",
+        "cert_year": 1984,
+        "nris_refnum": "84003806",
+        "is_nhl": false,
+        "lat": 41.08016057200007,
+        "lng": -81.52434987699996,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991591"
+      },
+      {
+        "name": "Westmont Building",
+        "resource_type": "building",
+        "address": "22 Rhodes Ave.",
+        "city": "Akron",
+        "county": "Summit",
+        "cert_year": 1984,
+        "nris_refnum": "84003807",
+        "is_nhl": false,
+        "lat": 41.092981362000046,
+        "lng": -81.53754998999995,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991537"
+      },
+      {
+        "name": "Akron Jewish Center",
+        "resource_type": "building",
+        "address": "220 S. Balch St.",
+        "city": "Akron",
+        "county": "Summit",
+        "cert_year": 1986,
+        "nris_refnum": "86001919",
+        "is_nhl": false,
+        "lat": 41.086510135000026,
+        "lng": -81.53440162899994,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991527"
+      }
+    ]
+  },
+  "raw_sources": {
+    "wikidata_companies": [
+      {
+        "qid": "Q620875",
+        "name": "Goodyear Tire and Rubber Company",
+        "products": [
+          "tire"
+        ],
+        "product": "tire",
+        "inception_year": 1898,
+        "founder": "Frank Seiberling",
+        "lat": null,
+        "lng": null,
+        "source_url": "https://en.wikipedia.org/wiki/Goodyear_Tire_and_Rubber_Company",
+        "wikipedia_title": "Goodyear Tire and Rubber Company",
+        "summary": "The Goodyear Tire & Rubber Company, commonly known as Goodyear, is an American multinational tire manufacturer headquartered in Akron, Ohio. It develops tires for automobiles, motorcycles, trucks, recreational vehicles, heavy off-road..."
+      },
+      {
+        "qid": "Q420837",
+        "name": "Firestone Tire and Rubber Company",
+        "products": [
+          "tire"
+        ],
+        "product": "tire",
+        "inception_year": 1900,
+        "founder": "Harvey Samuel Firestone",
+        "lat": null,
+        "lng": null,
+        "source_url": "https://en.wikipedia.org/wiki/Firestone_(company)",
+        "wikipedia_title": "Firestone (company)",
+        "summary": "Firestone Tire and Rubber Company is an American tire manufacturer headquartered in Nashville, Tennessee. It was founded in 1900 by Harvey S. Firestone in Akron, Ohio, originally producing solid rubber side-wire tires for fire apparatus...."
+      },
+      {
+        "qid": "Q1419248",
+        "name": "FirstEnergy",
+        "products": [
+          "electricity"
+        ],
+        "product": "electricity",
+        "inception_year": 1997,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "source_url": "https://en.wikipedia.org/wiki/FirstEnergy",
+        "wikipedia_title": "FirstEnergy",
+        "summary": "FirstEnergy Corp. is an American electric utility headquartered in Akron, Ohio. It was established when Ohio Edison merged with Centerior Energy in 1997."
+      },
+      {
+        "qid": "Q139901595",
+        "name": "Healthful Seasons",
+        "products": [
+          "Collagen Belly Burn",
+          "Extreme Belly Burn"
+        ],
+        "product": "Collagen Belly Burn",
+        "inception_year": 2015,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "source_url": "https://www.wikidata.org/wiki/Q139901595"
+      },
+      {
+        "qid": "Q121323493",
+        "name": "Akro Agate Company",
+        "products": [
+          "vase",
+          "marble"
+        ],
+        "product": "vase",
+        "inception_year": null,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "source_url": "https://www.wikidata.org/wiki/Q121323493"
+      },
+      {
+        "qid": "Q55935505",
+        "name": "Inset Systems",
+        "products": [
+          "software"
+        ],
+        "product": "software",
+        "inception_year": null,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "source_url": "https://www.wikidata.org/wiki/Q55935505"
+      }
+    ],
+    "wikidata_landmarks": [
+      {
+        "qid": "Q4701690",
+        "name": "Akron Public Library",
+        "category": "heritage_site",
+        "inception_year": 1904,
+        "lat": 41.084814,
+        "lng": -81.51545,
+        "nrhp_ref": "83002060",
+        "source_url": "https://en.wikipedia.org/wiki/Akron_Public_Library",
+        "wikipedia_title": "Akron Public Library",
+        "summary": "The Akron Public Library is located on the north-east corners of East Market Street and South High Street in downtown Akron, Ohio, United States. Also known as the Carnegie Building, it was built in 1904 using a donation of $82,000 from..."
+      },
+      {
+        "qid": "Q4701674",
+        "name": "Akron Civic Theatre",
+        "category": "heritage_site",
+        "inception_year": 1929,
+        "lat": 41.0808,
+        "lng": -81.5203,
+        "nrhp_ref": "73001537",
+        "source_url": "https://en.wikipedia.org/wiki/Akron_Civic_Theatre",
+        "wikipedia_title": "Akron Civic Theatre",
+        "summary": "The Akron Civic Theatre is a theater in Akron, Ohio that opened in 1929. It is one of only five remaining atmospheric theatres designed by John Eberson in the United States and is an excellent example of the great movie palaces of the..."
+      },
+      {
+        "qid": "Q96483299",
+        "name": "Matthews Hotel Monument",
+        "category": "monument",
+        "inception_year": null,
+        "lat": 41.0875,
+        "lng": -81.516388888,
+        "nrhp_ref": null,
+        "source_url": "https://www.wikidata.org/wiki/Q96483299"
+      },
+      {
+        "qid": "Q16976070",
+        "name": "Summit County Courthouse",
+        "category": "heritage_site",
+        "inception_year": 1905,
+        "lat": 41.0796,
+        "lng": -81.5171,
+        "nrhp_ref": "74001625",
+        "source_url": "https://en.wikipedia.org/wiki/Summit_County_Courthouse_(Ohio)",
+        "wikipedia_title": "Summit County Courthouse (Ohio)",
+        "summary": "Summit County Courthouse, (1905-1908) located at 209 South High Street, Akron, Ohio was designed in the Second Renaissance Style by Cleveland architect J. Milton Dyer. The seated figures of Justice and Law were created by Cleveland..."
+      },
+      {
+        "qid": "Q4701681",
+        "name": "Akron Jewish Center",
+        "category": "heritage_site",
+        "inception_year": 1929,
+        "lat": 41.086622,
+        "lng": -81.534225,
+        "nrhp_ref": "86001919",
+        "source_url": "https://en.wikipedia.org/wiki/Akron_Jewish_Center",
+        "wikipedia_title": "Akron Jewish Center",
+        "summary": "The Akron Jewish Center is a historic building in Akron, Ohio, in the United States. It was built in 1929 and expanded in 1951 as a synagogue, Jewish community center, and headquarters for the organization with the same name for over 45..."
+      },
+      {
+        "qid": "Q4701688",
+        "name": "Akron Post Office and Federal Building",
+        "category": "heritage_site",
+        "inception_year": 1929,
+        "lat": 41.083539,
+        "lng": -81.512442,
+        "nrhp_ref": "83002059",
+        "source_url": "https://en.wikipedia.org/wiki/Akron_Post_Office_and_Federal_Building",
+        "wikipedia_title": "Akron Post Office and Federal Building",
+        "summary": "Akron Post Office and Federal Building is a historic former post office building in Akron, Ohio. It was listed in the National Register of Historic Places in 1983."
+      },
+      {
+        "qid": "Q4701703",
+        "name": "Akron YMCA Building",
+        "category": "heritage_site",
+        "inception_year": 1931,
+        "lat": 41.080917,
+        "lng": -81.523986,
+        "nrhp_ref": "80003237",
+        "source_url": "https://en.wikipedia.org/wiki/Akron_YMCA_Building",
+        "wikipedia_title": "Akron YMCA Building",
+        "summary": "Akron YMCA Building is a registered historic building in Akron, Ohio, listed in the National Register on October 31, 1980. Although the YMCA is still in the building for which it is named, they no longer own the building, and now lease..."
+      },
+      {
+        "qid": "Q138690998",
+        "name": "Byron R. Barder House",
+        "category": "heritage_site",
+        "inception_year": 1919,
+        "lat": 41.10045,
+        "lng": -81.55016,
+        "nrhp_ref": "87001598",
+        "source_url": "https://www.wikidata.org/wiki/Q138690998"
+      },
+      {
+        "qid": "Q138691033",
+        "name": "Byron W. Robinson House",
+        "category": "heritage_site",
+        "inception_year": 1906,
+        "lat": 41.07713,
+        "lng": -81.4954,
+        "nrhp_ref": "91001415",
+        "source_url": "https://www.wikidata.org/wiki/Q138691033"
+      },
+      {
+        "qid": "Q138691046",
+        "name": "Charles Willard Seiberling House",
+        "category": "heritage_site",
+        "inception_year": 1913,
+        "lat": 41.10163,
+        "lng": -81.55131,
+        "nrhp_ref": "93000405",
+        "source_url": "https://www.wikidata.org/wiki/Q138691046"
+      },
+      {
+        "qid": "Q138687736",
+        "name": "Edward P. Werner House",
+        "category": "heritage_site",
+        "inception_year": 1905,
+        "lat": 41.08891,
+        "lng": -81.52604,
+        "nrhp_ref": "05001146",
+        "source_url": "https://www.wikidata.org/wiki/Q138687736"
+      },
+      {
+        "qid": "Q3110737",
+        "name": "Goodyear Airdock",
+        "category": "heritage_site",
+        "inception_year": 1930,
+        "lat": 41.031944,
+        "lng": -81.470833,
+        "nrhp_ref": "73002259",
+        "source_url": "https://en.wikipedia.org/wiki/Goodyear_Airdock",
+        "wikipedia_title": "Goodyear Airdock"
+      },
+      {
+        "qid": "Q138689904",
+        "name": "Hower Mansion",
+        "category": "heritage_site",
+        "inception_year": 1871,
+        "lat": 41.07966,
+        "lng": -81.5077,
+        "nrhp_ref": "73001536",
+        "source_url": "https://www.wikidata.org/wiki/Q138689904"
+      },
+      {
+        "qid": "Q104283651",
+        "name": "Lewis Miller House",
+        "category": "heritage_site",
+        "inception_year": 1870,
+        "lat": 41.084444444,
+        "lng": -81.523055555,
+        "nrhp_ref": "76001531",
+        "source_url": "https://www.wikidata.org/wiki/Q104283651"
+      },
+      {
+        "qid": "Q138691022",
+        "name": "O'Neil's Department Store",
+        "category": "heritage_site",
+        "inception_year": 1928,
+        "lat": 41.07933,
+        "lng": -81.52068,
+        "nrhp_ref": "90001776",
+        "source_url": "https://www.wikidata.org/wiki/Q138691022"
+      },
+      {
+        "qid": "Q138689294",
+        "name": "Old Akron Post Office",
+        "category": "heritage_site",
+        "inception_year": 1895,
+        "lat": 41.08458,
+        "lng": -81.51545,
+        "nrhp_ref": "72001046",
+        "source_url": "https://www.wikidata.org/wiki/Q138689294"
+      },
+      {
+        "qid": "Q138690957",
+        "name": "Stacy G. Carkhuff House",
+        "category": "heritage_site",
+        "inception_year": 1917,
+        "lat": 41.10311,
+        "lng": -81.55423,
+        "nrhp_ref": "84003804",
+        "source_url": "https://www.wikidata.org/wiki/Q138690957"
+      },
+      {
+        "qid": "Q85807301",
+        "name": "The Gothic Building",
+        "category": "heritage_site",
+        "inception_year": 1902,
+        "lat": 41.083611111,
+        "lng": -81.515833333,
+        "nrhp_ref": "10000280",
+        "source_url": "https://en.wikipedia.org/wiki/The_Gothic_Building",
+        "wikipedia_title": "The Gothic Building"
+      },
+      {
+        "qid": "Q138694008",
+        "name": "Viall Lodge",
+        "category": "heritage_site",
+        "inception_year": 1912,
+        "lat": 41.06815,
+        "lng": -81.48453,
+        "nrhp_ref": "94000238",
+        "source_url": "https://www.wikidata.org/wiki/Q138694008"
+      },
+      {
+        "qid": "Q138690662",
+        "name": "Wells E. Merriman House",
+        "category": "heritage_site",
+        "inception_year": 1860,
+        "lat": 41.0945,
+        "lng": -81.53782,
+        "nrhp_ref": "83002061",
+        "source_url": "https://www.wikidata.org/wiki/Q138690662"
+      },
+      {
+        "qid": "Q112692373",
+        "name": "Akron",
+        "category": "railway station",
+        "inception_year": null,
+        "lat": 41.0799,
+        "lng": -81.5154,
+        "nrhp_ref": null,
+        "source_url": "https://en.wikipedia.org/wiki/Akron_station_(Amtrak)",
+        "wikipedia_title": "Akron station (Amtrak)"
+      },
+      {
+        "qid": "Q59491701",
+        "name": "Akron Northside station",
+        "category": "railway station",
+        "inception_year": null,
+        "lat": 41.0895,
+        "lng": -81.515,
+        "nrhp_ref": null,
+        "source_url": "https://en.wikipedia.org/wiki/Akron_Northside_station",
+        "wikipedia_title": "Akron Northside station"
+      },
+      {
+        "qid": "Q97356513",
+        "name": "Akron Union Station",
+        "category": "railway station",
+        "inception_year": null,
+        "lat": 41.0773,
+        "lng": -81.5167,
+        "nrhp_ref": null,
+        "source_url": "https://en.wikipedia.org/wiki/Akron_Union_Station",
+        "wikipedia_title": "Akron Union Station"
+      },
+      {
+        "qid": "Q138690529",
+        "name": "Andrew Jackson House",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 41.08021,
+        "lng": -81.50936,
+        "nrhp_ref": "75001537",
+        "source_url": "https://www.wikidata.org/wiki/Q138690529"
+      },
+      {
+        "qid": "Q122380393",
+        "name": "CitiCenter Building",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 41.0811,
+        "lng": -81.5175,
+        "nrhp_ref": "82001491",
+        "source_url": "https://en.wikipedia.org/wiki/CitiCenter_Building",
+        "wikipedia_title": "CitiCenter Building"
+      }
+    ],
+    "newspapers": [
+      {
+        "qid": "Q4701671",
+        "name": "Akron Beacon Journal",
+        "inception_year": 1839,
+        "source_url": "https://en.wikipedia.org/wiki/Akron_Beacon_Journal",
+        "wikipedia_title": "Akron Beacon Journal"
+      },
+      {
+        "qid": "Q55668416",
+        "name": "Akron.com",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q55668416"
+      },
+      {
+        "qid": "Q100283307",
+        "name": "Akron City Times",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100283307"
+      },
+      {
+        "qid": "Q100283308",
+        "name": "Akron Daily Democrat",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100283308"
+      },
+      {
+        "qid": "Q100283310",
+        "name": "Akron Evening Times",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100283310"
+      },
+      {
+        "qid": "Q100283312",
+        "name": "Akron Times-Democrat",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100283312"
+      },
+      {
+        "qid": "Q100284291",
+        "name": "The Summit County Beacon",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100284291"
+      }
+    ]
+  },
+  "harvest_diagnostics": {
+    "cache_hits": 18,
+    "network_requests": 5,
+    "errors": 3,
+    "mode": "live",
+    "warnings": [
+      "[overpass] HTTP 502 from https://overpass-api.de/api/interpreter",
+      "[overpass] JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "[chronicling_america] HTTPError: 403 Client Error: Forbidden for url: https://www.loc.gov/collections/directory-of-us-newspapers-in-american-libraries/?searchType=advanced&qs=akron"
+    ]
+  }
+}

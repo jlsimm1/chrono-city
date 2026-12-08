@@ -1,0 +1,719 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_oh_marietta",
+  "generated_at": "2026-12-08T15:39:59.381217+00:00",
+  "city_profile": {
+    "city_name": "Marietta",
+    "state_abbr": "OH",
+    "state_name": "Ohio",
+    "country_code": "US",
+    "county": "Washington County",
+    "wikidata_qid": "Q985482",
+    "population": 13385,
+    "founding_year": 1788,
+    "founder": null,
+    "regional_tree": "Ohio Buckeye Tree",
+    "coordinates": {
+      "lat": 39.4167742,
+      "lng": -81.4548392
+    },
+    "downtown_bbox": {
+      "south": 39.402774,
+      "north": 39.430774,
+      "west": -81.472839,
+      "east": -81.436839
+    },
+    "wikipedia_summary": "Marietta is a city in Washington County, Ohio, United States, and its county seat. It is located in southeastern Ohio at the confluence of the Muskingum and Ohio Rivers, 11 miles (18 km) northeast of Parkersburg, West Virginia. As of the 2020 census, Marietta has a population of 13,385 people. It is the principal city of the Marietta micropolitan area...",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Marietta%2C_Ohio",
+      "wikidata": "https://www.wikidata.org/wiki/Q985482",
+      "openstreetmap": "https://www.openstreetmap.org/relation/182968"
+    }
+  },
+  "richness_score": 58,
+  "richness_breakdown": {
+    "core_metadata_pts": 10,
+    "companies_inventions_pts": 5,
+    "heritage_landmarks_pts": 25,
+    "osm_density_oldest_biz_pts": 0.0,
+    "nrhp_newspapers_pts": 10,
+    "distinct_eras_pts": 7.5,
+    "distinct_era_count": 2,
+    "verified_landmark_count": 20,
+    "verified_company_count": 1,
+    "osm_oldest_biz_count": 0,
+    "nrhp_count": 13,
+    "wikipedia_summary_count": 3
+  },
+  "recommended_acts": 2,
+  "auto_recommended_acts": 2,
+  "acts_requested": "auto",
+  "architectural_theme": "riverfront",
+  "theme_metadata": {
+    "architectural_theme": "riverfront",
+    "theme_label": "Riverfront & Canal Landing",
+    "palette_seed": {
+      "sky_present": "#6CA6CD",
+      "sky_past": "#D6C49E",
+      "masonry_primary": "#9C6B4F",
+      "masonry_secondary": "#4A6475",
+      "accent_metal": "#C49A45",
+      "foliage": "#2F6F4E",
+      "neon_sign": "#45B8AC"
+    },
+    "motif_hints": [
+      "stone_canal_locks",
+      "arched_river_bridge",
+      "steamboat_wharf",
+      "brick_mercantile_row"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Peoples Mortuary Museum",
+      "year": null,
+      "summary": "Peoples Mortuary Museum is a verified cultural landmark in Marietta, Ohio.",
+      "lat": 39.41799,
+      "lng": -81.45778,
+      "source_url": "https://www.wikidata.org/wiki/Q107672636",
+      "confidence": "medium",
+      "source": "wikidata",
+      "fallback_used": false,
+      "details": {
+        "category": "museum",
+        "nrhp_ref": null,
+        "osm_node_id": null
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Washington County Courthouse",
+      "year": 1902,
+      "summary": "The Washington County Courthouse is located at 205 Putnam Street in Marietta, Ohio. The courthouse is constructed of rusticated stone blocks for the foundation with smooth blocks rising to the roofline. The courthouse is the third for...",
+      "lat": 39.415819,
+      "lng": -81.454589,
+      "source_url": "https://en.wikipedia.org/wiki/Washington_County_Courthouse_(Ohio)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "details": {
+        "milestone_kind": "heritage_site",
+        "era_window": "1870-1945"
+      },
+      "fallback_used": false
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Sewah Studios \u2014 commemorative plaque",
+      "year": null,
+      "summary": "Sewah Studios produced commemorative plaque in Marietta, Ohio.",
+      "lat": 39.4167742,
+      "lng": -81.4548392,
+      "source_url": "https://www.wikidata.org/wiki/Q108775286",
+      "confidence": "medium",
+      "source": "wikidata",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Sewah Studios",
+        "product": "commemorative plaque",
+        "founder": null
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Marietta Times",
+      "year": 1895,
+      "summary": "Historic local newspaper 'Marietta Times' archiving early Marietta business advertisements and civic notices.",
+      "lat": 39.4167742,
+      "lng": -81.4548392,
+      "source_url": "https://www.wikidata.org/wiki/Q55668453",
+      "confidence": "medium",
+      "source": "wikidata",
+      "fallback_used": true,
+      "details": {
+        "fallback_rule": "Carnegie Public Library / Historic Newspaper"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "19th-Century Marietta Surveyor Marker & Ohio Buckeye Tree",
+      "year": 1788,
+      "summary": "Fallback 19th-century brass surveyor marker (1788) entangled beneath a native Ohio Buckeye Tree.",
+      "lat": 39.414678,
+      "lng": -81.45651,
+      "source_url": "https://en.wikipedia.org/wiki/Marietta%2C_Ohio",
+      "confidence": "fallback",
+      "source": "fallback",
+      "fallback_used": true,
+      "details": {
+        "founder": "Marietta Town Surveyor",
+        "founding_year": 1788,
+        "regional_tree": "Ohio Buckeye Tree",
+        "monument": "Civil War Monument",
+        "fallback_rule": "19th-century surveyor marker + native shade tree"
+      }
+    }
+  },
+  "expansion_eras": [
+    {
+      "act_number": 2,
+      "era_bucket": "industrial_boom_1870_1909",
+      "era_year": 1901,
+      "era_label": "Gilded & Industrial Boom (1870\u20131909)",
+      "anchor_name": "Becker Lumber and Manufacturing Company",
+      "anchor_kind": "landmark",
+      "anchor_summary": "Becker Lumber and Manufacturing Company (1901) anchor for Gilded & Industrial Boom (1870\u20131909).",
+      "lat": 39.41544,
+      "lng": -81.44114,
+      "source_url": "https://www.wikidata.org/wiki/Q138763889",
+      "supporting_candidates": [
+        {
+          "name": "John Kaiser House",
+          "kind": "landmark",
+          "year": 1902,
+          "source_url": "https://www.wikidata.org/wiki/Q138763914"
+        }
+      ]
+    },
+    {
+      "act_number": 3,
+      "era_bucket": "early_founding_pre_1870",
+      "era_year": 1850,
+      "era_label": "Frontier & Canal Origins (Pre-1870)",
+      "anchor_name": "Erwin Hall",
+      "anchor_kind": "landmark",
+      "anchor_summary": "Erwin Hall (1850) anchor for Frontier & Canal Origins (Pre-1870).",
+      "lat": 39.4169,
+      "lng": -81.4504,
+      "source_url": "https://www.wikidata.org/wiki/Q111324889",
+      "supporting_candidates": [
+        {
+          "name": "First Unitarian Church of Marietta",
+          "kind": "landmark",
+          "year": 1855,
+          "source_url": "https://en.wikipedia.org/wiki/First_Unitarian_Church_of_Marietta"
+        },
+        {
+          "name": "Wilcox-Mills House",
+          "kind": "landmark",
+          "year": 1822,
+          "source_url": "https://www.wikidata.org/wiki/Q138763877"
+        }
+      ]
+    }
+  ],
+  "history_card_seeds": [
+    {
+      "title": "Peoples Mortuary Museum",
+      "year": 1788,
+      "summary": "Peoples Mortuary Museum is a verified cultural landmark in Marietta, Ohio.",
+      "lat": 39.41799,
+      "lng": -81.45778,
+      "source_url": "https://www.wikidata.org/wiki/Q107672636",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "medium"
+    },
+    {
+      "title": "Washington County Courthouse",
+      "year": 1902,
+      "summary": "The Washington County Courthouse is located at 205 Putnam Street in Marietta, Ohio. The courthouse is constructed of rusticated stone blocks for the foundation with smooth blocks rising to the roofline. The courthouse is the third for...",
+      "lat": 39.415819,
+      "lng": -81.454589,
+      "source_url": "https://en.wikipedia.org/wiki/Washington_County_Courthouse_(Ohio)",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Sewah Studios \u2014 commemorative plaque",
+      "year": 1788,
+      "summary": "Sewah Studios produced commemorative plaque in Marietta, Ohio.",
+      "lat": 39.4167742,
+      "lng": -81.4548392,
+      "source_url": "https://www.wikidata.org/wiki/Q108775286",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "medium"
+    },
+    {
+      "title": "Marietta Times",
+      "year": 1895,
+      "summary": "Historic local newspaper 'Marietta Times' archiving early Marietta business advertisements and civic notices.",
+      "lat": 39.4167742,
+      "lng": -81.4548392,
+      "source_url": "https://www.wikidata.org/wiki/Q55668453",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "medium"
+    },
+    {
+      "title": "19th-Century Marietta Surveyor Marker & Ohio Buckeye Tree",
+      "year": 1788,
+      "summary": "Fallback 19th-century brass surveyor marker (1788) entangled beneath a native Ohio Buckeye Tree.",
+      "lat": 39.414678,
+      "lng": -81.45651,
+      "source_url": "https://en.wikipedia.org/wiki/Marietta%2C_Ohio",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "fallback"
+    },
+    {
+      "title": "Becker Lumber and Manufacturing Company",
+      "year": 1901,
+      "summary": "Verified Marietta landmark (heritage_site).",
+      "lat": 39.41544,
+      "lng": -81.44114,
+      "source_url": "https://www.wikidata.org/wiki/Q138763889",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "medium"
+    },
+    {
+      "title": "Erwin Hall",
+      "year": 1850,
+      "summary": "Verified Marietta landmark (heritage_site).",
+      "lat": 39.4169,
+      "lng": -81.4504,
+      "source_url": "https://www.wikidata.org/wiki/Q111324889",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "medium"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": [
+      {
+        "name": "W.P. SNYDER, JR. (steamboat)",
+        "resource_type": "structure",
+        "address": "On Muskingum River at Sacra Via",
+        "city": "Marietta",
+        "county": "Washington",
+        "cert_year": 1970,
+        "nris_refnum": "70000522",
+        "is_nhl": true,
+        "lat": 39.420317847000035,
+        "lng": -81.46338726399995,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991933"
+      },
+      {
+        "name": "Ohio Company Land Office",
+        "resource_type": "building",
+        "address": "Washington and 2nd Sts., Campus Martius Museum",
+        "city": "Marietta",
+        "county": "Washington",
+        "cert_year": 1970,
+        "nris_refnum": "70000523",
+        "is_nhl": false,
+        "lat": 39.42125571500003,
+        "lng": -81.46139959999994,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991951"
+      },
+      {
+        "name": "Putnam, Rufus, House",
+        "resource_type": "building",
+        "address": "Campus Martius Museum, corner of 2nd and Washington Sts.",
+        "city": "Marietta",
+        "county": "Washington",
+        "cert_year": 1970,
+        "nris_refnum": "70000524",
+        "is_nhl": false,
+        "lat": 39.421526491000066,
+        "lng": -81.46128520999997,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991925"
+      },
+      {
+        "name": "Erwin Hall, Marietta College",
+        "resource_type": "building",
+        "address": "5th St. on Marietta College campus",
+        "city": "Marietta",
+        "county": "Washington",
+        "cert_year": 1973,
+        "nris_refnum": "73001547",
+        "is_nhl": false,
+        "lat": 39.41697394100004,
+        "lng": -81.45033521399995,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991893"
+      },
+      {
+        "name": "First Unitarian Church Of Marietta",
+        "resource_type": "building",
+        "address": "232 3rd St.",
+        "city": "Marietta",
+        "county": "Washington",
+        "cert_year": 1973,
+        "nris_refnum": "73001548",
+        "is_nhl": false,
+        "lat": 39.416062504000024,
+        "lng": -81.45300121299994,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991931"
+      },
+      {
+        "name": "Mound Cemetery Mound",
+        "resource_type": "site",
+        "address": "5th and Scammel Sts.",
+        "city": "Marietta",
+        "county": "Washington",
+        "cert_year": 1973,
+        "nris_refnum": "73001549",
+        "is_nhl": false,
+        "lat": 39.42033818500005,
+        "lng": -81.44245696099995,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991881"
+      },
+      {
+        "name": "Wilcox-Mills House",
+        "resource_type": "building",
+        "address": "301 5th St.",
+        "city": "Marietta",
+        "county": "Washington",
+        "cert_year": 1973,
+        "nris_refnum": "73001550",
+        "is_nhl": false,
+        "lat": 39.41778173700004,
+        "lng": -81.45115361499995,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991891"
+      },
+      {
+        "name": "MISSISSIPPI III",
+        "resource_type": "structure",
+        "address": "237 Front St.",
+        "city": "Marietta",
+        "county": "Washington",
+        "cert_year": 1983,
+        "nris_refnum": "83002066",
+        "is_nhl": false,
+        "lat": 39.412561021000045,
+        "lng": -81.44972597999998,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991955"
+      },
+      {
+        "name": "Becker Lumber and Manufacturing Company",
+        "resource_type": "building",
+        "address": "121 Pike St.",
+        "city": "Marietta",
+        "county": "Washington",
+        "cert_year": 1987,
+        "nris_refnum": "87000988",
+        "is_nhl": false,
+        "lat": 39.41537928100007,
+        "lng": -81.44323874799994,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991905"
+      },
+      {
+        "name": "St. Mary's School, Old",
+        "resource_type": "building",
+        "address": "132 S. Fourth St.",
+        "city": "Marietta",
+        "county": "Washington",
+        "cert_year": 1989,
+        "nris_refnum": "89001457",
+        "is_nhl": false,
+        "lat": 39.41446443700005,
+        "lng": -81.44683408199995,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991899"
+      },
+      {
+        "name": "Kaiser, John, House",
+        "resource_type": "building",
+        "address": "300 Bellevue St.",
+        "city": "Marietta",
+        "county": "Washington",
+        "cert_year": 1993,
+        "nris_refnum": "93001392",
+        "is_nhl": false,
+        "lat": 39.41555937800007,
+        "lng": -81.46629911899998,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991897"
+      },
+      {
+        "name": "Colony Theatre",
+        "resource_type": "building",
+        "address": "Roughly bounded by Marion, Montgomery, Ohio, Greene, Butler, 2nd through 9th Sts., and Ohio and Muskingum Rs.",
+        "city": "Marietta",
+        "county": "Washington",
+        "cert_year": 2001,
+        "nris_refnum": "01000903",
+        "is_nhl": false,
+        "lat": 39.41590034500007,
+        "lng": -81.45346728599998,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71991935"
+      },
+      {
+        "name": "Tomlinson Mansion",
+        "resource_type": "building",
+        "address": "901 W. 3rd St.",
+        "city": "Williamstown",
+        "county": "Wood",
+        "cert_year": 1974,
+        "nris_refnum": "74002022",
+        "is_nhl": false,
+        "lat": 39.40079207600007,
+        "lng": -81.46370359499997,
+        "city_match": false,
+        "source_url": "https://catalog.archives.gov/id/86536279"
+      }
+    ]
+  },
+  "raw_sources": {
+    "wikidata_companies": [
+      {
+        "qid": "Q108775286",
+        "name": "Sewah Studios",
+        "products": [
+          "commemorative plaque"
+        ],
+        "product": "commemorative plaque",
+        "inception_year": null,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "source_url": "https://www.wikidata.org/wiki/Q108775286"
+      }
+    ],
+    "wikidata_landmarks": [
+      {
+        "qid": "Q107672636",
+        "name": "Peoples Mortuary Museum",
+        "category": "museum",
+        "inception_year": null,
+        "lat": 39.41799,
+        "lng": -81.45778,
+        "nrhp_ref": null,
+        "source_url": "https://www.wikidata.org/wiki/Q107672636"
+      },
+      {
+        "qid": "Q7971768",
+        "name": "Washington County Courthouse",
+        "category": "heritage_site",
+        "inception_year": 1902,
+        "lat": 39.415819,
+        "lng": -81.454589,
+        "nrhp_ref": null,
+        "source_url": "https://en.wikipedia.org/wiki/Washington_County_Courthouse_(Ohio)",
+        "wikipedia_title": "Washington County Courthouse (Ohio)",
+        "summary": "The Washington County Courthouse is located at 205 Putnam Street in Marietta, Ohio. The courthouse is constructed of rusticated stone blocks for the foundation with smooth blocks rising to the roofline. The courthouse is the third for the..."
+      },
+      {
+        "qid": "Q136455955",
+        "name": "Civil War Monument",
+        "category": "monument",
+        "inception_year": null,
+        "lat": 39.414678,
+        "lng": -81.45651,
+        "nrhp_ref": null,
+        "source_url": "https://www.wikidata.org/wiki/Q136455955"
+      },
+      {
+        "qid": "Q43162359",
+        "name": "Mid-Ohio Valley Players Theatre",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 39.41615,
+        "lng": -81.45383,
+        "nrhp_ref": null,
+        "source_url": "https://www.wikidata.org/wiki/Q43162359"
+      },
+      {
+        "qid": "Q43162379",
+        "name": "Peoples Bank Theatre",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 39.415683,
+        "lng": -81.453343,
+        "nrhp_ref": null,
+        "source_url": "https://www.wikidata.org/wiki/Q43162379"
+      },
+      {
+        "qid": "Q136455905",
+        "name": "Sesquicentennial Pylons",
+        "category": "monument",
+        "inception_year": null,
+        "lat": 39.414645,
+        "lng": -81.456226,
+        "nrhp_ref": null,
+        "source_url": "https://www.wikidata.org/wiki/Q136455905"
+      },
+      {
+        "qid": "Q138763889",
+        "name": "Becker Lumber and Manufacturing Company",
+        "category": "heritage_site",
+        "inception_year": 1901,
+        "lat": 39.41544,
+        "lng": -81.44114,
+        "nrhp_ref": "87000988",
+        "source_url": "https://www.wikidata.org/wiki/Q138763889"
+      },
+      {
+        "qid": "Q111324889",
+        "name": "Erwin Hall",
+        "category": "heritage_site",
+        "inception_year": 1850,
+        "lat": 39.4169,
+        "lng": -81.4504,
+        "nrhp_ref": "73001547",
+        "source_url": "https://www.wikidata.org/wiki/Q111324889"
+      },
+      {
+        "qid": "Q5453950",
+        "name": "First Unitarian Church of Marietta",
+        "category": "heritage_site",
+        "inception_year": 1855,
+        "lat": 39.416111,
+        "lng": -81.453056,
+        "nrhp_ref": "73001548",
+        "source_url": "https://en.wikipedia.org/wiki/First_Unitarian_Church_of_Marietta",
+        "wikipedia_title": "First Unitarian Church of Marietta",
+        "summary": "The First Unitarian Church of Marietta is a historic Unitarian Universalist church in the city of Marietta, Ohio, United States. Founded in 1869, it uses a building constructed in 1858 for one of its two predecessor churches; this..."
+      },
+      {
+        "qid": "Q138763914",
+        "name": "John Kaiser House",
+        "category": "heritage_site",
+        "inception_year": 1902,
+        "lat": 39.41545,
+        "lng": -81.46621,
+        "nrhp_ref": "93001392",
+        "source_url": "https://www.wikidata.org/wiki/Q138763914"
+      },
+      {
+        "qid": "Q138763877",
+        "name": "Wilcox-Mills House",
+        "category": "heritage_site",
+        "inception_year": 1822,
+        "lat": 39.41787,
+        "lng": -81.45128,
+        "nrhp_ref": "73001550",
+        "source_url": "https://www.wikidata.org/wiki/Q138763877"
+      },
+      {
+        "qid": "Q111324705",
+        "name": "Becky Thatcher",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 40.512222222,
+        "lng": -80.12,
+        "nrhp_ref": "83002066",
+        "source_url": "https://en.wikipedia.org/wiki/Mississippi_III",
+        "wikipedia_title": "Mississippi III"
+      },
+      {
+        "qid": "Q142391909",
+        "name": "Cisler Terrace",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.42105,
+        "lng": -81.44983,
+        "nrhp_ref": "83002065",
+        "source_url": "https://www.wikidata.org/wiki/Q142391909"
+      },
+      {
+        "qid": "Q113126464",
+        "name": "Cisler Terrace Park",
+        "category": "park",
+        "inception_year": null,
+        "lat": 39.4212,
+        "lng": -81.4496,
+        "nrhp_ref": null,
+        "source_url": "https://www.wikidata.org/wiki/Q113126464"
+      },
+      {
+        "qid": "Q34821111",
+        "name": "Conus Mound",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.420277777,
+        "lng": -81.451388888,
+        "nrhp_ref": "73001549",
+        "source_url": "https://www.wikidata.org/wiki/Q34821111"
+      },
+      {
+        "qid": "Q5659068",
+        "name": "Harmar Historic District",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.408333,
+        "lng": -81.458333,
+        "nrhp_ref": "74001645",
+        "source_url": "https://en.wikipedia.org/wiki/Harmar,_Marietta",
+        "wikipedia_title": "Harmar, Marietta"
+      },
+      {
+        "qid": "Q6763234",
+        "name": "Marietta Historic District",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.418055555,
+        "lng": -81.455277777,
+        "nrhp_ref": "01000903",
+        "source_url": "https://en.wikipedia.org/wiki/Marietta_Historic_District_(Marietta,_Ohio)",
+        "wikipedia_title": "Marietta Historic District (Marietta, Ohio)"
+      },
+      {
+        "qid": "Q7080782",
+        "name": "Ohio Company Land Office",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.421319,
+        "lng": -81.461528,
+        "nrhp_ref": "70000523",
+        "source_url": "https://en.wikipedia.org/wiki/Ohio_Company_Land_Office",
+        "wikipedia_title": "Ohio Company Land Office"
+      },
+      {
+        "qid": "Q49534785",
+        "name": "Ohio Riverfront Park",
+        "category": "park",
+        "inception_year": null,
+        "lat": 39.410833333,
+        "lng": -81.450833333,
+        "nrhp_ref": null,
+        "source_url": "https://www.wikidata.org/wiki/Q49534785"
+      },
+      {
+        "qid": "Q7378091",
+        "name": "Rufus Putnam House",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.42125,
+        "lng": -81.461111,
+        "nrhp_ref": "70000524",
+        "source_url": "https://en.wikipedia.org/wiki/Rufus_Putnam_House",
+        "wikipedia_title": "Rufus Putnam House"
+      }
+    ],
+    "newspapers": [
+      {
+        "qid": "Q55668453",
+        "name": "Marietta Times",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q55668453"
+      },
+      {
+        "qid": "Q100309154",
+        "name": "Marietta Daily Leader",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100309154"
+      }
+    ]
+  },
+  "harvest_diagnostics": {
+    "cache_hits": 0,
+    "network_requests": 17,
+    "errors": 4,
+    "mode": "live",
+    "warnings": [
+      "[overpass] HTTP 502 from https://overpass-api.de/api/interpreter",
+      "[overpass] JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "[overpass] ReadTimeout: HTTPSConnectionPool(host='maps.mail.ru', port=443): Read timed out. (read timeout=14)",
+      "[chronicling_america] HTTPError: 403 Client Error: Forbidden for url: https://www.loc.gov/collections/directory-of-us-newspapers-in-american-libraries/?searchType=advanced&qs=marietta"
+    ]
+  }
+}

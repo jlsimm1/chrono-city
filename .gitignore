@@ -6,3 +6,4 @@ venv/
 Thumbs.db
 .env
 raw_art/
+pipeline/.cache/

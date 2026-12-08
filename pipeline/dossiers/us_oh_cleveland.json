@@ -1,0 +1,1563 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_oh_cleveland",
+  "generated_at": "2026-12-08T15:39:00.836044+00:00",
+  "city_profile": {
+    "city_name": "Cleveland",
+    "state_abbr": "OH",
+    "state_name": "Ohio",
+    "country_code": "US",
+    "county": "Cuyahoga County",
+    "wikidata_qid": "Q37320",
+    "population": 372624,
+    "founding_year": 1796,
+    "founder": "Moses Cleaveland",
+    "regional_tree": "Ohio Buckeye Tree",
+    "coordinates": {
+      "lat": 41.4996574,
+      "lng": -81.6936772
+    },
+    "downtown_bbox": {
+      "south": 41.491657,
+      "north": 41.511399,
+      "west": -81.705959,
+      "east": -81.679713
+    },
+    "wikipedia_summary": "Cleveland is a city in the U.S. state of Ohio, located along the southern shore of Lake Erie. It is across the lake from the Canadian province of Ontario, and is approximately 60 miles west of the Ohio\u2013Pennsylvania state line. Cleveland is the most populous city on Lake Erie, the 2nd-most populous city in Ohio, and the 53rd-most populous city in the United...",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Cleveland",
+      "wikidata": "https://www.wikidata.org/wiki/Q37320",
+      "openstreetmap": "https://www.openstreetmap.org/relation/182130"
+    }
+  },
+  "richness_score": 97,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 20,
+    "heritage_landmarks_pts": 25,
+    "osm_density_oldest_biz_pts": 12,
+    "nrhp_newspapers_pts": 10,
+    "distinct_eras_pts": 15,
+    "distinct_era_count": 4,
+    "verified_landmark_count": 25,
+    "verified_company_count": 15,
+    "osm_oldest_biz_count": 2,
+    "nrhp_count": 20,
+    "wikipedia_summary_count": 14
+  },
+  "recommended_acts": 3,
+  "auto_recommended_acts": 3,
+  "acts_requested": "auto",
+  "architectural_theme": "rust_belt_brick",
+  "theme_metadata": {
+    "architectural_theme": "rust_belt_brick",
+    "theme_label": "Rust Belt Brick & Steel",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Cleveland Museum of Art",
+      "year": 1913,
+      "summary": "The Cleveland Museum of Art (CMA) is an art museum in Cleveland, Ohio, United States. Located in the Wade Park District of University Circle, the museum is internationally renowned for its substantial holdings of Asian and Egyptian art...",
+      "lat": 41.508888888,
+      "lng": -81.611666666,
+      "source_url": "https://en.wikipedia.org/wiki/Cleveland_Museum_of_Art",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "museum",
+        "nrhp_ref": null,
+        "osm_node_id": null
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Cleveland Stadium",
+      "year": 1931,
+      "summary": "Cleveland Stadium, commonly known as Municipal Stadium or Cleveland Municipal Stadium, was a multi-purpose stadium in Cleveland, Ohio. It was one of the early multi-purpose stadiums, built to accommodate both baseball and football. The...",
+      "lat": 41.505833333,
+      "lng": -81.699722222,
+      "source_url": "https://en.wikipedia.org/wiki/Cleveland_Stadium",
+      "confidence": "high",
+      "source": "wikipedia",
+      "details": {
+        "milestone_kind": "heritage_site",
+        "era_window": "1870-1945"
+      },
+      "fallback_used": false
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Standard Oil \u2014 fuel",
+      "year": 1870,
+      "summary": "Standard Oil Company was a corporate trust in the petroleum industry that existed from 1882 to 1911. The origins of the trust lay in the operations of the Standard Oil Company (Ohio), which was founded in 1870 by John D. Rockefeller. The...",
+      "lat": 41.4996574,
+      "lng": -81.6936772,
+      "source_url": "https://en.wikipedia.org/wiki/Standard_Oil",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Standard Oil",
+        "product": "fuel",
+        "founder": "John D. Rockefeller"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "SS William G. Mather",
+      "year": 1925,
+      "summary": "Operating on Downtown Cleveland since 1925, SS William G. Mather is a verified pre-1945 downtown attraction.",
+      "lat": 41.50932,
+      "lng": -81.6981065,
+      "source_url": "https://www.openstreetmap.org/way/172623124",
+      "confidence": "high",
+      "source": "osm",
+      "fallback_used": false,
+      "details": {
+        "category": "attraction",
+        "address": "Downtown Cleveland",
+        "osm_id": "way/172623124"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Moses Cleaveland (1796) & Ohio Buckeye Tree",
+      "year": 1796,
+      "summary": "Cleveland was founded/platted in 1796 by Moses Cleaveland; paired with regional shade tree (Ohio Buckeye Tree) and Public Square.",
+      "lat": 41.499722,
+      "lng": -81.693889,
+      "source_url": "https://en.wikipedia.org/wiki/Moses_Cleaveland",
+      "confidence": "high",
+      "source": "wikidata",
+      "fallback_used": false,
+      "details": {
+        "founder": "Moses Cleaveland",
+        "founding_year": 1796,
+        "regional_tree": "Ohio Buckeye Tree",
+        "monument": "Public Square"
+      }
+    }
+  },
+  "expansion_eras": [
+    {
+      "act_number": 2,
+      "era_bucket": "industrial_boom_1870_1909",
+      "era_year": 1888,
+      "era_label": "Gilded & Industrial Boom (1870\u20131909)",
+      "anchor_name": "Gen. Moses Cleaveland",
+      "anchor_kind": "landmark",
+      "anchor_summary": "Gen. Moses Cleaveland (1888) anchor for Gilded & Industrial Boom (1870\u20131909).",
+      "lat": 41.499182,
+      "lng": -81.6932514,
+      "source_url": "https://www.wikidata.org/wiki/Q141792282",
+      "supporting_candidates": [
+        {
+          "name": "James A. Garfield Memorial",
+          "kind": "landmark",
+          "year": 1890,
+          "source_url": "https://en.wikipedia.org/wiki/James_A._Garfield_Memorial"
+        },
+        {
+          "name": "Standard Oil",
+          "kind": "company",
+          "year": 1870,
+          "source_url": "https://en.wikipedia.org/wiki/Standard_Oil"
+        },
+        {
+          "name": "Winton Motor Carriage Company",
+          "kind": "company",
+          "year": 1897,
+          "source_url": "https://en.wikipedia.org/wiki/Winton_Motor_Carriage_Company"
+        },
+        {
+          "name": "Baker Motor Vehicle",
+          "kind": "company",
+          "year": 1899,
+          "source_url": "https://en.wikipedia.org/wiki/Baker_Motor_Vehicle"
+        }
+      ]
+    },
+    {
+      "act_number": 3,
+      "era_bucket": "midcentury_modern_1946_2005",
+      "era_year": 1964,
+      "era_label": "Mid-Century & Modern Cultural Era (1946\u20132005)",
+      "anchor_name": "Erieview Tower",
+      "anchor_kind": "landmark",
+      "anchor_summary": "The Erieview Tower is a skyscraper featuring elements of the International style located in downtown Cleveland, Ohio, United States. The building has 40 stories, rises to a height of 529 ft, and has 703,000 square feet (65,300 m2) of...",
+      "lat": 41.5053,
+      "lng": -81.6883,
+      "source_url": "https://en.wikipedia.org/wiki/Erieview_Tower",
+      "supporting_candidates": [
+        {
+          "name": "Key Tower",
+          "kind": "landmark",
+          "year": 1991,
+          "source_url": "https://en.wikipedia.org/wiki/Key_Tower"
+        },
+        {
+          "name": "Ukrainian Museum-Archives",
+          "kind": "landmark",
+          "year": 1952,
+          "source_url": "https://en.wikipedia.org/wiki/Ukrainian_Museum-Archives"
+        },
+        {
+          "name": "Huntington Bank Field",
+          "kind": "landmark",
+          "year": 1999,
+          "source_url": "https://en.wikipedia.org/wiki/Huntington_Bank_Field"
+        },
+        {
+          "name": "Cleveland Public Theatre",
+          "kind": "landmark",
+          "year": 1984,
+          "source_url": "https://en.wikipedia.org/wiki/Cleveland_Public_Theatre"
+        }
+      ]
+    },
+    {
+      "act_number": 3,
+      "era_bucket": "early_founding_pre_1870",
+      "era_year": 1796,
+      "era_label": "Frontier & Canal Origins (Pre-1870)",
+      "anchor_name": "Public Square",
+      "anchor_kind": "landmark",
+      "anchor_summary": "Public Square is the central plaza of downtown Cleveland, Ohio. Based on an 18th-century New England model, it was part of the original 1796 town plat overseen by city founder General Moses Cleaveland of the Connecticut Land Company. The...",
+      "lat": 41.499722,
+      "lng": -81.693889,
+      "source_url": "https://en.wikipedia.org/wiki/Public_Square%2C_Cleveland",
+      "supporting_candidates": [
+        {
+          "name": "Western Reserve Historical Society",
+          "kind": "landmark",
+          "year": 1867,
+          "source_url": "https://en.wikipedia.org/wiki/Western_Reserve_Historical_Society"
+        },
+        {
+          "name": "KeyBank",
+          "kind": "company",
+          "year": 1825,
+          "source_url": "https://en.wikipedia.org/wiki/KeyBank"
+        }
+      ]
+    }
+  ],
+  "history_card_seeds": [
+    {
+      "title": "Cleveland Museum of Art",
+      "year": 1913,
+      "summary": "The Cleveland Museum of Art (CMA) is an art museum in Cleveland, Ohio, United States. Located in the Wade Park District of University Circle, the museum is internationally renowned for its substantial holdings of Asian and Egyptian art...",
+      "lat": 41.508888888,
+      "lng": -81.611666666,
+      "source_url": "https://en.wikipedia.org/wiki/Cleveland_Museum_of_Art",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Cleveland Stadium",
+      "year": 1931,
+      "summary": "Cleveland Stadium, commonly known as Municipal Stadium or Cleveland Municipal Stadium, was a multi-purpose stadium in Cleveland, Ohio. It was one of the early multi-purpose stadiums, built to accommodate both baseball and football. The...",
+      "lat": 41.505833333,
+      "lng": -81.699722222,
+      "source_url": "https://en.wikipedia.org/wiki/Cleveland_Stadium",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Standard Oil \u2014 fuel",
+      "year": 1870,
+      "summary": "Standard Oil Company was a corporate trust in the petroleum industry that existed from 1882 to 1911. The origins of the trust lay in the operations of the Standard Oil Company (Ohio), which was founded in 1870 by John D. Rockefeller. The...",
+      "lat": 41.4996574,
+      "lng": -81.6936772,
+      "source_url": "https://en.wikipedia.org/wiki/Standard_Oil",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "SS William G. Mather",
+      "year": 1925,
+      "summary": "Operating on Downtown Cleveland since 1925, SS William G. Mather is a verified pre-1945 downtown attraction.",
+      "lat": 41.50932,
+      "lng": -81.6981065,
+      "source_url": "https://www.openstreetmap.org/way/172623124",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Moses Cleaveland (1796) & Ohio Buckeye Tree",
+      "year": 1796,
+      "summary": "Cleveland was founded/platted in 1796 by Moses Cleaveland; paired with regional shade tree (Ohio Buckeye Tree) and Public Square.",
+      "lat": 41.499722,
+      "lng": -81.693889,
+      "source_url": "https://en.wikipedia.org/wiki/Moses_Cleaveland",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Erieview Tower",
+      "year": 1964,
+      "summary": "The Erieview Tower is a skyscraper featuring elements of the International style located in downtown Cleveland, Ohio, United States. The building has 40 stories, rises to a height of 529 ft, and has 703,000 square feet (65,300 m2) of...",
+      "lat": 41.5053,
+      "lng": -81.6883,
+      "source_url": "https://en.wikipedia.org/wiki/Erieview_Tower",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Key Tower",
+      "year": 1991,
+      "summary": "Key Tower is a 57 story skyscraper on Public Square in downtown Cleveland, Ohio. Designed by architect C\u00e9sar Pelli and completed in 1991, the 947-foot (289 m) building is the tallest in the state of Ohio, the 42nd-tallest in the United...",
+      "lat": 41.501111111,
+      "lng": -81.693611111,
+      "source_url": "https://en.wikipedia.org/wiki/Key_Tower",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Public Square",
+      "year": 1796,
+      "summary": "Public Square is the central plaza of downtown Cleveland, Ohio. Based on an 18th-century New England model, it was part of the original 1796 town plat overseen by city founder General Moses Cleaveland of the Connecticut Land Company. The...",
+      "lat": 41.499722,
+      "lng": -81.693889,
+      "source_url": "https://en.wikipedia.org/wiki/Public_Square%2C_Cleveland",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Terminal Tower",
+      "year": 1928,
+      "summary": "Terminal Tower is a 52-story, 708 ft (216 m), landmark skyscraper located on Public Square in the downtown core of Cleveland, Ohio, United States. Built during the skyscraper boom of the 1920s and 1930s, it was the second-tallest...",
+      "lat": 41.498333333,
+      "lng": -81.693888888,
+      "source_url": "https://en.wikipedia.org/wiki/Terminal_Tower",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Ukrainian Museum-Archives",
+      "year": 1952,
+      "summary": "The Ukrainian Museum-Archives (UMA) opened privately in 1952 and publicly, as a non-profit, in 1977. Housed in a one-time convent for Ukrainian nuns turned one-time home for Ukrainian boy scouts, the three-story late 19th-century home is...",
+      "lat": 41.479965,
+      "lng": -81.69021,
+      "source_url": "https://en.wikipedia.org/wiki/Ukrainian_Museum-Archives",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "West Side Market",
+      "year": 1912,
+      "summary": "The West Side Market is the oldest operating indoor/outdoor market space in Cleveland, Ohio. It is located at the corner of West 25th Street and Lorain Avenue in the Ohio City neighborhood. On December 18, 1973, it was added to the...",
+      "lat": 41.484444,
+      "lng": -81.703056,
+      "source_url": "https://en.wikipedia.org/wiki/West_Side_Market",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [
+      {
+        "osm_id": "node/7106440974",
+        "name": "Mindszenty J\u00f3zsef Statue",
+        "category": "memorial",
+        "lat": 41.506879,
+        "lng": -81.6892773,
+        "address": "Downtown Cleveland",
+        "street": null,
+        "start_year": 1977,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/7106440974"
+      },
+      {
+        "osm_id": "way/172623124",
+        "name": "SS William G. Mather",
+        "category": "attraction",
+        "lat": 41.50932,
+        "lng": -81.6981065,
+        "address": "Downtown Cleveland",
+        "street": null,
+        "start_year": 1925,
+        "wikidata_qid": "Q7605487",
+        "source_url": "https://www.openstreetmap.org/way/172623124"
+      },
+      {
+        "osm_id": "way/166174337",
+        "name": "USS Cod Submarine Memorial",
+        "category": "attraction",
+        "lat": 41.5100788,
+        "lng": -81.6916298,
+        "address": "1089 East 9th Street",
+        "street": "East 9th Street",
+        "start_year": 1943,
+        "wikidata_qid": "Q2078835",
+        "source_url": "https://www.openstreetmap.org/way/166174337"
+      },
+      {
+        "osm_id": "node/1736370004",
+        "name": "14th Street Theater",
+        "category": "theatre",
+        "lat": 41.5005099,
+        "lng": -81.6812492,
+        "address": "Downtown Cleveland",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": "Q4550101",
+        "source_url": "https://www.openstreetmap.org/node/1736370004"
+      },
+      {
+        "osm_id": "node/1736377001",
+        "name": "Allen Theatre",
+        "category": "theatre",
+        "lat": 41.5014856,
+        "lng": -81.6815074,
+        "address": "Downtown Cleveland",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": "Q4731901",
+        "source_url": "https://www.openstreetmap.org/node/1736377001"
+      },
+      {
+        "osm_id": "node/5497146455",
+        "name": "Bonfoey Gallery",
+        "category": "gallery",
+        "lat": 41.5009714,
+        "lng": -81.6797133,
+        "address": "Downtown Cleveland",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/5497146455"
+      },
+      {
+        "osm_id": "way/255085692",
+        "name": "Carl B. Stokes Federal Courthouse",
+        "category": "courthouse",
+        "lat": 41.4964249,
+        "lng": -81.697323,
+        "address": "801 West Superior Avenue",
+        "street": "West Superior Avenue",
+        "start_year": null,
+        "wikidata_qid": "Q5039856",
+        "source_url": "https://www.openstreetmap.org/way/255085692"
+      },
+      {
+        "osm_id": "way/96235969",
+        "name": "Cleveland City Hall",
+        "category": "townhall",
+        "lat": 41.5051113,
+        "lng": -81.6936438,
+        "address": "601 Lakeside Avenue East",
+        "street": "Lakeside Avenue East",
+        "start_year": null,
+        "wikidata_qid": "Q21015945",
+        "source_url": "https://www.openstreetmap.org/way/96235969"
+      },
+      {
+        "osm_id": "node/368155589",
+        "name": "Cleveland Hungarian Heritage Museum",
+        "category": "museum",
+        "lat": 41.5052033,
+        "lng": -81.6891703,
+        "address": "Downtown Cleveland",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/368155589"
+      },
+      {
+        "osm_id": "way/207984519",
+        "name": "Cuyahoga County Criminal Court",
+        "category": "courthouse",
+        "lat": 41.5033953,
+        "lng": -81.6970158,
+        "address": "Downtown Cleveland",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/207984519"
+      },
+      {
+        "osm_id": "node/13030658176",
+        "name": "East Bank Stage",
+        "category": "theatre",
+        "lat": 41.4991978,
+        "lng": -81.7059588,
+        "address": "Downtown Cleveland",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/13030658176"
+      },
+      {
+        "osm_id": "way/101458841",
+        "name": "Great Lakes Science Center",
+        "category": "museum",
+        "lat": 41.5075234,
+        "lng": -81.6967535,
+        "address": "601 Erieside Avenue",
+        "street": "Erieside Avenue",
+        "start_year": null,
+        "wikidata_qid": "Q5599479",
+        "source_url": "https://www.openstreetmap.org/way/101458841"
+      },
+      {
+        "osm_id": "node/1736369830",
+        "name": "Hanna Theater",
+        "category": "theatre",
+        "lat": 41.500082,
+        "lng": -81.6808216,
+        "address": "Downtown Cleveland",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": "Q5648741",
+        "source_url": "https://www.openstreetmap.org/node/1736369830"
+      },
+      {
+        "osm_id": "node/3703677501",
+        "name": "Hilarities",
+        "category": "theatre",
+        "lat": 41.4993329,
+        "lng": -81.6899946,
+        "address": "Downtown Cleveland",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/3703677501"
+      },
+      {
+        "osm_id": "way/966237697",
+        "name": "House of Blues",
+        "category": "theatre",
+        "lat": 41.4993223,
+        "lng": -81.6905292,
+        "address": "308 Euclid Avenue",
+        "street": "Euclid Avenue",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/966237697"
+      },
+      {
+        "osm_id": "way/122151932",
+        "name": "Howard M. Metzenbaum United States Courthouse",
+        "category": "courthouse",
+        "lat": 41.500693,
+        "lng": -81.692725,
+        "address": "201 Superior Avenue East",
+        "street": "Superior Avenue East",
+        "start_year": null,
+        "wikidata_qid": "Q5920252",
+        "source_url": "https://www.openstreetmap.org/way/122151932"
+      },
+      {
+        "osm_id": "node/7106538491",
+        "name": "Hungarian Freedom Fighter Statue",
+        "category": "memorial",
+        "lat": 41.5069242,
+        "lng": -81.6893323,
+        "address": "Downtown Cleveland",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/7106538491"
+      },
+      {
+        "osm_id": "way/687157423",
+        "name": "Huntington Convention Center of Cleveland",
+        "category": "attraction",
+        "lat": 41.5030338,
+        "lng": -81.6941217,
+        "address": "300 Lakeside Avenue East",
+        "street": "Lakeside Avenue East",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/687157423"
+      },
+      {
+        "osm_id": "node/3778407963",
+        "name": "International Women's Air and Space Museum",
+        "category": "museum",
+        "lat": 41.5113986,
+        "lng": -81.6902994,
+        "address": "1501 North Marginal Road",
+        "street": "North Marginal Road",
+        "start_year": null,
+        "wikidata_qid": "Q6054277",
+        "source_url": "https://www.openstreetmap.org/node/3778407963"
+      },
+      {
+        "osm_id": "way/966617750",
+        "name": "Jacobs Pavilion at Nautica",
+        "category": "theatre",
+        "lat": 41.4963061,
+        "lng": -81.7030861,
+        "address": "2014 Sycamore Street",
+        "street": "Sycamore Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/966617750"
+      },
+      {
+        "osm_id": "node/9987302292",
+        "name": "Jesse Owens",
+        "category": "memorial",
+        "lat": 41.5023182,
+        "lng": -81.698264,
+        "address": "Downtown Cleveland",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/9987302292"
+      },
+      {
+        "osm_id": "node/3713947960",
+        "name": "Kennedy's Cabaret",
+        "category": "theatre",
+        "lat": 41.5014061,
+        "lng": -81.6811352,
+        "address": "1501 Euclid Avenue",
+        "street": "Euclid Avenue",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/3713947960"
+      },
+      {
+        "osm_id": "way/96672880",
+        "name": "Main Branch Cleveland Public Library",
+        "category": "library",
+        "lat": 41.5013257,
+        "lng": -81.6914498,
+        "address": "Superior Avenue East",
+        "street": "Superior Avenue East",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/96672880"
+      },
+      {
+        "osm_id": "node/4603050058",
+        "name": "Marjorie Rosenbaum Plaza",
+        "category": "memorial",
+        "lat": 41.5113341,
+        "lng": -81.6878503,
+        "address": "Downtown Cleveland",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/4603050058"
+      },
+      {
+        "osm_id": "node/4915119957",
+        "name": "Museum of Illusions",
+        "category": "attraction",
+        "lat": 41.4993507,
+        "lng": -81.6918602,
+        "address": "186 Euclid Avenue",
+        "street": "Euclid Avenue",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/4915119957"
+      }
+    ],
+    "osm_oldest_businesses": [
+      {
+        "osm_id": "way/172623124",
+        "name": "SS William G. Mather",
+        "category": "attraction",
+        "lat": 41.50932,
+        "lng": -81.6981065,
+        "address": "Downtown Cleveland",
+        "street": null,
+        "start_year": 1925,
+        "wikidata_qid": "Q7605487",
+        "source_url": "https://www.openstreetmap.org/way/172623124"
+      },
+      {
+        "osm_id": "way/166174337",
+        "name": "USS Cod Submarine Memorial",
+        "category": "attraction",
+        "lat": 41.5100788,
+        "lng": -81.6916298,
+        "address": "1089 East 9th Street",
+        "street": "East 9th Street",
+        "start_year": 1943,
+        "wikidata_qid": "Q2078835",
+        "source_url": "https://www.openstreetmap.org/way/166174337"
+      }
+    ],
+    "nrhp_entries": [
+      {
+        "name": "Cleveland Home For Aged Colored People",
+        "resource_type": "building",
+        "address": "4807 Cedar Ave.",
+        "city": "Cleveland",
+        "county": "Cuyahoga",
+        "cert_year": 1982,
+        "nris_refnum": "82001366",
+        "is_nhl": false,
+        "lat": 41.500611107000054,
+        "lng": -81.65378156699995,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71984712"
+      },
+      {
+        "name": "House of Wills",
+        "resource_type": "building",
+        "address": "2491 E. 55th St.",
+        "city": "Cleveland",
+        "county": "Cuyahoga",
+        "cert_year": 1982,
+        "nris_refnum": "82001367",
+        "is_nhl": false,
+        "lat": 41.49071648800003,
+        "lng": -81.65140569999994,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71984624"
+      },
+      {
+        "name": "Morgan, Garrett, House",
+        "resource_type": "building",
+        "address": "5202 Harlem Ave.",
+        "city": "Cleveland",
+        "county": "Cuyahoga",
+        "cert_year": 1982,
+        "nris_refnum": "82001369",
+        "is_nhl": false,
+        "lat": 41.51484640600006,
+        "lng": -81.65308567999995,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71984708"
+      },
+      {
+        "name": "Halle Building",
+        "resource_type": "building",
+        "address": "1228 Euclid Ave.",
+        "city": "Cleveland",
+        "county": "Cuyahoga",
+        "cert_year": 1983,
+        "nris_refnum": "83001953",
+        "is_nhl": false,
+        "lat": 41.49999123900005,
+        "lng": -81.68289044699998,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71987548"
+      },
+      {
+        "name": "Universal Terminal Company Dock and Warehouse",
+        "resource_type": "building",
+        "address": "5451 N. Marginal Rd.",
+        "city": "Cleveland",
+        "county": "Cuyahoga",
+        "cert_year": 1983,
+        "nris_refnum": "83001954",
+        "is_nhl": false,
+        "lat": 41.52996594000007,
+        "lng": -81.65527529599996,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71987837"
+      },
+      {
+        "name": "Central YMCA",
+        "resource_type": "building",
+        "address": "2200 Prospect Ave.",
+        "city": "Cleveland",
+        "county": "Cuyahoga",
+        "cert_year": 1984,
+        "nris_refnum": "84000221",
+        "is_nhl": false,
+        "lat": 41.499865621000026,
+        "lng": -81.67366336999999,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71984628"
+      },
+      {
+        "name": "Cleveland Packard Building",
+        "resource_type": "building",
+        "address": "5100-5206 Prospect Ave.",
+        "city": "Cleveland",
+        "county": "Cuyahoga",
+        "cert_year": 1984,
+        "nris_refnum": "84000222",
+        "is_nhl": false,
+        "lat": 41.50241721500004,
+        "lng": -81.65296096699996,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71984660"
+      },
+      {
+        "name": "Cook Building",
+        "resource_type": "building",
+        "address": "4600-4800 Prospect Ave.",
+        "city": "Cleveland",
+        "county": "Cuyahoga",
+        "cert_year": 1984,
+        "nris_refnum": "84000224",
+        "is_nhl": false,
+        "lat": 41.50222615900003,
+        "lng": -81.65487616199994,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71984662"
+      },
+      {
+        "name": "Dixon Hall Apartments",
+        "resource_type": "building",
+        "address": "3814 Prospect Ave.",
+        "city": "Cleveland",
+        "county": "Cuyahoga",
+        "cert_year": 1984,
+        "nris_refnum": "84000225",
+        "is_nhl": false,
+        "lat": 41.50165693500003,
+        "lng": -81.65990280699998,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71984618"
+      },
+      {
+        "name": "Ensworth, Jeremiah, House",
+        "resource_type": "building",
+        "address": "3214 Prospect Ave.",
+        "city": "Cleveland",
+        "county": "Cuyahoga",
+        "cert_year": 1984,
+        "nris_refnum": "84000226",
+        "is_nhl": false,
+        "lat": 41.50118449400003,
+        "lng": -81.66373217699999,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71984630"
+      },
+      {
+        "name": "Gaensslen, Phillip, House",
+        "resource_type": "building",
+        "address": "3056 Prospect Ave.",
+        "city": "Cleveland",
+        "county": "Cuyahoga",
+        "cert_year": 1984,
+        "nris_refnum": "84000227",
+        "is_nhl": false,
+        "lat": 41.500991869000075,
+        "lng": -81.66588692099998,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71984666"
+      },
+      {
+        "name": "Gifford, Dr. William, House",
+        "resource_type": "building",
+        "address": "3047 Prospect Ave.",
+        "city": "Cleveland",
+        "county": "Cuyahoga",
+        "cert_year": 1984,
+        "nris_refnum": "84000228",
+        "is_nhl": false,
+        "lat": 41.501351439000075,
+        "lng": -81.66601041699994,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71984612"
+      },
+      {
+        "name": "Ireland, Joseph, House",
+        "resource_type": "building",
+        "address": "2074 E. 36th St.",
+        "city": "Cleveland",
+        "county": "Cuyahoga",
+        "cert_year": 1984,
+        "nris_refnum": "84000229",
+        "is_nhl": false,
+        "lat": 41.50083045800005,
+        "lng": -81.66265021599997,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71984610"
+      },
+      {
+        "name": "Medical Centre Building",
+        "resource_type": "building",
+        "address": "1001 Huron Rd.",
+        "city": "Cleveland",
+        "county": "Cuyahoga",
+        "cert_year": 1984,
+        "nris_refnum": "84000621",
+        "is_nhl": false,
+        "lat": 41.500069170000074,
+        "lng": -81.68492812699998,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71987777"
+      },
+      {
+        "name": "Montana Apartments",
+        "resource_type": "building",
+        "address": "2061 E. 36th St.",
+        "city": "Cleveland",
+        "county": "Cuyahoga",
+        "cert_year": 1984,
+        "nris_refnum": "84000230",
+        "is_nhl": false,
+        "lat": 41.501282866000054,
+        "lng": -81.66229536799995,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71984632"
+      },
+      {
+        "name": "Neff Apartments",
+        "resource_type": "building",
+        "address": "3606 Prospect Ave.",
+        "city": "Cleveland",
+        "county": "Cuyahoga",
+        "cert_year": 1984,
+        "nris_refnum": "84000231",
+        "is_nhl": false,
+        "lat": 41.50137293300003,
+        "lng": -81.66229628399998,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71984634"
+      },
+      {
+        "name": "Ohio Bell Henderson-Endicott Exchange Building",
+        "resource_type": "building",
+        "address": "5400-5420 Prospect Ave.",
+        "city": "Cleveland",
+        "county": "Cuyahoga",
+        "cert_year": 1984,
+        "nris_refnum": "84000232",
+        "is_nhl": false,
+        "lat": 41.502510689000076,
+        "lng": -81.65236280499994,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71984664"
+      },
+      {
+        "name": "Southworth House",
+        "resource_type": "building",
+        "address": "3334 Prospect Ave.",
+        "city": "Cleveland",
+        "county": "Cuyahoga",
+        "cert_year": 1984,
+        "nris_refnum": "84000234",
+        "is_nhl": false,
+        "lat": 41.501187264000066,
+        "lng": -81.66325293499995,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71984668"
+      },
+      {
+        "name": "Tavern Club",
+        "resource_type": "building",
+        "address": "3522 Prospect Ave.",
+        "city": "Cleveland",
+        "county": "Cuyahoga",
+        "cert_year": 1984,
+        "nris_refnum": "84000235",
+        "is_nhl": false,
+        "lat": 41.50128009900004,
+        "lng": -81.66277461099997,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71984604"
+      },
+      {
+        "name": "Templar-Farrell Motor Sales Building",
+        "resource_type": "building",
+        "address": "3134 Prospect Ave.",
+        "city": "Cleveland",
+        "county": "Cuyahoga",
+        "cert_year": 1984,
+        "nris_refnum": "84000237",
+        "is_nhl": false,
+        "lat": 41.501086798000074,
+        "lng": -81.66504917099996,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71984658"
+      }
+    ]
+  },
+  "raw_sources": {
+    "wikidata_companies": [
+      {
+        "qid": "Q375791",
+        "name": "Standard Oil",
+        "products": [
+          "fuel"
+        ],
+        "product": "fuel",
+        "inception_year": 1870,
+        "founder": "John D. Rockefeller",
+        "lat": null,
+        "lng": null,
+        "source_url": "https://en.wikipedia.org/wiki/Standard_Oil",
+        "wikipedia_title": "Standard Oil",
+        "summary": "Standard Oil Company was a corporate trust in the petroleum industry that existed from 1882 to 1911. The origins of the trust lay in the operations of the Standard Oil Company (Ohio), which was founded in 1870 by John D. Rockefeller. The..."
+      },
+      {
+        "qid": "Q1517635",
+        "name": "Winton Motor Carriage Company",
+        "products": [
+          "car"
+        ],
+        "product": "car",
+        "inception_year": 1897,
+        "founder": "Alexander Winton",
+        "lat": 41.47611111,
+        "lng": -81.76138889,
+        "source_url": "https://en.wikipedia.org/wiki/Winton_Motor_Carriage_Company",
+        "wikipedia_title": "Winton Motor Carriage Company",
+        "summary": "The Winton Motor Carriage Company was a pioneer United States automobile manufacturer based in Cleveland, Ohio. Winton was one of the first American companies to sell a motor car. In 1912, Winton became one of the first American..."
+      },
+      {
+        "qid": "Q804351",
+        "name": "Baker Motor Vehicle",
+        "products": [
+          "car"
+        ],
+        "product": "car",
+        "inception_year": 1899,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "source_url": "https://en.wikipedia.org/wiki/Baker_Motor_Vehicle",
+        "wikipedia_title": "Baker Motor Vehicle",
+        "summary": "Baker Motor Vehicle Company was an American manufacturer of Brass Era electric automobiles in Cleveland, Ohio, from 1899 to 1914. It was founded by Walter C. Baker."
+      },
+      {
+        "qid": "Q1487172",
+        "name": "Republic Steel",
+        "products": [
+          "steel"
+        ],
+        "product": "steel",
+        "inception_year": 1899,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "source_url": "https://en.wikipedia.org/wiki/Republic_Steel",
+        "wikipedia_title": "Republic Steel",
+        "summary": "Republic Steel is an American steel manufacturer headquartered in Canton, Ohio. It is a wholly owned subsidiary of Grupo Simec, a Mexican steel company based in Guadalajara. Republic Steel maintains production facilities in both Canton and..."
+      },
+      {
+        "qid": "Q1100681",
+        "name": "Cleveland",
+        "products": [
+          "car"
+        ],
+        "product": "car",
+        "inception_year": 1904,
+        "founder": "E. J. Pennington",
+        "lat": null,
+        "lng": null,
+        "source_url": "https://en.wikipedia.org/wiki/Cleveland_(automobile)",
+        "wikipedia_title": "Cleveland (automobile)"
+      },
+      {
+        "qid": "Q106498358",
+        "name": "Champion Register Company",
+        "products": [
+          "machine",
+          "adding machine"
+        ],
+        "product": "machine",
+        "inception_year": 1908,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "source_url": "https://www.wikidata.org/wiki/Q106498358"
+      },
+      {
+        "qid": "Q634417",
+        "name": "Standard Oil of Ohio",
+        "products": [
+          "gasoline"
+        ],
+        "product": "gasoline",
+        "inception_year": 1911,
+        "founder": "John D. Rockefeller",
+        "lat": null,
+        "lng": null,
+        "source_url": "https://en.wikipedia.org/wiki/Standard_Oil_Company_(Ohio)",
+        "wikipedia_title": "Standard Oil Company (Ohio)"
+      },
+      {
+        "qid": "Q1100800",
+        "name": "Cleveland Tractor Company",
+        "products": [
+          "tractor"
+        ],
+        "product": "tractor",
+        "inception_year": 1916,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "source_url": "https://www.wikidata.org/wiki/Q1100800"
+      },
+      {
+        "qid": "Q1703639",
+        "name": "Jordan Motor Car Company",
+        "products": [
+          "car"
+        ],
+        "product": "car",
+        "inception_year": 1916,
+        "founder": "Edward S. Jordan",
+        "lat": null,
+        "lng": null,
+        "source_url": "https://en.wikipedia.org/wiki/Jordan_Motor_Car_Company",
+        "wikipedia_title": "Jordan Motor Car Company"
+      },
+      {
+        "qid": "Q117022096",
+        "name": "Industrial Rayon Corporation",
+        "products": [
+          "rayon"
+        ],
+        "product": "rayon",
+        "inception_year": 1925,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "source_url": "https://en.wikipedia.org/wiki/Industrial_Rayon_Corporation",
+        "wikipedia_title": "Industrial Rayon Corporation"
+      },
+      {
+        "qid": "Q65089370",
+        "name": "Kujo",
+        "products": [
+          "shoe"
+        ],
+        "product": "shoe",
+        "inception_year": 2016,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "source_url": "https://en.wikipedia.org/wiki/Kujo",
+        "wikipedia_title": "Kujo"
+      },
+      {
+        "qid": "Q30644352",
+        "name": "Ct logistics",
+        "products": [
+          "transportation management system"
+        ],
+        "product": "transportation management system",
+        "inception_year": 1923,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "source_url": "https://en.wikipedia.org/wiki/CT_Logistics",
+        "wikipedia_title": "CT Logistics"
+      },
+      {
+        "qid": "Q1740314",
+        "name": "KeyBank",
+        "products": [
+          "bank"
+        ],
+        "product": "bank",
+        "inception_year": 1825,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "source_url": "https://en.wikipedia.org/wiki/KeyBank",
+        "wikipedia_title": "KeyBank"
+      },
+      {
+        "qid": "Q122432130",
+        "name": "CrossCountry Mortgage",
+        "products": [
+          "mortgage loan"
+        ],
+        "product": "mortgage loan",
+        "inception_year": 2003,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "source_url": "https://www.wikidata.org/wiki/Q122432130"
+      },
+      {
+        "qid": "Q105443031",
+        "name": "Verasana",
+        "products": [
+          "learning management system"
+        ],
+        "product": "learning management system",
+        "inception_year": 2020,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "source_url": "https://www.wikidata.org/wiki/Q105443031"
+      }
+    ],
+    "wikidata_landmarks": [
+      {
+        "qid": "Q657415",
+        "name": "Cleveland Museum of Art",
+        "category": "museum",
+        "inception_year": 1913,
+        "lat": 41.508888888,
+        "lng": -81.611666666,
+        "nrhp_ref": null,
+        "source_url": "https://en.wikipedia.org/wiki/Cleveland_Museum_of_Art",
+        "wikipedia_title": "Cleveland Museum of Art",
+        "summary": "The Cleveland Museum of Art (CMA) is an art museum in Cleveland, Ohio, United States. Located in the Wade Park District of University Circle, the museum is internationally renowned for its substantial holdings of Asian and Egyptian art and..."
+      },
+      {
+        "qid": "Q2113078",
+        "name": "Cleveland Stadium",
+        "category": "heritage_site",
+        "inception_year": 1931,
+        "lat": 41.505833333,
+        "lng": -81.699722222,
+        "nrhp_ref": "87002287",
+        "source_url": "https://en.wikipedia.org/wiki/Cleveland_Stadium",
+        "wikipedia_title": "Cleveland Stadium",
+        "summary": "Cleveland Stadium, commonly known as Municipal Stadium or Cleveland Municipal Stadium, was a multi-purpose stadium in Cleveland, Ohio. It was one of the early multi-purpose stadiums, built to accommodate both baseball and football. The..."
+      },
+      {
+        "qid": "Q5388371",
+        "name": "Erieview Tower",
+        "category": "skyscraper",
+        "inception_year": 1964,
+        "lat": 41.5053,
+        "lng": -81.6883,
+        "nrhp_ref": "100001655",
+        "source_url": "https://en.wikipedia.org/wiki/Erieview_Tower",
+        "wikipedia_title": "Erieview Tower",
+        "summary": "The Erieview Tower is a skyscraper featuring elements of the International style located in downtown Cleveland, Ohio, United States. The building has 40 stories, rises to a height of 529 ft, and has 703,000 square feet (65,300 m2) of..."
+      },
+      {
+        "qid": "Q684027",
+        "name": "Key Tower",
+        "category": "skyscraper",
+        "inception_year": 1991,
+        "lat": 41.501111111,
+        "lng": -81.693611111,
+        "nrhp_ref": null,
+        "source_url": "https://en.wikipedia.org/wiki/Key_Tower",
+        "wikipedia_title": "Key Tower",
+        "summary": "Key Tower is a 57 story skyscraper on Public Square in downtown Cleveland, Ohio. Designed by architect C\u00e9sar Pelli and completed in 1991, the 947-foot (289 m) building is the tallest in the state of Ohio, the 42nd-tallest in the United..."
+      },
+      {
+        "qid": "Q2493255",
+        "name": "Public Square",
+        "category": "heritage_site",
+        "inception_year": 1796,
+        "lat": 41.499722,
+        "lng": -81.693889,
+        "nrhp_ref": "75001361",
+        "source_url": "https://en.wikipedia.org/wiki/Public_Square%2C_Cleveland",
+        "wikipedia_title": "Public Square, Cleveland",
+        "summary": "Public Square is the central plaza of downtown Cleveland, Ohio. Based on an 18th-century New England model, it was part of the original 1796 town plat overseen by city founder General Moses Cleaveland of the Connecticut Land Company. The..."
+      },
+      {
+        "qid": "Q598604",
+        "name": "Terminal Tower",
+        "category": "skyscraper",
+        "inception_year": 1928,
+        "lat": 41.498333333,
+        "lng": -81.693888888,
+        "nrhp_ref": null,
+        "source_url": "https://en.wikipedia.org/wiki/Terminal_Tower",
+        "wikipedia_title": "Terminal Tower",
+        "summary": "Terminal Tower is a 52-story, 708 ft (216 m), landmark skyscraper located on Public Square in the downtown core of Cleveland, Ohio, United States. Built during the skyscraper boom of the 1920s and 1930s, it was the second-tallest building..."
+      },
+      {
+        "qid": "Q12164153",
+        "name": "Ukrainian Museum-Archives",
+        "category": "museum",
+        "inception_year": 1952,
+        "lat": 41.479965,
+        "lng": -81.69021,
+        "nrhp_ref": null,
+        "source_url": "https://en.wikipedia.org/wiki/Ukrainian_Museum-Archives",
+        "wikipedia_title": "Ukrainian Museum-Archives",
+        "summary": "The Ukrainian Museum-Archives (UMA) opened privately in 1952 and publicly, as a non-profit, in 1977. Housed in a one-time convent for Ukrainian nuns turned one-time home for Ukrainian boy scouts, the three-story late 19th-century home is..."
+      },
+      {
+        "qid": "Q2493259",
+        "name": "West Side Market",
+        "category": "heritage_site",
+        "inception_year": 1912,
+        "lat": 41.484444,
+        "lng": -81.703056,
+        "nrhp_ref": "73001423",
+        "source_url": "https://en.wikipedia.org/wiki/West_Side_Market",
+        "wikipedia_title": "West Side Market",
+        "summary": "The West Side Market is the oldest operating indoor/outdoor market space in Cleveland, Ohio. It is located at the corner of West 25th Street and Lorain Avenue in the Ohio City neighborhood. On December 18, 1973, it was added to the..."
+      },
+      {
+        "qid": "Q1100756",
+        "name": "Huntington Bank Field",
+        "category": "stadium",
+        "inception_year": 1999,
+        "lat": 41.506111111,
+        "lng": -81.699444444,
+        "nrhp_ref": null,
+        "source_url": "https://en.wikipedia.org/wiki/Huntington_Bank_Field",
+        "wikipedia_title": "Huntington Bank Field",
+        "summary": "Huntington Bank Field is a stadium in Cleveland, Ohio, United States. It is the home field of the Cleveland Browns of the National Football League (NFL), and serves as a venue for other events such as college and high school football..."
+      },
+      {
+        "qid": "Q43159774",
+        "name": "Lyceum Theatre, Public Square",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 41.5000752,
+        "lng": -81.6948553,
+        "nrhp_ref": null,
+        "source_url": "https://www.wikidata.org/wiki/Q43159774"
+      },
+      {
+        "qid": "Q7829645",
+        "name": "Tower City Center",
+        "category": "railway station",
+        "inception_year": null,
+        "lat": 41.497777777,
+        "lng": -81.694166666,
+        "nrhp_ref": "76001405",
+        "source_url": "https://en.wikipedia.org/wiki/Tower_City_Center",
+        "wikipedia_title": "Tower City Center"
+      },
+      {
+        "qid": "Q30624318",
+        "name": "Tower Press Building",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 41.50666667,
+        "lng": -81.67916667,
+        "nrhp_ref": "01001523",
+        "source_url": "https://en.wikipedia.org/wiki/H._Black_and_Company_Building",
+        "wikipedia_title": "H. Black and Company Building"
+      },
+      {
+        "qid": "Q4693573",
+        "name": "Agora Theatre and Ballroom",
+        "category": "theatre building",
+        "inception_year": 1913,
+        "lat": 41.5039,
+        "lng": -81.6536,
+        "nrhp_ref": null,
+        "source_url": "https://en.wikipedia.org/wiki/Agora_Theatre_and_Ballroom",
+        "wikipedia_title": "Agora Theatre and Ballroom"
+      },
+      {
+        "qid": "Q4731780",
+        "name": "Allen Memorial Medical Library",
+        "category": "heritage_site",
+        "inception_year": 1926,
+        "lat": 41.505956,
+        "lng": -81.608494,
+        "nrhp_ref": "82001365",
+        "source_url": "https://en.wikipedia.org/wiki/Allen_Memorial_Medical_Library",
+        "wikipedia_title": "Allen Memorial Medical Library"
+      },
+      {
+        "qid": "Q4731901",
+        "name": "Allen Theatre",
+        "category": "theatre building",
+        "inception_year": 1921,
+        "lat": 41.5011,
+        "lng": -81.6814,
+        "nrhp_ref": null,
+        "source_url": "https://en.wikipedia.org/wiki/Allen_Theatre",
+        "wikipedia_title": "Allen Theatre"
+      },
+      {
+        "qid": "Q4735995",
+        "name": "Alta Public Library",
+        "category": "heritage_site",
+        "inception_year": 1914,
+        "lat": 41.508658,
+        "lng": -81.596058,
+        "nrhp_ref": "05001143",
+        "source_url": "https://en.wikipedia.org/wiki/Alta_Public_Library",
+        "wikipedia_title": "Alta Public Library"
+      },
+      {
+        "qid": "Q5132216",
+        "name": "Cleveland Public Theatre",
+        "category": "theatre building",
+        "inception_year": 1984,
+        "lat": 41.4841803,
+        "lng": -81.7294714,
+        "nrhp_ref": null,
+        "source_url": "https://en.wikipedia.org/wiki/Cleveland_Public_Theatre",
+        "wikipedia_title": "Cleveland Public Theatre"
+      },
+      {
+        "qid": "Q2493242",
+        "name": "Detroit\u2013Superior Bridge",
+        "category": "heritage_site",
+        "inception_year": 1917,
+        "lat": 41.494291,
+        "lng": -81.702769,
+        "nrhp_ref": "74001437",
+        "source_url": "https://en.wikipedia.org/wiki/Detroit%E2%80%93Superior_Bridge",
+        "wikipedia_title": "Detroit\u2013Superior Bridge"
+      },
+      {
+        "qid": "Q141792282",
+        "name": "Gen. Moses Cleaveland",
+        "category": "monument",
+        "inception_year": 1888,
+        "lat": 41.499182,
+        "lng": -81.6932514,
+        "nrhp_ref": null,
+        "source_url": "https://www.wikidata.org/wiki/Q141792282"
+      },
+      {
+        "qid": "Q1494202",
+        "name": "James A. Garfield Memorial",
+        "category": "heritage_site",
+        "inception_year": 1890,
+        "lat": 41.51,
+        "lng": -81.591389,
+        "nrhp_ref": "73001411",
+        "source_url": "https://en.wikipedia.org/wiki/James_A._Garfield_Memorial",
+        "wikipedia_title": "James A. Garfield Memorial"
+      },
+      {
+        "qid": "Q7603568",
+        "name": "State Theatre",
+        "category": "theatre building",
+        "inception_year": 1921,
+        "lat": 41.5008,
+        "lng": -81.6808,
+        "nrhp_ref": null,
+        "source_url": "https://en.wikipedia.org/wiki/State_Theatre_(Cleveland)",
+        "wikipedia_title": "State Theatre (Cleveland)"
+      },
+      {
+        "qid": "Q7988241",
+        "name": "Western Reserve Historical Society",
+        "category": "library",
+        "inception_year": 1867,
+        "lat": 41.513333333,
+        "lng": -81.610277777,
+        "nrhp_ref": null,
+        "source_url": "https://en.wikipedia.org/wiki/Western_Reserve_Historical_Society",
+        "wikipedia_title": "Western Reserve Historical Society"
+      },
+      {
+        "qid": "Q4550101",
+        "name": "14th Street Theatre",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 41.503,
+        "lng": -81.6845,
+        "nrhp_ref": null,
+        "source_url": "https://en.wikipedia.org/wiki/14th_Street_Theatre",
+        "wikipedia_title": "14th Street Theatre"
+      },
+      {
+        "qid": "Q15199683",
+        "name": "Blank Canvas Theatre",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 41.484082,
+        "lng": -81.73874,
+        "nrhp_ref": null,
+        "source_url": "https://www.wikidata.org/wiki/Q15199683"
+      },
+      {
+        "qid": "Q43160036",
+        "name": "Euclid Beach Park Avenue Theater",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 41.5786757,
+        "lng": -81.5720269,
+        "nrhp_ref": null,
+        "source_url": "https://www.wikidata.org/wiki/Q43160036"
+      }
+    ],
+    "newspapers": [
+      {
+        "qid": "Q122443387",
+        "name": "Cleveland Business Journal",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q122443387"
+      },
+      {
+        "qid": "Q141973928",
+        "name": "Sv\u011bt",
+        "inception_year": 1911,
+        "source_url": "https://www.wikidata.org/wiki/Q141973928"
+      },
+      {
+        "qid": "Q286036",
+        "name": "The Plain Dealer",
+        "inception_year": 1842,
+        "source_url": "https://en.wikipedia.org/wiki/The_Plain_Dealer",
+        "wikipedia_title": "The Plain Dealer"
+      },
+      {
+        "qid": "Q4703159",
+        "name": "Al-Sahafa",
+        "inception_year": 2000,
+        "source_url": "https://en.wikipedia.org/wiki/Al-Sahafa_(United_States)",
+        "wikipedia_title": "Al-Sahafa (United States)"
+      },
+      {
+        "qid": "Q5021600",
+        "name": "Call and Post",
+        "inception_year": 1928,
+        "source_url": "https://en.wikipedia.org/wiki/Call_and_Post",
+        "wikipedia_title": "Call and Post"
+      },
+      {
+        "qid": "Q7723365",
+        "name": "The Cleveland Gazette",
+        "inception_year": 1883,
+        "source_url": "https://en.wikipedia.org/wiki/The_Cleveland_Gazette",
+        "wikipedia_title": "The Cleveland Gazette"
+      },
+      {
+        "qid": "Q7723366",
+        "name": "The Cleveland Leader",
+        "inception_year": 1854,
+        "source_url": "https://en.wikipedia.org/wiki/The_Cleveland_Leader",
+        "wikipedia_title": "The Cleveland Leader"
+      },
+      {
+        "qid": "Q15862139",
+        "name": "IndustryWeek Magazine",
+        "inception_year": 1970,
+        "source_url": "https://en.wikipedia.org/wiki/IndustryWeek",
+        "wikipedia_title": "IndustryWeek"
+      },
+      {
+        "qid": "Q17150520",
+        "name": "B\u00e9rmunk\u00e1s",
+        "inception_year": 1912,
+        "source_url": "https://en.wikipedia.org/wiki/B%C3%A9rmunk%C3%A1s",
+        "wikipedia_title": "B\u00e9rmunk\u00e1s"
+      },
+      {
+        "qid": "Q19933456",
+        "name": "Enakopravnost",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q19933456"
+      }
+    ]
+  },
+  "harvest_diagnostics": {
+    "cache_hits": 23,
+    "network_requests": 4,
+    "errors": 3,
+    "mode": "live",
+    "warnings": [
+      "[overpass] HTTP 502 from https://overpass-api.de/api/interpreter",
+      "[overpass] JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "[chronicling_america] HTTPError: 403 Client Error: Forbidden for url: https://www.loc.gov/collections/directory-of-us-newspapers-in-american-libraries/?searchType=advanced&qs=cleveland"
+    ]
+  }
+}
