@@ -1,0 +1,1770 @@
+{
+  "$schema": "./schema-v2.json",
+  "schema_version": 2,
+  "pack_id": "us_oh_cleveland",
+  "architectural_theme": "rust_belt_brick",
+  "palette_seed": {
+    "sky_present": "#6D8BA6",
+    "sky_past": "#C9B08B",
+    "masonry_primary": "#8B4535",
+    "masonry_secondary": "#5E3A32",
+    "accent_metal": "#B8860B",
+    "foliage": "#3B6E4C",
+    "neon_sign": "#E85D3F"
+  },
+  "theme_metadata": {
+    "architectural_theme": "rust_belt_brick",
+    "theme_label": "Rust Belt Brick & Steel",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "city_metadata": {
+    "city_name": "Cleveland",
+    "state_region": "Ohio",
+    "act_title": "Act 1: The Cleveland Charter Crisis",
+    "subtitle": "Cleveland Stadium (1931) & Cleveland Museum of Art",
+    "coordinates": {
+      "lat": 41.4996574,
+      "lng": -81.6936772
+    },
+    "eras": {
+      "present_year": 2026,
+      "past_year": 1931,
+      "past_years": [
+        1931,
+        1888,
+        1964,
+        1796
+      ],
+      "future_year": 2126
+    },
+    "time_machine_core": {
+      "historic_brand": "Standard Oil Chronometer Works",
+      "flavor_text": "Salvaged 1931 chronometer calibrated for Cleveland, Ohio."
+    },
+    "threatened_modern_landmark": {
+      "real_name": "Cleveland Museum of Art",
+      "glitched_name": "Cleveland Inflatable Flamingo Conservatory"
+    },
+    "anchor_item_name": "1931 Cleveland Brass Emblem",
+    "tour_guide_org": "Visit Cleveland",
+    "architectural_theme": "rust_belt_brick",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "acts": [
+    {
+      "act_id": "act_1",
+      "act_number": 1,
+      "title": "Act 1: The Cleveland Charter Crisis",
+      "subtitle": "Cleveland Stadium (1931) & Cleveland Museum of Art",
+      "default_screen": "present_plaza",
+      "available_eras": [
+        2026,
+        1931
+      ],
+      "screens": [
+        "present_plaza",
+        "present_alley",
+        "past_hub",
+        "past_alley"
+      ],
+      "completion_flag": "TIMELINE_RESTORED",
+      "next_act_id": "act_2",
+      "locked": false
+    },
+    {
+      "act_id": "act_2",
+      "act_number": 2,
+      "title": "Act 2: The 1888 Gen. Moses Cleaveland Crisis",
+      "subtitle": "Gilded & Industrial Boom (1870\u20131909) \u2014 Gen. Moses Cleaveland & James A. Garfield Memorial",
+      "default_screen": "act2_present_site",
+      "available_eras": [
+        1888,
+        2026
+      ],
+      "screens": [
+        "act2_present_site",
+        "act2_past_site",
+        "act2_past_archive"
+      ],
+      "completion_flag": "FLAG_ACT2_COMPLETE",
+      "next_act_id": "act_3",
+      "locked": false,
+      "teaser": "CHRONOMETER ALERT: 1888 ANOMALY AT GEN. MOSES CLEAVELAND \u2014 History is flickering into 'Cleveland Competitive Croquet Pavilion'!"
+    },
+    {
+      "act_id": "act_3",
+      "act_number": 3,
+      "title": "Act 3: Cleveland's Centennial Horizon (1964\u20132126)",
+      "subtitle": "Erieview Tower (1964), Public Square (1796) & 2126 Future Cleveland",
+      "default_screen": "act3_present_hub",
+      "available_eras": [
+        1796,
+        1964,
+        2026,
+        2126
+      ],
+      "screens": [
+        "act3_present_hub",
+        "act3_early_origin",
+        "act3_midcentury_hub",
+        "act3_future_finale"
+      ],
+      "completion_flag": "ACT3_COMPLETED",
+      "next_act_id": null,
+      "locked": false,
+      "teaser": "FINAL CHRONOMETER SURGE: Static scrambles Public Square & Erieview Tower! Unite 1964, 1796, 2026, and 2126 Future Cleveland!"
+    }
+  ],
+  "screens": [
+    {
+      "screen_id": "present_plaza",
+      "era": 2026,
+      "short_label": "2026 Plaza",
+      "title": "Downtown Cleveland Plaza (2026)",
+      "subtitle": "Downtown Cleveland, Ohio \u2014 Landmark Watch: Cleveland Museum of Art",
+      "bg_asset": null,
+      "map_node_id": "node_present_plaza",
+      "sam_default": {
+        "x": 224,
+        "y": 356
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_alley",
+          "target_screen": "present_alley",
+          "label": "Walk to SS William G. Mather Alley",
+          "x": 822,
+          "y": 320,
+          "w": 116,
+          "h": 52,
+          "stand_x": 800,
+          "stand_y": 356
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Chrono-Booth (Standard Oil Chronometer Works)",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "tour_guide",
+          "name": "Visit Cleveland Tour Guide",
+          "sprite": "tour_guide",
+          "interaction": "tour_guide",
+          "x": 334,
+          "y": 232,
+          "w": 64,
+          "h": 115,
+          "stand_x": 304,
+          "stand_y": 352
+        },
+        {
+          "entity_id": "kiosk",
+          "name": "MADE IN CLEVELAND: STANDARD OIL Kiosk",
+          "sprite": "kiosk",
+          "interaction": "kiosk",
+          "x": 438,
+          "y": 210,
+          "w": 138,
+          "h": 134,
+          "stand_x": 507,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "archive_lockbox",
+          "name": "Cleveland Estate Archive Lockbox",
+          "sprite": "archive_lockbox",
+          "interaction": "archive_lockbox",
+          "x": 682,
+          "y": 298,
+          "w": 66,
+          "h": 50,
+          "stand_x": 650,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "buckeye_tree",
+          "name": "Giant Ohio Buckeye Tree",
+          "sprite": "buckeye_tree",
+          "interaction": "buckeye_tree",
+          "x": 632,
+          "y": 162,
+          "w": 168,
+          "h": 184,
+          "stand_x": 608,
+          "stand_y": 354,
+          "state_overrides": {
+            "WORLD_TREE_MOVED": {
+              "x": 168,
+              "w": 156,
+              "stand_x": 246
+            }
+          }
+        }
+      ]
+    },
+    {
+      "screen_id": "present_alley",
+      "era": 2026,
+      "short_label": "2026 Alley",
+      "title": "SS William G. Mather & Historic Alley (2026)",
+      "subtitle": "Downtown Cleveland \u2014 Record Since 1925",
+      "bg_asset": null,
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 212,
+        "y": 360
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_plaza",
+          "target_screen": "present_plaza",
+          "label": "Back to Downtown Cleveland Plaza",
+          "x": 20,
+          "y": 344,
+          "w": 126,
+          "h": 50,
+          "stand_x": 170,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "historic_menu",
+          "name": "Framed Historic Notice (1925)",
+          "sprite": "historic_menu",
+          "interaction": "historic_menu",
+          "x": 760,
+          "y": 120,
+          "w": 122,
+          "h": 94,
+          "stand_x": 734,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shadowbox",
+          "name": "Rusted 1931 Shadowbox",
+          "sprite": "shadowbox",
+          "interaction": "shadowbox",
+          "x": 274,
+          "y": 184,
+          "w": 112,
+          "h": 98,
+          "stand_x": 330,
+          "stand_y": 348
+        },
+        {
+          "entity_id": "maintenance_cart",
+          "name": "Street Maintenance Cart",
+          "sprite": "maintenance_cart",
+          "interaction": "maintenance_cart",
+          "x": 560,
+          "y": 262,
+          "w": 136,
+          "h": 88,
+          "stand_x": 530,
+          "stand_y": 354
+        }
+      ]
+    },
+    {
+      "screen_id": "past_hub",
+      "era": 1931,
+      "short_label": "1931 Hub",
+      "title": "Cleveland Stadium (1931)",
+      "subtitle": "Historic Cleveland \u2014 Charter Signing Crisis",
+      "bg_asset": null,
+      "map_node_id": "node_past_hub",
+      "sam_default": {
+        "x": 292,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_alley",
+          "target_screen": "past_alley",
+          "label": "Walk to 1931 Back Alley",
+          "x": 832,
+          "y": 348,
+          "w": 112,
+          "h": 48,
+          "stand_x": 814,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Return to 2026 Plaza",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 16,
+          "y": 208,
+          "w": 80,
+          "h": 140,
+          "stand_x": 112,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shop_rag",
+          "name": "Oily Shop Rag",
+          "sprite": "shop_rag",
+          "interaction": "shop_rag",
+          "x": 114,
+          "y": 298,
+          "w": 48,
+          "h": 36,
+          "stand_x": 138,
+          "stand_y": 348,
+          "visible_if": "!HAS_TOOK_RAG"
+        },
+        {
+          "entity_id": "mechanic",
+          "name": "Cleveland Master Mechanic",
+          "sprite": "mechanic",
+          "interaction": "mechanic",
+          "x": 186,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 218,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "hupmobile",
+          "name": "1931 Touring Carriage",
+          "sprite": "hupmobile",
+          "interaction": "hupmobile",
+          "x": 332,
+          "y": 238,
+          "w": 184,
+          "h": 102,
+          "stand_x": 422,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "x": 352,
+              "stand_x": 444
+            }
+          }
+        },
+        {
+          "entity_id": "george_halas",
+          "name": "Board Treasurer",
+          "sprite": "george_halas",
+          "interaction": "george_halas",
+          "x": 536,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 568,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "jim_thorpe",
+          "name": "Chief Delegate",
+          "sprite": "jim_thorpe",
+          "interaction": "jim_thorpe",
+          "x": 676,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 708,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "ralph_hay",
+          "name": "Cleveland Civic Chair",
+          "sprite": "ralph_hay",
+          "interaction": "ralph_hay",
+          "x": 746,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 778,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "diebold_safe",
+          "name": "Cleveland Iron Safe",
+          "sprite": "diebold_safe",
+          "interaction": "diebold_safe",
+          "x": 824,
+          "y": 204,
+          "w": 114,
+          "h": 132,
+          "stand_x": 804,
+          "stand_y": 352
+        }
+      ]
+    },
+    {
+      "screen_id": "past_alley",
+      "era": 1931,
+      "short_label": "1931 Alley",
+      "title": "SS William G. Mather Back Alley (1931)",
+      "subtitle": "Historic Cleveland Service Corridor",
+      "bg_asset": null,
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 248,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_hub",
+          "target_screen": "past_hub",
+          "label": "Back to Cleveland Stadium",
+          "x": 18,
+          "y": 344,
+          "w": 122,
+          "h": 50,
+          "stand_x": 162,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "speakeasy_door",
+          "name": "SS William G. Mather Back Door",
+          "sprite": "speakeasy_door",
+          "interaction": "speakeasy_door",
+          "x": 136,
+          "y": 162,
+          "w": 86,
+          "h": 174,
+          "stand_x": 244,
+          "stand_y": 350
+        },
+        {
+          "entity_id": "mop_pail",
+          "name": "Empty Tin Mop Pail",
+          "sprite": "mop_pail",
+          "interaction": "mop_pail",
+          "x": 258,
+          "y": 292,
+          "w": 52,
+          "h": 52,
+          "stand_x": 284,
+          "stand_y": 352,
+          "visible_if": "!HAS_TOOK_PAIL"
+        },
+        {
+          "entity_id": "muddy_plate",
+          "name": "Muddy Brass Plate",
+          "sprite": "muddy_plate",
+          "interaction": "muddy_plate",
+          "x": 562,
+          "y": 334,
+          "w": 64,
+          "h": 38,
+          "stand_x": 540,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "parks_worker",
+          "name": "Cleveland Parks Worker",
+          "sprite": "parks_worker",
+          "interaction": "parks_worker",
+          "x": 720,
+          "y": 228,
+          "w": 64,
+          "h": 115,
+          "stand_x": 696,
+          "stand_y": 354
+        }
+      ]
+    },
+    {
+      "screen_id": "act2_present_site",
+      "era": 2026,
+      "short_label": "2026 Gen. Moses\u2026",
+      "title": "Gen. Moses Cleaveland (2026)",
+      "subtitle": "Act 2 Present Anchor \u2014 Cleveland, Ohio",
+      "bg_asset": null,
+      "map_node_id": "node_act2_anchor",
+      "sam_default": {
+        "x": 220,
+        "y": 356
+      },
+      "exits": [],
+      "entities": [
+        {
+          "entity_id": "act2_gen_chrono",
+          "name": "Chrono-Booth (Jump to 1888)",
+          "sprite": "chrono_booth",
+          "sprite_kind": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354,
+          "action": {
+            "type": "chrono_cycle"
+          }
+        },
+        {
+          "entity_id": "act2_gen_docent",
+          "name": "Cleveland Heritage Docent",
+          "sprite": "tour_guide",
+          "sprite_kind": "npc",
+          "label": "Docent",
+          "x": 280,
+          "y": 230,
+          "w": 64,
+          "h": 115,
+          "stand_x": 250,
+          "stand_y": 354,
+          "action": {
+            "type": "dialogue",
+            "speaker": "Cleveland Docent",
+            "text": "Temporal static is scrambling Gen. Moses Cleaveland into 'Cleveland Competitive Croquet Pavilion'! Inspect the archive plaque here, then jump to 1888!",
+            "restored_flag": "FLAG_ACT2_COMPLETE",
+            "restored_text": "Wonderful! Gen. Moses Cleaveland (1888) shines intact across Cleveland!"
+          }
+        },
+        {
+          "entity_id": "act2_gen_plaque",
+          "name": "Gen. Moses Cleaveland Archive Plaque",
+          "sprite": "historic_menu",
+          "sprite_kind": "plaque",
+          "icon": "\ud83d\udcdc",
+          "badge_label": "1888 CODE",
+          "x": 500,
+          "y": 150,
+          "w": 122,
+          "h": 94,
+          "stand_x": 560,
+          "stand_y": 354,
+          "action": {
+            "type": "set_flag",
+            "flag": "ACT2_KNOWS_HOOVER_CODE",
+            "speaker": "Sam",
+            "text": "Noted the 1888 restoration seal cipher for James A. Garfield Memorial (Gen. Moses Cleaveland)!",
+            "already_text": "Already recorded the 1888 restoration seal cipher."
+          }
+        },
+        {
+          "entity_id": "act2_gen_display",
+          "name": "Gen. Moses Cleaveland Exhibit Case",
+          "sprite": "kiosk",
+          "sprite_kind": "display",
+          "icon": "\ud83c\udfdb\ufe0f",
+          "badge_label": "GEN. MOSES\u2026",
+          "x": 700,
+          "y": 208,
+          "w": 138,
+          "h": 134,
+          "stand_x": 670,
+          "stand_y": 354,
+          "action": {
+            "type": "dialogue",
+            "speaker": "Sam",
+            "text": "The 2026 exhibit currently flickers as 'Cleveland Competitive Croquet Pavilion'. Restore Gen. Moses Cleaveland in 1888!",
+            "restored_flag": "FLAG_ACT2_COMPLETE",
+            "restored_text": "Restored! Gen. Moses Cleaveland (1888) stands preserved in Cleveland's timeline!"
+          }
+        }
+      ]
+    },
+    {
+      "screen_id": "act2_past_site",
+      "era": 1888,
+      "short_label": "1888 Gen. Moses\u2026",
+      "title": "Gen. Moses Cleaveland (1888)",
+      "subtitle": "Gilded & Industrial Boom (1870\u20131909) \u2014 Cleveland, Ohio",
+      "bg_asset": null,
+      "map_node_id": "node_act2_anchor",
+      "sam_default": {
+        "x": 220,
+        "y": 356
+      },
+      "exits": [
+        {
+          "entity_id": "act2_exit_to_archive",
+          "target_screen": "act2_past_archive",
+          "label": "Walk to James A. Garfield Memorial",
+          "x": 816,
+          "y": 340,
+          "w": 124,
+          "h": 50,
+          "stand_x": 794,
+          "stand_y": 356
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "act2_gen_chrono_past",
+          "name": "Chrono-Booth (Return to 2026)",
+          "sprite": "chrono_booth",
+          "sprite_kind": "chrono_booth",
+          "x": 30,
+          "y": 200,
+          "w": 84,
+          "h": 146,
+          "stand_x": 132,
+          "stand_y": 354,
+          "action": {
+            "type": "chrono_cycle"
+          }
+        },
+        {
+          "entity_id": "act2_gen_curator",
+          "name": "1888 Site Steward",
+          "sprite": "mechanic",
+          "sprite_kind": "npc",
+          "label": "Steward",
+          "x": 220,
+          "y": 226,
+          "w": 64,
+          "h": 115,
+          "stand_x": 252,
+          "stand_y": 354,
+          "action": {
+            "type": "dialogue",
+            "speaker": "1888 Steward",
+            "text": "Grab the 1888 Blueprint Relic here, then visit James A. Garfield Memorial for the Archive Seal Key\u2014combine both and set them on the Restoration Bench!",
+            "restored_flag": "FLAG_ACT2_COMPLETE",
+            "restored_text": "Magnificent! Gen. Moses Cleaveland is locked into Cleveland's history!"
+          }
+        },
+        {
+          "entity_id": "act2_gen_relic",
+          "name": "1888 Gen. Moses\u2026 Blueprint",
+          "sprite": "shop_rag",
+          "sprite_kind": "pickup",
+          "icon": "\ud83d\udcd0",
+          "x": 380,
+          "y": 288,
+          "w": 54,
+          "h": 48,
+          "stand_x": 408,
+          "stand_y": 354,
+          "visible_if": "!ACT2_GOT_RELIC_A",
+          "action": {
+            "type": "pickup",
+            "flag": "ACT2_GOT_RELIC_A",
+            "item_id": "item_act2_relic_a",
+            "speaker": "Sam",
+            "text": "Picked up the 1888 Blueprint Relic from Gen. Moses Cleaveland!"
+          }
+        },
+        {
+          "entity_id": "act2_gen_workbench",
+          "name": "Gen. Moses Cleaveland Restoration Bench",
+          "sprite": "diebold_safe",
+          "sprite_kind": "workbench",
+          "icon": "\ud83d\udd27",
+          "badge_label": "RESTORE ACT 2",
+          "x": 590,
+          "y": 220,
+          "w": 150,
+          "h": 116,
+          "stand_x": 564,
+          "stand_y": 354,
+          "action": {
+            "type": "complete_act",
+            "act_number": 2,
+            "requires_items": [
+              "item_act2_restoration_seal"
+            ],
+            "consumes_items": [
+              "item_act2_restoration_seal"
+            ],
+            "sets_flags": [
+              "ACT2_COMPLETED",
+              "FLAG_ACT2_COMPLETE"
+            ],
+            "missing_text": "Needs the combined 1888 Restoration Seal (combine the 1888 Blueprint with the Archive Seal Key from James A. Garfield Memorial)!",
+            "success_text": "Restored Gen. Moses Cleaveland (1888) across Cleveland!"
+          }
+        }
+      ]
+    },
+    {
+      "screen_id": "act2_past_archive",
+      "era": 1888,
+      "short_label": "1888 James A.\u2026",
+      "title": "James A. Garfield Memorial (1888)",
+      "subtitle": "Supporting 1888 Heritage Site \u2014 Cleveland, Ohio",
+      "bg_asset": null,
+      "map_node_id": "node_act2_archive",
+      "sam_default": {
+        "x": 240,
+        "y": 356
+      },
+      "exits": [
+        {
+          "entity_id": "act2_exit_to_past_site",
+          "target_screen": "act2_past_site",
+          "label": "Back to Gen. Moses Cleaveland",
+          "x": 20,
+          "y": 344,
+          "w": 126,
+          "h": 50,
+          "stand_x": 168,
+          "stand_y": 358
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "act2_gen_tool",
+          "name": "Brass Archive Wrench",
+          "sprite": "mop_pail",
+          "sprite_kind": "pickup",
+          "icon": "\ud83d\udd11",
+          "x": 290,
+          "y": 286,
+          "w": 54,
+          "h": 50,
+          "stand_x": 318,
+          "stand_y": 354,
+          "visible_if": "!ACT2_GOT_TOOL",
+          "action": {
+            "type": "pickup",
+            "flag": "ACT2_GOT_TOOL",
+            "item_id": "item_act2_tool",
+            "speaker": "Sam",
+            "text": "Grabbed the Brass Archive Wrench at James A. Garfield Memorial!"
+          }
+        },
+        {
+          "entity_id": "act2_gen_cabinet",
+          "name": "James A. Garfield Memorial Sealed Vault",
+          "sprite": "diebold_safe",
+          "sprite_kind": "cabinet",
+          "icon": "\ud83d\uddc4\ufe0f",
+          "badge_label": "SEAL VAULT",
+          "x": 580,
+          "y": 204,
+          "w": 116,
+          "h": 132,
+          "stand_x": 554,
+          "stand_y": 354,
+          "action": {
+            "type": "exchange",
+            "requires_flag": "ACT2_KNOWS_HOOVER_CODE",
+            "requires_item": "item_act2_tool",
+            "consumes_item": "item_act2_tool",
+            "gives_item": "item_act2_archive_key",
+            "sets_flag": "ACT2_GOT_LINEN_FILTER",
+            "missing_flag_text": "Locked by a 1888 cipher! Inspect the archive plaque at Gen. Moses Cleaveland (2026) first.",
+            "missing_item_text": "Latch is stuck\u2014grab the Brass Archive Wrench nearby first.",
+            "success_text": "Unlocked James A. Garfield Memorial's vault and recovered the 1888 Archive Seal Key! Combine it with the 1888 Blueprint!",
+            "done_text": "Already recovered the 1888 Archive Seal Key from James A. Garfield Memorial."
+          }
+        }
+      ]
+    },
+    {
+      "screen_id": "act3_present_hub",
+      "era": 2026,
+      "short_label": "2026 Horizon",
+      "title": "Cleveland Civic Horizon (2026)",
+      "subtitle": "Act 3 Present Hub \u2014 Static Distortion Over Public Square",
+      "bg_asset": null,
+      "map_node_id": "node_act3_modern",
+      "sam_default": {
+        "x": 220,
+        "y": 356
+      },
+      "exits": [],
+      "entities": [
+        {
+          "entity_id": "act3_gen_chrono_2026",
+          "name": "Chrono-Booth (Cycle Eras)",
+          "sprite": "chrono_booth",
+          "sprite_kind": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354,
+          "action": {
+            "type": "chrono_cycle"
+          }
+        },
+        {
+          "entity_id": "act3_gen_archivist",
+          "name": "Cleveland Chief Archivist",
+          "sprite": "tour_guide",
+          "sprite_kind": "npc",
+          "label": "Archivist",
+          "x": 280,
+          "y": 230,
+          "w": 64,
+          "h": 115,
+          "stand_x": 250,
+          "stand_y": 354,
+          "action": {
+            "type": "dialogue",
+            "speaker": "Cleveland Archivist",
+            "text": "Decode the Tricentennial Coordinates at the terminal, then gather the 1964 Charter Seal from Erieview Tower and the 1796 Civic Beacon from Public Square for 2126!",
+            "restored_flag": "ACT3_COMPLETED",
+            "restored_text": "Every century of Cleveland's history\u2014from 1964 to 2126\u2014is crystal clear!"
+          }
+        },
+        {
+          "entity_id": "act3_gen_terminal",
+          "name": "2026 Temporal Decoder",
+          "sprite": "kiosk",
+          "sprite_kind": "display",
+          "icon": "\ud83d\udce1",
+          "badge_label": "DECODE COORDS",
+          "x": 540,
+          "y": 208,
+          "w": 138,
+          "h": 134,
+          "stand_x": 510,
+          "stand_y": 354,
+          "action": {
+            "type": "set_flag",
+            "flag": "ACT3_DECODED_COORDS",
+            "speaker": "Sam",
+            "text": "Decoded 1964 & 1796 spatial coordinates for Erieview Tower and Public Square!",
+            "already_text": "Already decoded the 1964/1796 coordinates."
+          }
+        }
+      ]
+    },
+    {
+      "screen_id": "act3_early_origin",
+      "era": 1964,
+      "short_label": "1964 Origin",
+      "title": "Erieview Tower (1964)",
+      "subtitle": "Mid-Century & Modern Cultural Era (1946\u20132005) \u2014 Cleveland, Ohio",
+      "bg_asset": null,
+      "map_node_id": "node_act3_early",
+      "sam_default": {
+        "x": 220,
+        "y": 356
+      },
+      "exits": [],
+      "entities": [
+        {
+          "entity_id": "act3_gen_chrono_early",
+          "name": "Chrono-Booth (Cycle Eras)",
+          "sprite": "chrono_booth",
+          "sprite_kind": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354,
+          "action": {
+            "type": "chrono_cycle"
+          }
+        },
+        {
+          "entity_id": "act3_gen_origin_token",
+          "name": "1964 Founder Brass Token",
+          "sprite": "shop_rag",
+          "sprite_kind": "pickup",
+          "icon": "\ud83e\ude99",
+          "x": 300,
+          "y": 288,
+          "w": 54,
+          "h": 48,
+          "stand_x": 328,
+          "stand_y": 354,
+          "visible_if": "!ACT3_GOT_ORIGIN_TOKEN",
+          "action": {
+            "type": "pickup",
+            "flag": "ACT3_GOT_ORIGIN_TOKEN",
+            "item_id": "item_act3_origin_token",
+            "speaker": "Sam",
+            "text": "Picked up the 1964 Founder Brass Token at Erieview Tower!"
+          }
+        },
+        {
+          "entity_id": "act3_gen_survey_monument",
+          "name": "Erieview Tower Survey Pedestal",
+          "sprite": "diebold_safe",
+          "sprite_kind": "monument",
+          "icon": "\ud83c\udfdb\ufe0f",
+          "badge_label": "1964 PEDESTAL",
+          "x": 580,
+          "y": 208,
+          "w": 134,
+          "h": 132,
+          "stand_x": 554,
+          "stand_y": 354,
+          "action": {
+            "type": "exchange",
+            "requires_flag": "ACT3_DECODED_COORDS",
+            "requires_item": "item_act3_origin_token",
+            "consumes_item": "item_act3_origin_token",
+            "gives_item": "item_act3_charter_seal",
+            "sets_flag": "ACT3_GOT_SEAL_TOKEN",
+            "missing_flag_text": "Coordinates uncalibrated\u2014inspect the 2026 Temporal Decoder first!",
+            "missing_item_text": "Needs the 1964 Founder Brass Token nearby.",
+            "success_text": "Calibrated Erieview Tower and forged the 1964 City Origin Seal!",
+            "done_text": "Already forged the 1964 City Origin Seal."
+          }
+        }
+      ]
+    },
+    {
+      "screen_id": "act3_midcentury_hub",
+      "era": 1796,
+      "short_label": "1796 Modern",
+      "title": "Public Square (1796)",
+      "subtitle": "Frontier & Canal Origins (Pre-1870) \u2014 Cleveland, Ohio",
+      "bg_asset": null,
+      "map_node_id": "node_act3_modern",
+      "sam_default": {
+        "x": 220,
+        "y": 356
+      },
+      "exits": [],
+      "entities": [
+        {
+          "entity_id": "act3_gen_chrono_mod",
+          "name": "Chrono-Booth (Cycle Eras)",
+          "sprite": "chrono_booth",
+          "sprite_kind": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354,
+          "action": {
+            "type": "chrono_cycle"
+          }
+        },
+        {
+          "entity_id": "act3_gen_blueprint",
+          "name": "1796 Architectural Blueprint",
+          "sprite": "mop_pail",
+          "sprite_kind": "pickup",
+          "icon": "\ud83d\udcd8",
+          "x": 310,
+          "y": 288,
+          "w": 54,
+          "h": 48,
+          "stand_x": 338,
+          "stand_y": 354,
+          "visible_if": "!ACT3_GOT_BLUEPRINT",
+          "action": {
+            "type": "pickup",
+            "flag": "ACT3_GOT_BLUEPRINT",
+            "item_id": "item_act3_blueprint",
+            "speaker": "Sam",
+            "text": "Picked up the 1796 Architectural Blueprint at Public Square!"
+          }
+        },
+        {
+          "entity_id": "act3_gen_time_capsule",
+          "name": "Public Square Time Capsule",
+          "sprite": "diebold_safe",
+          "sprite_kind": "cabinet",
+          "icon": "\ud83d\udcbc",
+          "badge_label": "1796 CAPSULE",
+          "x": 580,
+          "y": 208,
+          "w": 134,
+          "h": 132,
+          "stand_x": 554,
+          "stand_y": 354,
+          "action": {
+            "type": "exchange",
+            "requires_flag": "ACT3_DECODED_COORDS",
+            "requires_item": "item_act3_blueprint",
+            "consumes_item": "item_act3_blueprint",
+            "gives_item": "item_act3_civic_beacon",
+            "sets_flag": "ACT3_GOT_BID_BRIEFCASE",
+            "missing_flag_text": "Capsule seal locked\u2014inspect the 2026 Temporal Decoder first!",
+            "missing_item_text": "Needs the 1796 Architectural Blueprint nearby.",
+            "success_text": "Claimed the 1796 Civic Beacon from Public Square! Bring both Act 3 anchors to 2126!",
+            "done_text": "Already claimed the 1796 Civic Beacon."
+          }
+        }
+      ]
+    },
+    {
+      "screen_id": "act3_future_finale",
+      "era": 2126,
+      "short_label": "2126 Future",
+      "title": "2126 Future Cleveland Skybridge",
+      "subtitle": "Tricentennial Chrono-Pedestal",
+      "bg_asset": null,
+      "map_node_id": "node_act3_future",
+      "sam_default": {
+        "x": 220,
+        "y": 356
+      },
+      "exits": [],
+      "entities": [
+        {
+          "entity_id": "act3_gen_chrono_future",
+          "name": "Chrono-Booth (Cycle Eras)",
+          "sprite": "chrono_booth",
+          "sprite_kind": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354,
+          "action": {
+            "type": "chrono_cycle"
+          }
+        },
+        {
+          "entity_id": "act3_gen_future_docent",
+          "name": "2126 Skybridge Guide",
+          "sprite": "tour_guide",
+          "sprite_kind": "npc",
+          "label": "2126 Guide",
+          "x": 280,
+          "y": 230,
+          "w": 64,
+          "h": 115,
+          "stand_x": 250,
+          "stand_y": 354,
+          "action": {
+            "type": "dialogue",
+            "speaker": "2126 Skybridge Guide",
+            "text": "Place both the 1964 City Origin Seal and 1796 Civic Beacon onto the Tricentennial Chrono-Pedestal!",
+            "restored_flag": "ACT3_COMPLETED",
+            "restored_text": "Triple Crown synchronized! Cleveland shines from 1964 through 2126!"
+          }
+        },
+        {
+          "entity_id": "act3_gen_pedestal",
+          "name": "Tricentennial Chrono-Pedestal",
+          "sprite": "diebold_safe",
+          "sprite_kind": "pedestal",
+          "icon": "\ud83c\udfc6",
+          "badge_label": "CHRONO-PEDESTAL",
+          "x": 540,
+          "y": 208,
+          "w": 154,
+          "h": 132,
+          "stand_x": 512,
+          "stand_y": 354,
+          "action": {
+            "type": "complete_act",
+            "act_number": 3,
+            "requires_items": [
+              "item_act3_charter_seal",
+              "item_act3_civic_beacon"
+            ],
+            "consumes_items": [
+              "item_act3_charter_seal",
+              "item_act3_civic_beacon"
+            ],
+            "sets_flags": [
+              "ACT3_PLACED_SEAL",
+              "ACT3_PLACED_BRIEFCASE",
+              "ACT3_COMPLETED"
+            ],
+            "missing_text": "Socket both the 1964 City Origin Seal (Erieview Tower) and 1796 Civic Beacon (Public Square) to complete Act 3!",
+            "success_text": "CHRONO-CLEVELAND COMPLETE! All 3 Acts restored!"
+          }
+        }
+      ]
+    }
+  ],
+  "map_nodes": [
+    {
+      "node_id": "node_present_plaza",
+      "label": "Downtown Cleveland\u2026",
+      "district": "Downtown Cleveland",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_plaza"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Civic plaza anchor housing Sam's Chrono-Booth, Standard Oil kiosk, and Cleveland's estate lockbox.",
+      "x": 712.0,
+      "y": 102.7
+    },
+    {
+      "node_id": "node_historic_alley",
+      "label": "SS William G. Mather",
+      "district": "Downtown Cleveland",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_alley",
+        "1931": "past_alley"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!FLAG_REFRESHMENTS_DELIVERED",
+      "restored_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "description": "Historic Cleveland landmark (1925) connecting 2026 lore to 1931.",
+      "x": 140.0,
+      "y": 95.9
+    },
+    {
+      "node_id": "node_past_hub",
+      "label": "Cleveland Stadium",
+      "district": "1931 Civic Site",
+      "act_number": 1,
+      "era_screens": {
+        "1931": "past_hub"
+      },
+      "unlock_flag": "CHRONO_UNLOCKED",
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Cleveland Stadium, commonly known as Municipal Stadium or Cleveland Municipal Stadium, was a multi-purpose stadium in Cleveland, Ohio. It was one of the early multi-purpose stadiums, built to accommodate both baseball and football. The...",
+      "x": 104.1,
+      "y": 149.9
+    },
+    {
+      "node_id": "node_act2_anchor",
+      "label": "Gen. Moses\u2026",
+      "district": "Act 2 (1888)",
+      "act_number": 2,
+      "era_screens": {
+        "2026": "act2_present_site",
+        "1888": "act2_past_site"
+      },
+      "unlock_flag": "TIMELINE_RESTORED",
+      "glitch_flag": "!FLAG_ACT2_COMPLETE",
+      "restored_flag": "FLAG_ACT2_COMPLETE",
+      "description": "Gen. Moses Cleaveland (1888) anchor for Gilded & Industrial Boom (1870\u20131909).",
+      "x": 172.1,
+      "y": 275.4
+    },
+    {
+      "node_id": "node_act2_archive",
+      "label": "James A. Garfield\u2026",
+      "district": "1888 Supporting Site",
+      "act_number": 2,
+      "era_screens": {
+        "1888": "act2_past_archive"
+      },
+      "unlock_flag": "TIMELINE_RESTORED",
+      "glitch_flag": "!ACT2_GOT_LINEN_FILTER",
+      "restored_flag": "ACT2_GOT_LINEN_FILTER",
+      "description": "James A. Garfield Memorial (1888) archive in Cleveland.",
+      "x": 209.0,
+      "y": 337.2
+    },
+    {
+      "node_id": "node_act3_early",
+      "label": "Erieview Tower",
+      "district": "Act 3 (1964)",
+      "act_number": 3,
+      "era_screens": {
+        "1964": "act3_early_origin"
+      },
+      "unlock_flag": "FLAG_ACT2_COMPLETE",
+      "glitch_flag": "!ACT3_GOT_SEAL_TOKEN",
+      "restored_flag": "ACT3_GOT_SEAL_TOKEN",
+      "description": "The Erieview Tower is a skyscraper featuring elements of the International style located in downtown Cleveland, Ohio, United States. The building has 40 stories, rises to a height of 529 ft, and has 703,000 square feet (65,300 m2) of...",
+      "x": 230.1,
+      "y": 157.9
+    },
+    {
+      "node_id": "node_act3_modern",
+      "label": "Public Square",
+      "district": "Act 3 (1796 / 2026)",
+      "act_number": 3,
+      "era_screens": {
+        "1796": "act3_midcentury_hub",
+        "2026": "act3_present_hub"
+      },
+      "unlock_flag": "FLAG_ACT2_COMPLETE",
+      "glitch_flag": "!ACT3_GOT_BID_BRIEFCASE",
+      "restored_flag": "ACT3_GOT_BID_BRIEFCASE",
+      "description": "Public Square is the central plaza of downtown Cleveland, Ohio. Based on an 18th-century New England model, it was part of the original 1796 town plat overseen by city founder General Moses Cleaveland of the Connecticut Land Company. The...",
+      "x": 135.4,
+      "y": 221.4
+    },
+    {
+      "node_id": "node_act3_future",
+      "label": "2126 Future Cleveland",
+      "district": "Tricentennial Skybridge",
+      "act_number": 3,
+      "era_screens": {
+        "2126": "act3_future_finale"
+      },
+      "unlock_flag": "FLAG_ACT2_COMPLETE",
+      "glitch_flag": "!ACT3_COMPLETED",
+      "restored_flag": "ACT3_COMPLETED",
+      "description": "2126 Future Cleveland Skybridge uniting every historical era.",
+      "x": 261.4,
+      "y": 213.2
+    }
+  ],
+  "history_cards": [
+    {
+      "card_id": "card_act1_1",
+      "act_number": 1,
+      "year": 1913,
+      "title": "Cleveland Museum of Art",
+      "landmark": "Cleveland Museum of Art (Cleveland, Ohio)",
+      "summary": "The Cleveland Museum of Art (CMA) is an art museum in Cleveland, Ohio, United States. Located in the Wade Park District of University Circle, the museum is internationally renowned for its substantial holdings of Asian and Egyptian art...",
+      "fun_fact": "Documented Cleveland heritage (1913).",
+      "source_url": "https://en.wikipedia.org/wiki/Cleveland_Museum_of_Art",
+      "unlock_flag": "TIMELINE_RESTORED"
+    },
+    {
+      "card_id": "card_act1_2",
+      "act_number": 1,
+      "year": 1931,
+      "title": "Cleveland Stadium",
+      "landmark": "Cleveland Stadium (Cleveland, Ohio)",
+      "summary": "Cleveland Stadium, commonly known as Municipal Stadium or Cleveland Municipal Stadium, was a multi-purpose stadium in Cleveland, Ohio. It was one of the early multi-purpose stadiums, built to accommodate both baseball and football. The...",
+      "fun_fact": "Documented Cleveland heritage (1931).",
+      "source_url": "https://en.wikipedia.org/wiki/Cleveland_Stadium",
+      "unlock_flag": "VISITED_PAST_HUB"
+    },
+    {
+      "card_id": "card_act1_3",
+      "act_number": 1,
+      "year": 1870,
+      "title": "Standard Oil \u2014 fuel",
+      "landmark": "Standard Oil \u2014 fuel (Cleveland, Ohio)",
+      "summary": "Standard Oil Company was a corporate trust in the petroleum industry that existed from 1882 to 1911. The origins of the trust lay in the operations of the Standard Oil Company (Ohio), which was founded in 1870 by John D. Rockefeller. The...",
+      "fun_fact": "Documented Cleveland heritage (1870).",
+      "source_url": "https://en.wikipedia.org/wiki/Standard_Oil",
+      "unlock_flag": "FLAG_SEATING_FIXED"
+    },
+    {
+      "card_id": "card_act1_4",
+      "act_number": 1,
+      "year": 1925,
+      "title": "SS William G. Mather",
+      "landmark": "SS William G. Mather (Cleveland, Ohio)",
+      "summary": "Operating on Downtown Cleveland since 1925, SS William G. Mather is a verified pre-1945 downtown attraction.",
+      "fun_fact": "Documented Cleveland heritage (1925).",
+      "source_url": "https://www.openstreetmap.org/way/172623124",
+      "unlock_flag": "VISITED_PRESENT_ALLEY"
+    },
+    {
+      "card_id": "card_act1_5",
+      "act_number": 1,
+      "year": 1796,
+      "title": "Moses Cleaveland (1796) & Ohio Buckeye Tree",
+      "landmark": "Moses Cleaveland (1796) & Ohio Buckeye Tree (Cleveland, Ohio)",
+      "summary": "Cleveland was founded/platted in 1796 by Moses Cleaveland; paired with regional shade tree (Ohio Buckeye Tree) and Public Square.",
+      "fun_fact": "Documented Cleveland heritage (1796).",
+      "source_url": "https://en.wikipedia.org/wiki/Moses_Cleaveland",
+      "unlock_flag": "KNOWS_SAFE_COMBO"
+    },
+    {
+      "card_id": "card_act1_6",
+      "act_number": 1,
+      "year": 1964,
+      "title": "Erieview Tower",
+      "landmark": "Erieview Tower (Cleveland, Ohio)",
+      "summary": "The Erieview Tower is a skyscraper featuring elements of the International style located in downtown Cleveland, Ohio, United States. The building has 40 stories, rises to a height of 529 ft, and has 703,000 square feet (65,300 m2) of...",
+      "fun_fact": "Documented Cleveland heritage (1964).",
+      "source_url": "https://en.wikipedia.org/wiki/Erieview_Tower",
+      "unlock_flag": "VISITED_PRESENT_PLAZA"
+    },
+    {
+      "card_id": "card_act2_1",
+      "act_number": 2,
+      "year": 1888,
+      "title": "Gen. Moses Cleaveland",
+      "landmark": "Gen. Moses Cleaveland (Cleveland, Ohio)",
+      "summary": "Gen. Moses Cleaveland (1888) anchor for Gilded & Industrial Boom (1870\u20131909).",
+      "fun_fact": "Act 2 industrial/civic era anchor (1888) in Cleveland.",
+      "source_url": "https://www.wikidata.org/wiki/Q141792282",
+      "unlock_flag": "VISITED_ACT2_PAST_SITE"
+    },
+    {
+      "card_id": "card_act2_2",
+      "act_number": 2,
+      "year": 1890,
+      "title": "James A. Garfield Memorial",
+      "landmark": "James A. Garfield Memorial (Cleveland, Ohio)",
+      "summary": "James A. Garfield Memorial stands alongside Gen. Moses Cleaveland in Cleveland's Gilded & Industrial Boom (1870\u20131909) record.",
+      "fun_fact": "Supporting Act 2 heritage site in Cleveland.",
+      "source_url": "https://en.wikipedia.org/wiki/James_A._Garfield_Memorial",
+      "unlock_flag": "VISITED_ACT2_PAST_ARCHIVE"
+    },
+    {
+      "card_id": "card_act2_3",
+      "act_number": 2,
+      "year": 2026,
+      "title": "Cleveland 1888 Timeline Restored",
+      "landmark": "Gen. Moses Cleaveland (2026)",
+      "summary": "Restoring Gen. Moses Cleaveland cleared 'Cleveland Competitive Croquet Pavilion' from Cleveland's 2026 skyline.",
+      "fun_fact": "Verified Act 2 restoration milestone for Cleveland.",
+      "source_url": "https://www.wikidata.org/wiki/Q141792282",
+      "unlock_flag": "FLAG_ACT2_COMPLETE"
+    },
+    {
+      "card_id": "card_act3_1",
+      "act_number": 3,
+      "year": 1964,
+      "title": "Erieview Tower",
+      "landmark": "Erieview Tower (Cleveland, Ohio)",
+      "summary": "The Erieview Tower is a skyscraper featuring elements of the International style located in downtown Cleveland, Ohio, United States. The building has 40 stories, rises to a height of 529 ft, and has 703,000 square feet (65,300 m2) of...",
+      "fun_fact": "Early origins anchor (1964) in Cleveland.",
+      "source_url": "https://en.wikipedia.org/wiki/Erieview_Tower",
+      "unlock_flag": "VISITED_ACT3_EARLY_ORIGIN"
+    },
+    {
+      "card_id": "card_act3_2",
+      "act_number": 3,
+      "year": 1796,
+      "title": "Public Square",
+      "landmark": "Public Square (Cleveland, Ohio)",
+      "summary": "Public Square is the central plaza of downtown Cleveland, Ohio. Based on an 18th-century New England model, it was part of the original 1796 town plat overseen by city founder General Moses Cleaveland of the Connecticut Land Company. The...",
+      "fun_fact": "Mid-century civic landmark (1796) in Cleveland.",
+      "source_url": "https://en.wikipedia.org/wiki/Public_Square%2C_Cleveland",
+      "unlock_flag": "VISITED_ACT3_MIDCENTURY_HUB"
+    },
+    {
+      "card_id": "card_act3_3",
+      "act_number": 3,
+      "year": 2026,
+      "title": "Cleveland Triple Crown Horizon (1964\u20132126)",
+      "landmark": "Erieview Tower, Cleveland Stadium & Public Square",
+      "summary": "From 1964 Erieview Tower through 1931 Cleveland Stadium and 1796 Public Square, Cleveland's complete multi-century timeline stands restored.",
+      "fun_fact": "Full 3-act completion in Cleveland.",
+      "source_url": "https://en.wikipedia.org/wiki/Public_Square%2C_Cleveland",
+      "unlock_flag": "ACT3_COMPLETED"
+    }
+  ],
+  "templates": {
+    "FOUNDING_EVENT_NODE": {
+      "template_type": "HUB_CRISIS_RULE_OF_THREE",
+      "screen_id": "past_hub",
+      "present_counterpart_screen_id": "present_plaza",
+      "historical_payload": {
+        "event_date": "September 17, 1931",
+        "venue_name": "Cleveland Stadium",
+        "modern_site_name": "Downtown Cleveland Plaza",
+        "host_npc": {
+          "id": "npc_ralph_hay",
+          "name": "Cleveland Civic Chair",
+          "role": "Event Organizer",
+          "personality_tags": [
+            "frantic",
+            "proud"
+          ]
+        },
+        "vip_npcs": [
+          {
+            "id": "npc_jim_thorpe",
+            "name": "Chief Delegate",
+            "role": "Keynote Signer",
+            "personality_tags": [
+              "deadpan",
+              "thirsty"
+            ]
+          },
+          {
+            "id": "npc_george_halas",
+            "name": "Board Treasurer",
+            "role": "Charter Witness",
+            "personality_tags": [
+              "intense"
+            ]
+          }
+        ],
+        "locked_container": {
+          "object_id": "obj_diebold_safe",
+          "name": "Cleveland Iron Safe",
+          "local_connection": "Historic vault in Cleveland, Ohio",
+          "contents_item_id": "item_blank_charter",
+          "combination_code": "17-96-31",
+          "combination_digits": [
+            17,
+            96,
+            31
+          ],
+          "combination_lore": "1796 (Cleveland founded) & 1931 (Cleveland Stadium)"
+        }
+      },
+      "win_conditions": {
+        "required_flags": [
+          "FLAG_SEATING_FIXED",
+          "FLAG_REFRESHMENTS_DELIVERED",
+          "FLAG_CHARTER_RETRIEVED"
+        ],
+        "on_complete_event": "trigger_act1_climax_restore_timeline"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "template_type": "PRESENT_TO_PAST_MECHANICAL_TRANSFER",
+      "resolves_flag": "FLAG_SEATING_FIXED",
+      "historical_payload": {
+        "broken_prop_past": {
+          "object_id": "obj_hupmobile_1920",
+          "name": "1931 Touring Carriage",
+          "problem_description": "Seized front axle jammed in the doorway."
+        },
+        "mechanic_npc_id": "npc_showroom_mechanic",
+        "mechanic_name": "Cleveland Master Mechanic",
+        "local_manufacturer": {
+          "company_name": "Standard Oil",
+          "founding_city_year": 1870,
+          "founder_name": "John D. Rockefeller",
+          "kiosk_label": "MADE IN CLEVELAND: STANDARD OIL"
+        },
+        "required_items": [
+          {
+            "item_id": "item_timken_bearing",
+            "display_name": "Standard Oil Fuel",
+            "found_era": "present",
+            "found_location_id": "obj_made_in_canton_kiosk"
+          },
+          {
+            "item_id": "item_timken_grease",
+            "display_name": "Heavy Machine Grease",
+            "found_era": "present",
+            "found_location_id": "obj_alley_maintenance_cart"
+          }
+        ],
+        "combined_item": {
+          "item_id": "item_greased_bearing",
+          "display_name": "Greased Fuel"
+        }
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "template_type": "FUTURE_LORE_TO_PAST_PASSWORD",
+      "resolves_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "historical_payload": {
+        "business_name": "SS William G. Mather",
+        "established_year": 1925,
+        "street_address": "Downtown Cleveland",
+        "era_obstacle": "Historic Alley Gatekeeper (1931)",
+        "present_clue_object": {
+          "object_id": "obj_framed_historic_menu",
+          "clue_text": "1931 Local Lore: Regulars whispered 'Cleveland William Sarsaparilla' at the alley door for a cold tin pail of Cleveland brew.",
+          "unlocks_knowledge_flag": "KNOWS_SPEAKEASY_PASSWORD"
+        },
+        "past_gatekeeper": {
+          "npc_id": "npc_benders_bartender",
+          "name": "Alley Bartender",
+          "correct_password": "Cleveland William Sarsaparilla",
+          "required_container_item_id": "item_empty_mop_pail",
+          "reward_item_id": "item_beer_pail",
+          "reward_display_name": "Pail of Cleveland Brew"
+        }
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "template_type": "PAST_ACTION_TO_PRESENT_ENV_CHANGE",
+      "resolves_flag": "FLAG_CHARTER_RETRIEVED",
+      "historical_payload": {
+        "city_founder": {
+          "name": "Moses Cleaveland",
+          "founding_year": 1796,
+          "occupation": "City Founder"
+        },
+        "regional_tree_species": "Ohio Buckeye Tree",
+        "present_blocked_prop": {
+          "object_id": "obj_archive_lockbox",
+          "name": "Cleveland Estate Archive Lockbox",
+          "blocker_description": "Crushed shut by 100-year-old Ohio Buckeye Tree roots.",
+          "unblocked_clue_flag": "KNOWS_SAFE_COMBO"
+        },
+        "past_trigger_objects": {
+          "dirty_object_id": "obj_muddy_plate",
+          "cleaning_item_id": "item_oily_shop_rag",
+          "revealed_object_name": "1796 Moses Cleaveland Survey Marker",
+          "worker_npc_id": "npc_parks_worker",
+          "worker_name": "Cleveland Parks Worker"
+        }
+      }
+    }
+  },
+  "items": {
+    "item_quarter": {
+      "id": "item_quarter",
+      "name": "Pocket Quarter",
+      "icon": "\ud83e\ude99",
+      "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
+    },
+    "item_timken_grease": {
+      "id": "item_timken_grease",
+      "name": "Heavy Machine Grease",
+      "icon": "\ud83d\udee2\ufe0f",
+      "desc": "Industrial lubricant used across Cleveland's historic workshops."
+    },
+    "item_hupmobile_emblem": {
+      "id": "item_hupmobile_emblem",
+      "name": "1931 Cleveland Brass Emblem",
+      "icon": "\ud83d\udee1\ufe0f",
+      "desc": "Original 1931 brass emblem. Locks Sam's Chrono-Booth onto 1931."
+    },
+    "item_timken_bearing": {
+      "id": "item_timken_bearing",
+      "name": "Standard Oil Fuel",
+      "icon": "\u2699\ufe0f",
+      "desc": "Souvenir fuel crafted by Standard Oil in Cleveland. Needs grease."
+    },
+    "item_greased_bearing": {
+      "id": "item_greased_bearing",
+      "name": "Greased Fuel",
+      "icon": "\u2728",
+      "desc": "Lubricated Standard Oil part ready for the 1931 carriage axle."
+    },
+    "item_oily_shop_rag": {
+      "id": "item_oily_shop_rag",
+      "name": "Oily Shop Rag",
+      "icon": "\ud83e\uddfb",
+      "desc": "Wipes century-old mud off buried brass survey markers."
+    },
+    "item_empty_mop_pail": {
+      "id": "item_empty_mop_pail",
+      "name": "Empty Tin Mop Pail",
+      "icon": "\ud83e\udea3",
+      "desc": "Clean tin pail from SS William G. Mather's 1931 alley."
+    },
+    "item_beer_pail": {
+      "id": "item_beer_pail",
+      "name": "Pail of Cleveland Brew",
+      "icon": "\ud83c\udf7a",
+      "desc": "Ice-cold local refreshment from SS William G. Mather."
+    },
+    "item_blank_charter": {
+      "id": "item_blank_charter",
+      "name": "Cleveland Historic Charter",
+      "icon": "\ud83d\udcdc",
+      "desc": "Official 1931 civic charter locked inside the Cleveland Iron Safe."
+    },
+    "item_act2_relic_a": {
+      "id": "item_act2_relic_a",
+      "name": "1888 Blueprint Relic",
+      "icon": "\ud83d\udcd0",
+      "desc": "Original 1888 architectural record from Gen. Moses Cleaveland."
+    },
+    "item_act2_tool": {
+      "id": "item_act2_tool",
+      "name": "Brass Archive Wrench",
+      "icon": "\ud83d\udd11",
+      "desc": "Opens the sealed vault at James A. Garfield Memorial."
+    },
+    "item_act2_archive_key": {
+      "id": "item_act2_archive_key",
+      "name": "1888 Archive Seal Key",
+      "icon": "\ud83d\udddd\ufe0f",
+      "desc": "Combine with the 1888 Blueprint Relic to forge the Restoration Seal."
+    },
+    "item_act2_restoration_seal": {
+      "id": "item_act2_restoration_seal",
+      "name": "1888 Restoration Seal",
+      "icon": "\u2728",
+      "desc": "Calibrated seal ready for the Gen. Moses Cleaveland Restoration Bench."
+    },
+    "item_act3_origin_token": {
+      "id": "item_act3_origin_token",
+      "name": "1964 Founder Brass Token",
+      "icon": "\ud83e\ude99",
+      "desc": "Survey token recovered from Erieview Tower (1964)."
+    },
+    "item_act3_charter_seal": {
+      "id": "item_act3_charter_seal",
+      "name": "1964 City Origin Seal",
+      "icon": "\ud83c\udf96\ufe0f",
+      "desc": "Calibrated origin seal of Erieview Tower for the 2126 Chrono-Pedestal."
+    },
+    "item_act3_blueprint": {
+      "id": "item_act3_blueprint",
+      "name": "1796 Architectural Blueprint",
+      "icon": "\ud83d\udcd8",
+      "desc": "Structural folio from Public Square (1796)."
+    },
+    "item_act3_civic_beacon": {
+      "id": "item_act3_civic_beacon",
+      "name": "1796 Civic Beacon",
+      "icon": "\ud83d\udcbc",
+      "desc": "Restored 1796 beacon from Public Square for the 2126 Chrono-Pedestal."
+    }
+  },
+  "dialogue": {
+    "intro_banner": "SPARK! Your Standard Oil Chronometer Works Chrono-Booth misfires! Across Cleveland, Cleveland Museum of Art flickers into 'Cleveland Inflatable Flamingo Conservatory'!",
+    "showroom_intro": [
+      {
+        "speaker": "Cleveland Civic Chair",
+        "text": "Don't leave! We are moments away from signing Cleveland's 1931 charter at Cleveland Stadium!"
+      },
+      {
+        "speaker": "Board Treasurer",
+        "text": "The touring carriage is jammed in the doorway so there's nowhere to sit!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "And it's sweltering in here\u2014bring us a cold pail from the back alley and crack that iron safe!"
+      }
+    ],
+    "tour_guide": {
+      "glitched": "Help! My Visit Cleveland guide says Cleveland Museum of Art has turned into 'Cleveland Inflatable Flamingo Conservatory'! Check SS William G. Mather Alley for a 1931 emblem to lock your Chrono-Booth!",
+      "restored": "Amazing! Cleveland Museum of Art is restored across the Cleveland skyline!"
+    },
+    "ralph_hay": {
+      "greeting_default": "Quick, traveler! Help save Cleveland's 1931 charter meeting at Cleveland Stadium!",
+      "greeting_progress": "Great headway! Clear the remaining blockers so we can sign the charter!",
+      "options": [
+        {
+          "id": "nfl_name",
+          "label": "Why is Cleveland Museum of Art flickering in 2026?",
+          "lines": [
+            {
+              "speaker": "Cleveland Civic Chair",
+              "text": "If this 1931 charter fails, Cleveland's timeline unravels! Grab that oily shop rag off the counter if it helps!"
+            }
+          ]
+        },
+        {
+          "id": "hupmobile",
+          "hide_if": "FLAG_SEATING_FIXED",
+          "label": "Why is the touring carriage jammed in the doorway?",
+          "lines": [
+            {
+              "speaker": "Cleveland Civic Chair",
+              "text": "Busted axle! Only a greased fuel from Standard Oil can free it for seating!"
+            }
+          ]
+        },
+        {
+          "id": "safe",
+          "hide_if": "FLAG_CHARTER_RETRIEVED",
+          "label": "What's the safe combination?",
+          "lines": [
+            {
+              "speaker": "Cleveland Civic Chair",
+              "text": "It's based on Cleveland's 1796 founding and 1931\u2014the backup ledger is inside my estate lockbox by the plaza!"
+            }
+          ]
+        },
+        {
+          "id": "refreshments",
+          "hide_if": "FLAG_REFRESHMENTS_DELIVERED",
+          "label": "Where can we find cold refreshments?",
+          "lines": [
+            {
+              "speaker": "Cleveland Civic Chair",
+              "text": "Try SS William G. Mather's back alley door\u2014if you know their secret 1931 password!"
+            }
+          ]
+        }
+      ]
+    },
+    "jim_thorpe": {
+      "before_beer": "Bring me a cold tin pail from SS William G. Mather Alley and I'll stay for the vote!",
+      "on_beer": "Now THAT tastes like genuine 'Cleveland William Sarsaparilla'! We're staying!",
+      "after_beer": "Refreshing! Now get that iron safe open!"
+    },
+    "george_halas": {
+      "before_car": "Fix that jammed touring carriage so we have proper running-board seating!",
+      "after_car": "Now this is executive seating! Bring out the charter!"
+    },
+    "mechanic": {
+      "before_fix": "Bring me a greased fuel from Standard Oil!",
+      "need_grease": "Genuine Standard Oil craftsmanship\u2014coat that fuel in heavy machine grease first!",
+      "on_fix": "Fits like a dream! Rolling the carriage inside!"
+    },
+    "bartender": {
+      "no_password": "Back-alley rule, kid. No secret password, no pour!",
+      "need_pail": "You know 'Cleveland William Sarsaparilla'! Bring me an empty tin pail to fill.",
+      "on_pour": "One cold tin pail coming up\u2014keep it discreet!",
+      "after_pour": "Good luck over at Cleveland Stadium, kid."
+    },
+    "parks_worker": {
+      "before_pin": "City orders\u2014plant this Ohio Buckeye Tree sapling right here in the alley patch.",
+      "on_pin": "WHOA! That's Moses Cleaveland's 1796 survey marker (Public Square)! Replanting this sapling across the alley right away!",
+      "after_pin": "Safely replanted across the alley!"
+    },
+    "victory": [
+      {
+        "speaker": "Sam",
+        "text": "One official Cleveland Charter, fresh out of the Cleveland Iron Safe!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "Signed and sealed! Cleveland Museum of Art and Cleveland's 1931 timeline are saved!"
+      }
+    ],
+    "act2": {
+      "intro_banner": "CHRONOMETER ALERT: 1888 ANOMALY AT GEN. MOSES CLEAVELAND \u2014 History is flickering into 'Cleveland Competitive Croquet Pavilion'!",
+      "victory": [
+        {
+          "speaker": "Sam",
+          "text": "The 1888 Restoration Seal snaps into place at Gen. Moses Cleaveland!"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Act 2 Complete! Gen. Moses Cleaveland and James A. Garfield Memorial are preserved in Cleveland's timeline!"
+        }
+      ]
+    },
+    "act3": {
+      "intro_banner": "FINAL CHRONOMETER SURGE: Static scrambles Public Square & Erieview Tower! Unite 1964, 1796, 2026, and 2126 Future Cleveland!",
+      "victory": [
+        {
+          "speaker": "Sam",
+          "text": "Both seals locked onto the 2126 Chrono-Pedestal: Erieview Tower (1964) and Public Square (1796)!"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "CHRONO-CLEVELAND COMPLETE! All 3 Acts restored and preserved in the Real History Notebook!"
+        }
+      ]
+    }
+  },
+  "act2_hook": "CHRONOMETER ALERT: 1888 ANOMALY AT GEN. MOSES CLEAVELAND \u2014 History is flickering into 'Cleveland Competitive Croquet Pavilion'!",
+  "combine_recipes": [
+    {
+      "items": [
+        "item_act2_archive_key",
+        "item_act2_relic_a"
+      ],
+      "result": "item_act2_restoration_seal",
+      "text": "Combined the 1888 Blueprint Relic and Archive Seal Key into the 1888 Restoration Seal!"
+    }
+  ]
+}

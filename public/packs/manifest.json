@@ -10,6 +10,21 @@
       "pack_id": "us_oh_akron",
       "label": "Akron, Ohio \u2014 Act 1: Lighter Than Air (Demo Swap)",
       "file": "packs/us_oh_akron.json"
+    },
+    {
+      "pack_id": "us_oh_cleveland",
+      "label": "Cleveland, Ohio \u2014 Act 1: The Cleveland Charter Crisis",
+      "file": "packs/us_oh_cleveland.json"
+    },
+    {
+      "pack_id": "us_oh_marietta",
+      "label": "Marietta, Ohio \u2014 Act 1: The Marietta Charter Crisis",
+      "file": "packs/us_oh_marietta.json"
+    },
+    {
+      "pack_id": "us_oh_north_canton",
+      "label": "North Canton, Ohio \u2014 Act 1: The North Canton Charter Crisis",
+      "file": "packs/us_oh_north_canton.json"
     }
   ]
 }

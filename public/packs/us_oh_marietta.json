@@ -1,0 +1,1316 @@
+{
+  "$schema": "./schema-v2.json",
+  "schema_version": 2,
+  "pack_id": "us_oh_marietta",
+  "architectural_theme": "riverfront",
+  "palette_seed": {
+    "sky_present": "#6CA6CD",
+    "sky_past": "#D6C49E",
+    "masonry_primary": "#9C6B4F",
+    "masonry_secondary": "#4A6475",
+    "accent_metal": "#C49A45",
+    "foliage": "#2F6F4E",
+    "neon_sign": "#45B8AC"
+  },
+  "theme_metadata": {
+    "architectural_theme": "riverfront",
+    "theme_label": "Riverfront & Canal Landing",
+    "palette_seed": {
+      "sky_present": "#6CA6CD",
+      "sky_past": "#D6C49E",
+      "masonry_primary": "#9C6B4F",
+      "masonry_secondary": "#4A6475",
+      "accent_metal": "#C49A45",
+      "foliage": "#2F6F4E",
+      "neon_sign": "#45B8AC"
+    },
+    "motif_hints": [
+      "stone_canal_locks",
+      "arched_river_bridge",
+      "steamboat_wharf",
+      "brick_mercantile_row"
+    ]
+  },
+  "city_metadata": {
+    "city_name": "Marietta",
+    "state_region": "Ohio",
+    "act_title": "Act 1: The Marietta Charter Crisis",
+    "subtitle": "Washington County Courthouse (1902) & Peoples Mortuary Museum",
+    "coordinates": {
+      "lat": 39.4167742,
+      "lng": -81.4548392
+    },
+    "eras": {
+      "present_year": 2026,
+      "past_year": 1902,
+      "past_years": [
+        1902,
+        1901
+      ]
+    },
+    "time_machine_core": {
+      "historic_brand": "Sewah Studios Chronometer Works",
+      "flavor_text": "Salvaged 1902 chronometer calibrated for Marietta, Ohio."
+    },
+    "threatened_modern_landmark": {
+      "real_name": "Peoples Mortuary Museum",
+      "glitched_name": "Marietta Competitive Croquet Pavilion"
+    },
+    "anchor_item_name": "1902 Marietta Brass Emblem",
+    "tour_guide_org": "Visit Marietta",
+    "architectural_theme": "riverfront",
+    "palette_seed": {
+      "sky_present": "#6CA6CD",
+      "sky_past": "#D6C49E",
+      "masonry_primary": "#9C6B4F",
+      "masonry_secondary": "#4A6475",
+      "accent_metal": "#C49A45",
+      "foliage": "#2F6F4E",
+      "neon_sign": "#45B8AC"
+    },
+    "motif_hints": [
+      "stone_canal_locks",
+      "arched_river_bridge",
+      "steamboat_wharf",
+      "brick_mercantile_row"
+    ]
+  },
+  "acts": [
+    {
+      "act_id": "act_1",
+      "act_number": 1,
+      "title": "Act 1: The Marietta Charter Crisis",
+      "subtitle": "Washington County Courthouse (1902) & Peoples Mortuary Museum",
+      "default_screen": "present_plaza",
+      "available_eras": [
+        2026,
+        1902
+      ],
+      "screens": [
+        "present_plaza",
+        "present_alley",
+        "past_hub",
+        "past_alley"
+      ],
+      "completion_flag": "TIMELINE_RESTORED",
+      "next_act_id": "act_2",
+      "locked": false
+    },
+    {
+      "act_id": "act_2",
+      "act_number": 2,
+      "title": "Act 2: The 1901 Becker Lumber and\u2026 Crisis",
+      "subtitle": "Gilded & Industrial Boom (1870\u20131909) \u2014 Becker Lumber and Manufacturing Company & John Kaiser House",
+      "default_screen": "act2_present_site",
+      "available_eras": [
+        1901,
+        2026
+      ],
+      "screens": [
+        "act2_present_site",
+        "act2_past_site",
+        "act2_past_archive"
+      ],
+      "completion_flag": "FLAG_ACT2_COMPLETE",
+      "next_act_id": null,
+      "locked": false,
+      "teaser": "CHRONOMETER ALERT: 1901 ANOMALY AT BECKER LUMBER AND MANUFACTURING COMPANY \u2014 History is flickering into 'Marietta Miniature Turnip Wax Museum'!"
+    }
+  ],
+  "screens": [
+    {
+      "screen_id": "present_plaza",
+      "era": 2026,
+      "short_label": "2026 Plaza",
+      "title": "Downtown Marietta Plaza (2026)",
+      "subtitle": "Downtown Marietta, Ohio \u2014 Landmark Watch: Peoples Mortuary Museum",
+      "bg_asset": null,
+      "map_node_id": "node_present_plaza",
+      "sam_default": {
+        "x": 224,
+        "y": 356
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_alley",
+          "target_screen": "present_alley",
+          "label": "Walk to Marietta Times Alley",
+          "x": 822,
+          "y": 320,
+          "w": 116,
+          "h": 52,
+          "stand_x": 800,
+          "stand_y": 356
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Chrono-Booth (Sewah Studios Chronometer Works)",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "tour_guide",
+          "name": "Visit Marietta Tour Guide",
+          "sprite": "tour_guide",
+          "interaction": "tour_guide",
+          "x": 334,
+          "y": 232,
+          "w": 64,
+          "h": 115,
+          "stand_x": 304,
+          "stand_y": 352
+        },
+        {
+          "entity_id": "kiosk",
+          "name": "MADE IN MARIETTA: SEWAH STUDIOS Kiosk",
+          "sprite": "kiosk",
+          "interaction": "kiosk",
+          "x": 438,
+          "y": 210,
+          "w": 138,
+          "h": 134,
+          "stand_x": 507,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "archive_lockbox",
+          "name": "Marietta Estate Archive Lockbox",
+          "sprite": "archive_lockbox",
+          "interaction": "archive_lockbox",
+          "x": 682,
+          "y": 298,
+          "w": 66,
+          "h": 50,
+          "stand_x": 650,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "buckeye_tree",
+          "name": "Giant Ohio Buckeye Tree",
+          "sprite": "buckeye_tree",
+          "interaction": "buckeye_tree",
+          "x": 632,
+          "y": 162,
+          "w": 168,
+          "h": 184,
+          "stand_x": 608,
+          "stand_y": 354,
+          "state_overrides": {
+            "WORLD_TREE_MOVED": {
+              "x": 168,
+              "w": 156,
+              "stand_x": 246
+            }
+          }
+        }
+      ]
+    },
+    {
+      "screen_id": "present_alley",
+      "era": 2026,
+      "short_label": "2026 Alley",
+      "title": "Marietta Times & Historic Alley (2026)",
+      "subtitle": "Downtown Marietta \u2014 Record Since 1895",
+      "bg_asset": null,
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 212,
+        "y": 360
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_plaza",
+          "target_screen": "present_plaza",
+          "label": "Back to Downtown Marietta Plaza",
+          "x": 20,
+          "y": 344,
+          "w": 126,
+          "h": 50,
+          "stand_x": 170,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "historic_menu",
+          "name": "Framed Historic Notice (1895)",
+          "sprite": "historic_menu",
+          "interaction": "historic_menu",
+          "x": 760,
+          "y": 120,
+          "w": 122,
+          "h": 94,
+          "stand_x": 734,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shadowbox",
+          "name": "Rusted 1902 Shadowbox",
+          "sprite": "shadowbox",
+          "interaction": "shadowbox",
+          "x": 274,
+          "y": 184,
+          "w": 112,
+          "h": 98,
+          "stand_x": 330,
+          "stand_y": 348
+        },
+        {
+          "entity_id": "maintenance_cart",
+          "name": "Street Maintenance Cart",
+          "sprite": "maintenance_cart",
+          "interaction": "maintenance_cart",
+          "x": 560,
+          "y": 262,
+          "w": 136,
+          "h": 88,
+          "stand_x": 530,
+          "stand_y": 354
+        }
+      ]
+    },
+    {
+      "screen_id": "past_hub",
+      "era": 1902,
+      "short_label": "1902 Hub",
+      "title": "Washington County Courthouse (1902)",
+      "subtitle": "Historic Marietta \u2014 Charter Signing Crisis",
+      "bg_asset": null,
+      "map_node_id": "node_past_hub",
+      "sam_default": {
+        "x": 292,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_alley",
+          "target_screen": "past_alley",
+          "label": "Walk to 1902 Back Alley",
+          "x": 832,
+          "y": 348,
+          "w": 112,
+          "h": 48,
+          "stand_x": 814,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Return to 2026 Plaza",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 16,
+          "y": 208,
+          "w": 80,
+          "h": 140,
+          "stand_x": 112,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shop_rag",
+          "name": "Oily Shop Rag",
+          "sprite": "shop_rag",
+          "interaction": "shop_rag",
+          "x": 114,
+          "y": 298,
+          "w": 48,
+          "h": 36,
+          "stand_x": 138,
+          "stand_y": 348,
+          "visible_if": "!HAS_TOOK_RAG"
+        },
+        {
+          "entity_id": "mechanic",
+          "name": "Marietta Master Mechanic",
+          "sprite": "mechanic",
+          "interaction": "mechanic",
+          "x": 186,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 218,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "hupmobile",
+          "name": "1902 Touring Carriage",
+          "sprite": "hupmobile",
+          "interaction": "hupmobile",
+          "x": 332,
+          "y": 238,
+          "w": 184,
+          "h": 102,
+          "stand_x": 422,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "x": 352,
+              "stand_x": 444
+            }
+          }
+        },
+        {
+          "entity_id": "george_halas",
+          "name": "Board Treasurer",
+          "sprite": "george_halas",
+          "interaction": "george_halas",
+          "x": 536,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 568,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "jim_thorpe",
+          "name": "Chief Delegate",
+          "sprite": "jim_thorpe",
+          "interaction": "jim_thorpe",
+          "x": 676,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 708,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "ralph_hay",
+          "name": "Marietta Civic Chair",
+          "sprite": "ralph_hay",
+          "interaction": "ralph_hay",
+          "x": 746,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 778,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "diebold_safe",
+          "name": "Marietta Iron Safe",
+          "sprite": "diebold_safe",
+          "interaction": "diebold_safe",
+          "x": 824,
+          "y": 204,
+          "w": 114,
+          "h": 132,
+          "stand_x": 804,
+          "stand_y": 352
+        }
+      ]
+    },
+    {
+      "screen_id": "past_alley",
+      "era": 1902,
+      "short_label": "1902 Alley",
+      "title": "Marietta Times Back Alley (1902)",
+      "subtitle": "Historic Marietta Service Corridor",
+      "bg_asset": null,
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 248,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_hub",
+          "target_screen": "past_hub",
+          "label": "Back to Washington County Courthouse",
+          "x": 18,
+          "y": 344,
+          "w": 122,
+          "h": 50,
+          "stand_x": 162,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "speakeasy_door",
+          "name": "Marietta Times Back Door",
+          "sprite": "speakeasy_door",
+          "interaction": "speakeasy_door",
+          "x": 136,
+          "y": 162,
+          "w": 86,
+          "h": 174,
+          "stand_x": 244,
+          "stand_y": 350
+        },
+        {
+          "entity_id": "mop_pail",
+          "name": "Empty Tin Mop Pail",
+          "sprite": "mop_pail",
+          "interaction": "mop_pail",
+          "x": 258,
+          "y": 292,
+          "w": 52,
+          "h": 52,
+          "stand_x": 284,
+          "stand_y": 352,
+          "visible_if": "!HAS_TOOK_PAIL"
+        },
+        {
+          "entity_id": "muddy_plate",
+          "name": "Muddy Brass Plate",
+          "sprite": "muddy_plate",
+          "interaction": "muddy_plate",
+          "x": 562,
+          "y": 334,
+          "w": 64,
+          "h": 38,
+          "stand_x": 540,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "parks_worker",
+          "name": "Marietta Parks Worker",
+          "sprite": "parks_worker",
+          "interaction": "parks_worker",
+          "x": 720,
+          "y": 228,
+          "w": 64,
+          "h": 115,
+          "stand_x": 696,
+          "stand_y": 354
+        }
+      ]
+    },
+    {
+      "screen_id": "act2_present_site",
+      "era": 2026,
+      "short_label": "2026 Becker\u2026",
+      "title": "Becker Lumber and Manufacturing Company (2026)",
+      "subtitle": "Act 2 Present Anchor \u2014 Marietta, Ohio",
+      "bg_asset": null,
+      "map_node_id": "node_act2_anchor",
+      "sam_default": {
+        "x": 220,
+        "y": 356
+      },
+      "exits": [],
+      "entities": [
+        {
+          "entity_id": "act2_gen_chrono",
+          "name": "Chrono-Booth (Jump to 1901)",
+          "sprite": "chrono_booth",
+          "sprite_kind": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354,
+          "action": {
+            "type": "chrono_cycle"
+          }
+        },
+        {
+          "entity_id": "act2_gen_docent",
+          "name": "Marietta Heritage Docent",
+          "sprite": "tour_guide",
+          "sprite_kind": "npc",
+          "label": "Docent",
+          "x": 280,
+          "y": 230,
+          "w": 64,
+          "h": 115,
+          "stand_x": 250,
+          "stand_y": 354,
+          "action": {
+            "type": "dialogue",
+            "speaker": "Marietta Docent",
+            "text": "Temporal static is scrambling Becker Lumber and Manufacturing Company into 'Marietta Miniature Turnip Wax Museum'! Inspect the archive plaque here, then jump to 1901!",
+            "restored_flag": "FLAG_ACT2_COMPLETE",
+            "restored_text": "Wonderful! Becker Lumber and Manufacturing Company (1901) shines intact across Marietta!"
+          }
+        },
+        {
+          "entity_id": "act2_gen_plaque",
+          "name": "Becker Lumber and Manufacturing Company Archive Plaque",
+          "sprite": "historic_menu",
+          "sprite_kind": "plaque",
+          "icon": "\ud83d\udcdc",
+          "badge_label": "1901 CODE",
+          "x": 500,
+          "y": 150,
+          "w": 122,
+          "h": 94,
+          "stand_x": 560,
+          "stand_y": 354,
+          "action": {
+            "type": "set_flag",
+            "flag": "ACT2_KNOWS_HOOVER_CODE",
+            "speaker": "Sam",
+            "text": "Noted the 1901 restoration seal cipher for John Kaiser House (Becker Lumber and Manufacturing Company)!",
+            "already_text": "Already recorded the 1901 restoration seal cipher."
+          }
+        },
+        {
+          "entity_id": "act2_gen_display",
+          "name": "Becker Lumber and Manufacturing Company Exhibit Case",
+          "sprite": "kiosk",
+          "sprite_kind": "display",
+          "icon": "\ud83c\udfdb\ufe0f",
+          "badge_label": "BECKER\u2026",
+          "x": 700,
+          "y": 208,
+          "w": 138,
+          "h": 134,
+          "stand_x": 670,
+          "stand_y": 354,
+          "action": {
+            "type": "dialogue",
+            "speaker": "Sam",
+            "text": "The 2026 exhibit currently flickers as 'Marietta Miniature Turnip Wax Museum'. Restore Becker Lumber and Manufacturing Company in 1901!",
+            "restored_flag": "FLAG_ACT2_COMPLETE",
+            "restored_text": "Restored! Becker Lumber and Manufacturing Company (1901) stands preserved in Marietta's timeline!"
+          }
+        }
+      ]
+    },
+    {
+      "screen_id": "act2_past_site",
+      "era": 1901,
+      "short_label": "1901 Becker\u2026",
+      "title": "Becker Lumber and Manufacturing Company (1901)",
+      "subtitle": "Gilded & Industrial Boom (1870\u20131909) \u2014 Marietta, Ohio",
+      "bg_asset": null,
+      "map_node_id": "node_act2_anchor",
+      "sam_default": {
+        "x": 220,
+        "y": 356
+      },
+      "exits": [
+        {
+          "entity_id": "act2_exit_to_archive",
+          "target_screen": "act2_past_archive",
+          "label": "Walk to John Kaiser House",
+          "x": 816,
+          "y": 340,
+          "w": 124,
+          "h": 50,
+          "stand_x": 794,
+          "stand_y": 356
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "act2_gen_chrono_past",
+          "name": "Chrono-Booth (Return to 2026)",
+          "sprite": "chrono_booth",
+          "sprite_kind": "chrono_booth",
+          "x": 30,
+          "y": 200,
+          "w": 84,
+          "h": 146,
+          "stand_x": 132,
+          "stand_y": 354,
+          "action": {
+            "type": "chrono_cycle"
+          }
+        },
+        {
+          "entity_id": "act2_gen_curator",
+          "name": "1901 Site Steward",
+          "sprite": "mechanic",
+          "sprite_kind": "npc",
+          "label": "Steward",
+          "x": 220,
+          "y": 226,
+          "w": 64,
+          "h": 115,
+          "stand_x": 252,
+          "stand_y": 354,
+          "action": {
+            "type": "dialogue",
+            "speaker": "1901 Steward",
+            "text": "Grab the 1901 Blueprint Relic here, then visit John Kaiser House for the Archive Seal Key\u2014combine both and set them on the Restoration Bench!",
+            "restored_flag": "FLAG_ACT2_COMPLETE",
+            "restored_text": "Magnificent! Becker Lumber and Manufacturing Company is locked into Marietta's history!"
+          }
+        },
+        {
+          "entity_id": "act2_gen_relic",
+          "name": "1901 Becker Lumber\u2026 Blueprint",
+          "sprite": "shop_rag",
+          "sprite_kind": "pickup",
+          "icon": "\ud83d\udcd0",
+          "x": 380,
+          "y": 288,
+          "w": 54,
+          "h": 48,
+          "stand_x": 408,
+          "stand_y": 354,
+          "visible_if": "!ACT2_GOT_RELIC_A",
+          "action": {
+            "type": "pickup",
+            "flag": "ACT2_GOT_RELIC_A",
+            "item_id": "item_act2_relic_a",
+            "speaker": "Sam",
+            "text": "Picked up the 1901 Blueprint Relic from Becker Lumber and Manufacturing Company!"
+          }
+        },
+        {
+          "entity_id": "act2_gen_workbench",
+          "name": "Becker Lumber and Manufacturing Company Restoration Bench",
+          "sprite": "diebold_safe",
+          "sprite_kind": "workbench",
+          "icon": "\ud83d\udd27",
+          "badge_label": "RESTORE ACT 2",
+          "x": 590,
+          "y": 220,
+          "w": 150,
+          "h": 116,
+          "stand_x": 564,
+          "stand_y": 354,
+          "action": {
+            "type": "complete_act",
+            "act_number": 2,
+            "requires_items": [
+              "item_act2_restoration_seal"
+            ],
+            "consumes_items": [
+              "item_act2_restoration_seal"
+            ],
+            "sets_flags": [
+              "ACT2_COMPLETED",
+              "FLAG_ACT2_COMPLETE"
+            ],
+            "missing_text": "Needs the combined 1901 Restoration Seal (combine the 1901 Blueprint with the Archive Seal Key from John Kaiser House)!",
+            "success_text": "Restored Becker Lumber and Manufacturing Company (1901) across Marietta!"
+          }
+        }
+      ]
+    },
+    {
+      "screen_id": "act2_past_archive",
+      "era": 1901,
+      "short_label": "1901 John Kaiser\u2026",
+      "title": "John Kaiser House (1901)",
+      "subtitle": "Supporting 1901 Heritage Site \u2014 Marietta, Ohio",
+      "bg_asset": null,
+      "map_node_id": "node_act2_archive",
+      "sam_default": {
+        "x": 240,
+        "y": 356
+      },
+      "exits": [
+        {
+          "entity_id": "act2_exit_to_past_site",
+          "target_screen": "act2_past_site",
+          "label": "Back to Becker Lumber and Manufacturing Company",
+          "x": 20,
+          "y": 344,
+          "w": 126,
+          "h": 50,
+          "stand_x": 168,
+          "stand_y": 358
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "act2_gen_tool",
+          "name": "Brass Archive Wrench",
+          "sprite": "mop_pail",
+          "sprite_kind": "pickup",
+          "icon": "\ud83d\udd11",
+          "x": 290,
+          "y": 286,
+          "w": 54,
+          "h": 50,
+          "stand_x": 318,
+          "stand_y": 354,
+          "visible_if": "!ACT2_GOT_TOOL",
+          "action": {
+            "type": "pickup",
+            "flag": "ACT2_GOT_TOOL",
+            "item_id": "item_act2_tool",
+            "speaker": "Sam",
+            "text": "Grabbed the Brass Archive Wrench at John Kaiser House!"
+          }
+        },
+        {
+          "entity_id": "act2_gen_cabinet",
+          "name": "John Kaiser House Sealed Vault",
+          "sprite": "diebold_safe",
+          "sprite_kind": "cabinet",
+          "icon": "\ud83d\uddc4\ufe0f",
+          "badge_label": "SEAL VAULT",
+          "x": 580,
+          "y": 204,
+          "w": 116,
+          "h": 132,
+          "stand_x": 554,
+          "stand_y": 354,
+          "action": {
+            "type": "exchange",
+            "requires_flag": "ACT2_KNOWS_HOOVER_CODE",
+            "requires_item": "item_act2_tool",
+            "consumes_item": "item_act2_tool",
+            "gives_item": "item_act2_archive_key",
+            "sets_flag": "ACT2_GOT_LINEN_FILTER",
+            "missing_flag_text": "Locked by a 1901 cipher! Inspect the archive plaque at Becker Lumber and Manufacturing Company (2026) first.",
+            "missing_item_text": "Latch is stuck\u2014grab the Brass Archive Wrench nearby first.",
+            "success_text": "Unlocked John Kaiser House's vault and recovered the 1901 Archive Seal Key! Combine it with the 1901 Blueprint!",
+            "done_text": "Already recovered the 1901 Archive Seal Key from John Kaiser House."
+          }
+        }
+      ]
+    }
+  ],
+  "map_nodes": [
+    {
+      "node_id": "node_present_plaza",
+      "label": "Downtown Marietta\u2026",
+      "district": "Downtown Marietta",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_plaza"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Civic plaza anchor housing Sam's Chrono-Booth, Sewah Studios kiosk, and Marietta's estate lockbox.",
+      "x": 299.9,
+      "y": 202.8
+    },
+    {
+      "node_id": "node_historic_alley",
+      "label": "Marietta Times",
+      "district": "Downtown Marietta",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_alley",
+        "1902": "past_alley"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!FLAG_REFRESHMENTS_DELIVERED",
+      "restored_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "description": "Historic Marietta landmark (1895) connecting 2026 lore to 1902.",
+      "x": 427.5,
+      "y": 187.2
+    },
+    {
+      "node_id": "node_past_hub",
+      "label": "Washington County\u2026",
+      "district": "1902 Civic Site",
+      "act_number": 1,
+      "era_screens": {
+        "1902": "past_hub"
+      },
+      "unlock_flag": "CHRONO_UNLOCKED",
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "The Washington County Courthouse is located at 205 Putnam Street in Marietta, Ohio. The courthouse is constructed of rusticated stone blocks for the foundation with smooth blocks rising to the roofline. The courthouse is the third for...",
+      "x": 425.9,
+      "y": 241.2
+    },
+    {
+      "node_id": "node_act2_anchor",
+      "label": "Becker Lumber and\u2026",
+      "district": "Act 2 (1901)",
+      "act_number": 2,
+      "era_screens": {
+        "2026": "act2_present_site",
+        "1901": "act2_past_site"
+      },
+      "unlock_flag": "TIMELINE_RESTORED",
+      "glitch_flag": "!FLAG_ACT2_COMPLETE",
+      "restored_flag": "FLAG_ACT2_COMPLETE",
+      "description": "Becker Lumber and Manufacturing Company (1901) anchor for Gilded & Industrial Boom (1870\u20131909).",
+      "x": 637.4,
+      "y": 230.5
+    },
+    {
+      "node_id": "node_act2_archive",
+      "label": "John Kaiser House",
+      "district": "1901 Supporting Site",
+      "act_number": 2,
+      "era_screens": {
+        "1901": "act2_past_archive"
+      },
+      "unlock_flag": "TIMELINE_RESTORED",
+      "glitch_flag": "!ACT2_GOT_LINEN_FILTER",
+      "restored_flag": "ACT2_GOT_LINEN_FILTER",
+      "description": "John Kaiser House (1901) archive in Marietta.",
+      "x": 504.0,
+      "y": 295.2
+    }
+  ],
+  "history_cards": [
+    {
+      "card_id": "card_act1_1",
+      "act_number": 1,
+      "year": 1788,
+      "title": "Peoples Mortuary Museum",
+      "landmark": "Peoples Mortuary Museum (Marietta, Ohio)",
+      "summary": "Peoples Mortuary Museum is a verified cultural landmark in Marietta, Ohio.",
+      "fun_fact": "Documented Marietta heritage (1788).",
+      "source_url": "https://www.wikidata.org/wiki/Q107672636",
+      "unlock_flag": "TIMELINE_RESTORED"
+    },
+    {
+      "card_id": "card_act1_2",
+      "act_number": 1,
+      "year": 1902,
+      "title": "Washington County Courthouse",
+      "landmark": "Washington County Courthouse (Marietta, Ohio)",
+      "summary": "The Washington County Courthouse is located at 205 Putnam Street in Marietta, Ohio. The courthouse is constructed of rusticated stone blocks for the foundation with smooth blocks rising to the roofline. The courthouse is the third for...",
+      "fun_fact": "Documented Marietta heritage (1902).",
+      "source_url": "https://en.wikipedia.org/wiki/Washington_County_Courthouse_(Ohio)",
+      "unlock_flag": "VISITED_PAST_HUB"
+    },
+    {
+      "card_id": "card_act1_3",
+      "act_number": 1,
+      "year": 1788,
+      "title": "Sewah Studios \u2014 commemorative plaque",
+      "landmark": "Sewah Studios \u2014 commemorative plaque (Marietta, Ohio)",
+      "summary": "Sewah Studios produced commemorative plaque in Marietta, Ohio.",
+      "fun_fact": "Documented Marietta heritage (1788).",
+      "source_url": "https://www.wikidata.org/wiki/Q108775286",
+      "unlock_flag": "FLAG_SEATING_FIXED"
+    },
+    {
+      "card_id": "card_act1_4",
+      "act_number": 1,
+      "year": 1895,
+      "title": "Marietta Times",
+      "landmark": "Marietta Times (Marietta, Ohio)",
+      "summary": "Historic local newspaper 'Marietta Times' archiving early Marietta business advertisements and civic notices.",
+      "fun_fact": "Documented Marietta heritage (1895).",
+      "source_url": "https://www.wikidata.org/wiki/Q55668453",
+      "unlock_flag": "VISITED_PRESENT_ALLEY"
+    },
+    {
+      "card_id": "card_act1_5",
+      "act_number": 1,
+      "year": 1788,
+      "title": "19th-Century Marietta Surveyor Marker & Ohio Buckeye Tree",
+      "landmark": "19th-Century Marietta Surveyor Marker & Ohio Buckeye Tree (Marietta, Ohio)",
+      "summary": "Fallback 19th-century brass surveyor marker (1788) entangled beneath a native Ohio Buckeye Tree.",
+      "fun_fact": "Documented Marietta heritage (1788).",
+      "source_url": "https://en.wikipedia.org/wiki/Marietta%2C_Ohio",
+      "unlock_flag": "KNOWS_SAFE_COMBO"
+    },
+    {
+      "card_id": "card_act1_6",
+      "act_number": 1,
+      "year": 1901,
+      "title": "Becker Lumber and Manufacturing Company",
+      "landmark": "Becker Lumber and Manufacturing Company (Marietta, Ohio)",
+      "summary": "Verified Marietta landmark (heritage_site).",
+      "fun_fact": "Documented Marietta heritage (1901).",
+      "source_url": "https://www.wikidata.org/wiki/Q138763889",
+      "unlock_flag": "VISITED_PRESENT_PLAZA"
+    },
+    {
+      "card_id": "card_act2_1",
+      "act_number": 2,
+      "year": 1901,
+      "title": "Becker Lumber and Manufacturing Company",
+      "landmark": "Becker Lumber and Manufacturing Company (Marietta, Ohio)",
+      "summary": "Becker Lumber and Manufacturing Company (1901) anchor for Gilded & Industrial Boom (1870\u20131909).",
+      "fun_fact": "Act 2 industrial/civic era anchor (1901) in Marietta.",
+      "source_url": "https://www.wikidata.org/wiki/Q138763889",
+      "unlock_flag": "VISITED_ACT2_PAST_SITE"
+    },
+    {
+      "card_id": "card_act2_2",
+      "act_number": 2,
+      "year": 1902,
+      "title": "John Kaiser House",
+      "landmark": "John Kaiser House (Marietta, Ohio)",
+      "summary": "John Kaiser House stands alongside Becker Lumber and Manufacturing Company in Marietta's Gilded & Industrial Boom (1870\u20131909) record.",
+      "fun_fact": "Supporting Act 2 heritage site in Marietta.",
+      "source_url": "https://www.wikidata.org/wiki/Q138763914",
+      "unlock_flag": "VISITED_ACT2_PAST_ARCHIVE"
+    },
+    {
+      "card_id": "card_act2_3",
+      "act_number": 2,
+      "year": 2026,
+      "title": "Marietta 1901 Timeline Restored",
+      "landmark": "Becker Lumber and Manufacturing Company (2026)",
+      "summary": "Restoring Becker Lumber and Manufacturing Company cleared 'Marietta Miniature Turnip Wax Museum' from Marietta's 2026 skyline.",
+      "fun_fact": "Verified Act 2 restoration milestone for Marietta.",
+      "source_url": "https://www.wikidata.org/wiki/Q138763889",
+      "unlock_flag": "FLAG_ACT2_COMPLETE"
+    }
+  ],
+  "templates": {
+    "FOUNDING_EVENT_NODE": {
+      "template_type": "HUB_CRISIS_RULE_OF_THREE",
+      "screen_id": "past_hub",
+      "present_counterpart_screen_id": "present_plaza",
+      "historical_payload": {
+        "event_date": "September 17, 1902",
+        "venue_name": "Washington County Courthouse",
+        "modern_site_name": "Downtown Marietta Plaza",
+        "host_npc": {
+          "id": "npc_ralph_hay",
+          "name": "Marietta Civic Chair",
+          "role": "Event Organizer",
+          "personality_tags": [
+            "frantic",
+            "proud"
+          ]
+        },
+        "vip_npcs": [
+          {
+            "id": "npc_jim_thorpe",
+            "name": "Chief Delegate",
+            "role": "Keynote Signer",
+            "personality_tags": [
+              "deadpan",
+              "thirsty"
+            ]
+          },
+          {
+            "id": "npc_george_halas",
+            "name": "Board Treasurer",
+            "role": "Charter Witness",
+            "personality_tags": [
+              "intense"
+            ]
+          }
+        ],
+        "locked_container": {
+          "object_id": "obj_diebold_safe",
+          "name": "Marietta Iron Safe",
+          "local_connection": "Historic vault in Marietta, Ohio",
+          "contents_item_id": "item_blank_charter",
+          "combination_code": "17-88-02",
+          "combination_digits": [
+            17,
+            88,
+            2
+          ],
+          "combination_lore": "1788 (Marietta founded) & 1902 (Washington County Courthouse)"
+        }
+      },
+      "win_conditions": {
+        "required_flags": [
+          "FLAG_SEATING_FIXED",
+          "FLAG_REFRESHMENTS_DELIVERED",
+          "FLAG_CHARTER_RETRIEVED"
+        ],
+        "on_complete_event": "trigger_act1_climax_restore_timeline"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "template_type": "PRESENT_TO_PAST_MECHANICAL_TRANSFER",
+      "resolves_flag": "FLAG_SEATING_FIXED",
+      "historical_payload": {
+        "broken_prop_past": {
+          "object_id": "obj_hupmobile_1920",
+          "name": "1902 Touring Carriage",
+          "problem_description": "Seized front axle jammed in the doorway."
+        },
+        "mechanic_npc_id": "npc_showroom_mechanic",
+        "mechanic_name": "Marietta Master Mechanic",
+        "local_manufacturer": {
+          "company_name": "Sewah Studios",
+          "founding_city_year": 1900,
+          "founder_name": "Sewah Studios Engineers",
+          "kiosk_label": "MADE IN MARIETTA: SEWAH STUDIOS"
+        },
+        "required_items": [
+          {
+            "item_id": "item_timken_bearing",
+            "display_name": "Sewah Studios Commemorative Plaque",
+            "found_era": "present",
+            "found_location_id": "obj_made_in_canton_kiosk"
+          },
+          {
+            "item_id": "item_timken_grease",
+            "display_name": "Heavy Machine Grease",
+            "found_era": "present",
+            "found_location_id": "obj_alley_maintenance_cart"
+          }
+        ],
+        "combined_item": {
+          "item_id": "item_greased_bearing",
+          "display_name": "Greased Commemorative Plaque"
+        }
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "template_type": "FUTURE_LORE_TO_PAST_PASSWORD",
+      "resolves_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "historical_payload": {
+        "business_name": "Marietta Times",
+        "established_year": 1895,
+        "street_address": "Downtown Marietta",
+        "era_obstacle": "Historic Alley Gatekeeper (1902)",
+        "present_clue_object": {
+          "object_id": "obj_framed_historic_menu",
+          "clue_text": "1902 Local Lore: Regulars whispered 'Marietta Marietta Sarsaparilla' at the alley door for a cold tin pail of Marietta brew.",
+          "unlocks_knowledge_flag": "KNOWS_SPEAKEASY_PASSWORD"
+        },
+        "past_gatekeeper": {
+          "npc_id": "npc_benders_bartender",
+          "name": "Alley Bartender",
+          "correct_password": "Marietta Marietta Sarsaparilla",
+          "required_container_item_id": "item_empty_mop_pail",
+          "reward_item_id": "item_beer_pail",
+          "reward_display_name": "Pail of Marietta Brew"
+        }
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "template_type": "PAST_ACTION_TO_PRESENT_ENV_CHANGE",
+      "resolves_flag": "FLAG_CHARTER_RETRIEVED",
+      "historical_payload": {
+        "city_founder": {
+          "name": "Marietta Town Surveyor",
+          "founding_year": 1788,
+          "occupation": "City Founder"
+        },
+        "regional_tree_species": "Ohio Buckeye Tree",
+        "present_blocked_prop": {
+          "object_id": "obj_archive_lockbox",
+          "name": "Marietta Estate Archive Lockbox",
+          "blocker_description": "Crushed shut by 100-year-old Ohio Buckeye Tree roots.",
+          "unblocked_clue_flag": "KNOWS_SAFE_COMBO"
+        },
+        "past_trigger_objects": {
+          "dirty_object_id": "obj_muddy_plate",
+          "cleaning_item_id": "item_oily_shop_rag",
+          "revealed_object_name": "1788 Marietta Town Surveyor Survey Marker",
+          "worker_npc_id": "npc_parks_worker",
+          "worker_name": "Marietta Parks Worker"
+        }
+      }
+    }
+  },
+  "items": {
+    "item_quarter": {
+      "id": "item_quarter",
+      "name": "Pocket Quarter",
+      "icon": "\ud83e\ude99",
+      "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
+    },
+    "item_timken_grease": {
+      "id": "item_timken_grease",
+      "name": "Heavy Machine Grease",
+      "icon": "\ud83d\udee2\ufe0f",
+      "desc": "Industrial lubricant used across Marietta's historic workshops."
+    },
+    "item_hupmobile_emblem": {
+      "id": "item_hupmobile_emblem",
+      "name": "1902 Marietta Brass Emblem",
+      "icon": "\ud83d\udee1\ufe0f",
+      "desc": "Original 1902 brass emblem. Locks Sam's Chrono-Booth onto 1902."
+    },
+    "item_timken_bearing": {
+      "id": "item_timken_bearing",
+      "name": "Sewah Studios Commemorative Plaque",
+      "icon": "\u2699\ufe0f",
+      "desc": "Souvenir commemorative plaque crafted by Sewah Studios in Marietta. Needs grease."
+    },
+    "item_greased_bearing": {
+      "id": "item_greased_bearing",
+      "name": "Greased Commemorative Plaque",
+      "icon": "\u2728",
+      "desc": "Lubricated Sewah Studios part ready for the 1902 carriage axle."
+    },
+    "item_oily_shop_rag": {
+      "id": "item_oily_shop_rag",
+      "name": "Oily Shop Rag",
+      "icon": "\ud83e\uddfb",
+      "desc": "Wipes century-old mud off buried brass survey markers."
+    },
+    "item_empty_mop_pail": {
+      "id": "item_empty_mop_pail",
+      "name": "Empty Tin Mop Pail",
+      "icon": "\ud83e\udea3",
+      "desc": "Clean tin pail from Marietta Times's 1902 alley."
+    },
+    "item_beer_pail": {
+      "id": "item_beer_pail",
+      "name": "Pail of Marietta Brew",
+      "icon": "\ud83c\udf7a",
+      "desc": "Ice-cold local refreshment from Marietta Times."
+    },
+    "item_blank_charter": {
+      "id": "item_blank_charter",
+      "name": "Marietta Historic Charter",
+      "icon": "\ud83d\udcdc",
+      "desc": "Official 1902 civic charter locked inside the Marietta Iron Safe."
+    },
+    "item_act2_relic_a": {
+      "id": "item_act2_relic_a",
+      "name": "1901 Blueprint Relic",
+      "icon": "\ud83d\udcd0",
+      "desc": "Original 1901 architectural record from Becker Lumber and Manufacturing Company."
+    },
+    "item_act2_tool": {
+      "id": "item_act2_tool",
+      "name": "Brass Archive Wrench",
+      "icon": "\ud83d\udd11",
+      "desc": "Opens the sealed vault at John Kaiser House."
+    },
+    "item_act2_archive_key": {
+      "id": "item_act2_archive_key",
+      "name": "1901 Archive Seal Key",
+      "icon": "\ud83d\udddd\ufe0f",
+      "desc": "Combine with the 1901 Blueprint Relic to forge the Restoration Seal."
+    },
+    "item_act2_restoration_seal": {
+      "id": "item_act2_restoration_seal",
+      "name": "1901 Restoration Seal",
+      "icon": "\u2728",
+      "desc": "Calibrated seal ready for the Becker Lumber and Manufacturing Company Restoration Bench."
+    }
+  },
+  "dialogue": {
+    "intro_banner": "SPARK! Your Sewah Studios Chronometer Works Chrono-Booth misfires! Across Marietta, Peoples Mortuary Museum flickers into 'Marietta Competitive Croquet Pavilion'!",
+    "showroom_intro": [
+      {
+        "speaker": "Marietta Civic Chair",
+        "text": "Don't leave! We are moments away from signing Marietta's 1902 charter at Washington County Courthouse!"
+      },
+      {
+        "speaker": "Board Treasurer",
+        "text": "The touring carriage is jammed in the doorway so there's nowhere to sit!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "And it's sweltering in here\u2014bring us a cold pail from the back alley and crack that iron safe!"
+      }
+    ],
+    "tour_guide": {
+      "glitched": "Help! My Visit Marietta guide says Peoples Mortuary Museum has turned into 'Marietta Competitive Croquet Pavilion'! Check Marietta Times Alley for a 1902 emblem to lock your Chrono-Booth!",
+      "restored": "Amazing! Peoples Mortuary Museum is restored across the Marietta skyline!"
+    },
+    "ralph_hay": {
+      "greeting_default": "Quick, traveler! Help save Marietta's 1902 charter meeting at Washington County Courthouse!",
+      "greeting_progress": "Great headway! Clear the remaining blockers so we can sign the charter!",
+      "options": [
+        {
+          "id": "nfl_name",
+          "label": "Why is Peoples Mortuary Museum flickering in 2026?",
+          "lines": [
+            {
+              "speaker": "Marietta Civic Chair",
+              "text": "If this 1902 charter fails, Marietta's timeline unravels! Grab that oily shop rag off the counter if it helps!"
+            }
+          ]
+        },
+        {
+          "id": "hupmobile",
+          "hide_if": "FLAG_SEATING_FIXED",
+          "label": "Why is the touring carriage jammed in the doorway?",
+          "lines": [
+            {
+              "speaker": "Marietta Civic Chair",
+              "text": "Busted axle! Only a greased commemorative plaque from Sewah Studios can free it for seating!"
+            }
+          ]
+        },
+        {
+          "id": "safe",
+          "hide_if": "FLAG_CHARTER_RETRIEVED",
+          "label": "What's the safe combination?",
+          "lines": [
+            {
+              "speaker": "Marietta Civic Chair",
+              "text": "It's based on Marietta's 1788 founding and 1902\u2014the backup ledger is inside my estate lockbox by the plaza!"
+            }
+          ]
+        },
+        {
+          "id": "refreshments",
+          "hide_if": "FLAG_REFRESHMENTS_DELIVERED",
+          "label": "Where can we find cold refreshments?",
+          "lines": [
+            {
+              "speaker": "Marietta Civic Chair",
+              "text": "Try Marietta Times's back alley door\u2014if you know their secret 1902 password!"
+            }
+          ]
+        }
+      ]
+    },
+    "jim_thorpe": {
+      "before_beer": "Bring me a cold tin pail from Marietta Times Alley and I'll stay for the vote!",
+      "on_beer": "Now THAT tastes like genuine 'Marietta Marietta Sarsaparilla'! We're staying!",
+      "after_beer": "Refreshing! Now get that iron safe open!"
+    },
+    "george_halas": {
+      "before_car": "Fix that jammed touring carriage so we have proper running-board seating!",
+      "after_car": "Now this is executive seating! Bring out the charter!"
+    },
+    "mechanic": {
+      "before_fix": "Bring me a greased commemorative plaque from Sewah Studios!",
+      "need_grease": "Genuine Sewah Studios craftsmanship\u2014coat that commemorative plaque in heavy machine grease first!",
+      "on_fix": "Fits like a dream! Rolling the carriage inside!"
+    },
+    "bartender": {
+      "no_password": "Back-alley rule, kid. No secret password, no pour!",
+      "need_pail": "You know 'Marietta Marietta Sarsaparilla'! Bring me an empty tin pail to fill.",
+      "on_pour": "One cold tin pail coming up\u2014keep it discreet!",
+      "after_pour": "Good luck over at Washington County Courthouse, kid."
+    },
+    "parks_worker": {
+      "before_pin": "City orders\u2014plant this Ohio Buckeye Tree sapling right here in the alley patch.",
+      "on_pin": "WHOA! That's Marietta Town Surveyor's 1788 survey marker (Civil War Monument)! Replanting this sapling across the alley right away!",
+      "after_pin": "Safely replanted across the alley!"
+    },
+    "victory": [
+      {
+        "speaker": "Sam",
+        "text": "One official Marietta Charter, fresh out of the Marietta Iron Safe!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "Signed and sealed! Peoples Mortuary Museum and Marietta's 1902 timeline are saved!"
+      }
+    ],
+    "act2": {
+      "intro_banner": "CHRONOMETER ALERT: 1901 ANOMALY AT BECKER LUMBER AND MANUFACTURING COMPANY \u2014 History is flickering into 'Marietta Miniature Turnip Wax Museum'!",
+      "victory": [
+        {
+          "speaker": "Sam",
+          "text": "The 1901 Restoration Seal snaps into place at Becker Lumber and Manufacturing Company!"
+        },
+        {
+          "speaker": "Narrator",
+          "text": "Act 2 Complete! Becker Lumber and Manufacturing Company and John Kaiser House are preserved in Marietta's timeline!"
+        }
+      ]
+    }
+  },
+  "act2_hook": "CHRONOMETER ALERT: 1901 ANOMALY AT BECKER LUMBER AND MANUFACTURING COMPANY \u2014 History is flickering into 'Marietta Miniature Turnip Wax Museum'!",
+  "combine_recipes": [
+    {
+      "items": [
+        "item_act2_archive_key",
+        "item_act2_relic_a"
+      ],
+      "result": "item_act2_restoration_seal",
+      "text": "Combined the 1901 Blueprint Relic and Archive Seal Key into the 1901 Restoration Seal!"
+    }
+  ]
+}

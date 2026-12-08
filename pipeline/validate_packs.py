@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
-"""Validate all city packs in public/packs/ against schema-v1.json."""
+"""Validate all city packs in public/packs/ against schema-v1/v2 and graph-walk solvability."""
 import glob
 import json
-import sys
 import os
+import sys
 
 try:
     import jsonschema
 except ImportError:
     jsonschema = None
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+
+try:
+    from compile_pack import verify_pack_solvability
+except ImportError:
+    verify_pack_solvability = None
 
 SCHEMA_V1_PATH = os.path.join("public", "packs", "schema-v1.json")
 SCHEMA_V2_PATH = os.path.join("public", "packs", "schema-v2.json")
@@ -34,18 +43,31 @@ for path in pack_files:
         errors += 1
         continue
     schema = SCHEMAS[schema_version]
+    schema_ok = True
     if jsonschema:
         try:
             jsonschema.validate(instance=data, schema=schema)
-            print(f"[OK] {path} (schema v{schema_version})")
         except jsonschema.ValidationError as e:
             print(f"[FAIL] {path} (schema v{schema_version}): {e.message}")
             errors += 1
+            schema_ok = False
     else:
         for req in schema["required"]:
             if req not in data:
                 print(f"[FAIL] {path} (schema v{schema_version}): missing required key '{req}'")
                 errors += 1
-        print(f"[BASIC OK] {path} (schema v{schema_version}; install jsonschema for full validation)")
+                schema_ok = False
+
+    if schema_ok and schema_version == 2 and verify_pack_solvability is not None:
+        solvable, sol_errors = verify_pack_solvability(data)
+        if not solvable:
+            print(f"[FAIL] {path} (solvability): {'; '.join(sol_errors)}")
+            errors += 1
+            continue
+
+    if schema_ok:
+        mode = "schema" if jsonschema else "basic"
+        extra = " + solvability" if (schema_version == 2 and verify_pack_solvability) else ""
+        print(f"[OK] {path} ({mode} v{schema_version}{extra})")
 
 sys.exit(1 if errors else 0)

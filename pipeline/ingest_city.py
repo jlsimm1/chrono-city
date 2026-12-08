@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import time
@@ -604,9 +605,11 @@ def fetch_wikidata_facts(
 
     # 2. Historic companies & products/inventions headquartered or formed in city
     comp_q = f"""
-    SELECT ?company ?companyLabel ?productLabel ?inception ?founderLabel ?coords WHERE {{
+    SELECT ?company ?companyLabel ?productLabel ?inception ?founderLabel ?coords ?formedIn ?hqIn WHERE {{
       {{ ?company wdt:P159 wd:{qid}. }} UNION {{ ?company wdt:P740 wd:{qid}. }}
       ?company wdt:P1056 ?product.
+      BIND(EXISTS {{ ?company wdt:P740 wd:{qid}. }} AS ?formedIn)
+      BIND(EXISTS {{ ?company wdt:P159 wd:{qid}. }} AS ?hqIn)
       OPTIONAL {{ ?company wdt:P571 ?inception. }}
       OPTIONAL {{ ?company wdt:P112 ?founder. }}
       OPTIONAL {{ ?company wdt:P625 ?coords. }}
@@ -617,11 +620,13 @@ def fetch_wikidata_facts(
     if len(comp_rows) < 3:
         # Broaden slightly to any notable business/enterprise with inception date
         comp_q2 = f"""
-        SELECT ?company ?companyLabel ?inception ?founderLabel ?coords WHERE {{
+        SELECT ?company ?companyLabel ?inception ?founderLabel ?coords ?formedIn ?hqIn WHERE {{
           ?company wdt:P159 wd:{qid};
                    wdt:P571 ?inception;
                    wdt:P31 ?cls.
           VALUES ?cls {{ wd:Q4830453 wd:Q6881511 wd:Q783794 wd:Q891723 }}
+          BIND(EXISTS {{ ?company wdt:P740 wd:{qid}. }} AS ?formedIn)
+          BIND(EXISTS {{ ?company wdt:P159 wd:{qid}. }} AS ?hqIn)
           OPTIONAL {{ ?company wdt:P112 ?founder. }}
           OPTIONAL {{ ?company wdt:P625 ?coords. }}
           SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }}
@@ -644,6 +649,8 @@ def fetch_wikidata_facts(
         founder = row.get("founderLabel", {}).get("value")
         if founder and founder.startswith("Q"):
             founder = None
+        formed_in = str(row.get("formedIn", {}).get("value", "")).lower() == "true"
+        hq_in = str(row.get("hqIn", {}).get("value", "")).lower() == "true"
 
         if key not in seen_comp:
             seen_comp[key] = {
@@ -655,10 +662,15 @@ def fetch_wikidata_facts(
                 "founder": founder,
                 "lat": lat,
                 "lng": lng,
+                "formed_in_city": formed_in,
+                "hq_in_city": hq_in,
+                "exact_city_match": True,
                 "source_url": f"https://www.wikidata.org/wiki/{cqid}" if cqid else None,
             }
         else:
             existing = seen_comp[key]
+            existing["formed_in_city"] = existing["formed_in_city"] or formed_in
+            existing["hq_in_city"] = existing["hq_in_city"] or hq_in
             if product and product not in existing["products"]:
                 existing["products"].append(product)
                 if not existing["product"]:
@@ -721,6 +733,7 @@ def fetch_wikidata_facts(
                 "lat": lat,
                 "lng": lng,
                 "nrhp_ref": nrhp,
+                "exact_city_match": True,
                 "source_url": f"https://www.wikidata.org/wiki/{lqid}" if lqid else None,
             }
         else:
@@ -733,6 +746,11 @@ def fetch_wikidata_facts(
                 existing["nrhp_ref"] = nrhp
 
     facts["landmarks"] = sorted(seen_lm.values(), key=_landmark_priority)[:25]
+    exact_tokens = _extract_exact_landmark_tokens(facts["landmarks"])
+    facts["companies"] = sorted(
+        facts["companies"],
+        key=lambda c: _company_priority(c, exact_tokens),
+    )[:15]
 
     # 4. Historic local newspapers in Wikidata
     paper_q = f"""
@@ -815,11 +833,51 @@ def fetch_wikipedia_summary(
     }
 
 
+def compute_radial_search_meters(
+    geo: Dict[str, Any],
+    has_exact_matches: bool = False,
+) -> Tuple[int, int]:
+    """Scale GeoSearch & Overpass radii proportionally to the Nominatim bounding box."""
+    bbox = geo.get("nominatim_bbox")
+    lat = geo.get("lat")
+    if isinstance(bbox, dict) and lat is not None:
+        lat_span_m = max(600.0, (float(bbox["north"]) - float(bbox["south"])) * 111_320.0)
+        cos_lat = max(0.25, math.cos(math.radians(float(lat))))
+        lng_span_m = max(600.0, (float(bbox["east"]) - float(bbox["west"])) * 111_320.0 * cos_lat)
+        half_min_m = 0.5 * min(lat_span_m, lng_span_m)
+        if has_exact_matches:
+            gs_radius = int(max(1200, min(5000, half_min_m * 0.72)))
+            op_radius = int(max(1200, min(5000, half_min_m * 0.80)))
+        else:
+            gs_radius = int(max(1800, min(5000, half_min_m * 0.95)))
+            op_radius = int(max(1800, min(5000, half_min_m * 0.95)))
+        return gs_radius, op_radius
+    if has_exact_matches:
+        return 2500, 3000
+    return 5000, 5000
+
+
+def _point_in_bbox(
+    lat: Optional[float],
+    lng: Optional[float],
+    bbox: Optional[Dict[str, float]],
+    pad_deg: float = 0.0,
+) -> bool:
+    if lat is None or lng is None or not isinstance(bbox, dict):
+        return True
+    return (
+        (bbox["south"] - pad_deg) <= float(lat) <= (bbox["north"] + pad_deg)
+        and (bbox["west"] - pad_deg) <= float(lng) <= (bbox["east"] + pad_deg)
+    )
+
+
 def fetch_wikipedia_geosearch(
     client: HttpCacheClient,
     lat: float,
     lng: float,
     warnings: List[str],
+    radius_m: int = 5000,
+    bbox: Optional[Dict[str, float]] = None,
 ) -> List[Dict[str, Any]]:
     res = client.request_json(
         "wikipedia_geosearch",
@@ -829,7 +887,7 @@ def fetch_wikipedia_geosearch(
             "action": "query",
             "list": "geosearch",
             "gscoord": f"{lat}|{lng}",
-            "gsradius": 5000,
+            "gsradius": int(max(500, min(10000, radius_m))),
             "gslimit": 15,
             "format": "json",
         },
@@ -839,7 +897,7 @@ def fetch_wikipedia_geosearch(
     if not isinstance(res, dict):
         return []
     hits = res.get("query", {}).get("geosearch", [])
-    return [
+    out = [
         {
             "title": h.get("title"),
             "lat": h.get("lat"),
@@ -849,6 +907,11 @@ def fetch_wikipedia_geosearch(
         for h in hits
         if h.get("title")
     ]
+    if isinstance(bbox, dict) and out:
+        strict_in_box = [h for h in out if _point_in_bbox(h.get("lat"), h.get("lng"), bbox)]
+        if strict_in_box:
+            return strict_in_box
+    return out
 
 
 def fetch_overpass_downtown(
@@ -857,18 +920,29 @@ def fetch_overpass_downtown(
     lng: float,
     city: str,
     warnings: List[str],
+    radius_m: int = 5000,
+    bbox: Optional[Dict[str, float]] = None,
 ) -> Dict[str, Any]:
     """Query OSM Overpass for downtown landmark pins and pre-1945 historic businesses."""
     d_lat = 0.014
     d_lng = 0.018
     south, north = lat - d_lat, lat + d_lat
     west, east = lng - d_lng, lng + d_lng
+    if isinstance(bbox, dict):
+        south = max(south, float(bbox["south"]))
+        north = min(north, float(bbox["north"]))
+        west = max(west, float(bbox["west"]))
+        east = min(east, float(bbox["east"]))
+        if south >= north:
+            south, north = lat - d_lat, lat + d_lat
+        if west >= east:
+            west, east = lng - d_lng, lng + d_lng
 
     query = f"""
     [out:json][timeout:18];
     (
-      node["amenity"~"pub|restaurant|bar|cafe|theatre|cinema|library"]["start_date"](around:5000,{lat},{lng});
-      way["amenity"~"pub|restaurant|bar|cafe|theatre|cinema|library"]["start_date"](around:5000,{lat},{lng});
+      node["amenity"~"pub|restaurant|bar|cafe|theatre|cinema|library"]["start_date"](around:{int(radius_m)},{lat},{lng});
+      way["amenity"~"pub|restaurant|bar|cafe|theatre|cinema|library"]["start_date"](around:{int(radius_m)},{lat},{lng});
       node["tourism"~"museum|attraction|monument|gallery"]({south},{west},{north},{east});
       way["tourism"~"museum|attraction|monument|gallery"]({south},{west},{north},{east});
       node["historic"~"monument|memorial|railway_station"]({south},{west},{north},{east});
@@ -978,11 +1052,20 @@ def fetch_nrhp_entries(
     lat: float,
     lng: float,
     warnings: List[str],
+    bbox: Optional[Dict[str, float]] = None,
 ) -> List[Dict[str, Any]]:
     """Query NPS NRHP ArcGIS API around city coordinates with non-fatal fallback."""
     if state_info["country_code"] != "US":
         return []
-    envelope = f"{lng - 0.045},{lat - 0.045},{lng + 0.045},{lat + 0.045}"
+    env_w, env_s, env_e, env_n = lng - 0.045, lat - 0.045, lng + 0.045, lat + 0.045
+    if isinstance(bbox, dict):
+        env_s = max(env_s, float(bbox["south"]))
+        env_n = min(env_n, float(bbox["north"]))
+        env_w = max(env_w, float(bbox["west"]))
+        env_e = min(env_e, float(bbox["east"]))
+        if env_s >= env_n or env_w >= env_e:
+            env_w, env_s, env_e, env_n = lng - 0.045, lat - 0.045, lng + 0.045, lat + 0.045
+    envelope = f"{env_w},{env_s},{env_e},{env_n}"
     res = client.request_json(
         "nrhp",
         "GET",
@@ -1037,6 +1120,10 @@ def fetch_nrhp_entries(
                 or (f"https://npgallery.nps.gov/NRHP/AssetDetail/{ref}" if ref else None),
             }
         )
+
+    matched_entries = [e for e in entries if e["city_match"]]
+    if matched_entries:
+        entries = matched_entries
 
     entries.sort(
         key=lambda e: (
@@ -1127,18 +1214,48 @@ def _first_sentence(text: str, max_len: int = 240) -> str:
     return f"{cut}..."
 
 
-def _company_priority(comp: Dict[str, Any]) -> Tuple[int, int, int, str]:
+GENERIC_LANDMARK_TOKENS = {
+    "company", "historic", "district", "street", "center", "centre",
+    "school", "house", "building", "church", "park", "square", "monument",
+    "memorial", "museum", "library", "county", "state", "north", "south",
+    "east", "west", "western", "eastern", "northern", "southern", "central",
+    "american", "united", "first", "great", "lake", "city", "town", "hall",
+    "bridge", "tower", "market", "theatre", "theater", "hotel", "hospital",
+    "station", "depot", "farm", "national", "public", "ohio", "reserve",
+}
+
+
+def _extract_exact_landmark_tokens(landmarks: List[Dict[str, Any]], city: str = "") -> set:
+    city_tokens = {t for t in re.findall(r"[a-z0-9]+", (city or "").lower()) if len(t) >= 3}
+    tokens = set()
+    for lm in landmarks:
+        if not lm.get("exact_city_match"):
+            continue
+        for tok in re.findall(r"[a-z0-9]+", (lm.get("name") or "").lower()):
+            if len(tok) >= 4 and tok not in GENERIC_LANDMARK_TOKENS and tok not in city_tokens:
+                tokens.add(tok)
+    return tokens
+
+
+def _company_priority(
+    comp: Dict[str, Any],
+    exact_landmark_tokens: Optional[set] = None,
+) -> Tuple[int, int, int, int, int, int, str]:
     product_l = (comp.get("product") or "").lower()
     name_l = comp["name"].lower()
     service_words = ("bank", "mortgage", "insurance", "financial", "software", "management system", "telecommunications", "retail")
     is_service = 1 if any(w in product_l or w in name_l for w in service_words) else 0
+    formed_rank = 0 if comp.get("formed_in_city") else 1
+    comp_tokens = set(re.findall(r"[a-z0-9]+", name_l))
+    landmark_affinity = 0 if (exact_landmark_tokens and (comp_tokens & exact_landmark_tokens)) else 1
     has_product = 0 if comp.get("product") else 1
     yr = comp.get("inception_year") or 2025
     era_pref = 0 if 1860 <= yr <= 1955 else 1
-    return (is_service, has_product, era_pref, yr if isinstance(yr, int) else 2025, comp["name"])
+    return (is_service, has_product, era_pref, landmark_affinity, yr if isinstance(yr, int) else 2025, formed_rank, comp["name"])
 
 
-def _landmark_priority(lm: Dict[str, Any], city: str = "") -> Tuple[int, int, int, str]:
+def _landmark_priority(lm: Dict[str, Any], city: str = "") -> Tuple[int, int, int, int, str]:
+    exact_rank = 0 if lm.get("exact_city_match", bool(lm.get("qid"))) else 1
     name_l = lm["name"].lower()
     cat_l = (lm.get("category") or "").lower()
     bad_words = ("cemetery", "graveyard", "highway", "interstate", "airport", "school district")
@@ -1154,7 +1271,7 @@ def _landmark_priority(lm: Dict[str, Any], city: str = "") -> Tuple[int, int, in
         tier = 3
     has_coords = 0 if lm.get("lat") is not None else 1
     year_score = 0 if (lm.get("inception_year") and lm["inception_year"] <= 1995) else 1
-    return (tier, has_coords, year_score, lm["name"])
+    return (exact_rank, tier, has_coords, year_score, lm["name"])
 
 
 def resolve_act1_slots(
@@ -1179,8 +1296,9 @@ def resolve_act1_slots(
     )
 
     landmarks = sorted(facts.get("landmarks", []), key=lambda x: _landmark_priority(x, city))
+    exact_tokens = _extract_exact_landmark_tokens(landmarks, city)
     osm_pins = overpass.get("landmark_pins", [])
-    companies = sorted(facts.get("companies", []), key=_company_priority)
+    companies = sorted(facts.get("companies", []), key=lambda c: _company_priority(c, exact_tokens))
     oldest_biz = overpass.get("oldest_businesses", [])
 
     # 1. THREATENED_MODERN_LANDMARK
@@ -1591,8 +1709,9 @@ def compute_richness_and_acts(
     acts_arg: str = "auto",
 ) -> Tuple[int, Dict[str, Any], int, int, List[Dict[str, Any]]]:
     """Compute richness_score (0-100), recommended_acts, and candidate expansion_eras."""
-    companies = sorted(facts.get("companies", []), key=_company_priority)
     landmarks = facts.get("landmarks", [])
+    exact_tokens = _extract_exact_landmark_tokens(landmarks)
+    companies = sorted(facts.get("companies", []), key=lambda c: _company_priority(c, exact_tokens))
     oldest_biz = overpass.get("oldest_businesses", [])
     osm_pins = overpass.get("landmark_pins", [])
     all_papers = newspapers + facts.get("newspapers", [])
@@ -2132,8 +2251,19 @@ def harvest_city(
             wiki_city = fetch_wikipedia_summary(client, city, warnings)
 
         # Supplement landmarks via Wikipedia GeoSearch if Wikidata landmarks are sparse
+        has_exact_landmarks = any(lm.get("exact_city_match") for lm in facts["landmarks"])
+        gs_radius_m, op_radius_m = compute_radial_search_meters(
+            geo, has_exact_matches=has_exact_landmarks
+        )
         if len(facts["landmarks"]) < 10:
-            geo_hits = fetch_wikipedia_geosearch(client, geo["lat"], geo["lng"], warnings)
+            geo_hits = fetch_wikipedia_geosearch(
+                client,
+                geo["lat"],
+                geo["lng"],
+                warnings,
+                radius_m=gs_radius_m,
+                bbox=geo.get("nominatim_bbox"),
+            )
             existing_titles = {
                 (lm.get("wikipedia_title") or lm["name"]).lower()
                 for lm in facts["landmarks"]
@@ -2153,6 +2283,7 @@ def harvest_city(
                         "lat": hit["lat"],
                         "lng": hit["lng"],
                         "nrhp_ref": None,
+                        "exact_city_match": False,
                         "wikipedia_title": title,
                         "source_url": f"https://en.wikipedia.org/wiki/{urllib.parse.quote(title.replace(' ', '_'))}",
                     }
@@ -2184,10 +2315,31 @@ def harvest_city(
                     if yrs:
                         lm["inception_year"] = min(yrs)
 
-        overpass = fetch_overpass_downtown(client, geo["lat"], geo["lng"], city, warnings)
-        nrhp_entries = fetch_nrhp_entries(client, city, state_info, geo["lat"], geo["lng"], warnings)
+        overpass = fetch_overpass_downtown(
+            client,
+            geo["lat"],
+            geo["lng"],
+            city,
+            warnings,
+            radius_m=op_radius_m,
+            bbox=geo.get("nominatim_bbox"),
+        )
+        nrhp_entries = fetch_nrhp_entries(
+            client,
+            city,
+            state_info,
+            geo["lat"],
+            geo["lng"],
+            warnings,
+            bbox=geo.get("nominatim_bbox"),
+        )
         newspapers = fetch_chronicling_america_titles(client, city, state_info, warnings)
-        cache_stats = {**client.stats, "mode": "live"}
+        cache_stats = {
+            **client.stats,
+            "mode": "live",
+            "geosearch_radius_m": gs_radius_m,
+            "overpass_radius_m": op_radius_m,
+        }
 
     act1_slots = resolve_act1_slots(
         city=city,

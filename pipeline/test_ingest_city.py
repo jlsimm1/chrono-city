@@ -209,6 +209,61 @@ class TestIngestCityOffline(unittest.TestCase):
                                 queue.append(scr)
             self.assertEqual(visited, act_screens, f"Unreachable screens in Act {act_num}: {act_screens - visited}")
 
+    def test_suburban_geo_bleed_prevention_prioritizes_exact_city_entities(self) -> None:
+        suburb_geo = {
+            "lat": 40.8759,
+            "lng": -81.4023,
+            "nominatim_bbox": {
+                "south": 40.8531,
+                "north": 40.9009,
+                "west": -81.4243,
+                "east": -81.3636,
+            },
+        }
+        gs_r, op_r = ingest_city.compute_radial_search_meters(suburb_geo, has_exact_matches=True)
+        self.assertLess(gs_r, 2500)
+        self.assertLess(op_r, 2500)
+
+        # Exact P131 landmark must beat a higher-tier radial GeoSearch spillover landmark
+        exact_lm = {
+            "qid": "Q142389079",
+            "name": "Hoover Company Historic District",
+            "category": "heritage_site",
+            "exact_city_match": True,
+            "lat": 40.87645,
+            "lng": -81.40095,
+        }
+        spillover_lm = {
+            "qid": None,
+            "name": "Hall of Fame Bridge",
+            "category": "geosearch_landmark",
+            "exact_city_match": False,
+            "lat": 40.8696,
+            "lng": -81.4304,
+            "summary": "Bridge in Canton, Ohio.",
+        }
+        ordered_lm = sorted([spillover_lm, exact_lm], key=lambda x: ingest_city._landmark_priority(x, "North Canton"))
+        self.assertEqual(ordered_lm[0]["name"], "Hoover Company Historic District")
+
+        # Company matching exact city landmark beats external HQ relocation
+        timken = {
+            "name": "Timken Company",
+            "product": "lithium grease",
+            "inception_year": 1899,
+            "formed_in_city": False,
+            "hq_in_city": True,
+        }
+        hoover = {
+            "name": "The Hoover Company",
+            "product": "vacuum cleaner",
+            "inception_year": 1908,
+            "formed_in_city": False,
+            "hq_in_city": True,
+        }
+        tokens = ingest_city._extract_exact_landmark_tokens([exact_lm], "North Canton")
+        ordered_comp = sorted([timken, hoover], key=lambda c: ingest_city._company_priority(c, tokens))
+        self.assertEqual(ordered_comp[0]["name"], "The Hoover Company")
+
 
 if __name__ == "__main__":
     unittest.main()

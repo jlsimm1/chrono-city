@@ -1,7 +1,7 @@
 {
   "dossier_version": "1.0",
   "pack_id": "us_oh_north_canton",
-  "generated_at": "2026-12-08T15:39:33.193304+00:00",
+  "generated_at": "2026-12-08T19:03:11.994956+00:00",
   "city_profile": {
     "city_name": "North Canton",
     "state_abbr": "OH",
@@ -18,10 +18,10 @@
       "lng": -81.4023356
     },
     "downtown_bbox": {
-      "south": 40.861891,
-      "north": 40.889891,
-      "west": -81.420336,
-      "east": -81.384336
+      "south": 40.867891,
+      "north": 40.885405,
+      "west": -81.412336,
+      "east": -81.392336
     },
     "wikipedia_summary": "North Canton is a city in Stark County, Ohio, United States. The population was 17.842 at the 2020 census, and was estimated at 17.677 in 2024. It is a suburb in the Canton\u2013Massillon metropolitan area.",
     "canonical_urls": {
@@ -30,23 +30,23 @@
       "openstreetmap": "https://www.openstreetmap.org/relation/182484"
     }
   },
-  "richness_score": 65,
+  "richness_score": 51,
   "richness_breakdown": {
     "core_metadata_pts": 5,
     "companies_inventions_pts": 20,
-    "heritage_landmarks_pts": 25,
-    "osm_density_oldest_biz_pts": 0.0,
-    "nrhp_newspapers_pts": 4.0,
+    "heritage_landmarks_pts": 10.0,
+    "osm_density_oldest_biz_pts": 3.0,
+    "nrhp_newspapers_pts": 2.0,
     "distinct_eras_pts": 11.2,
     "distinct_era_count": 3,
-    "verified_landmark_count": 16,
+    "verified_landmark_count": 4,
     "verified_company_count": 4,
     "osm_oldest_biz_count": 0,
-    "nrhp_count": 4,
-    "wikipedia_summary_count": 13
+    "nrhp_count": 2,
+    "wikipedia_summary_count": 7
   },
-  "recommended_acts": 2,
-  "auto_recommended_acts": 2,
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
   "acts_requested": "auto",
   "architectural_theme": "rust_belt_brick",
   "theme_metadata": {
@@ -71,29 +71,29 @@
   "act1_slots": {
     "THREATENED_MODERN_LANDMARK": {
       "slot_id": "THREATENED_MODERN_LANDMARK",
-      "value": "Hall of Fame Bridge",
+      "value": "Hoover Company Historic District",
       "year": null,
-      "summary": "The Hall of Fame Bridge is a through arch bridge over Interstate 77 (I-77) in the American city of Canton, Ohio. The bridge was dedicated on June 19, 2006, 6 years after the initial concept was imagined. The landmark bridge was built to...",
-      "lat": 40.869647,
-      "lng": -81.430391,
-      "source_url": "https://en.wikipedia.org/wiki/Hall_of_Fame_Bridge",
-      "confidence": "high",
-      "source": "wikipedia",
+      "summary": "Hoover Company Historic District is a verified cultural landmark in North Canton, Ohio.",
+      "lat": 40.87645,
+      "lng": -81.40095,
+      "source_url": "https://www.wikidata.org/wiki/Q142389079",
+      "confidence": "medium",
+      "source": "wikidata",
       "fallback_used": false,
       "details": {
-        "category": "geosearch_landmark",
-        "nrhp_ref": null,
+        "category": "heritage_site",
+        "nrhp_ref": "13000538",
         "osm_node_id": null
       }
     },
     "FOUNDING_EVENT_NODE": {
       "slot_id": "FOUNDING_EVENT_NODE",
-      "value": "Timken Company Founding (1899)",
-      "year": 1899,
-      "summary": "The Timken Company is a global manufacturer of engineered bearings and industrial motion products. Headquartered in North Canton, Ohio, the company operates from 45 countries.",
-      "lat": 40.875891,
-      "lng": -81.4023356,
-      "source_url": "https://en.wikipedia.org/wiki/Timken_Company",
+      "value": "The Hoover Company Founding (1908)",
+      "year": 1908,
+      "summary": "The Hoover Company is a home appliance company founded in Ohio, United States, in 1908. It also established a major base in the United Kingdom, where it dominated the electric vacuum cleaner industry during most of the 20th century, to...",
+      "lat": 41.3674425,
+      "lng": -81.4678404,
+      "source_url": "https://en.wikipedia.org/wiki/The_Hoover_Company",
       "confidence": "high",
       "source": "wikipedia",
       "details": {
@@ -104,31 +104,31 @@
     },
     "LOCAL_INVENTION_FIX": {
       "slot_id": "LOCAL_INVENTION_FIX",
-      "value": "Timken Company \u2014 lithium grease",
-      "year": 1899,
-      "summary": "The Timken Company is a global manufacturer of engineered bearings and industrial motion products. Headquartered in North Canton, Ohio, the company operates from 45 countries.",
-      "lat": 40.875891,
-      "lng": -81.4023356,
-      "source_url": "https://en.wikipedia.org/wiki/Timken_Company",
+      "value": "The Hoover Company \u2014 vacuum cleaner",
+      "year": 1908,
+      "summary": "The Hoover Company is a home appliance company founded in Ohio, United States, in 1908. It also established a major base in the United Kingdom, where it dominated the electric vacuum cleaner industry during most of the 20th century, to...",
+      "lat": 41.3674425,
+      "lng": -81.4678404,
+      "source_url": "https://en.wikipedia.org/wiki/The_Hoover_Company",
       "confidence": "high",
       "source": "wikipedia",
       "fallback_used": false,
       "details": {
-        "company_name": "Timken Company",
-        "product": "lithium grease",
-        "founder": "Henry Timken"
+        "company_name": "The Hoover Company",
+        "product": "vacuum cleaner",
+        "founder": "William Henry Hoover"
       }
     },
     "LONGEST_RUNNING_BIZ_CLUE": {
       "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
-      "value": "North Canton Carnegie Public Library",
-      "year": 1906,
-      "summary": "Fallback civic archive at the North Canton Carnegie Public Library holding early downtown business directories.",
-      "lat": 40.875891,
-      "lng": -81.4023356,
-      "source_url": "https://en.wikipedia.org/wiki/North_Canton%2C_Ohio",
-      "confidence": "fallback",
-      "source": "fallback",
+      "value": "North Canton Public Library",
+      "year": 1905,
+      "summary": "Historic civic reading room (North Canton Public Library) preserving North Canton's early local directories and lore.",
+      "lat": 40.877048,
+      "lng": -81.4028397,
+      "source_url": "https://www.openstreetmap.org/way/694429486",
+      "confidence": "medium",
+      "source": "osm",
       "fallback_used": true,
       "details": {
         "fallback_rule": "Carnegie Public Library / Historic Newspaper"
@@ -158,42 +158,35 @@
     {
       "act_number": 2,
       "era_bucket": "industrial_boom_1870_1909",
-      "era_year": 1899,
+      "era_year": 1908,
       "era_label": "Gilded & Industrial Boom (1870\u20131909)",
-      "anchor_name": "Timken Company",
+      "anchor_name": "The Hoover Company",
       "anchor_kind": "company",
-      "anchor_summary": "The Timken Company is a global manufacturer of engineered bearings and industrial motion products. Headquartered in North Canton, Ohio, the company operates from 45 countries.",
-      "lat": null,
-      "lng": null,
-      "source_url": "https://en.wikipedia.org/wiki/Timken_Company",
+      "anchor_summary": "The Hoover Company is a home appliance company founded in Ohio, United States, in 1908. It also established a major base in the United Kingdom, where it dominated the electric vacuum cleaner industry during most of the 20th century, to...",
+      "lat": 41.3674425,
+      "lng": -81.4678404,
+      "source_url": "https://en.wikipedia.org/wiki/The_Hoover_Company",
       "supporting_candidates": [
         {
-          "name": "The Hoover Company",
+          "name": "Timken Company",
           "kind": "company",
-          "year": 1908,
-          "source_url": "https://en.wikipedia.org/wiki/The_Hoover_Company"
+          "year": 1899,
+          "source_url": "https://en.wikipedia.org/wiki/Timken_Company"
         }
       ]
     },
     {
       "act_number": 3,
       "era_bucket": "midcentury_modern_1946_2005",
-      "era_year": 1960,
+      "era_year": 2002,
       "era_label": "Mid-Century & Modern Cultural Era (1946\u20132005)",
-      "anchor_name": "Walsh University",
-      "anchor_kind": "landmark",
-      "anchor_summary": "Walsh University is a private Catholic university in North Canton, Ohio, United States. Founded in 1960 by the Brothers of Christian Instruction as a liberal arts college, it enrolls approximately 2,100 students as of 2023. The...",
-      "lat": 40.8736111,
-      "lng": -81.3708333,
-      "source_url": "https://en.wikipedia.org/wiki/Walsh_University",
-      "supporting_candidates": [
-        {
-          "name": "Premier Election Solutions",
-          "kind": "company",
-          "year": 2002,
-          "source_url": "https://en.wikipedia.org/wiki/Premier_Election_Solutions"
-        }
-      ]
+      "anchor_name": "Premier Election Solutions",
+      "anchor_kind": "company",
+      "anchor_summary": "Premier Election Solutions, formerly Diebold Election Systems, Inc. (DESI), was a subsidiary of Diebold that made and sold voting machines.",
+      "lat": null,
+      "lng": null,
+      "source_url": "https://en.wikipedia.org/wiki/Premier_Election_Solutions",
+      "supporting_candidates": []
     },
     {
       "act_number": 3,
@@ -211,44 +204,44 @@
   ],
   "history_card_seeds": [
     {
-      "title": "Hall of Fame Bridge",
+      "title": "Hoover Company Historic District",
       "year": 1920,
-      "summary": "The Hall of Fame Bridge is a through arch bridge over Interstate 77 (I-77) in the American city of Canton, Ohio. The bridge was dedicated on June 19, 2006, 6 years after the initial concept was imagined. The landmark bridge was built to...",
-      "lat": 40.869647,
-      "lng": -81.430391,
-      "source_url": "https://en.wikipedia.org/wiki/Hall_of_Fame_Bridge",
+      "summary": "Hoover Company Historic District is a verified cultural landmark in North Canton, Ohio.",
+      "lat": 40.87645,
+      "lng": -81.40095,
+      "source_url": "https://www.wikidata.org/wiki/Q142389079",
       "origin_slot": "THREATENED_MODERN_LANDMARK",
-      "confidence": "high"
+      "confidence": "medium"
     },
     {
-      "title": "Timken Company Founding (1899)",
-      "year": 1899,
-      "summary": "The Timken Company is a global manufacturer of engineered bearings and industrial motion products. Headquartered in North Canton, Ohio, the company operates from 45 countries.",
-      "lat": 40.875891,
-      "lng": -81.4023356,
-      "source_url": "https://en.wikipedia.org/wiki/Timken_Company",
+      "title": "The Hoover Company Founding (1908)",
+      "year": 1908,
+      "summary": "The Hoover Company is a home appliance company founded in Ohio, United States, in 1908. It also established a major base in the United Kingdom, where it dominated the electric vacuum cleaner industry during most of the 20th century, to...",
+      "lat": 41.3674425,
+      "lng": -81.4678404,
+      "source_url": "https://en.wikipedia.org/wiki/The_Hoover_Company",
       "origin_slot": "FOUNDING_EVENT_NODE",
       "confidence": "high"
     },
     {
-      "title": "Timken Company \u2014 lithium grease",
-      "year": 1899,
-      "summary": "The Timken Company is a global manufacturer of engineered bearings and industrial motion products. Headquartered in North Canton, Ohio, the company operates from 45 countries.",
-      "lat": 40.875891,
-      "lng": -81.4023356,
-      "source_url": "https://en.wikipedia.org/wiki/Timken_Company",
+      "title": "The Hoover Company \u2014 vacuum cleaner",
+      "year": 1908,
+      "summary": "The Hoover Company is a home appliance company founded in Ohio, United States, in 1908. It also established a major base in the United Kingdom, where it dominated the electric vacuum cleaner industry during most of the 20th century, to...",
+      "lat": 41.3674425,
+      "lng": -81.4678404,
+      "source_url": "https://en.wikipedia.org/wiki/The_Hoover_Company",
       "origin_slot": "LOCAL_INVENTION_FIX",
       "confidence": "high"
     },
     {
-      "title": "North Canton Carnegie Public Library",
-      "year": 1906,
-      "summary": "Fallback civic archive at the North Canton Carnegie Public Library holding early downtown business directories.",
-      "lat": 40.875891,
-      "lng": -81.4023356,
-      "source_url": "https://en.wikipedia.org/wiki/North_Canton%2C_Ohio",
+      "title": "North Canton Public Library",
+      "year": 1905,
+      "summary": "Historic civic reading room (North Canton Public Library) preserving North Canton's early local directories and lore.",
+      "lat": 40.877048,
+      "lng": -81.4028397,
+      "source_url": "https://www.openstreetmap.org/way/694429486",
       "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
-      "confidence": "fallback"
+      "confidence": "medium"
     },
     {
       "title": "19th-Century North Canton Surveyor Marker & Ohio Buckeye Tree",
@@ -279,40 +272,59 @@
       "source_url": "https://en.wikipedia.org/wiki/Hoover_High_School_(Ohio)",
       "origin_slot": "SUPPLEMENTAL_LANDMARK",
       "confidence": "high"
-    },
-    {
-      "title": "Marchand, Ohio",
-      "year": 1920,
-      "summary": "Marchand is an unincorporated community in northeastern Jackson Township, Stark County, Ohio, United States, a short distance west of North Canton. Marchand is a historical locality that contains very few businesses, surrounded by the...",
-      "lat": 40.88111111111111,
-      "lng": -81.42833333333334,
-      "source_url": "https://en.wikipedia.org/wiki/Marchand%2C_Ohio",
-      "origin_slot": "SUPPLEMENTAL_LANDMARK",
-      "confidence": "high"
-    },
-    {
-      "title": "Stark County Educational Service Center",
-      "year": 1920,
-      "summary": "Stark County Educational Service Center is a school district located in Stark County, Ohio, United States.",
-      "lat": 40.877018,
-      "lng": -81.432035,
-      "source_url": "https://en.wikipedia.org/wiki/Stark_County_Educational_Service_Center",
-      "origin_slot": "SUPPLEMENTAL_LANDMARK",
-      "confidence": "high"
-    },
-    {
-      "title": "Walsh University",
-      "year": 1960,
-      "summary": "Walsh University is a private Catholic university in North Canton, Ohio, United States. Founded in 1960 by the Brothers of Christian Instruction as a liberal arts college, it enrolls approximately 2,100 students as of 2023. The...",
-      "lat": 40.8736111,
-      "lng": -81.3708333,
-      "source_url": "https://en.wikipedia.org/wiki/Walsh_University",
-      "origin_slot": "SUPPLEMENTAL_LANDMARK",
-      "confidence": "high"
     }
   ],
   "map_pin_candidates": {
-    "osm_landmarks": [],
+    "osm_landmarks": [
+      {
+        "osm_id": "way/1576418934",
+        "name": "Hoover Hall",
+        "category": "theatre",
+        "lat": 40.8854049,
+        "lng": -81.3943713,
+        "address": "Downtown North Canton",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/1576418934"
+      },
+      {
+        "osm_id": "way/694429485",
+        "name": "North Canton City Hall",
+        "category": "townhall",
+        "lat": 40.8764989,
+        "lng": -81.4027431,
+        "address": "Downtown North Canton",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/694429485"
+      },
+      {
+        "osm_id": "way/694429486",
+        "name": "North Canton Public Library",
+        "category": "library",
+        "lat": 40.877048,
+        "lng": -81.4028397,
+        "address": "Downtown North Canton",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/694429486"
+      },
+      {
+        "osm_id": "node/6518802067",
+        "name": "North Canton Veterans Memorial",
+        "category": "memorial",
+        "lat": 40.8754216,
+        "lng": -81.4017162,
+        "address": "Downtown North Canton",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/6518802067"
+      }
+    ],
     "osm_oldest_businesses": [],
     "nrhp_entries": [
       {
@@ -342,54 +354,11 @@
         "lng": -81.40391754199999,
         "city_match": true,
         "source_url": "https://npgallery.nps.gov/NRHP/AssetDetail/100008013"
-      },
-      {
-        "name": "Bair, Jacob H., House",
-        "resource_type": "building",
-        "address": "N of Canton at 7225 N. Market Ave.",
-        "city": "Canton",
-        "county": "Stark",
-        "cert_year": 1978,
-        "nris_refnum": "78002194",
-        "is_nhl": false,
-        "lat": 40.88700989300003,
-        "lng": -81.36423652599996,
-        "city_match": false,
-        "source_url": "https://catalog.archives.gov/id/71991331"
-      },
-      {
-        "name": "Vicary House",
-        "resource_type": "building",
-        "address": "3730 Market Ave. N.",
-        "city": "Canton",
-        "county": "Stark",
-        "cert_year": 1982,
-        "nris_refnum": "82003652",
-        "is_nhl": false,
-        "lat": 40.83935480900004,
-        "lng": -81.36427285899998,
-        "city_match": false,
-        "source_url": "https://catalog.archives.gov/id/71991343"
       }
     ]
   },
   "raw_sources": {
     "wikidata_companies": [
-      {
-        "qid": "Q469553",
-        "name": "Timken Company",
-        "products": [
-          "lithium grease"
-        ],
-        "product": "lithium grease",
-        "inception_year": 1899,
-        "founder": "Henry Timken",
-        "lat": null,
-        "lng": null,
-        "source_url": "https://en.wikipedia.org/wiki/Timken_Company",
-        "wikipedia_title": "Timken Company",
-        "summary": "The Timken Company is a global manufacturer of engineered bearings and industrial motion products. Headquartered in North Canton, Ohio, the company operates from 45 countries."
-      },
       {
         "qid": "Q1535858",
         "name": "The Hoover Company",
@@ -401,9 +370,30 @@
         "founder": "William Henry Hoover",
         "lat": 41.3674425,
         "lng": -81.4678404,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
         "source_url": "https://en.wikipedia.org/wiki/The_Hoover_Company",
         "wikipedia_title": "The Hoover Company",
         "summary": "The Hoover Company is a home appliance company founded in Ohio, United States, in 1908. It also established a major base in the United Kingdom, where it dominated the electric vacuum cleaner industry during most of the 20th century, to the..."
+      },
+      {
+        "qid": "Q469553",
+        "name": "Timken Company",
+        "products": [
+          "lithium grease"
+        ],
+        "product": "lithium grease",
+        "inception_year": 1899,
+        "founder": "Henry Timken",
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Timken_Company",
+        "wikipedia_title": "Timken Company",
+        "summary": "The Timken Company is a global manufacturer of engineered bearings and industrial motion products. Headquartered in North Canton, Ohio, the company operates from 45 countries."
       },
       {
         "qid": "Q1220078",
@@ -416,6 +406,9 @@
         "founder": "Charles Diebold",
         "lat": null,
         "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
         "source_url": "https://en.wikipedia.org/wiki/Diebold_Nixdorf",
         "wikipedia_title": "Diebold Nixdorf",
         "summary": "Diebold Nixdorf, Incorporated is an American multinational financial and retail technology company based in North Canton, Ohio. It specializes in the sale, manufacture, installation, and service of self-service transaction systems..."
@@ -431,6 +424,9 @@
         "founder": null,
         "lat": null,
         "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
         "source_url": "https://en.wikipedia.org/wiki/Premier_Election_Solutions",
         "wikipedia_title": "Premier Election Solutions",
         "summary": "Premier Election Solutions, formerly Diebold Election Systems, Inc. (DESI), was a subsidiary of Diebold that made and sold voting machines."
@@ -445,6 +441,7 @@
         "lat": 40.87645,
         "lng": -81.40095,
         "nrhp_ref": "13000538",
+        "exact_city_match": true,
         "source_url": "https://www.wikidata.org/wiki/Q142389079"
       },
       {
@@ -455,6 +452,7 @@
         "lat": 40.87543,
         "lng": -81.37003,
         "nrhp_ref": "79001955",
+        "exact_city_match": true,
         "source_url": "https://www.wikidata.org/wiki/Q138686108"
       },
       {
@@ -465,6 +463,7 @@
         "lat": 40.876666666666665,
         "lng": -81.39972222222222,
         "nrhp_ref": null,
+        "exact_city_match": false,
         "wikipedia_title": "Hoover Canton plant",
         "source_url": "https://en.wikipedia.org/wiki/Hoover_Canton_plant",
         "summary": "Hoover Canton plant was an vacuum cleaner manufacturing plant in Canton, Ohio, owned by The Hoover Company, a subsidiary of Maytag Corporation. The facility was closed in 2007."
@@ -477,160 +476,24 @@
         "lat": 40.8853,
         "lng": -81.395153,
         "nrhp_ref": null,
+        "exact_city_match": false,
         "wikipedia_title": "Hoover High School (Ohio)",
         "source_url": "https://en.wikipedia.org/wiki/Hoover_High_School_(Ohio)",
         "summary": "Hoover High School, often referred to as North Canton Hoover, is a public high school in North Canton, Ohio, United States."
-      },
-      {
-        "qid": null,
-        "name": "Marchand, Ohio",
-        "category": "geosearch_landmark",
-        "inception_year": null,
-        "lat": 40.88111111111111,
-        "lng": -81.42833333333334,
-        "nrhp_ref": null,
-        "wikipedia_title": "Marchand, Ohio",
-        "source_url": "https://en.wikipedia.org/wiki/Marchand%2C_Ohio",
-        "summary": "Marchand is an unincorporated community in northeastern Jackson Township, Stark County, Ohio, United States, a short distance west of North Canton. Marchand is a historical locality that contains very few businesses, surrounded by the B.&..."
-      },
-      {
-        "qid": null,
-        "name": "Hall of Fame Bridge",
-        "category": "geosearch_landmark",
-        "inception_year": null,
-        "lat": 40.869647,
-        "lng": -81.430391,
-        "nrhp_ref": null,
-        "wikipedia_title": "Hall of Fame Bridge",
-        "source_url": "https://en.wikipedia.org/wiki/Hall_of_Fame_Bridge",
-        "summary": "The Hall of Fame Bridge is a through arch bridge over Interstate 77 (I-77) in the American city of Canton, Ohio. The bridge was dedicated on June 19, 2006, 6 years after the initial concept was imagined. The landmark bridge was built to..."
-      },
-      {
-        "qid": null,
-        "name": "Stark County Educational Service Center",
-        "category": "geosearch_landmark",
-        "inception_year": null,
-        "lat": 40.877018,
-        "lng": -81.432035,
-        "nrhp_ref": null,
-        "wikipedia_title": "Stark County Educational Service Center",
-        "source_url": "https://en.wikipedia.org/wiki/Stark_County_Educational_Service_Center",
-        "summary": "Stark County Educational Service Center is a school district located in Stark County, Ohio, United States."
-      },
-      {
-        "qid": null,
-        "name": "Walsh University",
-        "category": "geosearch_landmark",
-        "inception_year": 1960,
-        "lat": 40.8736111,
-        "lng": -81.3708333,
-        "nrhp_ref": null,
-        "wikipedia_title": "Walsh University",
-        "source_url": "https://en.wikipedia.org/wiki/Walsh_University",
-        "summary": "Walsh University is a private Catholic university in North Canton, Ohio, United States. Founded in 1960 by the Brothers of Christian Instruction as a liberal arts college, it enrolls approximately 2,100 students as of 2023. The university..."
-      },
-      {
-        "qid": null,
-        "name": "Belden Village Mall",
-        "category": "geosearch_landmark",
-        "inception_year": null,
-        "lat": 40.857104,
-        "lng": -81.427745,
-        "nrhp_ref": null,
-        "wikipedia_title": "Belden Village Mall",
-        "source_url": "https://en.wikipedia.org/wiki/Belden_Village_Mall",
-        "summary": "Belden Village Mall is a shopping mall north of Canton, Ohio, United States, in the suburb of Jackson Township. Its current anchor tenants are Dave & Buster's, Dick's Sporting Goods, Dillard's, and Macy's."
-      },
-      {
-        "qid": null,
-        "name": "Plain Township, Stark County, Ohio",
-        "category": "geosearch_landmark",
-        "inception_year": null,
-        "lat": 40.8697946,
-        "lng": -81.3665719,
-        "nrhp_ref": null,
-        "wikipedia_title": "Plain Township, Stark County, Ohio",
-        "source_url": "https://en.wikipedia.org/wiki/Plain_Township%2C_Stark_County%2C_Ohio",
-        "summary": "Plain Township is one of the seventeen townships of Stark County, Ohio, United States. The population was 53,477 at the 2020 census, and was estimated at 53,408 in 2024."
-      },
-      {
-        "qid": null,
-        "name": "Kent State University at Stark",
-        "category": "geosearch_landmark",
-        "inception_year": null,
-        "lat": 40.8668,
-        "lng": -81.4374,
-        "nrhp_ref": null,
-        "wikipedia_title": "Kent State University at Stark",
-        "source_url": "https://en.wikipedia.org/wiki/Kent_State_University_at_Stark"
-      },
-      {
-        "qid": null,
-        "name": "Stark State College",
-        "category": "geosearch_landmark",
-        "inception_year": null,
-        "lat": 40.8708,
-        "lng": -81.44,
-        "nrhp_ref": null,
-        "wikipedia_title": "Stark State College",
-        "source_url": "https://en.wikipedia.org/wiki/Stark_State_College"
-      },
-      {
-        "qid": null,
-        "name": "GlenOak High School",
-        "category": "geosearch_landmark",
-        "inception_year": null,
-        "lat": 40.869164,
-        "lng": -81.350124,
-        "nrhp_ref": null,
-        "wikipedia_title": "GlenOak High School",
-        "source_url": "https://en.wikipedia.org/wiki/GlenOak_High_School"
-      },
-      {
-        "qid": null,
-        "name": "Canton Country Day School",
-        "category": "geosearch_landmark",
-        "inception_year": null,
-        "lat": 40.834,
-        "lng": -81.403,
-        "nrhp_ref": null,
-        "wikipedia_title": "Canton Country Day School",
-        "source_url": "https://en.wikipedia.org/wiki/Canton_Country_Day_School"
-      },
-      {
-        "qid": null,
-        "name": "John and Syd Dobkins House",
-        "category": "geosearch_landmark",
-        "inception_year": null,
-        "lat": 40.85436111111111,
-        "lng": -81.35427777777777,
-        "nrhp_ref": null,
-        "wikipedia_title": "John and Syd Dobkins House",
-        "source_url": "https://en.wikipedia.org/wiki/John_and_Syd_Dobkins_House"
-      },
-      {
-        "qid": null,
-        "name": "Cairo, Stark County, Ohio",
-        "category": "geosearch_landmark",
-        "inception_year": null,
-        "lat": 40.904444444444444,
-        "lng": -81.36027777777777,
-        "nrhp_ref": null,
-        "wikipedia_title": "Cairo, Stark County, Ohio",
-        "source_url": "https://en.wikipedia.org/wiki/Cairo%2C_Stark_County%2C_Ohio"
       }
     ],
     "newspapers": []
   },
   "harvest_diagnostics": {
-    "cache_hits": 22,
-    "network_requests": 4,
-    "errors": 4,
+    "cache_hits": 17,
+    "network_requests": 3,
+    "errors": 3,
     "mode": "live",
+    "geosearch_radius_m": 1840,
+    "overpass_radius_m": 2044,
     "warnings": [
       "[overpass] HTTP 502 from https://overpass-api.de/api/interpreter",
-      "[overpass] ReadTimeout: HTTPSConnectionPool(host='overpass.private.coffee', port=443): Read timed out. (read timeout=14)",
-      "[overpass] HTTP 504 from https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+      "[overpass] JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
       "[chronicling_america] HTTPError: 403 Client Error: Forbidden for url: https://www.loc.gov/collections/directory-of-us-newspapers-in-american-libraries/?searchType=advanced&qs=north+canton"
     ]
   }

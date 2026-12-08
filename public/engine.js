@@ -824,14 +824,22 @@ const Engine = (() => {
     ].forEach(removeItem);
     SFX.fanfare();
     updateBadges();
+    const isCanton = pack.pack_id === 'us_oh_canton';
+    const act2Obj = packMeta?.actsById?.act_2;
+    const cityName = pack.city_metadata?.city_name || 'City';
     const lines = pack.dialogue?.act2?.victory || [
-      { speaker: 'Narrator', text: 'Act 2 Complete! The Hoover Historical Center is restored and Act 3 is unlocked!' },
+      { speaker: 'Narrator', text: `Act 2 Complete! ${cityName}'s timeline is restored and Act 3 is unlocked!` },
     ];
     queueLines(lines, () => {
-      goToScreen('act2_hoover_2026', true);
-      dom.victoryHeading.textContent = 'Act 2 Complete: The 1907 Dust Crisis Solved!';
-      dom.victorySummary.textContent = 'Spangler\'s 1907 Electric Suction Sweeper cleared the dust storm and restored the 2026 Hoover Historical Center from "Canton Manual Broom & Feather-Duster Emporium"!';
-      dom.victoryHook.textContent = packMeta?.actsById?.act_3?.teaser || 'Act 3: Front Porch, Hall of Fame & Nightlife Finale is now unlocked!';
+      const returnScreen = packMeta.screensById?.act2_hoover_2026 ? 'act2_hoover_2026' : (act2Obj?.default_screen || 'present_plaza');
+      goToScreen(returnScreen, true);
+      dom.victoryHeading.textContent = isCanton
+        ? 'Act 2 Complete: The 1907 Dust Crisis Solved!'
+        : `${act2Obj?.title || 'Act 2 Complete'} — Restored!`;
+      dom.victorySummary.textContent = isCanton
+        ? 'Spangler\'s 1907 Electric Suction Sweeper cleared the dust storm and restored the 2026 Hoover Historical Center from "Canton Manual Broom & Feather-Duster Emporium"!'
+        : `Timeline anomaly resolved across ${cityName}! ${act2Obj?.subtitle || 'All Act 2 historical anchors are preserved.'}`;
+      dom.victoryHook.textContent = packMeta?.actsById?.act_3?.teaser || `Act 3 is now unlocked for ${cityName}!`;
       const btnAct2 = document.getElementById('btn-victory-act2');
       if (btnAct2) btnAct2.style.display = 'none';
       const btnAct3 = document.getElementById('btn-victory-act3');
@@ -855,11 +863,17 @@ const Engine = (() => {
     SFX.fanfare();
     evaluateHistoryCards({ skipSave: true });
     updateBadges();
+    const isCanton = pack.pack_id === 'us_oh_canton';
+    const act3Obj = packMeta?.actsById?.act_3;
+    const cityName = pack.city_metadata?.city_name || 'City';
     const lines = pack.dialogue?.act3?.victory || [
-      { speaker: 'Narrator', text: 'CHRONO-CANTON COMPLETE! All 3 acts and timelines are restored!' },
+      { speaker: 'Narrator', text: `CHRONO-${cityName.toUpperCase()} COMPLETE! All 3 acts and timelines are restored!` },
     ];
     queueLines(lines, () => {
-      goToScreen('act3_future_2126', true);
+      const finaleScreen = packMeta.screensById?.act3_future_2126
+        ? 'act3_future_2126'
+        : (packMeta.screensById?.act3_future_finale ? 'act3_future_finale' : (act3Obj?.default_screen || 'present_plaza'));
+      goToScreen(finaleScreen, true);
       const unlocked = state.unlockedCards.length;
       const total = packMeta?.historyCards?.length || 20;
       const actsCompleted = [
@@ -867,8 +881,12 @@ const Engine = (() => {
         Boolean(state.flags.FLAG_ACT2_COMPLETE || state.flags.ACT2_COMPLETED),
         Boolean(state.flags.ACT3_COMPLETED),
       ].filter(Boolean).length;
-      dom.victoryHeading.textContent = 'Chrono-Canton Victory — All 3 Acts Restored!';
-      dom.victorySummary.textContent = 'From McKinley\'s 1896 Front Porch, Spangler\'s 1907 Sweeper, and 1920 Auto Row to 1925 Dueber-Hampden, 1963 Hall of Fame Opening Day, George\'s Lounge, and 2126 Future Canton—every era shines intact!';
+      dom.victoryHeading.textContent = isCanton
+        ? 'Chrono-Canton Victory — All 3 Acts Restored!'
+        : `Chrono-${cityName} Victory — All ${packMeta?.acts?.length || 3} Acts Restored!`;
+      dom.victorySummary.textContent = isCanton
+        ? 'From McKinley\'s 1896 Front Porch, Spangler\'s 1907 Sweeper, and 1920 Auto Row to 1925 Dueber-Hampden, 1963 Hall of Fame Opening Day, George\'s Lounge, and 2126 Future Canton—every era shines intact!'
+        : `Every historical era across ${cityName} is synchronized and preserved from founding origins through 2126!`;
       if (dom.victoryStats) {
         dom.victoryStats.textContent = `Total Acts Completed: ${actsCompleted} / ${packMeta?.acts?.length || 3}  •  Real History Cards Unlocked: ${unlocked} / ${total}`;
         dom.victoryStats.style.display = 'block';
@@ -876,7 +894,7 @@ const Engine = (() => {
       const remaining = Math.max(0, total - unlocked);
       dom.victoryHook.textContent = remaining > 0
         ? `${remaining} Real History Card${remaining === 1 ? '' : 's'} left to discover! Open the Real History Notebook or travel any era via the Downtown Street Map.`
-        : `100% Real History Mastered (${unlocked} / ${total})! Canton's Triple Crown of History is permanently preserved.`;
+        : `100% Real History Mastered (${unlocked} / ${total})! ${cityName}'s timeline is permanently preserved.`;
       const btnAct2 = document.getElementById('btn-victory-act2');
       if (btnAct2) btnAct2.style.display = 'none';
       const btnAct3 = document.getElementById('btn-victory-act3');
@@ -969,23 +987,45 @@ const Engine = (() => {
     const bChart = document.getElementById('badge-charter');
 
     if (isAct3) {
-      bTime.textContent = 'A: Porch';
-      bSeat.textContent = 'B: Hotel';
-      bDrink.textContent = 'C: George\'s';
-      bChart.textContent = 'D: Finale';
-      bTime.classList.toggle('done', f.ACT3_GOT_SEAL_TOKEN);
-      bSeat.classList.toggle('done', f.ACT3_GOT_ENSHRINEMENT_LEDGER);
-      bDrink.classList.toggle('done', f.ACT3_GOT_VIP_KEY);
-      bChart.classList.toggle('done', f.ACT3_COMPLETED);
+      if (pack?.pack_id === 'us_oh_canton') {
+        bTime.textContent = 'A: Porch';
+        bSeat.textContent = 'B: Hotel';
+        bDrink.textContent = 'C: George\'s';
+        bChart.textContent = 'D: Finale';
+        bTime.classList.toggle('done', f.ACT3_GOT_SEAL_TOKEN);
+        bSeat.classList.toggle('done', f.ACT3_GOT_ENSHRINEMENT_LEDGER);
+        bDrink.classList.toggle('done', f.ACT3_GOT_VIP_KEY);
+        bChart.classList.toggle('done', f.ACT3_COMPLETED);
+      } else {
+        bTime.textContent = 'Coords';
+        bSeat.textContent = 'Origin Seal';
+        bDrink.textContent = 'Beacon';
+        bChart.textContent = 'Finale';
+        bTime.classList.toggle('done', Boolean(f.ACT3_DECODED_COORDS));
+        bSeat.classList.toggle('done', Boolean(f.ACT3_GOT_SEAL_TOKEN));
+        bDrink.classList.toggle('done', Boolean(f.ACT3_GOT_BID_BRIEFCASE));
+        bChart.classList.toggle('done', Boolean(f.ACT3_COMPLETED));
+      }
     } else if (isAct2) {
-      bTime.textContent = 'A: Aultman';
-      bSeat.textContent = 'B: Organ/Cart';
-      bDrink.textContent = 'C: 19-08-08';
-      bChart.textContent = 'D: Sweeper';
-      bTime.classList.toggle('done', f.ACT2_GOT_LINEN_FILTER);
-      bSeat.classList.toggle('done', f.ACT2_GOT_MOTOR);
-      bDrink.classList.toggle('done', f.ACT2_GOT_WIRING_DIAGRAM);
-      bChart.classList.toggle('done', f.ACT2_COMPLETED);
+      if (pack?.pack_id === 'us_oh_canton') {
+        bTime.textContent = 'A: Aultman';
+        bSeat.textContent = 'B: Organ/Cart';
+        bDrink.textContent = 'C: 19-08-08';
+        bChart.textContent = 'D: Sweeper';
+        bTime.classList.toggle('done', f.ACT2_GOT_LINEN_FILTER);
+        bSeat.classList.toggle('done', f.ACT2_GOT_MOTOR);
+        bDrink.classList.toggle('done', f.ACT2_GOT_WIRING_DIAGRAM);
+        bChart.classList.toggle('done', f.ACT2_COMPLETED);
+      } else {
+        bTime.textContent = 'Cipher';
+        bSeat.textContent = 'Blueprint';
+        bDrink.textContent = 'Vault Key';
+        bChart.textContent = 'Restored';
+        bTime.classList.toggle('done', Boolean(f.ACT2_KNOWS_HOOVER_CODE));
+        bSeat.classList.toggle('done', Boolean(f.ACT2_GOT_RELIC_A));
+        bDrink.classList.toggle('done', Boolean(f.ACT2_GOT_LINEN_FILTER));
+        bChart.classList.toggle('done', Boolean(f.ACT2_COMPLETED || f.FLAG_ACT2_COMPLETE));
+      }
     } else {
       bTime.textContent = 'Chrono-Lock';
       bSeat.textContent = 'Seating';
@@ -1097,7 +1137,7 @@ const Engine = (() => {
       btn.id = `nav-${id}`;
       btn.dataset.screen = id;
       btn.className = 'loc-btn' + (state.screen === id ? ' active' : '') + (isLocked ? ' locked' : '');
-      const label = shortNames[id] || scr.title;
+      const label = scr.short_label || shortNames[id] || scr.title;
       btn.textContent = isLocked ? `🔒 ${label}` : (scr.era < packMeta.presentYear ? `⏱ ${label}` : label);
       btn.onclick = () => goToScreen(id);
       dom.locationPills.appendChild(btn);
@@ -1162,8 +1202,9 @@ const Engine = (() => {
     }
 
     if (state.currentAct === 'act_3' && state.flags.ACT3_COMPLETED && !bannerDismissed) {
+      const cityName = pack.city_metadata?.city_name || 'City';
       dom.actBanner.style.display = 'flex';
-      dom.actBannerText.innerHTML = `<strong>Chrono-Canton Complete!</strong> All 3 acts restored — ${state.unlockedCards.length} / ${packMeta.historyCards.length} Real History Cards unlocked.`;
+      dom.actBannerText.innerHTML = `<strong>Chrono-${esc(cityName)} Complete!</strong> All ${packMeta.acts.length} acts restored — ${state.unlockedCards.length} / ${packMeta.historyCards.length} Real History Cards unlocked.`;
       dom.btnActBannerAction.textContent = 'History Notebook 📖';
       dom.btnActBannerAction.onclick = openHistoryModal;
       return;
@@ -1279,6 +1320,17 @@ const Engine = (() => {
         say('Sam', `Nice! Coated the ${itemName('item_timken_bearing')} with ${itemName('item_timken_grease')} to make a ${itemName('item_greased_bearing')}!`);
         return;
       }
+      const recipe = (pack.combine_recipes || []).find(r =>
+        Array.isArray(r.items) && r.items.slice().sort().join('+') === pair
+      );
+      if (recipe && recipe.result && pack.items?.[recipe.result]) {
+        recipe.items.forEach(ri => removeItem(ri));
+        addItem(recipe.result);
+        state.selectedItem = null;
+        setVerb('smart');
+        say('Sam', recipe.text || `Combined items into ${itemName(recipe.result)}!`);
+        return;
+      }
       SFX.error();
       say('Sam', `Combining ${itemName(state.selectedItem)} with ${itemName(id)} doesn't do anything useful.`);
       state.selectedItem = null;
@@ -1367,6 +1419,16 @@ const Engine = (() => {
     const founder = pack.templates.FOUNDER_RIPPLE_BLOCKER.historical_payload;
 
     closeDialogue();
+
+    // Data-driven exits and declarative entity actions (compiled expansion acts)
+    const activeScreenObj = packMeta?.screensById?.[state.screen];
+    const dynExit = (activeScreenObj?.exits || []).find(ex => ex.entity_id === id);
+    if (dynExit) return goToScreen(dynExit.target_screen);
+
+    const dynEnt = (activeScreenObj?.entities || []).find(e => e.entity_id === id);
+    if (dynEnt?.action) {
+      return handleDeclarativeAction(dynEnt.action, item, v, f);
+    }
 
     // Navigation hotspots
     if (id === 'exit_to_present_alley') return goToScreen('present_alley');
@@ -1854,6 +1916,81 @@ const Engine = (() => {
     }
   }
 
+  function handleDeclarativeAction(act, item, v, f) {
+    const type = act.type;
+    if (type === 'chrono_cycle') {
+      const activeAct = getActiveAct();
+      const eras = activeAct?.available_eras || [];
+      if (!eras.length) return;
+      const curIdx = eras.indexOf(state.currentEra);
+      const nextEra = eras[(curIdx + 1) % eras.length];
+      const tgt = findScreenForEra(nextEra);
+      if (tgt) return goToScreen(tgt);
+      return;
+    }
+    if (type === 'dialogue') {
+      SFX.click();
+      const isRestored = Boolean(act.restored_flag && evalCondition(act.restored_flag));
+      return say(act.speaker || 'Narrator', isRestored ? (act.restored_text || act.text) : act.text);
+    }
+    if (type === 'set_flag') {
+      if (f[act.flag]) {
+        SFX.click();
+        return say(act.speaker || 'Sam', act.already_text || act.text);
+      }
+      setFlag(act.flag, true);
+      SFX.pickup();
+      updateBadges();
+      renderScene();
+      return say(act.speaker || 'Sam', act.text);
+    }
+    if (type === 'pickup') {
+      if (!f[act.flag]) {
+        setFlag(act.flag, true);
+        addItem(act.item_id);
+        updateBadges();
+        renderScene();
+        return say(act.speaker || 'Sam', act.text);
+      }
+      return;
+    }
+    if (type === 'exchange') {
+      if (act.sets_flag && f[act.sets_flag]) {
+        SFX.click();
+        return say('Sam', act.done_text || 'Already completed.');
+      }
+      if (act.requires_flag && !evalCondition(act.requires_flag)) {
+        SFX.error();
+        return say('Sam', act.missing_flag_text || 'Missing prerequisite clue.');
+      }
+      if (act.requires_item && !(item === act.requires_item || (v === 'smart' && hasItem(act.requires_item)))) {
+        SFX.error();
+        return say('Sam', act.missing_item_text || `Needs ${itemName(act.requires_item)}.`);
+      }
+      if (act.consumes_item) removeItem(act.consumes_item);
+      if (act.gives_item) addItem(act.gives_item);
+      if (act.sets_flag) setFlag(act.sets_flag, true);
+      state.selectedItem = null;
+      SFX.fanfare();
+      updateBadges();
+      renderScene();
+      return say('Sam', act.success_text || 'Success!');
+    }
+    if (type === 'complete_act') {
+      const reqs = act.requires_items || [];
+      const hasAll = reqs.every(id => hasItem(id));
+      if (!hasAll) {
+        SFX.error();
+        return say('Sam', act.missing_text || 'Still missing required artifacts.');
+      }
+      (act.consumes_items || []).forEach(id => removeItem(id));
+      (act.sets_flags || []).forEach(fl => setFlag(fl, true));
+      state.selectedItem = null;
+      if (act.act_number === 3) return triggerAct3Victory();
+      return triggerAct2Victory();
+    }
+  }
+
   function handleAct3Hotspot(id, item, v, f) {
     // Exits
     const exitMap = {
@@ -2223,6 +2360,11 @@ const Engine = (() => {
         entities.push({
           id: resolved.entity_id,
           name: resolved.name,
+          sprite: resolved.sprite,
+          sprite_kind: resolved.sprite_kind,
+          icon: resolved.icon,
+          label: resolved.label,
+          badge_label: resolved.badge_label,
           x: resolved.x,
           y: resolved.y,
           w: resolved.w,
@@ -2419,23 +2561,67 @@ const Engine = (() => {
     };
   }
 
+  function renderThemedExpansionBackdrop(scr, pal) {
+    const cityName = pack?.city_metadata?.city_name || 'City';
+    const isFuture = scr.era >= 2100;
+    const isPresent = scr.era >= packMeta.presentYear && !isFuture;
+    const skyTop = isFuture ? '#090d24' : (isPresent ? (pal?.sky_present || '#2c4a70') : (pal?.sky_past || '#9a7b56'));
+    const skyBot = isFuture ? '#1e3a5f' : (isPresent ? (pal?.masonry_secondary || '#4a3d5c') : (pal?.masonry_primary || '#6b4735'));
+    const brick = pal?.masonry_primary || '#7d3f2e';
+    const trim = pal?.accent_metal || '#f5b82e';
+    const neon = pal?.neon_sign || '#48e5c2';
+    const foliage = pal?.foliage || '#3b6e4c';
+    const actObj = getActiveAct();
+    const isDone = Boolean(actObj?.completion_flag && evalCondition(actObj.completion_flag));
+
+    return `
+      <defs>
+        <linearGradient id="expSky_${esc(scr.screen_id)}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${skyTop}" />
+          <stop offset="100%" stop-color="${skyBot}" />
+        </linearGradient>
+      </defs>
+      <rect width="960" height="325" fill="url(#expSky_${esc(scr.screen_id)})" />
+      <g stroke="${INK}" stroke-width="2">
+        <rect x="34" y="136" width="128" height="189" fill="${brick}" opacity="0.9" />
+        <rect x="172" y="102" width="142" height="223" fill="${pal?.masonry_secondary || '#4e3932'}" opacity="0.92" />
+        <rect x="650" y="114" width="136" height="211" fill="${pal?.masonry_secondary || '#4e3932'}" opacity="0.92" />
+        <rect x="796" y="142" width="130" height="183" fill="${brick}" opacity="0.9" />
+      </g>
+      <circle cx="888" cy="288" r="34" fill="${foliage}" stroke="${INK}" stroke-width="2" opacity="0.85" />
+      <rect x="356" y="20" width="530" height="40" rx="8" fill="#171226" stroke="${isDone ? '#69db7c' : trim}" stroke-width="2.5" />
+      <text x="621" y="45" text-anchor="middle" fill="${isDone ? '#69db7c' : neon}" font-size="12.5" font-weight="900">${esc((scr.title.length > 48 ? scr.title.slice(0, 47) + '…' : scr.title).toUpperCase())}</text>
+      <text x="621" y="78" text-anchor="middle" fill="#f4f1de" font-size="11" font-weight="700" opacity="0.9">${esc(cityName)} · ${esc(scr.era)} ${isDone ? '✓ RESTORED' : ''}</text>
+      <rect x="0" y="325" width="960" height="105" fill="${isFuture ? '#27324d' : (isPresent ? '#565069' : '#695645')}" stroke="${INK}" stroke-width="2" />
+      <line x1="0" y1="366" x2="960" y2="366" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+    `;
+  }
+
   function renderBackdrop(screenId) {
     const f = state.flags;
     const meta = pack.city_metadata;
     const hub = pack.templates.FOUNDING_EVENT_NODE.historical_payload;
     const biz = pack.templates.LONGEST_RUNNING_BIZ_CLUE.historical_payload;
+    const isCanton = pack.pack_id === 'us_oh_canton';
+    const pal = !isCanton ? (meta?.palette_seed || pack?.palette_seed || null) : null;
 
-    if (screenId.startsWith('act3_')) {
+    if (isCanton && screenId.startsWith('act3_')) {
       return renderAct3Backdrop(screenId);
+    }
+
+    if (!isCanton && (screenId.startsWith('act2_') || screenId.startsWith('act3_'))) {
+      const scrObj = packMeta?.screensById?.[screenId];
+      if (scrObj) return renderThemedExpansionBackdrop(scrObj, pal);
     }
 
     if (screenId === 'present_plaza') {
       const lmName = f.TIMELINE_RESTORED
         ? meta.threatened_modern_landmark.real_name
         : meta.threatened_modern_landmark.glitched_name;
-      const skyTop = f.TIMELINE_RESTORED ? '#2148a8' : '#3d1552';
-      const skyMid = f.TIMELINE_RESTORED ? '#4c86d6' : '#7b2978';
+      const skyTop = f.TIMELINE_RESTORED ? (pal?.sky_present || '#2148a8') : '#3d1552';
+      const skyMid = f.TIMELINE_RESTORED ? (pal?.masonry_secondary || '#4c86d6') : '#7b2978';
       const skyBot = f.TIMELINE_RESTORED ? '#99d5f5' : '#de6cb6';
+      const bldgFill = pal?.masonry_primary || '#2d244d';
 
       return `
         <defs>
@@ -2453,12 +2639,12 @@ const Engine = (() => {
         <!-- Horizon Haze & Distant Cityscape -->
         <rect x="0" y="215" width="960" height="110" fill="rgba(255,255,255,0.06)" />
         <g stroke="${INK}" stroke-width="2">
-          <rect x="0" y="148" width="92" height="177" fill="#231c3d" />
-          <rect x="92" y="108" width="118" height="217" fill="#2d244d" />
-          <rect x="210" y="168" width="100" height="157" fill="#352a59" />
-          <rect x="655" y="156" width="102" height="169" fill="#322854" />
-          <rect x="757" y="114" width="112" height="211" fill="#271f42" />
-          <rect x="869" y="144" width="91" height="181" fill="#1e1736" />
+          <rect x="0" y="148" width="92" height="177" fill="${pal ? bldgFill : '#231c3d'}" />
+          <rect x="92" y="108" width="118" height="217" fill="${bldgFill}" />
+          <rect x="210" y="168" width="100" height="157" fill="${pal ? (pal.masonry_secondary || bldgFill) : '#352a59'}" />
+          <rect x="655" y="156" width="102" height="169" fill="${pal ? (pal.masonry_secondary || bldgFill) : '#322854'}" />
+          <rect x="757" y="114" width="112" height="211" fill="${bldgFill}" />
+          <rect x="869" y="144" width="91" height="181" fill="${pal ? bldgFill : '#1e1736'}" />
         </g>
         <!-- Architectural Windows -->
         <g fill="rgba(245, 184, 46, 0.28)">
@@ -2892,12 +3078,64 @@ const Engine = (() => {
     `;
   }
 
+  function renderDeclarativeEntitySprite(ent) {
+    const f = state.flags;
+    const pal = pack?.city_metadata?.palette_seed || pack?.palette_seed || {};
+    const accent = pal.accent_metal || '#f5b82e';
+    const neon = pal.neon_sign || '#48e5c2';
+    const masonry = pal.masonry_primary || '#3a404d';
+    const actObj = getActiveAct();
+    const isActDone = Boolean(actObj?.completion_flag && evalCondition(actObj.completion_flag));
+
+    switch (ent.sprite_kind) {
+      case 'chrono_booth':
+        return `
+          <ellipse cx="44" cy="${ent.h - 4}" rx="38" ry="6" fill="rgba(26,22,37,0.38)" />
+          <rect x="6" y="10" width="${ent.w - 12}" height="${ent.h - 18}" rx="10" fill="#2b6cb0" stroke="${INK}" stroke-width="2" />
+          <rect x="14" y="20" width="${ent.w - 28}" height="52" rx="6" fill="${neon}" stroke="${INK}" stroke-width="2" />
+          <text x="${ent.w / 2}" y="53" text-anchor="middle" font-size="22">⏱️</text>
+          <rect x="12" y="82" width="${ent.w - 24}" height="24" rx="4" fill="#171226" stroke="${INK}" stroke-width="2" />
+          <text x="${ent.w / 2}" y="98" text-anchor="middle" fill="${accent}" font-size="9.5" font-weight="900">WARP ERA</text>
+        `;
+      case 'npc':
+        return renderCharacterSprite({
+          shirt: '#2b59c3', shirtShade: '#1d3f8f', hair: '#3b2820',
+          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: isActDone ? '😄' : '🧭',
+          label: ent.label || 'Guide', badge: true, clipboard: true,
+        });
+      case 'pickup':
+        return `
+          <ellipse cx="${ent.w / 2}" cy="${ent.h - 4}" rx="${ent.w / 2 - 4}" ry="4.5" fill="rgba(26,22,37,0.34)" />
+          <rect x="4" y="4" width="${ent.w - 8}" height="${ent.h - 10}" rx="8" fill="#171226" stroke="${accent}" stroke-width="2" />
+          <text x="${ent.w / 2}" y="${ent.h / 2 + 6}" text-anchor="middle" font-size="22">${esc(ent.icon || '✨')}</text>
+        `;
+      case 'plaque':
+        return `
+          <rect x="4" y="4" width="${ent.w - 8}" height="${ent.h - 8}" rx="6" fill="#f4f1de" stroke="${accent}" stroke-width="3" />
+          <text x="${ent.w / 2}" y="30" text-anchor="middle" fill="${INK}" font-size="10" font-weight="900">${esc(ent.badge_label || 'ARCHIVE')}</text>
+          <text x="${ent.w / 2}" y="64" text-anchor="middle" font-size="26">${esc(ent.icon || '📜')}</text>
+        `;
+      default:
+        return `
+          <ellipse cx="${ent.w / 2}" cy="${ent.h - 5}" rx="${ent.w / 2 - 8}" ry="5" fill="rgba(26,22,37,0.36)" />
+          <rect x="8" y="8" width="${ent.w - 16}" height="${ent.h - 18}" rx="8" fill="${masonry}" stroke="${isActDone ? '#69db7c' : accent}" stroke-width="2.5" />
+          <text x="${ent.w / 2}" y="${ent.h / 2 + 2}" text-anchor="middle" font-size="30">${esc(ent.icon || '🏛️')}</text>
+          <rect x="14" y="${ent.h - 34}" width="${ent.w - 28}" height="20" rx="4" fill="#171226" />
+          <text x="${ent.w / 2}" y="${ent.h - 20}" text-anchor="middle" fill="${isActDone ? '#69db7c' : neon}" font-size="8.5" font-weight="900">${esc(ent.badge_label || 'ANCHOR')}</text>
+        `;
+    }
+  }
+
   function renderEntitySprite(ent) {
     const f = state.flags;
     const meta = pack.city_metadata;
     const hub = pack.templates.FOUNDING_EVENT_NODE.historical_payload;
     const invFix = pack.templates.LOCAL_INVENTION_FIX.historical_payload;
     const founder = pack.templates.FOUNDER_RIPPLE_BLOCKER.historical_payload;
+
+    if (ent.sprite_kind) {
+      return renderDeclarativeEntitySprite(ent);
+    }
 
     switch (ent.id) {
       case 'chrono_booth': {
@@ -3211,11 +3449,11 @@ const Engine = (() => {
           <rect x="6" y="6" width="184" height="100" rx="8" fill="rgba(20,17,31,0.12)" stroke="rgba(245,184,46,0.45)" stroke-width="1.5" stroke-dasharray="6,4" />
         `;
       default: {
-        if (ent.id.startsWith('act3_') && !ent.id.startsWith('act3_exit_')) {
+        if (pack?.pack_id === 'us_oh_canton' && ent.id.startsWith('act3_') && !ent.id.startsWith('act3_exit_')) {
           return renderAct3EntitySprite(ent);
         }
         // Navigation Exit Signs
-        const isBack = ent.id.endsWith('plaza') || ent.id.endsWith('hub')
+        const isBack = ent.id.endsWith('plaza') || ent.id.endsWith('hub') || ent.id.endsWith('past_site')
           || ent.id.includes('hoover_2026') || ent.id.includes('zollinger')
           || ent.id.includes('_back_') || ent.id.includes('porch') || ent.id.includes('hotel');
         const fill = isBack ? '#48e5c2' : '#f5b82e';
@@ -3223,6 +3461,8 @@ const Engine = (() => {
         const label = ent.id === 'exit_to_present_alley' ? 'ALLEY ➔'
           : ent.id === 'exit_to_present_plaza' ? '⬅ PLAZA'
           : ent.id === 'exit_to_past_alley' ? `${meta.eras.past_year} ALLEY ➔`
+          : ent.id === 'act2_exit_to_archive' ? 'ARCHIVE ➔'
+          : ent.id === 'act2_exit_to_past_site' ? '⬅ ANCHOR'
           : ent.id === 'act2_exit_to_monument_2026' ? 'ROTUNDA ➔'
           : ent.id === 'act2_exit_to_aultman' ? 'AULTMAN ➔'
           : ent.id === 'act2_exit_to_monument_1907' ? '108 STEPS ➔'
@@ -3816,6 +4056,18 @@ const Engine = (() => {
     SFX.click();
     const f = state.flags;
     if (state.currentAct === 'act_3') {
+      if (pack?.pack_id !== 'us_oh_canton') {
+        if (!f.ACT3_DECODED_COORDS) {
+          return say('Hint', `Inspect the Temporal Decoder in ${packMeta.presentYear} first, then jump to each historic era via the Chrono-Booth, Chrono-Dial, or Street Map!`);
+        }
+        if (!f.ACT3_GOT_SEAL_TOKEN || !f.ACT3_GOT_BID_BRIEFCASE) {
+          return say('Hint', 'Collect the Founder Brass Token & Blueprint in the two historic eras and exchange them at their pedestals before jumping to 2126!');
+        }
+        if (!f.ACT3_COMPLETED) {
+          return say('Hint', 'Jump to 2126 and place both Act 3 anchors onto the Tricentennial Chrono-Pedestal!');
+        }
+        return say('Hint', `Chrono-${pack.city_metadata.city_name} Complete! Open the Real History Notebook to browse all discovered cards.`);
+      }
       if (!f.ACT3_GOT_SEAL_TOKEN) {
         return say('Hint', 'Act 3 Branch A: Pick a Fresh Scarlet Carnation at 1896 McKinley Front Porch for William McKinley\'s lapel, grab a Railway Chronometer Gear at 1925 Dueber-Hampden Watch Works, and sync the 1896 B&O Railroad delegation bell!');
       }
@@ -3834,6 +4086,18 @@ const Engine = (() => {
       return say('Hint', 'Chrono-Canton Complete! Browse all 20 Real History Cards in the History Notebook or revisit any era on the Downtown Street Map!');
     }
     if (state.currentAct === 'act_2') {
+      if (pack?.pack_id !== 'us_oh_canton') {
+        if (!f.ACT2_KNOWS_HOOVER_CODE) {
+          return say('Hint', `Inspect the ${packMeta.presentYear} Archive Plaque first, then jump to the past era via the Chrono-Booth or Chrono-Dial!`);
+        }
+        if (!f.ACT2_GOT_RELIC_A || !f.ACT2_GOT_LINEN_FILTER) {
+          return say('Hint', 'Pick up the Blueprint Relic at the anchor site, walk to the supporting Archive, grab the Brass Archive Wrench, and unlock the Sealed Vault!');
+        }
+        if (!(f.ACT2_COMPLETED || f.FLAG_ACT2_COMPLETE)) {
+          return say('Hint', 'Combine the Blueprint Relic and Archive Seal Key in your inventory, then apply the Restoration Seal at the Restoration Bench!');
+        }
+        return say('Hint', 'Act 2 Complete! Switch to Act 3 or inspect the Real History Notebook.');
+      }
       if (!f.ACT2_GOT_LINEN_FILTER) {
         return say('Hint', 'Act 2 Branch A: Grab the 1890s Silver Dollar from Zollinger\'s lost-and-found bin (or the spare tin tray on the shelf) in 1907, then visit 1907 Aultman Hospital to get the Sterilized Linen Pillowcase Filter!');
       }
@@ -3852,9 +4116,6 @@ const Engine = (() => {
     const hub = pack.templates.FOUNDING_EVENT_NODE.historical_payload;
     const biz = pack.templates.LONGEST_RUNNING_BIZ_CLUE.historical_payload;
 
-    if (screenId.startsWith('act3_')) {
-      return renderAct3Backdrop(screenId);
-    }
     if (!f.CHRONO_UNLOCKED) {
       return say('Hint', `Go to the 2026 Alley, grab the ${itemName('item_timken_grease')} from the cart, use it on the rusted shadowbox, unscrew it with your Pocket Quarter, and insert the emblem into the Chrono-Booth!`);
     }
@@ -3902,7 +4163,16 @@ const Engine = (() => {
     const currentScreenObj = packMeta.screensById[state.screen];
     const currentNodeId = currentScreenObj?.map_node_id || null;
 
-    const baseMap = `
+    const isCanton = pack.pack_id === 'us_oh_canton';
+    const pal = pack?.city_metadata?.palette_seed || pack?.palette_seed || {};
+    const cityName = pack?.city_metadata?.city_name || 'Downtown';
+    const routesHtml = !isCanton && packMeta.mapNodes.length > 1
+      ? packMeta.mapNodes.slice(1).map((n, idx) => {
+          const prev = packMeta.mapNodes[idx];
+          return `<line x1="${prev.x}" y1="${prev.y}" x2="${n.x}" y2="${n.y}" stroke="${pal.accent_metal || '#4a3f6e'}" stroke-width="4" stroke-dasharray="6,6" opacity="0.55" />`;
+        }).join('')
+      : '';
+    const baseMap = isCanton ? `
       <rect width="800" height="460" fill="#181328" />
       <!-- Subtle Map Grid -->
       <g stroke="rgba(255,255,255,0.04)" stroke-width="1">
@@ -3929,6 +4199,16 @@ const Engine = (() => {
         <text x="364" y="446" text-anchor="end">CLEVELAND AVE NW</text>
         <text x="122" y="424" text-anchor="start">AULTMAN CORRIDOR</text>
       </g>
+    ` : `
+      <rect width="800" height="460" fill="#181328" />
+      <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
+        <line x1="0" y1="115" x2="800" y2="115" /><line x1="0" y1="230" x2="800" y2="230" /><line x1="0" y1="345" x2="800" y2="345" />
+        <line x1="200" y1="0" x2="200" y2="460" /><line x1="400" y1="0" x2="400" y2="460" /><line x1="600" y1="0" x2="600" y2="460" />
+      </g>
+      <path d="M24,230 L776,230" stroke="#2f2847" stroke-width="16" />
+      <path d="M400,24 L400,436" stroke="#393057" stroke-width="18" />
+      ${routesHtml}
+      <text x="400" y="26" text-anchor="middle" fill="${pal.neon_sign || '#f5b82e'}" font-size="12" font-weight="900" letter-spacing="1.2">${esc(cityName.toUpperCase())} HISTORICAL MAP</text>
     `;
 
     const pinsHtml = packMeta.mapNodes.map(node => {
@@ -4077,7 +4357,7 @@ const Engine = (() => {
           <div class="history-card-title">${esc(c.title)}</div>
           <div class="history-card-landmark">${esc(c.landmark)}</div>
           <p class="history-card-summary">${esc(c.summary)}</p>
-          <div class="history-card-fact"><strong>Real History:</strong> ${esc(c.fun_fact)}</div>
+          <div class="history-card-fact"><strong>Real History:</strong> ${esc(c.fun_fact)}${c.source_url && /^https?:\/\//i.test(c.source_url) ? ` <a href="${esc(c.source_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);">Source ↗</a>` : ''}</div>
         </div>
       `;
     }).join('\n');
