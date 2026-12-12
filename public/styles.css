@@ -71,6 +71,7 @@ body {
 }
 
 .brand-title {
+  margin: 0;
   font-size: 1.15rem;
   font-weight: 900;
   letter-spacing: 1px;

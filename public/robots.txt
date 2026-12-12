@@ -1,0 +1,5 @@
+# Staging noindex protection — disallow all crawlers on canton.jeffhub.net until production launch.
+# Sitemap: https://canton.jeffhub.net/sitemap.xml
+
+User-agent: *
+Disallow: /

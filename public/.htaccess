@@ -7,3 +7,12 @@
     RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 </IfModule>
+
+# Staging noindex protection for *.jeffhub.net (preserves /.well-known/ exclusions)
+<IfModule mod_setenvif.c>
+    SetEnvIfNoCase Host "(^|\.)jeffhub\.net$" STAGING_HOST
+    SetEnvIfNoCase Request_URI "^/\.well-known/" !STAGING_HOST
+</IfModule>
+<IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex, nofollow, noarchive" env=STAGING_HOST
+</IfModule>

@@ -16,9 +16,9 @@ Act 2 plates:
   - bg_act2_monument_1907.webp
   - bg_act2_monument_2026.webp
   - bg_act2_palace_1926.webp
-  - bg_act2_hoover_2026.webp (optional — falls back to Victorian museum SVG until dropped in)
+  - bg_act2_hoover_2026.webp
 
-Act 3 plates (all optional — fall back to procedural SVG backdrops until dropped in):
+Act 3 plates:
   - bg_act3_hof_2026.webp
   - bg_act3_front_porch_1896.webp
   - bg_act3_dueber_1925.webp
