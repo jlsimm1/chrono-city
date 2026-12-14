@@ -29,6 +29,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from comedy_pass import apply_comedy_pass  # noqa: E402
 from verify_graph import _eval_flag_expr, validate_pack_schema, verify_pack_solvability  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -2000,11 +2001,13 @@ def compile_dossier_to_pack(dossier: Dict[str, Any], acts: str = "auto") -> Dict
 def compile_and_verify(
     dossier: Dict[str, Any],
     acts: str = "auto",
+    apply_comedy: bool = True,
 ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """
     Compile a dossier and run the hard solvability gate.
     If initial compilation fails schema or graph-walk checks, automatically
-    retry using safe deterministic slot templates.
+    retry using safe deterministic slot templates. Optionally runs the Phase 4C
+    comedy/banter polish pass while verifying immutable tokens & solvability.
     """
     pack = compile_dossier_to_pack(dossier, acts=acts)
     ok, errors = verify_pack_solvability(pack)
@@ -2013,22 +2016,29 @@ def compile_and_verify(
         "fallback_retry_used": False,
         "initial_errors": errors,
         "final_errors": [],
+        "comedy_stats": None,
     }
-    if ok:
-        return pack, diagnostics
+    if not ok:
+        # Automated retry with safe deterministic slot templates
+        safe_dossier = _build_safe_fallback_dossier(dossier)
+        pack = compile_dossier_to_pack(safe_dossier, acts=acts)
+        retry_ok, retry_errors = verify_pack_solvability(pack)
+        diagnostics["fallback_retry_used"] = True
+        diagnostics["final_errors"] = retry_errors
+        if not retry_ok:
+            raise RuntimeError(
+                "Pack failed solvability gate even after deterministic fallback retry: "
+                + "; ".join(retry_errors)
+            )
 
-    # Automated retry with safe deterministic slot templates
-    safe_dossier = _build_safe_fallback_dossier(dossier)
-    retry_pack = compile_dossier_to_pack(safe_dossier, acts=acts)
-    retry_ok, retry_errors = verify_pack_solvability(retry_pack)
-    diagnostics["fallback_retry_used"] = True
-    diagnostics["final_errors"] = retry_errors
-    if not retry_ok:
-        raise RuntimeError(
-            "Pack failed solvability gate even after deterministic fallback retry: "
-            + "; ".join(retry_errors)
-        )
-    return retry_pack, diagnostics
+    if apply_comedy:
+        polished_pack, comedy_stats = apply_comedy_pass(pack)
+        comedy_ok, _comedy_errors = verify_pack_solvability(polished_pack)
+        diagnostics["comedy_stats"] = comedy_stats
+        if comedy_ok:
+            pack = polished_pack
+
+    return pack, diagnostics
 
 
 def register_in_manifest(pack: Dict[str, Any], manifest_path: Path = DEFAULT_MANIFEST_PATH) -> None:
@@ -2079,6 +2089,11 @@ def main() -> int:
         default=str(DEFAULT_MANIFEST_PATH),
         help="Path to manifest.json (default: public/packs/manifest.json)",
     )
+    parser.add_argument(
+        "--no-comedy",
+        action="store_true",
+        help="Skip the Phase 4C comedy/banter polish pass",
+    )
     args = parser.parse_args()
 
     dossier_path = Path(args.dossier)
@@ -2090,7 +2105,9 @@ def main() -> int:
         dossier = json.load(f)
 
     try:
-        pack, diag = compile_and_verify(dossier, acts=args.acts)
+        pack, diag = compile_and_verify(
+            dossier, acts=args.acts, apply_comedy=not args.no_comedy
+        )
     except Exception as exc:
         print(f"[FAIL] Compilation/solvability gate failed: {exc}", file=sys.stderr)
         return 1

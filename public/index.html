@@ -39,6 +39,7 @@
           <div id="brand-sub" class="brand-sub">Loading city pack...</div>
         </div>
         <div class="top-bar-actions-mobile">
+          <button id="btn-cities-mobile" type="button" class="mobile-only icon-pill-btn" title="Select City Pack" aria-label="Open City Launcher">🏙️</button>
           <button id="btn-map-mobile" type="button" class="mobile-only icon-pill-btn" title="Downtown Street Map" aria-label="Open Street Map">🗺️</button>
           <button id="btn-history-mobile" type="button" class="mobile-only icon-pill-btn history-btn" title="Real History Notebook" aria-label="Open History Notebook">📖<span id="history-badge-mobile" class="unread-badge" style="display:none;"></span></button>
           <button id="btn-hint-mobile" type="button" class="btn-gold mobile-only" aria-label="Show hint">Hint</button>
@@ -46,6 +47,7 @@
         </div>
       </div>
       <div id="toolbar-controls" class="toolbar-controls">
+        <button id="btn-cities" type="button" class="desktop-only" title="Open City Selector Launcher">🏙️ Cities</button>
         <select id="pack-selector" title="Switch City Pack" aria-label="Switch City Pack"></select>
         <select id="act-selector" title="Act Selector" aria-label="Select Act"></select>
         <button id="btn-map" type="button" class="desktop-only" title="Downtown Street Map">🗺️ Map</button>
@@ -239,6 +241,20 @@
       </div>
       <div id="history-filters" class="history-filters" role="tablist" aria-label="Filter history cards"></div>
       <div id="history-cards-grid" class="history-cards-grid"></div>
+    </div>
+  </div>
+
+  <!-- City Selector Launcher Modal -->
+  <div id="city-launcher-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="city-launcher-title">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <div id="city-launcher-title" class="modal-title">🏙️ Chrono-City Selector Launcher</div>
+        <button type="button" id="btn-close-city-launcher">Close</button>
+      </div>
+      <p class="city-launcher-intro">
+        Choose a playable Ohio city adventure below. Default launch opens <strong>Canton</strong>, and saved progress stays separate per city.
+      </p>
+      <div id="city-launcher-grid" class="city-launcher-grid"></div>
     </div>
   </div>
 

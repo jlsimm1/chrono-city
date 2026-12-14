@@ -236,6 +236,7 @@ const Engine = (() => {
   let bannerDismissed = false;
   let historyFilter = 'all';
   let activeSafeMode = 'act1_diebold';
+  let manifestPacks = [];
   const sam = { x: 224, y: 356, dir: 1, frame: 'idle', screen: null };
 
   const dom = {
@@ -287,6 +288,8 @@ const Engine = (() => {
     historyCardsGrid: document.getElementById('history-cards-grid'),
     historyBadge: document.getElementById('history-badge'),
     historyBadgeMobile: document.getElementById('history-badge-mobile'),
+    cityLauncherModal: document.getElementById('city-launcher-modal'),
+    cityLauncherGrid: document.getElementById('city-launcher-grid'),
     resetModal: document.getElementById('reset-modal'),
     resetModalDesc: document.getElementById('reset-modal-desc'),
     victoryModal: document.getElementById('victory-modal'),
@@ -2561,7 +2564,136 @@ const Engine = (() => {
     };
   }
 
-  function renderThemedExpansionBackdrop(scr, pal) {
+  const THEME_PALETTES = {
+    rust_belt_brick: {
+      label: 'Rust Belt Brick & Steel',
+      sky_present: '#5a7d9a',
+      sky_past: '#c9b08b',
+      masonry_primary: '#8b4535',
+      masonry_secondary: '#5e3a32',
+      accent_metal: '#b8860b',
+      foliage: '#3b6e4c',
+      neon_sign: '#e85d3f',
+      ground_present: '#68627a',
+      ground_past: '#695645',
+      trim_wall: '#f0cfa0',
+      showroom_wainscot: '#8f4d1e',
+      alley_brick: '#8f3d3d',
+    },
+    riverfront: {
+      label: 'Riverfront & Canal Landing',
+      sky_present: '#5d9ec9',
+      sky_past: '#d6c49e',
+      masonry_primary: '#9c6b4f',
+      masonry_secondary: '#4a6475',
+      accent_metal: '#c49a45',
+      foliage: '#2f6f4e',
+      neon_sign: '#45b8ac',
+      ground_present: '#6d7a84',
+      ground_past: '#7a6855',
+      trim_wall: '#ebd8b8',
+      showroom_wainscot: '#5e4934',
+      alley_brick: '#7c5844',
+    },
+    prairie_town: {
+      label: 'Prairie Town Square',
+      sky_present: '#5c9be6',
+      sky_past: '#e0c794',
+      masonry_primary: '#c29b61',
+      masonry_secondary: '#7a5c43',
+      accent_metal: '#d4a017',
+      foliage: '#4c8c3a',
+      neon_sign: '#f5b82e',
+      ground_present: '#837b6c',
+      ground_past: '#75634b',
+      trim_wall: '#f7e6c4',
+      showroom_wainscot: '#7c5633',
+      alley_brick: '#9e6b47',
+    },
+    coastal: {
+      label: 'Coastal Harbor & Pier',
+      sky_present: '#4d92cc',
+      sky_past: '#d4c6aa',
+      masonry_primary: '#6f8596',
+      masonry_secondary: '#3c5a72',
+      accent_metal: '#d4af37',
+      foliage: '#2f7a66',
+      neon_sign: '#48e5c2',
+      ground_present: '#627482',
+      ground_past: '#665b4f',
+      trim_wall: '#e6edf2',
+      showroom_wainscot: '#3f5a70',
+      alley_brick: '#5f7382',
+    },
+  };
+
+  function resolveCityTheme() {
+    const raw = (
+      pack?.architectural_theme
+      || pack?.city_metadata?.architectural_theme
+      || pack?.theme_metadata?.architectural_theme
+      || 'rust_belt_brick'
+    ).toLowerCase();
+    let key = raw;
+    if (raw === 'prairie_courthouse') key = 'prairie_town';
+    else if (raw === 'coastal_harbor') key = 'coastal';
+    else if (!THEME_PALETTES[raw]) key = 'rust_belt_brick';
+    const base = THEME_PALETTES[key];
+    const seed = pack?.city_metadata?.palette_seed || pack?.palette_seed || {};
+    return {
+      key,
+      pal: { ...base, ...seed },
+    };
+  }
+
+  function renderThemeHorizonMotif(themeKey, pal, isPresent, isFuture) {
+    if (isFuture) return '';
+    const accent = pal.accent_metal || '#f5b82e';
+    const foliage = pal.foliage || '#3b6e4c';
+    if (themeKey === 'riverfront') {
+      return `
+        <!-- Riverfront Water Band & Arch Bridge Silhouette -->
+        <rect x="0" y="290" width="960" height="35" fill="${isPresent ? '#2b6cb0' : '#4a6b7d'}" opacity="0.72" />
+        <path d="M80,295 Q220,248 360,295 M360,295 Q500,248 640,295 M640,295 Q780,248 920,295" fill="none" stroke="${accent}" stroke-width="3" opacity="0.65" />
+        <line x1="60" y1="295" x2="930" y2="295" stroke="${INK}" stroke-width="2" opacity="0.6" />
+        <circle cx="888" cy="288" r="28" fill="${foliage}" stroke="${INK}" stroke-width="2" opacity="0.88" />
+      `;
+    }
+    if (themeKey === 'prairie_town') {
+      return `
+        <!-- Prairie Horizon Trees & Distant Grain/Cupola Silhouette -->
+        <ellipse cx="140" cy="242" rx="85" ry="26" fill="rgba(255,255,255,0.22)" />
+        <ellipse cx="780" cy="228" rx="95" ry="28" fill="rgba(255,255,255,0.22)" />
+        <rect x="442" y="240" width="76" height="85" fill="${pal.masonry_primary}" stroke="${INK}" stroke-width="2" opacity="0.55" />
+        <polygon points="434,240 480,204 526,240" fill="${accent}" stroke="${INK}" stroke-width="2" opacity="0.7" />
+        <circle cx="98" cy="296" r="32" fill="${foliage}" stroke="${INK}" stroke-width="2" opacity="0.9" />
+        <circle cx="872" cy="294" r="34" fill="${foliage}" stroke="${INK}" stroke-width="2" opacity="0.9" />
+      `;
+    }
+    if (themeKey === 'coastal') {
+      return `
+        <!-- Coastal Harbor Bay & Lighthouse Beacon -->
+        <rect x="0" y="288" width="960" height="37" fill="${isPresent ? '#2a6f97' : '#4a687a'}" opacity="0.75" />
+        <path d="M30,308 Q90,302 150,308 T270,308 T390,308 T510,308 T630,308 T750,308 T870,308" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2" />
+        <polygon points="846,288 854,196 876,196 884,288" fill="#f8f9fa" stroke="${INK}" stroke-width="2" opacity="0.88" />
+        <rect x="852" y="182" width="26" height="14" rx="3" fill="${accent}" stroke="${INK}" stroke-width="2" />
+        <polygon points="878,189 958,160 958,212" fill="rgba(255,235,140,0.22)" />
+      `;
+    }
+    // rust_belt_brick default
+    return `
+      <!-- Rust Belt Steel Truss & Industrial Brick Horizon -->
+      <g stroke="${INK}" stroke-width="2" opacity="0.68">
+        <rect x="242" y="218" width="18" height="107" fill="${pal.masonry_secondary}" />
+        <rect x="276" y="232" width="16" height="93" fill="${pal.masonry_secondary}" />
+        <line x1="304" y1="262" x2="652" y2="262" stroke="${accent}" stroke-width="3" />
+        <path d="M304,262 L338,236 L372,262 L406,236 L440,262 L520,262 L554,236 L588,262 L622,236 L652,262" fill="none" stroke="${accent}" stroke-width="2" />
+      </g>
+      <circle cx="888" cy="292" r="30" fill="${foliage}" stroke="${INK}" stroke-width="2" opacity="0.88" />
+    `;
+  }
+
+  function renderThemedExpansionBackdrop(scr, pal, themeKey) {
     const cityName = pack?.city_metadata?.city_name || 'City';
     const isFuture = scr.era >= 2100;
     const isPresent = scr.era >= packMeta.presentYear && !isFuture;
@@ -2582,17 +2714,18 @@ const Engine = (() => {
         </linearGradient>
       </defs>
       <rect width="960" height="325" fill="url(#expSky_${esc(scr.screen_id)})" />
+      ${renderThemeHorizonMotif(themeKey, pal, isPresent, isFuture)}
       <g stroke="${INK}" stroke-width="2">
-        <rect x="34" y="136" width="128" height="189" fill="${brick}" opacity="0.9" />
-        <rect x="172" y="102" width="142" height="223" fill="${pal?.masonry_secondary || '#4e3932'}" opacity="0.92" />
-        <rect x="650" y="114" width="136" height="211" fill="${pal?.masonry_secondary || '#4e3932'}" opacity="0.92" />
-        <rect x="796" y="142" width="130" height="183" fill="${brick}" opacity="0.9" />
+        <rect x="34" y="136" width="128" height="189" fill="${brick}" opacity="0.92" />
+        <rect x="172" y="102" width="142" height="223" fill="${pal?.masonry_secondary || '#4e3932'}" opacity="0.94" />
+        <rect x="650" y="114" width="136" height="211" fill="${pal?.masonry_secondary || '#4e3932'}" opacity="0.94" />
+        <rect x="796" y="142" width="130" height="183" fill="${brick}" opacity="0.92" />
       </g>
-      <circle cx="888" cy="288" r="34" fill="${foliage}" stroke="${INK}" stroke-width="2" opacity="0.85" />
+      <circle cx="888" cy="288" r="34" fill="${foliage}" stroke="${INK}" stroke-width="2" opacity="0.88" />
       <rect x="356" y="20" width="530" height="40" rx="8" fill="#171226" stroke="${isDone ? '#69db7c' : trim}" stroke-width="2.5" />
       <text x="621" y="45" text-anchor="middle" fill="${isDone ? '#69db7c' : neon}" font-size="12.5" font-weight="900">${esc((scr.title.length > 48 ? scr.title.slice(0, 47) + '…' : scr.title).toUpperCase())}</text>
-      <text x="621" y="78" text-anchor="middle" fill="#f4f1de" font-size="11" font-weight="700" opacity="0.9">${esc(cityName)} · ${esc(scr.era)} ${isDone ? '✓ RESTORED' : ''}</text>
-      <rect x="0" y="325" width="960" height="105" fill="${isFuture ? '#27324d' : (isPresent ? '#565069' : '#695645')}" stroke="${INK}" stroke-width="2" />
+      <text x="621" y="78" text-anchor="middle" fill="#f4f1de" font-size="11" font-weight="700" opacity="0.9">${esc(cityName)} · ${esc(scr.era)} · ${esc(THEME_PALETTES[themeKey]?.label || themeKey)} ${isDone ? '✓ RESTORED' : ''}</text>
+      <rect x="0" y="325" width="960" height="105" fill="${isFuture ? '#27324d' : (isPresent ? (pal?.ground_present || '#565069') : (pal?.ground_past || '#695645'))}" stroke="${INK}" stroke-width="2" />
       <line x1="0" y1="366" x2="960" y2="366" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
     `;
   }
@@ -2603,7 +2736,9 @@ const Engine = (() => {
     const hub = pack.templates.FOUNDING_EVENT_NODE.historical_payload;
     const biz = pack.templates.LONGEST_RUNNING_BIZ_CLUE.historical_payload;
     const isCanton = pack.pack_id === 'us_oh_canton';
-    const pal = !isCanton ? (meta?.palette_seed || pack?.palette_seed || null) : null;
+    const resolvedTheme = !isCanton ? resolveCityTheme() : null;
+    const themeKey = resolvedTheme?.key || 'rust_belt_brick';
+    const pal = resolvedTheme?.pal || null;
 
     if (isCanton && screenId.startsWith('act3_')) {
       return renderAct3Backdrop(screenId);
@@ -2611,7 +2746,7 @@ const Engine = (() => {
 
     if (!isCanton && (screenId.startsWith('act2_') || screenId.startsWith('act3_'))) {
       const scrObj = packMeta?.screensById?.[screenId];
-      if (scrObj) return renderThemedExpansionBackdrop(scrObj, pal);
+      if (scrObj) return renderThemedExpansionBackdrop(scrObj, pal, themeKey);
     }
 
     if (screenId === 'present_plaza') {
@@ -2622,6 +2757,9 @@ const Engine = (() => {
       const skyMid = f.TIMELINE_RESTORED ? (pal?.masonry_secondary || '#4c86d6') : '#7b2978';
       const skyBot = f.TIMELINE_RESTORED ? '#99d5f5' : '#de6cb6';
       const bldgFill = pal?.masonry_primary || '#2d244d';
+      const walkTop = pal?.ground_present || '#76708a';
+      const walkBot = pal?.masonry_secondary || '#4e495e';
+      const horizonMotif = pal ? renderThemeHorizonMotif(themeKey, pal, true, false) : '';
 
       return `
         <defs>
@@ -2631,13 +2769,14 @@ const Engine = (() => {
             <stop offset="100%" stop-color="${skyBot}" />
           </linearGradient>
           <linearGradient id="plazaWalk" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#76708a" />
-            <stop offset="100%" stop-color="#4e495e" />
+            <stop offset="0%" stop-color="${walkTop}" />
+            <stop offset="100%" stop-color="${walkBot}" />
           </linearGradient>
         </defs>
         <rect width="960" height="430" fill="url(#plazaSky)" />
         <!-- Horizon Haze & Distant Cityscape -->
         <rect x="0" y="215" width="960" height="110" fill="rgba(255,255,255,0.06)" />
+        ${horizonMotif}
         <g stroke="${INK}" stroke-width="2">
           <rect x="0" y="148" width="92" height="177" fill="${pal ? bldgFill : '#231c3d'}" />
           <rect x="92" y="108" width="118" height="217" fill="${bldgFill}" />
@@ -2656,17 +2795,17 @@ const Engine = (() => {
         <!-- Threatened Modern Landmark Dome / Glitch -->
         <g transform="translate(335, 30)">
           ${f.TIMELINE_RESTORED
-            ? `<ellipse cx="145" cy="116" rx="108" ry="60" fill="#f5b82e" stroke="${INK}" stroke-width="2.5" />
+            ? `<ellipse cx="145" cy="116" rx="108" ry="60" fill="${pal?.accent_metal || '#f5b82e'}" stroke="${INK}" stroke-width="2.5" />
                <path d="M55,112 A90,48 0 0,1 235,112" fill="none" stroke="#fff3bf" stroke-width="3" opacity="0.7" />
                <rect x="37" y="112" width="216" height="72" fill="#e8e2d0" stroke="${INK}" stroke-width="2.5" />
                <rect x="37" y="112" width="216" height="14" fill="#d3cbb8" />
-               <text x="145" y="96" text-anchor="middle" font-size="28">🏈</text>`
+               <text x="145" y="96" text-anchor="middle" font-size="28">${isCanton ? '🏈' : (themeKey === 'riverfront' ? '🚢' : (themeKey === 'coastal' ? '⚓' : (themeKey === 'prairie_town' ? '🌾' : '🏛️')))}</text>`
             : `<rect x="42" y="72" width="206" height="110" rx="10" fill="#d94884" stroke="${INK}" stroke-width="2.5" stroke-dasharray="8,5" />
                <rect x="52" y="82" width="186" height="90" rx="6" fill="#ff75ad" opacity="0.45" />
                <text x="145" y="122" text-anchor="middle" font-size="32">🏏</text>
                <text x="145" y="152" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">TEMPORAL GLITCH!</text>`}
-          <rect x="0" y="168" width="290" height="30" rx="6" fill="#171226" stroke="#f5b82e" stroke-width="2" />
-          <text x="145" y="188" text-anchor="middle" fill="#f5b82e" font-size="12" font-weight="900">${esc(lmName.toUpperCase())}</text>
+          <rect x="0" y="168" width="290" height="30" rx="6" fill="#171226" stroke="${pal?.neon_sign || '#f5b82e'}" stroke-width="2" />
+          <text x="145" y="188" text-anchor="middle" fill="${pal?.accent_metal || '#f5b82e'}" font-size="12" font-weight="900">${esc(lmName.toUpperCase())}</text>
         </g>
         <!-- Streetlamps on Horizon -->
         <g stroke="${INK}" stroke-width="2">
@@ -2691,6 +2830,9 @@ const Engine = (() => {
     }
 
     if (screenId === 'present_alley') {
+      const brickTone = pal?.alley_brick || '#8f3d3d';
+      const brickMortar = pal?.masonry_secondary || '#782f2f';
+      const alleyGround = pal?.ground_present || '#595366';
       let bricks = '';
       for (let row = 0; row < 8; row += 1) {
         const yy = 44 + row * 34;
@@ -2698,32 +2840,32 @@ const Engine = (() => {
         for (let col = 0; col < 14; col += 1) {
           const xx = 42 + col * 64 + offset;
           if (xx < 880) {
-            bricks += `<rect x="${xx}" y="${yy}" width="46" height="16" rx="2" fill="#782f2f" opacity="0.55" />`;
+            bricks += `<rect x="${xx}" y="${yy}" width="46" height="16" rx="2" fill="${brickMortar}" opacity="0.55" />`;
           }
         }
       }
       return `
         <defs>
           <linearGradient id="alleySky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#1d162b" />
-            <stop offset="100%" stop-color="#3a284f" />
+            <stop offset="0%" stop-color="${pal?.sky_present || '#1d162b'}" />
+            <stop offset="100%" stop-color="${pal?.masonry_secondary || '#3a284f'}" />
           </linearGradient>
           <linearGradient id="alleyFloor" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#595366" />
+            <stop offset="0%" stop-color="${alleyGround}" />
             <stop offset="100%" stop-color="#3c3747" />
           </linearGradient>
         </defs>
         <rect width="960" height="430" fill="url(#alleySky)" />
         <!-- Brick Tavern Wall -->
-        <rect x="28" y="24" width="904" height="301" fill="#8f3d3d" stroke="${INK}" stroke-width="2" />
-        <rect x="28" y="24" width="904" height="16" fill="#6b2b2b" stroke="${INK}" stroke-width="2" />
+        <rect x="28" y="24" width="904" height="301" fill="${brickTone}" stroke="${INK}" stroke-width="2" />
+        <rect x="28" y="24" width="904" height="16" fill="${brickMortar}" stroke="${INK}" stroke-width="2" />
         ${bricks}
         <!-- Alley Pipes & Fire Escape Trim -->
         <rect x="336" y="40" width="14" height="285" fill="#463f54" stroke="${INK}" stroke-width="2" />
         <rect x="614" y="40" width="14" height="285" fill="#463f54" stroke="${INK}" stroke-width="2" />
         <!-- Business Signage -->
-        <rect x="275" y="44" width="410" height="44" rx="8" fill="#171226" stroke="#f5b82e" stroke-width="2" />
-        <text x="480" y="72" text-anchor="middle" fill="#f5b82e" font-size="18" font-weight="900">${esc(biz.business_name.toUpperCase())} — EST. ${esc(biz.established_year)}</text>
+        <rect x="275" y="44" width="410" height="44" rx="8" fill="#171226" stroke="${pal?.neon_sign || '#f5b82e'}" stroke-width="2" />
+        <text x="480" y="72" text-anchor="middle" fill="${pal?.accent_metal || '#f5b82e'}" font-size="18" font-weight="900">${esc(biz.business_name.toUpperCase())} — EST. ${esc(biz.established_year)}</text>
         <!-- Alley Lamp -->
         <g stroke="${INK}" stroke-width="2">
           <rect x="854" y="135" width="12" height="190" fill="#2e293d" />
@@ -2743,15 +2885,18 @@ const Engine = (() => {
     }
 
     if (screenId === 'past_hub') {
+      const wallTop = pal?.trim_wall || '#f0cfa0';
+      const wallBot = pal?.sky_past || '#d4a36a';
+      const wainscot = pal?.showroom_wainscot || '#8f4d1e';
       return `
         <defs>
           <linearGradient id="showroomWall" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#f0cfa0" />
-            <stop offset="100%" stop-color="#d4a36a" />
+            <stop offset="0%" stop-color="${wallTop}" />
+            <stop offset="100%" stop-color="${wallBot}" />
           </linearGradient>
           <linearGradient id="showroomFloor" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#b86b24" />
-            <stop offset="100%" stop-color="#874913" />
+            <stop offset="0%" stop-color="${pal?.masonry_primary || '#b86b24'}" />
+            <stop offset="100%" stop-color="${pal?.masonry_secondary || '#874913'}" />
           </linearGradient>
         </defs>
         <rect width="960" height="325" fill="url(#showroomWall)" />
@@ -2768,11 +2913,11 @@ const Engine = (() => {
           <line x1="502" y1="166" x2="662" y2="166" />
         </g>
         <!-- Wood Wainscot Trim -->
-        <rect x="0" y="255" width="960" height="70" fill="#8f4d1e" stroke="${INK}" stroke-width="2" />
-        <rect x="668" y="294" width="74" height="31" rx="3" fill="#6b3814" stroke="${INK}" stroke-width="2" />
+        <rect x="0" y="255" width="960" height="70" fill="${wainscot}" stroke="${INK}" stroke-width="2" />
+        <rect x="668" y="294" width="74" height="31" rx="3" fill="${pal?.masonry_secondary || '#6b3814'}" stroke="${INK}" stroke-width="2" />
         <!-- Showroom Banner -->
-        <polygon points="245,16 715,12 708,62 252,66" fill="#8d1b3d" stroke="${INK}" stroke-width="2" />
-        <text x="480" y="45" text-anchor="middle" fill="#f5b82e" font-size="15" font-weight="900">${esc(hub.venue_name.toUpperCase())} — ${esc(hub.event_date.toUpperCase())}</text>
+        <polygon points="245,16 715,12 708,62 252,66" fill="${pal?.masonry_secondary || '#8d1b3d'}" stroke="${INK}" stroke-width="2" />
+        <text x="480" y="45" text-anchor="middle" fill="${pal?.accent_metal || '#f5b82e'}" font-size="15" font-weight="900">${esc(hub.venue_name.toUpperCase())} — ${esc(hub.event_date.toUpperCase())}</text>
         <!-- Showroom Floor Plane (y = 325..430) -->
         <rect x="0" y="325" width="960" height="105" fill="url(#showroomFloor)" stroke="${INK}" stroke-width="2" />
         <g stroke="#70380a" stroke-width="1.5">
@@ -2832,6 +2977,9 @@ const Engine = (() => {
     }
 
     // past_alley
+    const pastBrick = pal?.alley_brick || '#7d3f2e';
+    const pastBrickShade = pal?.masonry_secondary || '#632e20';
+    const pastGround = pal?.ground_past || '#695645';
     let oldBricks = '';
     for (let row = 0; row < 7; row += 1) {
       const yy = 42 + row * 38;
@@ -2839,28 +2987,28 @@ const Engine = (() => {
       for (let col = 0; col < 13; col += 1) {
         const xx = 42 + col * 68 + offset;
         if (xx < 880) {
-          oldBricks += `<rect x="${xx}" y="${yy}" width="48" height="18" rx="2" fill="#632e20" opacity="0.5" />`;
+          oldBricks += `<rect x="${xx}" y="${yy}" width="48" height="18" rx="2" fill="${pastBrickShade}" opacity="0.5" />`;
         }
       }
     }
     return `
       <defs>
         <linearGradient id="pastAlleySky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#211913" />
-          <stop offset="100%" stop-color="#423022" />
+          <stop offset="0%" stop-color="${pal?.sky_past ? '#2b241d' : '#211913'}" />
+          <stop offset="100%" stop-color="${pal?.masonry_secondary || '#423022'}" />
         </linearGradient>
         <linearGradient id="pastAlleyGround" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#695645" />
+          <stop offset="0%" stop-color="${pastGround}" />
           <stop offset="100%" stop-color="#47382b" />
         </linearGradient>
       </defs>
       <rect width="960" height="430" fill="url(#pastAlleySky)" />
-      <rect x="26" y="24" width="908" height="301" fill="#7d3f2e" stroke="${INK}" stroke-width="2" />
-      <rect x="26" y="24" width="908" height="16" fill="#5e2d20" stroke="${INK}" stroke-width="2" />
+      <rect x="26" y="24" width="908" height="301" fill="${pastBrick}" stroke="${INK}" stroke-width="2" />
+      <rect x="26" y="24" width="908" height="16" fill="${pastBrickShade}" stroke="${INK}" stroke-width="2" />
       ${oldBricks}
       <!-- Vintage Alley Wall Sign & Lamppost -->
-      <rect x="330" y="54" width="300" height="36" rx="6" fill="#2b1e14" stroke="#f5b82e" stroke-width="2" />
-      <text x="480" y="77" text-anchor="middle" fill="#f5b82e" font-size="14" font-weight="900">${esc(meta.eras.past_year)} SERVICE ALLEY</text>
+      <rect x="330" y="54" width="300" height="36" rx="6" fill="#2b1e14" stroke="${pal?.accent_metal || '#f5b82e'}" stroke-width="2" />
+      <text x="480" y="77" text-anchor="middle" fill="${pal?.accent_metal || '#f5b82e'}" font-size="14" font-weight="900">${esc(meta.eras.past_year)} SERVICE ALLEY</text>
       <g stroke="${INK}" stroke-width="2">
         <rect x="846" y="138" width="10" height="187" fill="#2f261e" />
         <polygon points="838,138 864,138 858,116 844,116" fill="#ffe08a" />
@@ -4424,6 +4572,125 @@ const Engine = (() => {
     dom.btnMenuToggle.setAttribute('aria-expanded', String(isOpen));
   }
 
+  const CITY_LAUNCHER_META = {
+    us_oh_canton: {
+      city: 'Canton, Ohio',
+      subtitle: 'Flagship 3-Act Adventure (1896–2126) · 18 Hand-Crafted Background Plates',
+      themeBadge: 'Flagship Plates · 3 Acts',
+    },
+    us_oh_cleveland: {
+      city: 'Cleveland, Ohio',
+      subtitle: 'Lakefront Industry, Cleveland Stadium (1931) & Erieview Skybridge',
+      themeBadge: 'Rust Belt Brick · 3 Acts',
+    },
+    us_oh_marietta: {
+      city: 'Marietta, Ohio',
+      subtitle: 'Ohio River Confluence, Campus Martius & Steamboat Heritage',
+      themeBadge: 'Riverfront · 2 Acts',
+    },
+    us_oh_north_canton: {
+      city: 'North Canton, Ohio',
+      subtitle: 'The Hoover Company, Price Park & Historic Main Street',
+      themeBadge: 'Rust Belt Brick · 1 Act',
+    },
+    us_oh_akron: {
+      city: 'Akron, Ohio',
+      subtitle: 'Goodyear Airdock & Lighter-Than-Air Charter Demo',
+      themeBadge: 'Demo Swap · 1 Act',
+    },
+  };
+
+  function getCityProgressBadge(packId) {
+    try {
+      const raw = localStorage.getItem(getSaveKey(packId));
+      if (!raw) return 'New Adventure';
+      const saved = JSON.parse(raw);
+      const flags = saved?.flags || {};
+      if (flags.ACT3_COMPLETED) return 'All Acts Complete ✓';
+      if (flags.TIMELINE_RESTORED) return 'Act 1 Restored ✓';
+      return 'In Progress';
+    } catch {
+      return 'New Adventure';
+    }
+  }
+
+  function selectCityPack(packEntry) {
+    if (!packEntry) return;
+    SFX.click();
+    if (dom.packSelector) {
+      dom.packSelector.value = packEntry.file;
+    }
+    try {
+      const nextUrl = new URL(window.location.href);
+      if (packEntry.pack_id === 'us_oh_canton') {
+        nextUrl.searchParams.delete('pack');
+      } else {
+        nextUrl.searchParams.set('pack', packEntry.pack_id);
+      }
+      window.history.replaceState({}, '', nextUrl.toString());
+    } catch {
+      // Ignore history errors on file://
+    }
+    if (dom.cityLauncherModal) {
+      dom.cityLauncherModal.classList.remove('open');
+    }
+    closeMobileMenu();
+    loadPackByUrl(`./${packEntry.file}`);
+  }
+
+  function renderCityLauncher() {
+    if (!dom.cityLauncherGrid) return;
+    const featuredOrder = ['us_oh_canton', 'us_oh_cleveland', 'us_oh_marietta', 'us_oh_north_canton'];
+    const ordered = [...manifestPacks].sort((a, b) => {
+      const ia = featuredOrder.indexOf(a.pack_id);
+      const ib = featuredOrder.indexOf(b.pack_id);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.pack_id.localeCompare(b.pack_id);
+    });
+
+    dom.cityLauncherGrid.innerHTML = '';
+    ordered.forEach((entry) => {
+      const info = CITY_LAUNCHER_META[entry.pack_id] || {
+        city: entry.label,
+        subtitle: entry.file,
+        themeBadge: 'City Pack',
+      };
+      const isCurrent = pack?.pack_id === entry.pack_id;
+      const progressLabel = getCityProgressBadge(entry.pack_id);
+
+      const card = document.createElement('div');
+      card.className = `city-card${isCurrent ? ' active' : ''}`;
+      card.innerHTML = `
+        <div>
+          <div class="city-card-head">
+            <div class="city-card-title">${esc(info.city)}</div>
+          </div>
+          <div class="city-card-sub">${esc(info.subtitle)}</div>
+        </div>
+        <div class="city-card-badges">
+          <span class="city-theme-pill">${esc(info.themeBadge)}</span>
+          <span class="city-progress-pill">${esc(progressLabel)}</span>
+        </div>
+        <div class="city-card-actions">
+          <button type="button" class="${isCurrent ? '' : 'btn-gold'}">${isCurrent ? 'Playing Now' : 'Launch City ▶'}</button>
+        </div>
+      `;
+      card.querySelector('button').onclick = () => selectCityPack(entry);
+      dom.cityLauncherGrid.appendChild(card);
+    });
+  }
+
+  function openCityLauncher() {
+    SFX.click();
+    closeMobileMenu();
+    renderCityLauncher();
+    if (dom.cityLauncherModal) {
+      dom.cityLauncherModal.classList.add('open');
+    }
+  }
+
   function openResetModal() {
     if (!pack) return;
     SFX.click();
@@ -4639,6 +4906,17 @@ const Engine = (() => {
 
     document.getElementById('btn-hint').onclick = giveHint;
     document.getElementById('btn-hint-mobile').onclick = giveHint;
+    const btnCities = document.getElementById('btn-cities');
+    if (btnCities) btnCities.onclick = openCityLauncher;
+    const btnCitiesMobile = document.getElementById('btn-cities-mobile');
+    if (btnCitiesMobile) btnCitiesMobile.onclick = openCityLauncher;
+    const btnCloseCityLauncher = document.getElementById('btn-close-city-launcher');
+    if (btnCloseCityLauncher) btnCloseCityLauncher.onclick = () => dom.cityLauncherModal?.classList.remove('open');
+    if (dom.cityLauncherModal) {
+      dom.cityLauncherModal.onclick = (e) => {
+        if (e.target === dom.cityLauncherModal) dom.cityLauncherModal.classList.remove('open');
+      };
+    }
     document.getElementById('btn-reset').onclick = openResetModal;
     document.getElementById('btn-close-reset').onclick = () => dom.resetModal.classList.remove('open');
     document.getElementById('btn-cancel-reset').onclick = () => dom.resetModal.classList.remove('open');
@@ -4697,8 +4975,9 @@ const Engine = (() => {
       const res = await fetch('./packs/manifest.json');
       if (!res.ok) throw new Error('Manifest load failed');
       const manifest = await res.json();
+      manifestPacks = Array.isArray(manifest.packs) ? manifest.packs : [];
       dom.packSelector.innerHTML = '';
-      manifest.packs.forEach(p => {
+      manifestPacks.forEach(p => {
         const opt = document.createElement('option');
         opt.value = p.file;
         opt.textContent = p.label;
@@ -4708,8 +4987,13 @@ const Engine = (() => {
         dom.packSelector.appendChild(opt);
       });
       dom.packSelector.onchange = () => {
-        closeMobileMenu();
-        loadPackByUrl(`./${dom.packSelector.value}`);
+        const selected = manifestPacks.find(p => p.file === dom.packSelector.value);
+        if (selected) {
+          selectCityPack(selected);
+        } else {
+          closeMobileMenu();
+          loadPackByUrl(`./${dom.packSelector.value}`);
+        }
       };
       await loadPackByUrl(`./${dom.packSelector.value}`);
     } catch (err) {

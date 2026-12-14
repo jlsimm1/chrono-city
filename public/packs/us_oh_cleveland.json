@@ -834,7 +834,7 @@
             "missing_flag_text": "Locked by a 1888 cipher! Inspect the archive plaque at Gen. Moses Cleaveland (2026) first.",
             "missing_item_text": "Latch is stuck\u2014grab the Brass Archive Wrench nearby first.",
             "success_text": "Unlocked James A. Garfield Memorial's vault and recovered the 1888 Archive Seal Key! Combine it with the 1888 Blueprint!",
-            "done_text": "Already recovered the 1888 Archive Seal Key from James A. Garfield Memorial."
+            "done_text": "Already recovered the 1888 Archive Seal Key from James A. Garfield Memorial. One miracle per visit!"
           }
         }
       ],
@@ -996,7 +996,7 @@
             "missing_flag_text": "Coordinates uncalibrated\u2014inspect the 2026 Temporal Decoder first!",
             "missing_item_text": "Needs the 1964 Founder Brass Token nearby.",
             "success_text": "Calibrated Erieview Tower and forged the 1964 City Origin Seal!",
-            "done_text": "Already forged the 1964 City Origin Seal."
+            "done_text": "Already forged the 1964 City Origin Seal. One miracle per visit!"
           }
         }
       ],
@@ -1080,7 +1080,7 @@
             "missing_flag_text": "Capsule seal locked\u2014inspect the 2026 Temporal Decoder first!",
             "missing_item_text": "Needs the 1796 Architectural Blueprint nearby.",
             "success_text": "Claimed the 1796 Civic Beacon from Public Square! Bring both Act 3 anchors to 2126!",
-            "done_text": "Already claimed the 1796 Civic Beacon."
+            "done_text": "Already claimed the 1796 Civic Beacon. One miracle per visit!"
           }
         }
       ],
@@ -1169,7 +1169,7 @@
               "ACT3_PLACED_BRIEFCASE",
               "ACT3_COMPLETED"
             ],
-            "missing_text": "Socket both the 1964 City Origin Seal (Erieview Tower) and 1796 Civic Beacon (Public Square) to complete Act 3!",
+            "missing_text": "Socket both the 1964 City Origin Seal (Erieview Tower) and 1796 Civic Beacon (Public Square) to complete Act 3! (No brute-forcing the timeline today!)",
             "success_text": "CHRONO-CLEVELAND COMPLETE! All 3 Acts restored!"
           }
         }
@@ -1692,7 +1692,7 @@
     }
   },
   "dialogue": {
-    "intro_banner": "SPARK! Your Standard Oil Chronometer Works Chrono-Booth misfires! Across Cleveland, Cleveland Museum of Art flickers into 'Cleveland Inflatable Flamingo Conservatory'!",
+    "intro_banner": "SPARK! Your Standard Oil Chronometer Works Chrono-Booth misfires! Across Cleveland, Cleveland Museum of Art flickers into 'Cleveland Inflatable Flamingo Conservatory'! (No, the zoning board definitely didn't approve that.)",
     "showroom_intro": [
       {
         "speaker": "Cleveland Civic Chair",
@@ -1700,20 +1700,20 @@
       },
       {
         "speaker": "Board Treasurer",
-        "text": "The touring carriage is jammed in the doorway so there's nowhere to sit!"
+        "text": "The touring carriage is jammed in the doorway so there's nowhere to sit! Nothing kills a historic vote like standing-room-only upholstery."
       },
       {
         "speaker": "Chief Delegate",
-        "text": "And it's sweltering in here\u2014bring us a cold pail from the back alley and crack that iron safe!"
+        "text": "And it's sweltering in here\u2014bring us a cold pail from the back alley and crack that iron safe! Even time travelers hydrate before signing history."
       }
     ],
     "tour_guide": {
-      "glitched": "Help! My Visit Cleveland guide says Cleveland Museum of Art has turned into 'Cleveland Inflatable Flamingo Conservatory'! Check SS William G. Mather Alley for a 1931 emblem to lock your Chrono-Booth!",
-      "restored": "Amazing! Cleveland Museum of Art is restored across the Cleveland skyline!"
+      "glitched": "Code red! My Visit Cleveland guide says Cleveland Museum of Art has turned into 'Cleveland Inflatable Flamingo Conservatory'! Check SS William G. Mather Alley for a 1931 emblem to lock your Chrono-Booth! Apparently time-travel doesn't come with a warranty!",
+      "restored": "Phew\u2014my tour brochure stopped vibrating! Cleveland Museum of Art is restored across the Cleveland skyline!"
     },
     "ralph_hay": {
-      "greeting_default": "Quick, traveler! Help save Cleveland's 1931 charter meeting at Cleveland Stadium!",
-      "greeting_progress": "Great headway! Clear the remaining blockers so we can sign the charter!",
+      "greeting_default": "Thank goodness\u2014someone who actually looks like they own a wrench! Help save Cleveland's 1931 charter meeting at Cleveland Stadium!",
+      "greeting_progress": "Great headway! Clear the remaining blockers so we can sign the charter! We're one signature away from not becoming a footnote.",
       "options": [
         {
           "id": "nfl_name",
@@ -1761,29 +1761,29 @@
       ]
     },
     "jim_thorpe": {
-      "before_beer": "Bring me a cold tin pail from SS William G. Mather Alley and I'll stay for the vote!",
+      "before_beer": "Bring me a cold tin pail from SS William G. Mather Alley and I'll stay for the vote! Dry charters are strictly against delegate bylaws.",
       "on_beer": "Now THAT tastes like genuine 'Cleveland William Sarsaparilla'! We're staying!",
-      "after_beer": "Refreshing! Now get that iron safe open!"
+      "after_beer": "Cold, crisp, and historically accurate! Now crack that iron safe before the ice melts!"
     },
     "george_halas": {
-      "before_car": "Fix that jammed touring carriage so we have proper running-board seating!",
-      "after_car": "Now this is executive seating! Bring out the charter!"
+      "before_car": "Fix that jammed touring carriage so we have proper running-board seating! I refuse to ratify history while squatting on a tool crate.",
+      "after_car": "Now THAT'S first-class running-board ergonomics! Hand over the charter!"
     },
     "mechanic": {
-      "before_fix": "Bring me a greased fuel from Standard Oil!",
+      "before_fix": "Bring me a greased fuel from Standard Oil! Dry metal makes this mechanic cry.",
       "need_grease": "Genuine Standard Oil craftsmanship\u2014coat that fuel in heavy machine grease first!",
-      "on_fix": "Fits like a dream! Rolling the carriage inside!"
+      "on_fix": "Spins smoother than a pocket watch! Fits like a dream! Rolling the carriage inside!"
     },
     "bartender": {
-      "no_password": "Back-alley rule, kid. No secret password, no pour!",
+      "no_password": "Back-alley house rules, pal. No secret password, no tin pail\u2014not even for a time traveler.",
       "need_pail": "You know 'Cleveland William Sarsaparilla'! Bring me an empty tin pail to fill.",
-      "on_pour": "One cold tin pail coming up\u2014keep it discreet!",
-      "after_pour": "Good luck over at Cleveland Stadium, kid."
+      "on_pour": "One cold tin pail coming up\u2014keep it discreet! If the constable asks, it's artisanal Cleveland radiator coolant.",
+      "after_pour": "Good luck over at Cleveland Stadium, kid. Try not to spill history on the cobblestones."
     },
     "parks_worker": {
-      "before_pin": "City orders\u2014plant this Ohio Buckeye Tree sapling right here in the alley patch.",
+      "before_pin": "City orders\u2014plant this Ohio Buckeye Tree sapling right here in the alley patch. Nobody told me the soil came with extra mystery.",
       "on_pin": "WHOA! That's Moses Cleaveland's 1796 survey marker (Public Square)! Replanting this sapling across the alley right away!",
-      "after_pin": "Safely replanted across the alley!"
+      "after_pin": "Safely replanted across the alley! Zero future lockboxes harmed in the making of this park!"
     },
     "victory": [
       {
@@ -1796,7 +1796,7 @@
       }
     ],
     "act2": {
-      "intro_banner": "CHRONOMETER ALERT: 1888 ANOMALY AT GEN. MOSES CLEAVELAND \u2014 History is flickering into 'Cleveland Competitive Croquet Pavilion'!",
+      "intro_banner": "CHRONOMETER ALERT: 1888 ANOMALY AT GEN. MOSES CLEAVELAND \u2014 History is flickering into 'Cleveland Competitive Croquet Pavilion'! Better grab a wrench before history gets swept under the rug!",
       "victory": [
         {
           "speaker": "Sam",
@@ -1809,7 +1809,7 @@
       ]
     },
     "act3": {
-      "intro_banner": "FINAL CHRONOMETER SURGE: Static scrambles Public Square & Erieview Tower! Unite 1964, 1796, 2026, and 2126 Future Cleveland!",
+      "intro_banner": "FINAL CHRONOMETER SURGE: Static scrambles Public Square & Erieview Tower! Unite 1964, 1796, 2026, and 2126 Future Cleveland! Time-buckle up!",
       "victory": [
         {
           "speaker": "Sam",

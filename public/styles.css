@@ -937,6 +937,103 @@ button:active { transform: translateY(1px); }
   line-height: 1.45;
 }
 
+.city-launcher-intro {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.city-launcher-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.city-card {
+  background: #171226;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: border-color 0.16s ease, transform 0.12s ease;
+}
+
+.city-card:hover {
+  border-color: var(--accent-cyan);
+  transform: translateY(-1px);
+}
+
+.city-card.active {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 1px rgba(245, 184, 46, 0.35);
+}
+
+.city-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.city-card-title {
+  font-weight: 900;
+  font-size: 0.98rem;
+  color: var(--accent-gold);
+}
+
+.city-card-sub {
+  font-size: 0.8rem;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+
+.city-card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.city-theme-pill,
+.city-progress-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.city-theme-pill {
+  background: rgba(72, 229, 194, 0.14);
+  border: 1px solid rgba(72, 229, 194, 0.45);
+  color: var(--accent-cyan);
+}
+
+.city-progress-pill {
+  background: rgba(245, 184, 46, 0.12);
+  border: 1px solid rgba(245, 184, 46, 0.4);
+  color: #ffe08a;
+}
+
+.city-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (max-width: 679px) {
+  .city-launcher-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .modal-actions-end {
   display: flex;
   justify-content: flex-end;

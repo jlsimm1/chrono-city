@@ -808,7 +808,7 @@
             "missing_flag_text": "Locked by a 1901 cipher! Inspect the archive plaque at Becker Lumber and Manufacturing Company (2026) first.",
             "missing_item_text": "Latch is stuck\u2014grab the Brass Archive Wrench nearby first.",
             "success_text": "Unlocked John Kaiser House's vault and recovered the 1901 Archive Seal Key! Combine it with the 1901 Blueprint!",
-            "done_text": "Already recovered the 1901 Archive Seal Key from John Kaiser House."
+            "done_text": "Already recovered the 1901 Archive Seal Key from John Kaiser House. One miracle per visit!"
           }
         }
       ],
@@ -1227,7 +1227,7 @@
     }
   },
   "dialogue": {
-    "intro_banner": "SPARK! Your Sewah Studios Chronometer Works Chrono-Booth misfires! Across Marietta, Peoples Mortuary Museum flickers into 'Marietta Competitive Croquet Pavilion'!",
+    "intro_banner": "SPARK! Your Sewah Studios Chronometer Works Chrono-Booth misfires! Across Marietta, Peoples Mortuary Museum flickers into 'Marietta Competitive Croquet Pavilion'! (No, the zoning board definitely didn't approve that.)",
     "showroom_intro": [
       {
         "speaker": "Marietta Civic Chair",
@@ -1235,20 +1235,20 @@
       },
       {
         "speaker": "Board Treasurer",
-        "text": "The touring carriage is jammed in the doorway so there's nowhere to sit!"
+        "text": "The touring carriage is jammed in the doorway so there's nowhere to sit! Nothing kills a historic vote like standing-room-only upholstery."
       },
       {
         "speaker": "Chief Delegate",
-        "text": "And it's sweltering in here\u2014bring us a cold pail from the back alley and crack that iron safe!"
+        "text": "And it's sweltering in here\u2014bring us a cold pail from the back alley and crack that iron safe! Even time travelers hydrate before signing history."
       }
     ],
     "tour_guide": {
-      "glitched": "Help! My Visit Marietta guide says Peoples Mortuary Museum has turned into 'Marietta Competitive Croquet Pavilion'! Check Marietta Times Alley for a 1902 emblem to lock your Chrono-Booth!",
-      "restored": "Amazing! Peoples Mortuary Museum is restored across the Marietta skyline!"
+      "glitched": "Code red! My Visit Marietta guide says Peoples Mortuary Museum has turned into 'Marietta Competitive Croquet Pavilion'! Check Marietta Times Alley for a 1902 emblem to lock your Chrono-Booth! Apparently time-travel doesn't come with a warranty!",
+      "restored": "Phew\u2014my tour brochure stopped vibrating! Peoples Mortuary Museum is restored across the Marietta skyline!"
     },
     "ralph_hay": {
-      "greeting_default": "Quick, traveler! Help save Marietta's 1902 charter meeting at Washington County Courthouse!",
-      "greeting_progress": "Great headway! Clear the remaining blockers so we can sign the charter!",
+      "greeting_default": "Thank goodness\u2014someone who actually looks like they own a wrench! Help save Marietta's 1902 charter meeting at Washington County Courthouse!",
+      "greeting_progress": "Great headway! Clear the remaining blockers so we can sign the charter! We're one signature away from not becoming a footnote.",
       "options": [
         {
           "id": "nfl_name",
@@ -1296,29 +1296,29 @@
       ]
     },
     "jim_thorpe": {
-      "before_beer": "Bring me a cold tin pail from Marietta Times Alley and I'll stay for the vote!",
+      "before_beer": "Bring me a cold tin pail from Marietta Times Alley and I'll stay for the vote! Dry charters are strictly against delegate bylaws.",
       "on_beer": "Now THAT tastes like genuine 'Marietta Times Sarsaparilla'! We're staying!",
-      "after_beer": "Refreshing! Now get that iron safe open!"
+      "after_beer": "Cold, crisp, and historically accurate! Now crack that iron safe before the ice melts!"
     },
     "george_halas": {
-      "before_car": "Fix that jammed touring carriage so we have proper running-board seating!",
-      "after_car": "Now this is executive seating! Bring out the charter!"
+      "before_car": "Fix that jammed touring carriage so we have proper running-board seating! I refuse to ratify history while squatting on a tool crate.",
+      "after_car": "Now THAT'S first-class running-board ergonomics! Hand over the charter!"
     },
     "mechanic": {
-      "before_fix": "Bring me a greased commemorative plaque from Sewah Studios!",
+      "before_fix": "Bring me a greased commemorative plaque from Sewah Studios! Dry metal makes this mechanic cry.",
       "need_grease": "Genuine Sewah Studios craftsmanship\u2014coat that commemorative plaque in heavy machine grease first!",
-      "on_fix": "Fits like a dream! Rolling the carriage inside!"
+      "on_fix": "Spins smoother than a pocket watch! Fits like a dream! Rolling the carriage inside!"
     },
     "bartender": {
-      "no_password": "Back-alley rule, kid. No secret password, no pour!",
+      "no_password": "Back-alley house rules, pal. No secret password, no tin pail\u2014not even for a time traveler.",
       "need_pail": "You know 'Marietta Times Sarsaparilla'! Bring me an empty tin pail to fill.",
-      "on_pour": "One cold tin pail coming up\u2014keep it discreet!",
-      "after_pour": "Good luck over at Washington County Courthouse, kid."
+      "on_pour": "One cold tin pail coming up\u2014keep it discreet! If the constable asks, it's artisanal Marietta radiator coolant.",
+      "after_pour": "Good luck over at Washington County Courthouse, kid. Try not to spill history on the cobblestones."
     },
     "parks_worker": {
-      "before_pin": "City orders\u2014plant this Ohio Buckeye Tree sapling right here in the alley patch.",
+      "before_pin": "City orders\u2014plant this Ohio Buckeye Tree sapling right here in the alley patch. Nobody told me the soil came with extra mystery.",
       "on_pin": "WHOA! That's Marietta Town Surveyor's 1788 survey marker (Civil War Monument)! Replanting this sapling across the alley right away!",
-      "after_pin": "Safely replanted across the alley!"
+      "after_pin": "Safely replanted across the alley! Zero future lockboxes harmed in the making of this park!"
     },
     "victory": [
       {
@@ -1331,7 +1331,7 @@
       }
     ],
     "act2": {
-      "intro_banner": "CHRONOMETER ALERT: 1901 ANOMALY AT BECKER LUMBER AND MANUFACTURING COMPANY \u2014 History is flickering into 'Marietta Miniature Turnip Wax Museum'!",
+      "intro_banner": "CHRONOMETER ALERT: 1901 ANOMALY AT BECKER LUMBER AND MANUFACTURING COMPANY \u2014 History is flickering into 'Marietta Miniature Turnip Wax Museum'! Better grab a wrench before history gets swept under the rug!",
       "victory": [
         {
           "speaker": "Sam",

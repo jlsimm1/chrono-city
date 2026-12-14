@@ -818,7 +818,7 @@
     }
   },
   "dialogue": {
-    "intro_banner": "SPARK! Your The Hoover Company Chronometer Works Chrono-Booth misfires! Across North Canton, Hoover Company Historic District flickers into 'North Canton Miniature Turnip Wax Museum'!",
+    "intro_banner": "SPARK! Your The Hoover Company Chronometer Works Chrono-Booth misfires! Across North Canton, Hoover Company Historic District flickers into 'North Canton Miniature Turnip Wax Museum'! (No, the zoning board definitely didn't approve that.)",
     "showroom_intro": [
       {
         "speaker": "North Canton Civic Chair",
@@ -826,20 +826,20 @@
       },
       {
         "speaker": "Board Treasurer",
-        "text": "The touring carriage is jammed in the doorway so there's nowhere to sit!"
+        "text": "The touring carriage is jammed in the doorway so there's nowhere to sit! Nothing kills a historic vote like standing-room-only upholstery."
       },
       {
         "speaker": "Chief Delegate",
-        "text": "And it's sweltering in here\u2014bring us a cold pail from the back alley and crack that iron safe!"
+        "text": "And it's sweltering in here\u2014bring us a cold pail from the back alley and crack that iron safe! Even time travelers hydrate before signing history."
       }
     ],
     "tour_guide": {
-      "glitched": "Help! My Visit North Canton guide says Hoover Company Historic District has turned into 'North Canton Miniature Turnip Wax Museum'! Check North Canton Public Library Alley for a 1908 emblem to lock your Chrono-Booth!",
-      "restored": "Amazing! Hoover Company Historic District is restored across the North Canton skyline!"
+      "glitched": "Code red! My Visit North Canton guide says Hoover Company Historic District has turned into 'North Canton Miniature Turnip Wax Museum'! Check North Canton Public Library Alley for a 1908 emblem to lock your Chrono-Booth! Apparently time-travel doesn't come with a warranty!",
+      "restored": "Phew\u2014my tour brochure stopped vibrating! Hoover Company Historic District is restored across the North Canton skyline!"
     },
     "ralph_hay": {
-      "greeting_default": "Quick, traveler! Help save North Canton's 1908 charter meeting at The Hoover Company Founding (1908)!",
-      "greeting_progress": "Great headway! Clear the remaining blockers so we can sign the charter!",
+      "greeting_default": "Thank goodness\u2014someone who actually looks like they own a wrench! Help save North Canton's 1908 charter meeting at The Hoover Company Founding (1908)!",
+      "greeting_progress": "Great headway! Clear the remaining blockers so we can sign the charter! We're one signature away from not becoming a footnote.",
       "options": [
         {
           "id": "nfl_name",
@@ -887,29 +887,29 @@
       ]
     },
     "jim_thorpe": {
-      "before_beer": "Bring me a cold tin pail from North Canton Public Library Alley and I'll stay for the vote!",
+      "before_beer": "Bring me a cold tin pail from North Canton Public Library Alley and I'll stay for the vote! Dry charters are strictly against delegate bylaws.",
       "on_beer": "Now THAT tastes like genuine 'North Canton Library Sarsaparilla'! We're staying!",
-      "after_beer": "Refreshing! Now get that iron safe open!"
+      "after_beer": "Cold, crisp, and historically accurate! Now crack that iron safe before the ice melts!"
     },
     "george_halas": {
-      "before_car": "Fix that jammed touring carriage so we have proper running-board seating!",
-      "after_car": "Now this is executive seating! Bring out the charter!"
+      "before_car": "Fix that jammed touring carriage so we have proper running-board seating! I refuse to ratify history while squatting on a tool crate.",
+      "after_car": "Now THAT'S first-class running-board ergonomics! Hand over the charter!"
     },
     "mechanic": {
-      "before_fix": "Bring me a greased vacuum cleaner from The Hoover Company!",
+      "before_fix": "Bring me a greased vacuum cleaner from The Hoover Company! Dry metal makes this mechanic cry.",
       "need_grease": "Genuine The Hoover Company craftsmanship\u2014coat that vacuum cleaner in heavy machine grease first!",
-      "on_fix": "Fits like a dream! Rolling the carriage inside!"
+      "on_fix": "Spins smoother than a pocket watch! Fits like a dream! Rolling the carriage inside!"
     },
     "bartender": {
-      "no_password": "Back-alley rule, kid. No secret password, no pour!",
+      "no_password": "Back-alley house rules, pal. No secret password, no tin pail\u2014not even for a time traveler.",
       "need_pail": "You know 'North Canton Library Sarsaparilla'! Bring me an empty tin pail to fill.",
-      "on_pour": "One cold tin pail coming up\u2014keep it discreet!",
-      "after_pour": "Good luck over at The Hoover Company Founding (1908), kid."
+      "on_pour": "One cold tin pail coming up\u2014keep it discreet! If the constable asks, it's artisanal North Canton radiator coolant.",
+      "after_pour": "Good luck over at The Hoover Company Founding (1908), kid. Try not to spill history on the cobblestones."
     },
     "parks_worker": {
-      "before_pin": "City orders\u2014plant this Ohio Buckeye Tree sapling right here in the alley patch.",
+      "before_pin": "City orders\u2014plant this Ohio Buckeye Tree sapling right here in the alley patch. Nobody told me the soil came with extra mystery.",
       "on_pin": "WHOA! That's North Canton Town Surveyor's 1825 survey marker (North Canton Surveyor Marker)! Replanting this sapling across the alley right away!",
-      "after_pin": "Safely replanted across the alley!"
+      "after_pin": "Safely replanted across the alley! Zero future lockboxes harmed in the making of this park!"
     },
     "victory": [
       {
