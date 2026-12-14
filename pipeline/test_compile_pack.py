@@ -221,6 +221,8 @@ class TestCompilePack(unittest.TestCase):
         for pack_file, expected_acts in (
             ("us_oh_canton.json", [1, 2, 3]),
             ("us_oh_cleveland.json", [1, 2, 3]),
+            ("us_oh_columbus.json", [1, 2, 3]),
+            ("us_pa_pittsburgh.json", [1, 2, 3]),
             ("us_oh_marietta.json", [1, 2]),
             ("us_oh_north_canton.json", [1]),
         ):

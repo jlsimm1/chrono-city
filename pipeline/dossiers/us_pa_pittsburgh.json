@@ -1,0 +1,1333 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_pa_pittsburgh",
+  "generated_at": "2026-12-14T04:47:23.090933+00:00",
+  "city_profile": {
+    "city_name": "Pittsburgh",
+    "state_abbr": "PA",
+    "state_name": "Pennsylvania",
+    "country_code": "US",
+    "county": "Allegheny County",
+    "wikidata_qid": "Q1342",
+    "population": 302971,
+    "founding_year": 1758,
+    "founder": "George Washington",
+    "regional_tree": "Eastern Hemlock",
+    "coordinates": {
+      "lat": 40.4406968,
+      "lng": -80.0025666
+    },
+    "downtown_bbox": {
+      "south": 40.426697,
+      "north": 40.454697,
+      "west": -80.020567,
+      "east": -79.984567
+    },
+    "wikipedia_summary": "Pittsburgh is a city in Allegheny County, Pennsylvania, United States, and its county seat. Located in southwestern Pennsylvania where the Allegheny and Monongahela Rivers meet to form the Ohio River, it had a population of 302,971 at the 2020 census, making it the second-most populous city in Pennsylvania after Philadelphia. The Pittsburgh metropolitan...",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Pittsburgh",
+      "wikidata": "https://www.wikidata.org/wiki/Q1342",
+      "openstreetmap": "https://www.openstreetmap.org/relation/188553"
+    }
+  },
+  "richness_score": 85,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 20,
+    "heritage_landmarks_pts": 25,
+    "osm_density_oldest_biz_pts": 0.0,
+    "nrhp_newspapers_pts": 10,
+    "distinct_eras_pts": 15,
+    "distinct_era_count": 4,
+    "verified_landmark_count": 25,
+    "verified_company_count": 15,
+    "osm_oldest_biz_count": 0,
+    "nrhp_count": 20,
+    "wikipedia_summary_count": 15
+  },
+  "recommended_acts": 3,
+  "auto_recommended_acts": 3,
+  "acts_requested": "auto",
+  "architectural_theme": "riverfront",
+  "theme_metadata": {
+    "architectural_theme": "riverfront",
+    "theme_label": "Riverfront & Canal Landing",
+    "palette_seed": {
+      "sky_present": "#6CA6CD",
+      "sky_past": "#D6C49E",
+      "masonry_primary": "#9C6B4F",
+      "masonry_secondary": "#4A6475",
+      "accent_metal": "#C49A45",
+      "foliage": "#2F6F4E",
+      "neon_sign": "#45B8AC"
+    },
+    "motif_hints": [
+      "stone_canal_locks",
+      "arched_river_bridge",
+      "steamboat_wharf",
+      "brick_mercantile_row"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Carnegie Museum of Art",
+      "year": 1895,
+      "summary": "The Carnegie Museum of Art is an art museum in the Oakland neighborhood of Pittsburgh, Pennsylvania, United States. The museum was originally known as the Department of Fine Arts, Carnegie Institute and was located at what became the...",
+      "lat": 40.4437,
+      "lng": -79.949,
+      "source_url": "https://en.wikipedia.org/wiki/Carnegie_Museum_of_Art",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "museum",
+        "nrhp_ref": null,
+        "osm_node_id": null
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Koppers Tower",
+      "year": 1929,
+      "summary": "Koppers Building is a historical building in Pittsburgh, Pennsylvania, commissioned by Andrew W. Mellon and completed in 1929. The building is named after the Koppers Chemical Corporation and is one of the major features of Downtown...",
+      "lat": 40.441944444,
+      "lng": -79.995555555,
+      "source_url": "https://en.wikipedia.org/wiki/Koppers_Tower",
+      "confidence": "high",
+      "source": "wikipedia",
+      "details": {
+        "milestone_kind": "skyscraper",
+        "era_window": "1870-1945"
+      },
+      "fallback_used": false
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Koppers \u2014 coal tar pitch",
+      "year": 1912,
+      "summary": "Koppers is a global chemical and materials company based in Pittsburgh, Pennsylvania, United States. Its headquarters is an art-deco 1920s skyscraper, the Koppers Tower.",
+      "lat": 40.4406968,
+      "lng": -80.0025666,
+      "source_url": "https://en.wikipedia.org/wiki/Koppers",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Koppers",
+        "product": "coal tar pitch",
+        "founder": "Heinrich Koppers"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Pittsburgh Tribune-Review",
+      "year": 1811,
+      "summary": "Historic local newspaper 'Pittsburgh Tribune-Review' archiving early Pittsburgh business advertisements and civic notices.",
+      "lat": 40.4406968,
+      "lng": -80.0025666,
+      "source_url": "https://en.wikipedia.org/wiki/Pittsburgh_Tribune-Review",
+      "confidence": "medium",
+      "source": "wikidata",
+      "fallback_used": true,
+      "details": {
+        "fallback_rule": "Carnegie Public Library / Historic Newspaper"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "George Washington (1758) & Eastern Hemlock",
+      "year": 1758,
+      "summary": "Pittsburgh was founded/platted in 1758 by George Washington; paired with regional shade tree (Eastern Hemlock) and George Washington Survey Marker.",
+      "lat": 40.4406968,
+      "lng": -80.0025666,
+      "source_url": "https://en.wikipedia.org/wiki/George_Washington",
+      "confidence": "high",
+      "source": "wikidata",
+      "fallback_used": false,
+      "details": {
+        "founder": "George Washington",
+        "founding_year": 1758,
+        "regional_tree": "Eastern Hemlock",
+        "monument": "George Washington Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [
+    {
+      "act_number": 2,
+      "era_bucket": "industrial_boom_1870_1909",
+      "era_year": 1893,
+      "era_label": "Gilded & Industrial Boom (1870\u20131909)",
+      "anchor_name": "Phipps Conservatory and Botanical Gardens",
+      "anchor_kind": "landmark",
+      "anchor_summary": "Phipps Conservatory and Botanical Gardens is a botanical garden set in Schenley Park in Pittsburgh, Pennsylvania, United States. It is a City of Pittsburgh historic landmark and is listed on the National Register of Historic Places.",
+      "lat": 40.4389,
+      "lng": -79.9477,
+      "source_url": "https://en.wikipedia.org/wiki/Phipps_Conservatory_and_Botanical_Gardens",
+      "supporting_candidates": [
+        {
+          "name": "Pittsburgh Terminal Properties",
+          "kind": "landmark",
+          "year": 1898,
+          "source_url": "https://en.wikipedia.org/wiki/Pittsburgh_Terminal_Properties"
+        },
+        {
+          "name": "Byham Theater",
+          "kind": "landmark",
+          "year": 1904,
+          "source_url": "https://en.wikipedia.org/wiki/Byham_Theater"
+        },
+        {
+          "name": "Carnegie Free Library of Allegheny",
+          "kind": "landmark",
+          "year": 1889,
+          "source_url": "https://en.wikipedia.org/wiki/Carnegie_Free_Library_of_Allegheny"
+        },
+        {
+          "name": "Gulf Oil",
+          "kind": "company",
+          "year": 1901,
+          "source_url": "https://en.wikipedia.org/wiki/Gulf_Oil"
+        }
+      ]
+    },
+    {
+      "act_number": 3,
+      "era_bucket": "midcentury_modern_1946_2005",
+      "era_year": 1961,
+      "era_label": "Mid-Century & Modern Cultural Era (1946\u20132005)",
+      "anchor_name": "Civic Arena",
+      "anchor_kind": "landmark",
+      "anchor_summary": "The Civic Arena, formerly the Civic Auditorium and later Mellon Arena, was a multi-purpose arena located in Downtown Pittsburgh, Pennsylvania. It primarily served as the home to the Pittsburgh Penguins, the city's National Hockey League...",
+      "lat": 40.441666666,
+      "lng": -79.99,
+      "source_url": "https://en.wikipedia.org/wiki/Civic_Arena_(Pittsburgh)",
+      "supporting_candidates": [
+        {
+          "name": "Federated Tower",
+          "kind": "landmark",
+          "year": 1982,
+          "source_url": "https://en.wikipedia.org/wiki/Federated_Hermes_Tower"
+        },
+        {
+          "name": "Regional Enterprise Tower",
+          "kind": "landmark",
+          "year": 1953,
+          "source_url": "https://en.wikipedia.org/wiki/Regional_Enterprise_Tower"
+        },
+        {
+          "name": "EQT Plaza",
+          "kind": "landmark",
+          "year": 1987,
+          "source_url": "https://en.wikipedia.org/wiki/EQT_Plaza"
+        },
+        {
+          "name": "Fifth Avenue Place",
+          "kind": "landmark",
+          "year": 1988,
+          "source_url": "https://en.wikipedia.org/wiki/Fifth_Avenue_Place_(Pittsburgh)"
+        }
+      ]
+    },
+    {
+      "act_number": 3,
+      "era_bucket": "early_founding_pre_1870",
+      "era_year": 1867,
+      "era_label": "Frontier & Canal Origins (Pre-1870)",
+      "anchor_name": "Allegheny Commons",
+      "anchor_kind": "landmark",
+      "anchor_summary": "Allegheny Commons (1867) anchor for Frontier & Canal Origins (Pre-1870).",
+      "lat": 40.4534,
+      "lng": -80.0122,
+      "source_url": "https://en.wikipedia.org/wiki/Allegheny_Commons",
+      "supporting_candidates": [
+        {
+          "name": "Consol Energy",
+          "kind": "company",
+          "year": 1864,
+          "source_url": "https://en.wikipedia.org/wiki/Consol_Energy"
+        },
+        {
+          "name": "H. J. Heinz Company",
+          "kind": "company",
+          "year": 1869,
+          "source_url": "https://en.wikipedia.org/wiki/Heinz"
+        },
+        {
+          "name": "Westinghouse Air Brake Company",
+          "kind": "company",
+          "year": 1869,
+          "source_url": "https://en.wikipedia.org/wiki/Westinghouse_Air_Brake_Company"
+        }
+      ]
+    }
+  ],
+  "history_card_seeds": [
+    {
+      "title": "Carnegie Museum of Art",
+      "year": 1895,
+      "summary": "The Carnegie Museum of Art is an art museum in the Oakland neighborhood of Pittsburgh, Pennsylvania, United States. The museum was originally known as the Department of Fine Arts, Carnegie Institute and was located at what became the...",
+      "lat": 40.4437,
+      "lng": -79.949,
+      "source_url": "https://en.wikipedia.org/wiki/Carnegie_Museum_of_Art",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Koppers Tower",
+      "year": 1929,
+      "summary": "Koppers Building is a historical building in Pittsburgh, Pennsylvania, commissioned by Andrew W. Mellon and completed in 1929. The building is named after the Koppers Chemical Corporation and is one of the major features of Downtown...",
+      "lat": 40.441944444,
+      "lng": -79.995555555,
+      "source_url": "https://en.wikipedia.org/wiki/Koppers_Tower",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Koppers \u2014 coal tar pitch",
+      "year": 1912,
+      "summary": "Koppers is a global chemical and materials company based in Pittsburgh, Pennsylvania, United States. Its headquarters is an art-deco 1920s skyscraper, the Koppers Tower.",
+      "lat": 40.4406968,
+      "lng": -80.0025666,
+      "source_url": "https://en.wikipedia.org/wiki/Koppers",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Pittsburgh Tribune-Review",
+      "year": 1811,
+      "summary": "Historic local newspaper 'Pittsburgh Tribune-Review' archiving early Pittsburgh business advertisements and civic notices.",
+      "lat": 40.4406968,
+      "lng": -80.0025666,
+      "source_url": "https://en.wikipedia.org/wiki/Pittsburgh_Tribune-Review",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "medium"
+    },
+    {
+      "title": "George Washington (1758) & Eastern Hemlock",
+      "year": 1758,
+      "summary": "Pittsburgh was founded/platted in 1758 by George Washington; paired with regional shade tree (Eastern Hemlock) and George Washington Survey Marker.",
+      "lat": 40.4406968,
+      "lng": -80.0025666,
+      "source_url": "https://en.wikipedia.org/wiki/George_Washington",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Civic Arena",
+      "year": 1961,
+      "summary": "The Civic Arena, formerly the Civic Auditorium and later Mellon Arena, was a multi-purpose arena located in Downtown Pittsburgh, Pennsylvania. It primarily served as the home to the Pittsburgh Penguins, the city's National Hockey League...",
+      "lat": 40.441666666,
+      "lng": -79.99,
+      "source_url": "https://en.wikipedia.org/wiki/Civic_Arena_(Pittsburgh)",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Federated Tower",
+      "year": 1982,
+      "summary": "Federated Hermes Tower is a 358-foot-tall (109 m) skyscraper in Pittsburgh, Pennsylvania. The building is part of Liberty Center, a two-building complex which also includes the Westin Convention Center Hotel. It was completed in 1986 and...",
+      "lat": 40.444444444,
+      "lng": -79.994166666,
+      "source_url": "https://en.wikipedia.org/wiki/Federated_Hermes_Tower",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Phipps Conservatory and Botanical Gardens",
+      "year": 1893,
+      "summary": "Phipps Conservatory and Botanical Gardens is a botanical garden set in Schenley Park in Pittsburgh, Pennsylvania, United States. It is a City of Pittsburgh historic landmark and is listed on the National Register of Historic Places.",
+      "lat": 40.4389,
+      "lng": -79.9477,
+      "source_url": "https://en.wikipedia.org/wiki/Phipps_Conservatory_and_Botanical_Gardens",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Regional Enterprise Tower",
+      "year": 1953,
+      "summary": "The Alcoa Building is a 410-foot-tall (120 m) skyscraper in downtown Pittsburgh, Pennsylvania. It was completed in 1953 and has 31 floors. It is the 15th-tallest building in the city and is adjacent to Mellon Square. In 2016, the top...",
+      "lat": 40.441388888,
+      "lng": -79.996944444,
+      "source_url": "https://en.wikipedia.org/wiki/Regional_Enterprise_Tower",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Soldiers and Sailors Memorial Hall and Museum",
+      "year": 1910,
+      "summary": "The Soldiers and Sailors Memorial Hall and Museum is a National Register of Historic Places landmark that is located in Pittsburgh, Pennsylvania, United States. It is the largest memorial in the United States that is dedicated solely to...",
+      "lat": 40.4451,
+      "lng": -79.9564,
+      "source_url": "https://en.wikipedia.org/wiki/Soldiers_and_Sailors_Memorial_Hall_and_Museum",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Acrisure Stadium",
+      "year": 1920,
+      "summary": "Acrisure Stadium, formerly known as Heinz Field, is a stadium located in the North Shore neighborhood of Pittsburgh, Pennsylvania, U.S. It primarily serves as the home of the Pittsburgh Steelers of the National Football League (NFL) and...",
+      "lat": 40.446666666,
+      "lng": -80.015833333,
+      "source_url": "https://en.wikipedia.org/wiki/Acrisure_Stadium",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": [
+      {
+        "name": "Allegheny Post Office",
+        "resource_type": "building",
+        "address": "Allegheny Center",
+        "city": "Pittsburgh",
+        "county": "Allegheny",
+        "cert_year": 1971,
+        "nris_refnum": "71000683",
+        "is_nhl": false,
+        "lat": 40.45270737300007,
+        "lng": -80.00692632599998,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71997662"
+      },
+      {
+        "name": "St. Stanislaus Kostka Roman Catholic Church",
+        "resource_type": "building",
+        "address": "21st and Smallman Sts.",
+        "city": "Pittsburgh",
+        "county": "Allegheny",
+        "cert_year": 1972,
+        "nris_refnum": "72001089",
+        "is_nhl": false,
+        "lat": 40.45241229000004,
+        "lng": -79.98334458799997,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71997768"
+      },
+      {
+        "name": "Byers-Lyons House",
+        "resource_type": "building",
+        "address": "901 Ridge Ave.",
+        "city": "Pittsburgh",
+        "county": "Allegheny",
+        "cert_year": 1974,
+        "nris_refnum": "74001735",
+        "is_nhl": false,
+        "lat": 40.44990044600007,
+        "lng": -80.01581205699995,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71997630"
+      },
+      {
+        "name": "Carnegie Free Library of Allegheny",
+        "resource_type": "building",
+        "address": "Allegheny Center",
+        "city": "Pittsburgh",
+        "county": "Allegheny",
+        "cert_year": 1974,
+        "nris_refnum": "74001736",
+        "is_nhl": false,
+        "lat": 40.453142566000054,
+        "lng": -80.00515095099996,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71997778"
+      },
+      {
+        "name": "Heathside Cottage",
+        "resource_type": "building",
+        "address": "416 Catoma St.",
+        "city": "Pittsburgh",
+        "county": "Allegheny",
+        "cert_year": 1974,
+        "nris_refnum": "74001740",
+        "is_nhl": false,
+        "lat": 40.46060892400004,
+        "lng": -80.00386145499994,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71997658"
+      },
+      {
+        "name": "St. John the Baptist Ukranian Catholic Church",
+        "resource_type": "building",
+        "address": "109 S. Carson St.",
+        "city": "Pittsburgh",
+        "county": "Allegheny",
+        "cert_year": 1974,
+        "nris_refnum": "74001747",
+        "is_nhl": false,
+        "lat": 40.428435755000066,
+        "lng": -79.99219341899999,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71997770"
+      },
+      {
+        "name": "Union Trust Building",
+        "resource_type": "building",
+        "address": "501 Grant St.",
+        "city": "Pittsburgh",
+        "county": "Allegheny",
+        "cert_year": 1974,
+        "nris_refnum": "74001748",
+        "is_nhl": false,
+        "lat": 40.439734540000075,
+        "lng": -79.99650535899997,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71997666"
+      },
+      {
+        "name": "Dollar Savings Bank",
+        "resource_type": "building",
+        "address": "4th Ave. and Smithfield St.",
+        "city": "Pittsburgh",
+        "county": "Allegheny",
+        "cert_year": 1976,
+        "nris_refnum": "76001594",
+        "is_nhl": false,
+        "lat": 40.43877432700003,
+        "lng": -80.00005682499994,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71997698"
+      },
+      {
+        "name": "Pennsylvania Railroad Station",
+        "resource_type": "building",
+        "address": "1101 Liberty Ave.",
+        "city": "Pittsburgh",
+        "county": "Allegheny",
+        "cert_year": 1976,
+        "nris_refnum": "76001597",
+        "is_nhl": false,
+        "lat": 40.44428852100003,
+        "lng": -79.99183895499993,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71997782"
+      },
+      {
+        "name": "Snyder, William Penn, House",
+        "resource_type": "building",
+        "address": "852 Ridge Ave.",
+        "city": "Pittsburgh",
+        "county": "Allegheny",
+        "cert_year": 1976,
+        "nris_refnum": "76001599",
+        "is_nhl": false,
+        "lat": 40.45035284700003,
+        "lng": -80.01604131599998,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71997638"
+      },
+      {
+        "name": "South Side Market Building",
+        "resource_type": "building",
+        "address": "12th and Bingham Sts.",
+        "city": "Pittsburgh",
+        "county": "Allegheny",
+        "cert_year": 1976,
+        "nris_refnum": "76001600",
+        "is_nhl": false,
+        "lat": 40.42946619200006,
+        "lng": -79.98640142199997,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71997686"
+      },
+      {
+        "name": "Burke Building",
+        "resource_type": "building",
+        "address": "209-211 4th Ave.",
+        "city": "Pittsburgh",
+        "county": "Allegheny",
+        "cert_year": 1978,
+        "nris_refnum": "78002335",
+        "is_nhl": false,
+        "lat": 40.44005578700006,
+        "lng": -80.00239602599999,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71997652"
+      },
+      {
+        "name": "Frick Building and Annex",
+        "resource_type": "building",
+        "address": "437 Grant St.",
+        "city": "Pittsburgh",
+        "county": "Allegheny",
+        "cert_year": 1978,
+        "nris_refnum": "78002336",
+        "is_nhl": false,
+        "lat": 40.43902516400004,
+        "lng": -79.99781287699994,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71997632"
+      },
+      {
+        "name": "Ewart Building",
+        "resource_type": "building",
+        "address": "921, 923 and 925 Liberty Ave",
+        "city": "Pittsburgh",
+        "county": "Allegheny",
+        "cert_year": 1979,
+        "nris_refnum": "79002159",
+        "is_nhl": false,
+        "lat": 40.44352704200003,
+        "lng": -79.99751023999994,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71997712"
+      },
+      {
+        "name": "Henderson-Metz House",
+        "resource_type": "building",
+        "address": "1516 Warren St.",
+        "city": "Pittsburgh",
+        "county": "Allegheny",
+        "cert_year": 1979,
+        "nris_refnum": "79003141",
+        "is_nhl": false,
+        "lat": 40.46032242300004,
+        "lng": -80.00197857799998,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71997644"
+      },
+      {
+        "name": "Buhl Building",
+        "resource_type": "building",
+        "address": "204 5th Ave.",
+        "city": "Pittsburgh",
+        "county": "Allegheny",
+        "cert_year": 1980,
+        "nris_refnum": "80003406",
+        "is_nhl": false,
+        "lat": 40.44113164500004,
+        "lng": -80.00179058199996,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71997722"
+      },
+      {
+        "name": "St. Boniface Roman Catholic Church",
+        "resource_type": "building",
+        "address": "East St.",
+        "city": "Pittsburgh",
+        "county": "Allegheny",
+        "cert_year": 1981,
+        "nris_refnum": "81000525",
+        "is_nhl": false,
+        "lat": 40.46706199000005,
+        "lng": -79.99999160699997,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71997738"
+      },
+      {
+        "name": "Hartley-Rose Belting Company Building",
+        "resource_type": "building",
+        "address": "425-427 1st Ave.",
+        "city": "Pittsburgh",
+        "county": "Allegheny",
+        "cert_year": 1983,
+        "nris_refnum": "83002212",
+        "is_nhl": false,
+        "lat": 40.43705671400005,
+        "lng": -79.99937483099995,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71997748"
+      },
+      {
+        "name": "Hoene-Werle House",
+        "resource_type": "building",
+        "address": "1313-1315 Allegheny Ave.",
+        "city": "Pittsburgh",
+        "county": "Allegheny",
+        "cert_year": 1984,
+        "nris_refnum": "84000533",
+        "is_nhl": false,
+        "lat": 40.451345719000074,
+        "lng": -80.01626270199995,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71997688"
+      },
+      {
+        "name": "Houses at 2501-2531 Charles Street",
+        "resource_type": "building",
+        "address": "2501-2531 Charles St.",
+        "city": "Pittsburgh",
+        "county": "Allegheny",
+        "cert_year": 1984,
+        "nris_refnum": "84003084",
+        "is_nhl": false,
+        "lat": 40.46163473200005,
+        "lng": -80.01847166699997,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71997690"
+      }
+    ]
+  },
+  "raw_sources": {
+    "wikidata_companies": [
+      {
+        "qid": "Q1784126",
+        "name": "Koppers",
+        "products": [
+          "coal tar pitch"
+        ],
+        "product": "coal tar pitch",
+        "inception_year": 1912,
+        "founder": "Heinrich Koppers",
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Koppers",
+        "wikipedia_title": "Koppers",
+        "summary": "Koppers is a global chemical and materials company based in Pittsburgh, Pennsylvania, United States. Its headquarters is an art-deco 1920s skyscraper, the Koppers Tower."
+      },
+      {
+        "qid": "Q4748076",
+        "name": "Ampco Pittsburgh",
+        "products": [
+          "rolling"
+        ],
+        "product": "rolling",
+        "inception_year": 1929,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Ampco_Pittsburgh",
+        "wikipedia_title": "Ampco Pittsburgh",
+        "summary": "Ampco-Pittsburgh Corporation is a specialty steel manufacturer headquartered in Downtown Pittsburgh, Pennsylvania. It is one of several companies to bear the Ampco name, and it should not be confused with the Milwaukee-based copper base..."
+      },
+      {
+        "qid": "Q945521",
+        "name": "Consol Energy",
+        "products": [
+          "coal"
+        ],
+        "product": "coal",
+        "inception_year": 1864,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Consol_Energy",
+        "wikipedia_title": "Consol Energy",
+        "summary": "Consol Energy Inc. is an American energy company with interests in coal headquartered in the suburb of Cecil Township, in the Southpointe complex, just outside Pittsburgh, Pennsylvania. It employs more than 1,600 people."
+      },
+      {
+        "qid": "Q850324",
+        "name": "H. J. Heinz Company",
+        "products": [
+          "vinegar",
+          "mustard",
+          "mayonnaise",
+          "ketchup",
+          "barbecue sauce",
+          "gravy"
+        ],
+        "product": "vinegar",
+        "inception_year": 1869,
+        "founder": "Henry J. Heinz",
+        "lat": 40.4545,
+        "lng": -79.9909,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Heinz",
+        "wikipedia_title": "Heinz",
+        "summary": "The H. J. Heinz Company, commonly known as Heinz, was an American food processing company headquartered at One PPG Place in Pittsburgh, Pennsylvania. The company was founded by Henry J. Heinz in 1869. Heinz manufactured food products on..."
+      },
+      {
+        "qid": "Q3257938",
+        "name": "Westinghouse Air Brake Company",
+        "products": [
+          "railway air brake"
+        ],
+        "product": "railway air brake",
+        "inception_year": 1869,
+        "founder": "George Westinghouse",
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Westinghouse_Air_Brake_Company",
+        "wikipedia_title": "Westinghouse Air Brake Company"
+      },
+      {
+        "qid": "Q1296860",
+        "name": "Gulf Oil",
+        "products": [
+          "gasoline"
+        ],
+        "product": "gasoline",
+        "inception_year": 1901,
+        "founder": "William Larimer Mellon, Sr.",
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Gulf_Oil",
+        "wikipedia_title": "Gulf Oil"
+      },
+      {
+        "qid": "Q5205985",
+        "name": "Duquesne Light Company",
+        "products": [
+          "electric power industry"
+        ],
+        "product": "electric power industry",
+        "inception_year": 1912,
+        "founder": "George Westinghouse",
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Duquesne_Light_Company",
+        "wikipedia_title": "Duquesne Light Company"
+      },
+      {
+        "qid": "Q3009498",
+        "name": "MSA Safety",
+        "products": [
+          "gas mask",
+          "personal protective equipment",
+          "eye protection",
+          "hearing protection"
+        ],
+        "product": "gas mask",
+        "inception_year": 1914,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/MSA_Safety",
+        "wikipedia_title": "MSA Safety"
+      },
+      {
+        "qid": "Q4808595",
+        "name": "GNC",
+        "products": [
+          "dietary supplement"
+        ],
+        "product": "dietary supplement",
+        "inception_year": 1935,
+        "founder": "David Shakarian",
+        "lat": null,
+        "lng": null,
+        "formed_in_city": true,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/GNC_(company)",
+        "wikipedia_title": "GNC (company)"
+      },
+      {
+        "qid": "Q5331211",
+        "name": "Eat'n Park",
+        "products": [
+          "breakfast"
+        ],
+        "product": "breakfast",
+        "inception_year": 1949,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": true,
+        "hq_in_city": false,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Eat%27n_Park",
+        "wikipedia_title": "Eat'n Park"
+      },
+      {
+        "qid": "Q3355804",
+        "name": "Ore-Ida",
+        "products": [
+          "Tater Tots"
+        ],
+        "product": "Tater Tots",
+        "inception_year": 1952,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Ore-Ida",
+        "wikipedia_title": "Ore-Ida"
+      },
+      {
+        "qid": "Q4051440",
+        "name": "Three Rivers Computer Corporation",
+        "products": [
+          "PERQ"
+        ],
+        "product": "PERQ",
+        "inception_year": 1974,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Three_Rivers_Computer_Corporation",
+        "wikipedia_title": "Three Rivers Computer Corporation"
+      },
+      {
+        "qid": "Q2842931",
+        "name": "American Eagle Outfitters",
+        "products": [
+          "clothing"
+        ],
+        "product": "clothing",
+        "inception_year": 1977,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/American_Eagle_Outfitters",
+        "wikipedia_title": "American Eagle Outfitters"
+      },
+      {
+        "qid": "Q5318875",
+        "name": "DynaVox",
+        "products": [
+          "augmentative and alternative communication"
+        ],
+        "product": "augmentative and alternative communication",
+        "inception_year": 1983,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/DynaVox",
+        "wikipedia_title": "DynaVox"
+      },
+      {
+        "qid": "Q4979810",
+        "name": "Bruster's Ice Cream",
+        "products": [
+          "ice cream"
+        ],
+        "product": "ice cream",
+        "inception_year": 1990,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Bruster%27s_Ice_Cream",
+        "wikipedia_title": "Bruster's Ice Cream"
+      }
+    ],
+    "wikidata_landmarks": [
+      {
+        "qid": "Q1043967",
+        "name": "Carnegie Museum of Art",
+        "category": "museum",
+        "inception_year": 1895,
+        "lat": 40.4437,
+        "lng": -79.949,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Carnegie_Museum_of_Art",
+        "wikipedia_title": "Carnegie Museum of Art",
+        "summary": "The Carnegie Museum of Art is an art museum in the Oakland neighborhood of Pittsburgh, Pennsylvania, United States. The museum was originally known as the Department of Fine Arts, Carnegie Institute and was located at what became the Main..."
+      },
+      {
+        "qid": "Q1237181",
+        "name": "Civic Arena",
+        "category": "stadium",
+        "inception_year": 1961,
+        "lat": 40.441666666,
+        "lng": -79.99,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Civic_Arena_(Pittsburgh)",
+        "wikipedia_title": "Civic Arena (Pittsburgh)",
+        "summary": "The Civic Arena, formerly the Civic Auditorium and later Mellon Arena, was a multi-purpose arena located in Downtown Pittsburgh, Pennsylvania. It primarily served as the home to the Pittsburgh Penguins, the city's National Hockey League..."
+      },
+      {
+        "qid": "Q5440710",
+        "name": "Federated Tower",
+        "category": "skyscraper",
+        "inception_year": 1982,
+        "lat": 40.444444444,
+        "lng": -79.994166666,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Federated_Hermes_Tower",
+        "wikipedia_title": "Federated Hermes Tower",
+        "summary": "Federated Hermes Tower is a 358-foot-tall (109 m) skyscraper in Pittsburgh, Pennsylvania. The building is part of Liberty Center, a two-building complex which also includes the Westin Convention Center Hotel. It was completed in 1986 and..."
+      },
+      {
+        "qid": "Q6431177",
+        "name": "Koppers Tower",
+        "category": "skyscraper",
+        "inception_year": 1929,
+        "lat": 40.441944444,
+        "lng": -79.995555555,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Koppers_Tower",
+        "wikipedia_title": "Koppers Tower",
+        "summary": "Koppers Building is a historical building in Pittsburgh, Pennsylvania, commissioned by Andrew W. Mellon and completed in 1929. The building is named after the Koppers Chemical Corporation and is one of the major features of Downtown..."
+      },
+      {
+        "qid": "Q7186407",
+        "name": "Phipps Conservatory and Botanical Gardens",
+        "category": "heritage_site",
+        "inception_year": 1893,
+        "lat": 40.4389,
+        "lng": -79.9477,
+        "nrhp_ref": "76001598",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Phipps_Conservatory_and_Botanical_Gardens",
+        "wikipedia_title": "Phipps Conservatory and Botanical Gardens",
+        "summary": "Phipps Conservatory and Botanical Gardens is a botanical garden set in Schenley Park in Pittsburgh, Pennsylvania, United States. It is a City of Pittsburgh historic landmark and is listed on the National Register of Historic Places."
+      },
+      {
+        "qid": "Q7309052",
+        "name": "Regional Enterprise Tower",
+        "category": "skyscraper",
+        "inception_year": 1953,
+        "lat": 40.441388888,
+        "lng": -79.996944444,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Regional_Enterprise_Tower",
+        "wikipedia_title": "Regional Enterprise Tower",
+        "summary": "The Alcoa Building is a 410-foot-tall (120 m) skyscraper in downtown Pittsburgh, Pennsylvania. It was completed in 1953 and has 31 floors. It is the 15th-tallest building in the city and is adjacent to Mellon Square. In 2016, the top half..."
+      },
+      {
+        "qid": "Q7557406",
+        "name": "Soldiers and Sailors Memorial Hall and Museum",
+        "category": "museum",
+        "inception_year": 1910,
+        "lat": 40.4451,
+        "lng": -79.9564,
+        "nrhp_ref": "74001746",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Soldiers_and_Sailors_Memorial_Hall_and_Museum",
+        "wikipedia_title": "Soldiers and Sailors Memorial Hall and Museum",
+        "summary": "The Soldiers and Sailors Memorial Hall and Museum is a National Register of Historic Places landmark that is located in Pittsburgh, Pennsylvania, United States. It is the largest memorial in the United States that is dedicated solely to..."
+      },
+      {
+        "qid": "Q1067148",
+        "name": "Acrisure Stadium",
+        "category": "stadium",
+        "inception_year": null,
+        "lat": 40.446666666,
+        "lng": -80.015833333,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Acrisure_Stadium",
+        "wikipedia_title": "Acrisure Stadium",
+        "summary": "Acrisure Stadium, formerly known as Heinz Field, is a stadium located in the North Shore neighborhood of Pittsburgh, Pennsylvania, U.S. It primarily serves as the home of the Pittsburgh Steelers of the National Football League (NFL) and..."
+      },
+      {
+        "qid": "Q1151177",
+        "name": "PNC Park",
+        "category": "stadium",
+        "inception_year": null,
+        "lat": 40.446944444,
+        "lng": -80.005833333,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/PNC_Park",
+        "wikipedia_title": "PNC Park",
+        "summary": "PNC Park is a baseball stadium on the North Shore of Pittsburgh, Pennsylvania. It is the fifth location to serve as the home ballpark of Major League Baseball's Pittsburgh Pirates. Opened during the 2001 MLB season, PNC Park sits along the..."
+      },
+      {
+        "qid": "Q7199406",
+        "name": "Pittsburgh Terminal Properties",
+        "category": "heritage_site",
+        "inception_year": 1898,
+        "lat": 40.42980556,
+        "lng": -79.99705278,
+        "nrhp_ref": "13000253",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Pittsburgh_Terminal_Properties",
+        "wikipedia_title": "Pittsburgh Terminal Properties",
+        "summary": "The Pittsburgh Terminal Properties building is an historic structure on Pittsburgh\u2019s South Side, across the river from Downtown. The building was the Pittsburgh Terminal Warehouse and Transfer Company, located in the South Side Flats..."
+      },
+      {
+        "qid": "Q7723358",
+        "name": "The Clemente Museum",
+        "category": "museum",
+        "inception_year": null,
+        "lat": 40.4625,
+        "lng": -79.9678,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/The_Clemente_Museum",
+        "wikipedia_title": "The Clemente Museum"
+      },
+      {
+        "qid": "Q1189339",
+        "name": "Three Rivers Stadium",
+        "category": "stadium",
+        "inception_year": null,
+        "lat": 40.446666666,
+        "lng": -80.012777777,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Three_Rivers_Stadium",
+        "wikipedia_title": "Three Rivers Stadium"
+      },
+      {
+        "qid": "Q817087",
+        "name": "Benedum Center",
+        "category": "theatre building",
+        "inception_year": 1927,
+        "lat": 40.4428,
+        "lng": -79.9997,
+        "nrhp_ref": "86000303",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Benedum_Center",
+        "wikipedia_title": "Benedum Center"
+      },
+      {
+        "qid": "Q5004095",
+        "name": "Byham Theater",
+        "category": "theatre building",
+        "inception_year": 1904,
+        "lat": 40.4439,
+        "lng": -80.0025,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Byham_Theater",
+        "wikipedia_title": "Byham Theater"
+      },
+      {
+        "qid": "Q5043895",
+        "name": "Carnegie Free Library of Allegheny",
+        "category": "theatre building",
+        "inception_year": 1889,
+        "lat": 40.453056,
+        "lng": -80.005278,
+        "nrhp_ref": "74001736",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Carnegie_Free_Library_of_Allegheny",
+        "wikipedia_title": "Carnegie Free Library of Allegheny"
+      },
+      {
+        "qid": "Q7279183",
+        "name": "Rachel Carson Bridge",
+        "category": "heritage_site",
+        "inception_year": 1926,
+        "lat": 40.4467,
+        "lng": -79.9998,
+        "nrhp_ref": "86000019",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Rachel_Carson_Bridge",
+        "wikipedia_title": "Rachel Carson Bridge"
+      },
+      {
+        "qid": "Q7609218",
+        "name": "Stephen Foster Memorial",
+        "category": "theatre building",
+        "inception_year": 1937,
+        "lat": 40.443775,
+        "lng": -79.952689,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Stephen_Foster_Memorial",
+        "wikipedia_title": "Stephen Foster Memorial"
+      },
+      {
+        "qid": "Q5123465",
+        "name": "City Theatre",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 40.4293,
+        "lng": -79.9851,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/City_Theatre_(Pittsburgh)",
+        "wikipedia_title": "City Theatre (Pittsburgh)"
+      },
+      {
+        "qid": "Q7891103",
+        "name": "Joseph F. Weis, Jr. United States Courthouse",
+        "category": "courthouse",
+        "inception_year": null,
+        "lat": 40.44277,
+        "lng": -79.99402,
+        "nrhp_ref": "94001620",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Joseph_F._Weis,_Jr._U.S._Courthouse",
+        "wikipedia_title": "Joseph F. Weis, Jr. U.S. Courthouse"
+      },
+      {
+        "qid": "Q7351643",
+        "name": "Roberto Clemente Bridge",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 40.4456,
+        "lng": -80.0033,
+        "nrhp_ref": "86000017",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Roberto_Clemente_Bridge",
+        "wikipedia_title": "Roberto Clemente Bridge"
+      },
+      {
+        "qid": "Q7596774",
+        "name": "Stage AE",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 40.44609444,
+        "lng": -80.01210278,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Stage_AE",
+        "wikipedia_title": "Stage AE"
+      },
+      {
+        "qid": "Q4731283",
+        "name": "Allegheny Commons",
+        "category": "park",
+        "inception_year": 1867,
+        "lat": 40.4534,
+        "lng": -80.0122,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Allegheny_Commons",
+        "wikipedia_title": "Allegheny Commons"
+      },
+      {
+        "qid": "Q797017",
+        "name": "Cathedral of Learning",
+        "category": "skyscraper",
+        "inception_year": 1926,
+        "lat": 40.444167,
+        "lng": -79.953056,
+        "nrhp_ref": "75001608",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Cathedral_of_Learning",
+        "wikipedia_title": "Cathedral of Learning"
+      },
+      {
+        "qid": "Q5323988",
+        "name": "EQT Plaza",
+        "category": "skyscraper",
+        "inception_year": 1987,
+        "lat": 40.4425,
+        "lng": -80.001111111,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/EQT_Plaza",
+        "wikipedia_title": "EQT Plaza"
+      },
+      {
+        "qid": "Q3050814",
+        "name": "Fifth Avenue Place",
+        "category": "skyscraper",
+        "inception_year": 1988,
+        "lat": 40.441944444,
+        "lng": -80.003333333,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Fifth_Avenue_Place_(Pittsburgh)",
+        "wikipedia_title": "Fifth Avenue Place (Pittsburgh)"
+      }
+    ],
+    "newspapers": [
+      {
+        "qid": "Q3044967",
+        "name": "Pittsburgh Tribune-Review",
+        "inception_year": 1811,
+        "source_url": "https://en.wikipedia.org/wiki/Pittsburgh_Tribune-Review",
+        "wikipedia_title": "Pittsburgh Tribune-Review"
+      },
+      {
+        "qid": "Q3063794",
+        "name": "Pittsburgh Post-Gazette",
+        "inception_year": 1927,
+        "source_url": "https://en.wikipedia.org/wiki/Pittsburgh_Post-Gazette",
+        "wikipedia_title": "Pittsburgh Post-Gazette"
+      },
+      {
+        "qid": "Q3389424",
+        "name": "Pittsburgh Business Times",
+        "inception_year": 1981,
+        "source_url": "https://en.wikipedia.org/wiki/Pittsburgh_Business_Times",
+        "wikipedia_title": "Pittsburgh Business Times"
+      },
+      {
+        "qid": "Q7199242",
+        "name": "Pittsburgh Catholic",
+        "inception_year": 1844,
+        "source_url": "https://en.wikipedia.org/wiki/Pittsburgh_Catholic",
+        "wikipedia_title": "Pittsburgh Catholic"
+      },
+      {
+        "qid": "Q7199272",
+        "name": "Pittsburgh Dispatch",
+        "inception_year": 1846,
+        "source_url": "https://en.wikipedia.org/wiki/Pittsburgh_Dispatch",
+        "wikipedia_title": "Pittsburgh Dispatch"
+      },
+      {
+        "qid": "Q7199377",
+        "name": "The Pittsburgh Press",
+        "inception_year": 1884,
+        "source_url": "https://en.wikipedia.org/wiki/The_Pittsburgh_Press",
+        "wikipedia_title": "The Pittsburgh Press"
+      },
+      {
+        "qid": "Q7731244",
+        "name": "The Duquesne Duke",
+        "inception_year": null,
+        "source_url": "https://en.wikipedia.org/wiki/The_Duquesne_Duke",
+        "wikipedia_title": "The Duquesne Duke"
+      },
+      {
+        "qid": "Q7736801",
+        "name": "The Globe student newspaper",
+        "inception_year": 1967,
+        "source_url": "https://en.wikipedia.org/wiki/The_Globe_(student_newspaper)",
+        "wikipedia_title": "The Globe (student newspaper)"
+      },
+      {
+        "qid": "Q7742152",
+        "name": "The Insider",
+        "inception_year": 2002,
+        "source_url": "https://en.wikipedia.org/wiki/The_Insider_(newsletter)",
+        "wikipedia_title": "The Insider (newsletter)"
+      },
+      {
+        "qid": "Q7768136",
+        "name": "The Tartan",
+        "inception_year": 1906,
+        "source_url": "https://en.wikipedia.org/wiki/The_Tartan_(Carnegie_Mellon_University)",
+        "wikipedia_title": "The Tartan (Carnegie Mellon University)"
+      }
+    ]
+  },
+  "harvest_diagnostics": {
+    "cache_hits": 0,
+    "network_requests": 28,
+    "errors": 4,
+    "mode": "live",
+    "geosearch_radius_m": 5000,
+    "overpass_radius_m": 5000,
+    "warnings": [
+      "[overpass] HTTP 502 from https://overpass-api.de/api/interpreter",
+      "[overpass] JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "[overpass] ReadTimeout: HTTPSConnectionPool(host='maps.mail.ru', port=443): Read timed out. (read timeout=14)",
+      "[chronicling_america] ReadTimeout: HTTPSConnectionPool(host='www.loc.gov', port=443): Read timed out. (read timeout=6)"
+    ]
+  }
+}

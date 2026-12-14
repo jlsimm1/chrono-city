@@ -4583,6 +4583,16 @@ const Engine = (() => {
       subtitle: 'Lakefront Industry, Cleveland Stadium (1931) & Erieview Skybridge',
       themeBadge: 'Rust Belt Brick · 3 Acts',
     },
+    us_oh_columbus: {
+      city: 'Columbus, Ohio',
+      subtitle: 'Ohio Stadium (1922), Billy Ireland Museum & Capitol Square',
+      themeBadge: 'Rust Belt Brick · 3 Acts',
+    },
+    us_pa_pittsburgh: {
+      city: 'Pittsburgh, Pennsylvania',
+      subtitle: 'Three Rivers Confluence, Koppers Tower (1929) & Carnegie Museum',
+      themeBadge: 'Riverfront · 3 Acts',
+    },
     us_oh_marietta: {
       city: 'Marietta, Ohio',
       subtitle: 'Ohio River Confluence, Campus Martius & Steamboat Heritage',
@@ -4640,7 +4650,15 @@ const Engine = (() => {
 
   function renderCityLauncher() {
     if (!dom.cityLauncherGrid) return;
-    const featuredOrder = ['us_oh_canton', 'us_oh_cleveland', 'us_oh_marietta', 'us_oh_north_canton'];
+    const featuredOrder = [
+      'us_oh_canton',
+      'us_oh_cleveland',
+      'us_oh_columbus',
+      'us_pa_pittsburgh',
+      'us_oh_marietta',
+      'us_oh_north_canton',
+      'us_oh_akron',
+    ];
     const ordered = [...manifestPacks].sort((a, b) => {
       const ia = featuredOrder.indexOf(a.pack_id);
       const ib = featuredOrder.indexOf(b.pack_id);

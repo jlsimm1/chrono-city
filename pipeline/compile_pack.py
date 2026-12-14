@@ -31,6 +31,7 @@ if str(SCRIPT_DIR) not in sys.path:
 
 from comedy_pass import apply_comedy_pass  # noqa: E402
 from verify_graph import _eval_flag_expr, validate_pack_schema, verify_pack_solvability  # noqa: E402
+from wikimedia_art import DEFAULT_PUBLIC_DIR, apply_wikimedia_art  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_V1_PATH = REPO_ROOT / "public" / "packs" / "schema-v1.json"
@@ -2002,12 +2003,16 @@ def compile_and_verify(
     dossier: Dict[str, Any],
     acts: str = "auto",
     apply_comedy: bool = True,
+    art_mode: str = "none",
+    art_offline: bool = False,
+    public_dir: Path = DEFAULT_PUBLIC_DIR,
 ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """
     Compile a dossier and run the hard solvability gate.
     If initial compilation fails schema or graph-walk checks, automatically
     retry using safe deterministic slot templates. Optionally runs the Phase 4C
-    comedy/banter polish pass while verifying immutable tokens & solvability.
+    comedy/banter polish pass and optional `--art wikimedia` backdrop pass
+    while verifying immutable tokens & solvability.
     """
     pack = compile_dossier_to_pack(dossier, acts=acts)
     ok, errors = verify_pack_solvability(pack)
@@ -2017,6 +2022,7 @@ def compile_and_verify(
         "initial_errors": errors,
         "final_errors": [],
         "comedy_stats": None,
+        "art_stats": None,
     }
     if not ok:
         # Automated retry with safe deterministic slot templates
@@ -2037,6 +2043,17 @@ def compile_and_verify(
         diagnostics["comedy_stats"] = comedy_stats
         if comedy_ok:
             pack = polished_pack
+
+    if art_mode == "wikimedia":
+        art_pack, art_stats = apply_wikimedia_art(
+            pack,
+            public_dir=public_dir,
+            offline=art_offline,
+        )
+        art_ok, _art_errors = verify_pack_solvability(art_pack)
+        diagnostics["art_stats"] = art_stats
+        if art_ok:
+            pack = art_pack
 
     return pack, diagnostics
 
@@ -2094,6 +2111,17 @@ def main() -> int:
         action="store_true",
         help="Skip the Phase 4C comedy/banter polish pass",
     )
+    parser.add_argument(
+        "--art",
+        choices=["none", "wikimedia"],
+        default="none",
+        help="Optional background art harvester mode (default: none -> procedural SVG)",
+    )
+    parser.add_argument(
+        "--art-offline",
+        action="store_true",
+        help="Force offline SVG fallback when --art wikimedia is selected",
+    )
     args = parser.parse_args()
 
     dossier_path = Path(args.dossier)
@@ -2106,7 +2134,11 @@ def main() -> int:
 
     try:
         pack, diag = compile_and_verify(
-            dossier, acts=args.acts, apply_comedy=not args.no_comedy
+            dossier,
+            acts=args.acts,
+            apply_comedy=not args.no_comedy,
+            art_mode=args.art,
+            art_offline=args.art_offline,
         )
     except Exception as exc:
         print(f"[FAIL] Compilation/solvability gate failed: {exc}", file=sys.stderr)

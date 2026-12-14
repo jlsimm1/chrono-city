@@ -1,0 +1,1623 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_oh_columbus",
+  "generated_at": "2026-12-14T04:46:31.793693+00:00",
+  "city_profile": {
+    "city_name": "Columbus",
+    "state_abbr": "OH",
+    "state_name": "Ohio",
+    "country_code": "US",
+    "county": "Franklin County",
+    "wikidata_qid": "Q16567",
+    "population": 905748,
+    "founding_year": 1812,
+    "founder": null,
+    "regional_tree": "Ohio Buckeye Tree",
+    "coordinates": {
+      "lat": 39.9622601,
+      "lng": -83.0007065
+    },
+    "downtown_bbox": {
+      "south": 39.946263,
+      "north": 39.99124,
+      "west": -83.010707,
+      "east": -82.985647
+    },
+    "wikipedia_summary": "Columbus is the capital and most populous city of the U.S. state of Ohio. With a population of 905,748 at the 2020 census, it is the 14th-most populous city in the U.S., second-most populous city in the Midwest, and third-most populous U.S. state capital. The Columbus metropolitan area, with an estimated 2.23 million residents, is the largest metropolitan...",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Columbus%2C_Ohio",
+      "wikidata": "https://www.wikidata.org/wiki/Q16567",
+      "openstreetmap": "https://www.openstreetmap.org/relation/182706"
+    }
+  },
+  "richness_score": 89,
+  "richness_breakdown": {
+    "core_metadata_pts": 10,
+    "companies_inventions_pts": 20,
+    "heritage_landmarks_pts": 25,
+    "osm_density_oldest_biz_pts": 9,
+    "nrhp_newspapers_pts": 10,
+    "distinct_eras_pts": 15,
+    "distinct_era_count": 4,
+    "verified_landmark_count": 25,
+    "verified_company_count": 15,
+    "osm_oldest_biz_count": 1,
+    "nrhp_count": 20,
+    "wikipedia_summary_count": 14
+  },
+  "recommended_acts": 3,
+  "auto_recommended_acts": 3,
+  "acts_requested": "auto",
+  "architectural_theme": "rust_belt_brick",
+  "theme_metadata": {
+    "architectural_theme": "rust_belt_brick",
+    "theme_label": "Rust Belt Brick & Steel",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Billy Ireland Cartoon Library & Museum",
+      "year": 1977,
+      "summary": "The Billy Ireland Cartoon Library & Museum is a research library of American cartoons and comic art affiliated with the Ohio State University library system in Columbus, Ohio. Formerly known as the Cartoon Research Library and the...",
+      "lat": 39.999583333,
+      "lng": -83.00875,
+      "source_url": "https://en.wikipedia.org/wiki/Billy_Ireland_Cartoon_Library_%26_Museum",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "library",
+        "nrhp_ref": null,
+        "osm_node_id": null
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Ohio Stadium",
+      "year": 1922,
+      "summary": "Ohio Stadium is an American football stadium in Columbus, Ohio, on the campus of Ohio State University. It primarily serves as the home venue of the Ohio State Buckeyes football team and is also the site for the university's Spring...",
+      "lat": 40.001667,
+      "lng": -83.019722,
+      "source_url": "https://en.wikipedia.org/wiki/Ohio_Stadium",
+      "confidence": "high",
+      "source": "wikipedia",
+      "details": {
+        "milestone_kind": "stadium",
+        "era_window": "1870-1945"
+      },
+      "fallback_used": false
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Lane Bryant \u2014 clothing",
+      "year": 1901,
+      "summary": "Lane Bryant Inc. is an American women's apparel and intimates specialty retailer focusing on plus-size clothing. The company began in 1904 with maternity designs created by Lena Himmelstein Bryant Malsin. Lane Bryant, Inc., is the...",
+      "lat": 39.9622601,
+      "lng": -83.0007065,
+      "source_url": "https://en.wikipedia.org/wiki/Lane_Bryant",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Lane Bryant",
+        "product": "clothing",
+        "founder": "Lena Himmelstein"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Schmidt's Sausage Haus",
+      "year": 1886,
+      "summary": "Operating on 240 Kossuth Street since 1886, Schmidt's Sausage Haus is a verified pre-1945 downtown restaurant.",
+      "lat": 39.9462629,
+      "lng": -82.9909731,
+      "source_url": "https://www.openstreetmap.org/way/373655170",
+      "confidence": "high",
+      "source": "osm",
+      "fallback_used": false,
+      "details": {
+        "category": "restaurant",
+        "address": "240 Kossuth Street",
+        "osm_id": "way/373655170"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "19th-Century Columbus Surveyor Marker & Ohio Buckeye Tree",
+      "year": 1812,
+      "summary": "Fallback 19th-century brass surveyor marker (1812) entangled beneath a native Ohio Buckeye Tree.",
+      "lat": 39.95996,
+      "lng": -82.99844,
+      "source_url": "https://en.wikipedia.org/wiki/Columbus%2C_Ohio",
+      "confidence": "fallback",
+      "source": "fallback",
+      "fallback_used": true,
+      "details": {
+        "founder": "Columbus Town Surveyor",
+        "founding_year": 1812,
+        "regional_tree": "Ohio Buckeye Tree",
+        "monument": "Capitol Square",
+        "fallback_rule": "19th-century surveyor marker + native shade tree"
+      }
+    }
+  },
+  "expansion_eras": [
+    {
+      "act_number": 2,
+      "era_bucket": "industrial_boom_1870_1909",
+      "era_year": 1901,
+      "era_label": "Gilded & Industrial Boom (1870\u20131909)",
+      "anchor_name": "16 East Broad Street",
+      "anchor_kind": "landmark",
+      "anchor_summary": "16 East Broad Street (1901) anchor for Gilded & Industrial Boom (1870\u20131909).",
+      "lat": 39.9625,
+      "lng": -83.0002,
+      "source_url": "https://en.wikipedia.org/wiki/16_East_Broad_Street",
+      "supporting_candidates": [
+        {
+          "name": "Lane Bryant",
+          "kind": "company",
+          "year": 1901,
+          "source_url": "https://en.wikipedia.org/wiki/Lane_Bryant"
+        },
+        {
+          "name": "Oscar Lear Automobile Company",
+          "kind": "company",
+          "year": 1904,
+          "source_url": "https://en.wikipedia.org/wiki/Oscar_Lear_Automobile_Company"
+        },
+        {
+          "name": "American Electric Power",
+          "kind": "company",
+          "year": 1906,
+          "source_url": "https://en.wikipedia.org/wiki/American_Electric_Power"
+        },
+        {
+          "name": "Schmidt's Sausage Haus",
+          "kind": "business",
+          "year": 1886,
+          "source_url": "https://www.openstreetmap.org/way/373655170"
+        }
+      ]
+    },
+    {
+      "act_number": 3,
+      "era_bucket": "midcentury_modern_1946_2005",
+      "era_year": 1984,
+      "era_label": "Mid-Century & Modern Cultural Era (1946\u20132005)",
+      "anchor_name": "Capitol Square",
+      "anchor_kind": "landmark",
+      "anchor_summary": "65 East State is a 350-foot-tall (110 m) skyscraper on Capitol Square in Downtown Columbus, Ohio. It was completed in 1984, has 26 floors, and 494,480 sq ft (45,939 m2) of floor space. The building was designed by the architectural firm...",
+      "lat": 39.95996,
+      "lng": -82.99844,
+      "source_url": "https://en.wikipedia.org/wiki/65_East_State_(Columbus%2C_Ohio)",
+      "supporting_candidates": [
+        {
+          "name": "Cultural Arts Center",
+          "kind": "landmark",
+          "year": 1976,
+          "source_url": "https://en.wikipedia.org/wiki/Cultural_Arts_Center"
+        },
+        {
+          "name": "Kelton House Museum and Garden",
+          "kind": "landmark",
+          "year": 1976,
+          "source_url": "https://en.wikipedia.org/wiki/Kelton_House_Museum_and_Garden"
+        },
+        {
+          "name": "Vern Riffe State Office Tower",
+          "kind": "landmark",
+          "year": 1988,
+          "source_url": "https://en.wikipedia.org/wiki/Vern_Riffe_State_Office_Tower"
+        },
+        {
+          "name": "Historic Crew Stadium",
+          "kind": "landmark",
+          "year": 1999,
+          "source_url": "https://en.wikipedia.org/wiki/Historic_Crew_Stadium"
+        }
+      ]
+    },
+    {
+      "act_number": 3,
+      "era_bucket": "early_founding_pre_1870",
+      "era_year": 1817,
+      "era_label": "Frontier & Canal Origins (Pre-1870)",
+      "anchor_name": "State Library of Ohio",
+      "anchor_kind": "landmark",
+      "anchor_summary": "State Library of Ohio (1817) anchor for Frontier & Canal Origins (Pre-1870).",
+      "lat": 39.9811221,
+      "lng": -82.9965616,
+      "source_url": "https://en.wikipedia.org/wiki/State_Library_of_Ohio",
+      "supporting_candidates": [
+        {
+          "name": "Benjamin Smith House",
+          "kind": "landmark",
+          "year": 1860,
+          "source_url": "https://en.wikipedia.org/wiki/Benjamin_Smith_House_(Columbus,_Ohio)"
+        }
+      ]
+    }
+  ],
+  "history_card_seeds": [
+    {
+      "title": "Billy Ireland Cartoon Library & Museum",
+      "year": 1977,
+      "summary": "The Billy Ireland Cartoon Library & Museum is a research library of American cartoons and comic art affiliated with the Ohio State University library system in Columbus, Ohio. Formerly known as the Cartoon Research Library and the...",
+      "lat": 39.999583333,
+      "lng": -83.00875,
+      "source_url": "https://en.wikipedia.org/wiki/Billy_Ireland_Cartoon_Library_%26_Museum",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Ohio Stadium",
+      "year": 1922,
+      "summary": "Ohio Stadium is an American football stadium in Columbus, Ohio, on the campus of Ohio State University. It primarily serves as the home venue of the Ohio State Buckeyes football team and is also the site for the university's Spring...",
+      "lat": 40.001667,
+      "lng": -83.019722,
+      "source_url": "https://en.wikipedia.org/wiki/Ohio_Stadium",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Lane Bryant \u2014 clothing",
+      "year": 1901,
+      "summary": "Lane Bryant Inc. is an American women's apparel and intimates specialty retailer focusing on plus-size clothing. The company began in 1904 with maternity designs created by Lena Himmelstein Bryant Malsin. Lane Bryant, Inc., is the...",
+      "lat": 39.9622601,
+      "lng": -83.0007065,
+      "source_url": "https://en.wikipedia.org/wiki/Lane_Bryant",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Schmidt's Sausage Haus",
+      "year": 1886,
+      "summary": "Operating on 240 Kossuth Street since 1886, Schmidt's Sausage Haus is a verified pre-1945 downtown restaurant.",
+      "lat": 39.9462629,
+      "lng": -82.9909731,
+      "source_url": "https://www.openstreetmap.org/way/373655170",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "19th-Century Columbus Surveyor Marker & Ohio Buckeye Tree",
+      "year": 1812,
+      "summary": "Fallback 19th-century brass surveyor marker (1812) entangled beneath a native Ohio Buckeye Tree.",
+      "lat": 39.95996,
+      "lng": -82.99844,
+      "source_url": "https://en.wikipedia.org/wiki/Columbus%2C_Ohio",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "fallback"
+    },
+    {
+      "title": "Capitol Square",
+      "year": 1984,
+      "summary": "65 East State is a 350-foot-tall (110 m) skyscraper on Capitol Square in Downtown Columbus, Ohio. It was completed in 1984, has 26 floors, and 494,480 sq ft (45,939 m2) of floor space. The building was designed by the architectural firm...",
+      "lat": 39.95996,
+      "lng": -82.99844,
+      "source_url": "https://en.wikipedia.org/wiki/65_East_State_(Columbus%2C_Ohio)",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Cultural Arts Center",
+      "year": 1976,
+      "summary": "The Priscilla R. Tyson Cultural Arts Center is a combination art gallery and teaching space, primarily for visual artists and crafters, in downtown Columbus, Ohio. It is a 38,500 square-foot space at 139 West Main Street, and is part of...",
+      "lat": 39.95535,
+      "lng": -83.00333,
+      "source_url": "https://en.wikipedia.org/wiki/Cultural_Arts_Center",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Kelton House Museum and Garden",
+      "year": 1976,
+      "summary": "The Kelton House Museum and Garden is a Greek Revival and Italianate mansion in the Discovery District of Downtown Columbus, Ohio. The museum was established by the Junior League of Columbus to promote an understanding of daily life...",
+      "lat": 39.9609,
+      "lng": -82.9844,
+      "source_url": "https://en.wikipedia.org/wiki/Kelton_House_Museum_and_Garden",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Old Port Columbus Terminal",
+      "year": 1929,
+      "summary": "The Old Port Columbus Terminal, also known as the Old Port Columbus Airport Control Tower, is a historic building in Columbus, Ohio. It was built in 1929 as one of the first airport facilities in the United States. It was replaced by the...",
+      "lat": 39.986854,
+      "lng": -82.87179,
+      "source_url": "https://en.wikipedia.org/wiki/Old_Port_Columbus_Terminal",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Vern Riffe State Office Tower",
+      "year": 1988,
+      "summary": "The Vern Riffe State Office Tower is a 503 ft-tall (153 m) skyscraper on Capitol Square in downtown Columbus, Ohio. It was completed in 1988 and has 32 floors. NBBJ designed the building, which is the fifth-tallest in Columbus, and has...",
+      "lat": 39.9603,
+      "lng": -83.0008,
+      "source_url": "https://en.wikipedia.org/wiki/Vern_Riffe_State_Office_Tower",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Historic Crew Stadium",
+      "year": 1999,
+      "summary": "Historic Crew Stadium, previously known as Columbus Crew Stadium and Mapfre Stadium, is a soccer-specific stadium adjacent to Interstate 71 in Columbus, Ohio, United States. It primarily served as the home stadium of the Columbus Crew of...",
+      "lat": 40.009444444,
+      "lng": -82.991111111,
+      "source_url": "https://en.wikipedia.org/wiki/Historic_Crew_Stadium",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [
+      {
+        "osm_id": "way/391444745",
+        "name": "Columbus Metropolitan Library (Northside Branch)",
+        "category": "library",
+        "lat": 39.99124,
+        "lng": -83.0066445,
+        "address": "1423 North High Street",
+        "street": "North High Street",
+        "start_year": 2017,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/391444745"
+      },
+      {
+        "osm_id": "way/570391114",
+        "name": "National Veterans Memorial and Museum",
+        "category": "museum",
+        "lat": 39.9619805,
+        "lng": -83.0080526,
+        "address": "300 West Broad Street",
+        "street": "West Broad Street",
+        "start_year": 2018,
+        "wikidata_qid": "Q72839254",
+        "source_url": "https://www.openstreetmap.org/way/570391114"
+      },
+      {
+        "osm_id": "way/314498833",
+        "name": "Ballet Met Performance Space",
+        "category": "theatre",
+        "lat": 39.9701663,
+        "lng": -82.9928996,
+        "address": "Downtown Columbus",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/314498833"
+      },
+      {
+        "osm_id": "node/2970772394",
+        "name": "CCAD's ART Sign",
+        "category": "monument",
+        "lat": 39.965356,
+        "lng": -82.9900901,
+        "address": "Downtown Columbus",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/2970772394"
+      },
+      {
+        "osm_id": "way/32873150",
+        "name": "COSI",
+        "category": "museum",
+        "lat": 39.959665,
+        "lng": -83.006595,
+        "address": "333 West Broad Street",
+        "street": "West Broad Street",
+        "start_year": null,
+        "wikidata_qid": "Q5013508",
+        "source_url": "https://www.openstreetmap.org/way/32873150"
+      },
+      {
+        "osm_id": "node/1376103817",
+        "name": "Capitol Theatre - Riffe Center",
+        "category": "theatre",
+        "lat": 39.9606096,
+        "lng": -83.0006824,
+        "address": "77 South High Street",
+        "street": "South High Street",
+        "start_year": null,
+        "wikidata_qid": "Q5150002",
+        "source_url": "https://www.openstreetmap.org/node/1376103817"
+      },
+      {
+        "osm_id": "way/638035970",
+        "name": "Central Ohio Fire Museum",
+        "category": "museum",
+        "lat": 39.9681908,
+        "lng": -82.996956,
+        "address": "260 North Fourth Street",
+        "street": "North Fourth Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/638035970"
+      },
+      {
+        "osm_id": "way/361022516",
+        "name": "Columbus Bicentennial Pavillion",
+        "category": "theatre",
+        "lat": 39.9594489,
+        "lng": -82.9989053,
+        "address": "Downtown Columbus",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/361022516"
+      },
+      {
+        "osm_id": "node/368153422",
+        "name": "Columbus Children's Theatre",
+        "category": "theatre",
+        "lat": 39.9726501,
+        "lng": -83.0043888,
+        "address": "514 Park Street",
+        "street": "Park Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/368153422"
+      },
+      {
+        "osm_id": "way/391604990",
+        "name": "Columbus Hall",
+        "category": "library",
+        "lat": 39.9700563,
+        "lng": -82.9876362,
+        "address": "550 East Spring Street",
+        "street": "East Spring Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/391604990"
+      },
+      {
+        "osm_id": "way/231234614",
+        "name": "Columbus Metropolitan Library (Main)",
+        "category": "library",
+        "lat": 39.9612487,
+        "lng": -82.9894634,
+        "address": "96 South Grant Avenue",
+        "street": "South Grant Avenue",
+        "start_year": null,
+        "wikidata_qid": "Q5150078",
+        "source_url": "https://www.openstreetmap.org/way/231234614"
+      },
+      {
+        "osm_id": "way/293476179",
+        "name": "Columbus Museum of Art",
+        "category": "museum",
+        "lat": 39.9644285,
+        "lng": -82.987752,
+        "address": "480 East Broad Street",
+        "street": "East Broad Street",
+        "start_year": null,
+        "wikidata_qid": "Q5935366",
+        "source_url": "https://www.openstreetmap.org/way/293476179"
+      },
+      {
+        "osm_id": "way/391602402",
+        "name": "Federal Courthouse",
+        "category": "courthouse",
+        "lat": 39.9639498,
+        "lng": -83.0052982,
+        "address": "Downtown Columbus",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/391602402"
+      },
+      {
+        "osm_id": "way/80675856",
+        "name": "Franklin County Court of Common Pleas",
+        "category": "courthouse",
+        "lat": 39.9551706,
+        "lng": -83.0000154,
+        "address": "345 South High Street",
+        "street": "South High Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/80675856"
+      },
+      {
+        "osm_id": "node/5788001117",
+        "name": "Franklin County Law Library",
+        "category": "library",
+        "lat": 39.9541566,
+        "lng": -82.9994841,
+        "address": "369 South High Street",
+        "street": "South High Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/5788001117"
+      },
+      {
+        "osm_id": "node/5788001118",
+        "name": "Franklin County Municipal Court",
+        "category": "courthouse",
+        "lat": 39.9541412,
+        "lng": -82.9996799,
+        "address": "369 South High Street",
+        "street": "South High Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/5788001118"
+      },
+      {
+        "osm_id": "node/5788001112",
+        "name": "Franklin County Probate Court",
+        "category": "courthouse",
+        "lat": 39.9538811,
+        "lng": -83.0000809,
+        "address": "373 South High Street",
+        "street": "South High Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/5788001112"
+      },
+      {
+        "osm_id": "way/611959017",
+        "name": "Hawk Galleries",
+        "category": "gallery",
+        "lat": 39.9564531,
+        "lng": -82.9952528,
+        "address": "153 East Main Street",
+        "street": "East Main Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/611959017"
+      },
+      {
+        "osm_id": "node/368155603",
+        "name": "Heritage Museum of Kappa Kappa Gamma",
+        "category": "museum",
+        "lat": 39.9606343,
+        "lng": -82.9856473,
+        "address": "Downtown Columbus",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/368155603"
+      },
+      {
+        "osm_id": "node/6357137788",
+        "name": "Honoring All Veterans Past Present and Future",
+        "category": "memorial",
+        "lat": 39.962454,
+        "lng": -83.0084219,
+        "address": "Downtown Columbus",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/6357137788"
+      },
+      {
+        "osm_id": "way/160180739",
+        "name": "KEMBA LIVE",
+        "category": "theatre",
+        "lat": 39.9697989,
+        "lng": -83.0100585,
+        "address": "Downtown Columbus",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": "Q6545487",
+        "source_url": "https://www.openstreetmap.org/way/160180739"
+      },
+      {
+        "osm_id": "way/231234816",
+        "name": "Kelton House Museum",
+        "category": "museum",
+        "lat": 39.9609393,
+        "lng": -82.9843681,
+        "address": "Downtown Columbus",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": "Q6386599",
+        "source_url": "https://www.openstreetmap.org/way/231234816"
+      },
+      {
+        "osm_id": "node/6031512652",
+        "name": "Lincoln Goodale",
+        "category": "memorial",
+        "lat": 39.9745411,
+        "lng": -83.0055053,
+        "address": "Downtown Columbus",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/6031512652"
+      },
+      {
+        "osm_id": "node/4866634600",
+        "name": "Ohio Holocaust And Liberators Memorial",
+        "category": "memorial",
+        "lat": 39.9604926,
+        "lng": -82.9993545,
+        "address": "Downtown Columbus",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/4866634600"
+      },
+      {
+        "osm_id": "way/38020837",
+        "name": "Ohio Theatre",
+        "category": "theatre",
+        "lat": 39.9598826,
+        "lng": -82.9989402,
+        "address": "Downtown Columbus",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": "Q7080981",
+        "source_url": "https://www.openstreetmap.org/way/38020837"
+      }
+    ],
+    "osm_oldest_businesses": [
+      {
+        "osm_id": "way/373655170",
+        "name": "Schmidt's Sausage Haus",
+        "category": "restaurant",
+        "lat": 39.9462629,
+        "lng": -82.9909731,
+        "address": "240 Kossuth Street",
+        "street": "Kossuth Street",
+        "start_year": 1886,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/373655170"
+      }
+    ],
+    "nrhp_entries": [
+      {
+        "name": "Ohio Theatre",
+        "resource_type": "building",
+        "address": "39 E. State St.",
+        "city": "Columbus",
+        "county": "Franklin",
+        "cert_year": 1973,
+        "nris_refnum": "73001437",
+        "is_nhl": true,
+        "lat": 39.95986734300004,
+        "lng": -82.99931891599994,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71988553"
+      },
+      {
+        "name": "Rickenbacker, Capt. Edward V., House",
+        "resource_type": "building",
+        "address": "1334 E. Livingston Ave.",
+        "city": "Columbus",
+        "county": "Franklin",
+        "cert_year": 1976,
+        "nris_refnum": "76001426",
+        "is_nhl": true,
+        "lat": 39.94959958600003,
+        "lng": -82.96226457199998,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71986477"
+      },
+      {
+        "name": "Broad Street United Methodist Church",
+        "resource_type": "building",
+        "address": "501 E. Broad St.",
+        "city": "Columbus",
+        "county": "Franklin",
+        "cert_year": 1980,
+        "nris_refnum": "80002997",
+        "is_nhl": false,
+        "lat": 39.96349539900007,
+        "lng": -82.98742409099998,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71988424"
+      },
+      {
+        "name": "Indianola Junior High School",
+        "resource_type": "building",
+        "address": "420 E. 19th Ave.",
+        "city": "Columbus",
+        "county": "Franklin",
+        "cert_year": 1980,
+        "nris_refnum": "80003000",
+        "is_nhl": false,
+        "lat": 40.00370673300006,
+        "lng": -82.99087445299995,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71988485"
+      },
+      {
+        "name": "Ohio National Bank",
+        "resource_type": "building",
+        "address": "167 S. High St.",
+        "city": "Columbus",
+        "county": "Franklin",
+        "cert_year": 1980,
+        "nris_refnum": "80003002",
+        "is_nhl": false,
+        "lat": 39.95851059800003,
+        "lng": -82.99963059599997,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71988372"
+      },
+      {
+        "name": "Welsh Presbyterian Church",
+        "resource_type": "building",
+        "address": "315 E. Long St.",
+        "city": "Columbus",
+        "county": "Franklin",
+        "cert_year": 1980,
+        "nris_refnum": "80003003",
+        "is_nhl": false,
+        "lat": 39.965661159000035,
+        "lng": -82.99246282399997,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71988386"
+      },
+      {
+        "name": "Great Southern Hotel and Theatre",
+        "resource_type": "building",
+        "address": "S. High and E. Main Sts.",
+        "city": "Columbus",
+        "county": "Franklin",
+        "cert_year": 1982,
+        "nris_refnum": "82001458",
+        "is_nhl": false,
+        "lat": 39.95623847200005,
+        "lng": -82.99031616999997,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71988316"
+      },
+      {
+        "name": "Krumm House",
+        "resource_type": "building",
+        "address": "975-979 S. High St.",
+        "city": "Columbus",
+        "county": "Franklin",
+        "cert_year": 1982,
+        "nris_refnum": "82003568",
+        "is_nhl": false,
+        "lat": 39.94194011400003,
+        "lng": -82.99926497999996,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71988541"
+      },
+      {
+        "name": "Long and Third Commercial Building",
+        "resource_type": "building",
+        "address": "104-114 E. Long St.",
+        "city": "Columbus",
+        "county": "Franklin",
+        "cert_year": 1982,
+        "nris_refnum": "82003569",
+        "is_nhl": false,
+        "lat": 39.96531915300005,
+        "lng": -82.99924362099995,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71988428"
+      },
+      {
+        "name": "Rankin Building",
+        "resource_type": "building",
+        "address": "22 W. Gay St.",
+        "city": "Columbus",
+        "county": "Franklin",
+        "cert_year": 1982,
+        "nris_refnum": "82003570",
+        "is_nhl": false,
+        "lat": 39.96370697900005,
+        "lng": -83.00130405299996,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71988374"
+      },
+      {
+        "name": "Schlee-Kemmler Building",
+        "resource_type": "building",
+        "address": "328 S. High St.",
+        "city": "Columbus",
+        "county": "Franklin",
+        "cert_year": 1982,
+        "nris_refnum": "82001461",
+        "is_nhl": false,
+        "lat": 39.955836591000036,
+        "lng": -83.00318168899997,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71988324"
+      },
+      {
+        "name": "Columbia Building",
+        "resource_type": "building",
+        "address": "161-167 N. High St.",
+        "city": "Columbus",
+        "county": "Franklin",
+        "cert_year": 1983,
+        "nris_refnum": "83001967",
+        "is_nhl": false,
+        "lat": 39.965864029000045,
+        "lng": -83.00160113999993,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71988432"
+      },
+      {
+        "name": "Columbus Transfer Company Warehouse",
+        "resource_type": "building",
+        "address": "55 Nationwide Blvd.",
+        "city": "Columbus",
+        "county": "Franklin",
+        "cert_year": 1983,
+        "nris_refnum": "83001966",
+        "is_nhl": false,
+        "lat": 39.96866515100004,
+        "lng": -83.00112085499995,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71988430"
+      },
+      {
+        "name": "Jaeger Machine Company Office Building",
+        "resource_type": "building",
+        "address": "550 W. Spring St.",
+        "city": "Columbus",
+        "county": "Franklin",
+        "cert_year": 1983,
+        "nris_refnum": "83001969",
+        "is_nhl": false,
+        "lat": 39.96550596900005,
+        "lng": -83.01704539999997,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71988507"
+      },
+      {
+        "name": "Orton Memorial Laboratory",
+        "resource_type": "building",
+        "address": "1445 Summit St.",
+        "city": "Columbus",
+        "county": "Franklin",
+        "cert_year": 1983,
+        "nris_refnum": "83004292",
+        "is_nhl": false,
+        "lat": 39.99234749400006,
+        "lng": -83.00178869499996,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71988513"
+      },
+      {
+        "name": "Pierce, Elijah, Properties",
+        "resource_type": "building",
+        "address": "534 E. Long St. and 142-44 N. Everett Alley",
+        "city": "Columbus",
+        "county": "Franklin",
+        "cert_year": 1983,
+        "nris_refnum": "83001971",
+        "is_nhl": false,
+        "lat": 39.966617050000025,
+        "lng": -82.98663639399996,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71988563"
+      },
+      {
+        "name": "Pierce, Elijah, Properties",
+        "resource_type": "building",
+        "address": "534 E. Long St. and 142-44 N. Everett Alley",
+        "city": "Columbus",
+        "county": "Franklin",
+        "cert_year": 1983,
+        "nris_refnum": "83001971",
+        "is_nhl": false,
+        "lat": 39.96688718900003,
+        "lng": -82.98664421699993,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71988563"
+      },
+      {
+        "name": "Pythian Temple and James Pythian Theater",
+        "resource_type": "building",
+        "address": "861-867 Mt. Vernon Ave.",
+        "city": "Columbus",
+        "county": "Franklin",
+        "cert_year": 1983,
+        "nris_refnum": "83004295",
+        "is_nhl": false,
+        "lat": 39.971120461000055,
+        "lng": -82.97880459299995,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71988549"
+      },
+      {
+        "name": "Second Presbyterian Church",
+        "resource_type": "building",
+        "address": "132 S. Third St.",
+        "city": "Columbus",
+        "county": "Franklin",
+        "cert_year": 1983,
+        "nris_refnum": "83001972",
+        "is_nhl": false,
+        "lat": 39.95954347500003,
+        "lng": -82.99720218899995,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71988388"
+      },
+      {
+        "name": "Felton School",
+        "resource_type": "building",
+        "address": "Leonard Ave. at N. Monroe St.",
+        "city": "Columbus",
+        "county": "Franklin",
+        "cert_year": 1984,
+        "nris_refnum": "84003677",
+        "is_nhl": false,
+        "lat": 39.97554474100008,
+        "lng": -82.97822964999995,
+        "city_match": true,
+        "source_url": "https://catalog.archives.gov/id/71988390"
+      }
+    ]
+  },
+  "raw_sources": {
+    "wikidata_companies": [
+      {
+        "qid": "Q6485350",
+        "name": "Lane Bryant",
+        "products": [
+          "clothing"
+        ],
+        "product": "clothing",
+        "inception_year": 1901,
+        "founder": "Lena Himmelstein",
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Lane_Bryant",
+        "wikipedia_title": "Lane Bryant",
+        "summary": "Lane Bryant Inc. is an American women's apparel and intimates specialty retailer focusing on plus-size clothing. The company began in 1904 with maternity designs created by Lena Himmelstein Bryant Malsin. Lane Bryant, Inc., is the largest..."
+      },
+      {
+        "qid": "Q7106092",
+        "name": "Oscar Lear Automobile Company",
+        "products": [
+          "car"
+        ],
+        "product": "car",
+        "inception_year": 1904,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Oscar_Lear_Automobile_Company",
+        "wikipedia_title": "Oscar Lear Automobile Company",
+        "summary": "Frayer-Miller was built by the Oscar Lear Automobile Company in Columbus, Ohio and advertised as \"the car of endurance.\" It had a distinctive air-cooled engine. The car was manufactured between the years of 1904 and 1910."
+      },
+      {
+        "qid": "Q464092",
+        "name": "American Electric Power",
+        "products": [
+          "electricity"
+        ],
+        "product": "electricity",
+        "inception_year": 1906,
+        "founder": null,
+        "lat": 39.9652,
+        "lng": -83.0051,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/American_Electric_Power",
+        "wikipedia_title": "American Electric Power",
+        "summary": "American Electric Power Company, Inc. is an American domestic electric utility company in the United States. It is one of the largest electric utility companies in the country, with more than five million customers in 11 states."
+      },
+      {
+        "qid": "Q7912729",
+        "name": "Value City Department Store",
+        "products": [
+          "clothing"
+        ],
+        "product": "clothing",
+        "inception_year": 1917,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Value_City",
+        "wikipedia_title": "Value City",
+        "summary": "Value City Department Stores was an American department store chain with 113 locations. It was founded in 1917 by Ephraim Schottenstein, a travelling salesman in central Ohio. The store was an off-price retailer that sold clothing..."
+      },
+      {
+        "qid": "Q1244034",
+        "name": "White Castle",
+        "products": [
+          "hamburger",
+          "slider"
+        ],
+        "product": "hamburger",
+        "inception_year": 1921,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/White_Castle_(restaurant)",
+        "wikipedia_title": "White Castle (restaurant)"
+      },
+      {
+        "qid": "Q11148725",
+        "name": "Similac",
+        "products": [
+          "baby food",
+          "infant formula"
+        ],
+        "product": "baby food",
+        "inception_year": 1925,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Similac",
+        "wikipedia_title": "Similac"
+      },
+      {
+        "qid": "Q4932386",
+        "name": "Bob Evans Restaurants",
+        "products": [
+          "breakfast"
+        ],
+        "product": "breakfast",
+        "inception_year": 1946,
+        "founder": "Bob Evans",
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Bob_Evans_Restaurants",
+        "wikipedia_title": "Bob Evans Restaurants"
+      },
+      {
+        "qid": "Q1240741",
+        "name": "Donatos Pizza",
+        "products": [
+          "pizza"
+        ],
+        "product": "pizza",
+        "inception_year": 1963,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Donatos_Pizza",
+        "wikipedia_title": "Donatos Pizza"
+      },
+      {
+        "qid": "Q550258",
+        "name": "Wendy's",
+        "products": [
+          "hamburger"
+        ],
+        "product": "hamburger",
+        "inception_year": 1969,
+        "founder": "Dave Thomas",
+        "lat": null,
+        "lng": null,
+        "formed_in_city": true,
+        "hq_in_city": false,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Wendy%27s",
+        "wikipedia_title": "Wendy's"
+      },
+      {
+        "qid": "Q1122074",
+        "name": "CompuServe",
+        "products": [
+          "online service provider"
+        ],
+        "product": "online service provider",
+        "inception_year": 1969,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/CompuServe",
+        "wikipedia_title": "CompuServe"
+      },
+      {
+        "qid": "Q6839153",
+        "name": "Micro Center",
+        "products": [
+          "computer"
+        ],
+        "product": "computer",
+        "inception_year": 1979,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": true,
+        "hq_in_city": false,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Micro_Center",
+        "wikipedia_title": "Micro Center"
+      },
+      {
+        "qid": "Q7605235",
+        "name": "Steak Escape",
+        "products": [
+          "cheesesteak"
+        ],
+        "product": "cheesesteak",
+        "inception_year": 1982,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Steak_Escape",
+        "wikipedia_title": "Steak Escape"
+      },
+      {
+        "qid": "Q1066777",
+        "name": "Charleys Cheesesteaks",
+        "products": [
+          "pizza",
+          "DVD",
+          "fast food"
+        ],
+        "product": "pizza",
+        "inception_year": 1986,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Charleys_Cheesesteaks",
+        "wikipedia_title": "Charleys Cheesesteaks"
+      },
+      {
+        "qid": "Q931354",
+        "name": "Bath & Body Works, Inc.",
+        "products": [
+          "clothing"
+        ],
+        "product": "clothing",
+        "inception_year": 1990,
+        "founder": "Les Wexner",
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Bath_%26_Body_Works,_Inc.",
+        "wikipedia_title": "Bath & Body Works, Inc."
+      },
+      {
+        "qid": "Q5322532",
+        "name": "EAS",
+        "products": [
+          "creatine"
+        ],
+        "product": "creatine",
+        "inception_year": 1992,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/EAS_(nutrition_brand)",
+        "wikipedia_title": "EAS (nutrition brand)"
+      }
+    ],
+    "wikidata_landmarks": [
+      {
+        "qid": "Q4912763",
+        "name": "Billy Ireland Cartoon Library & Museum",
+        "category": "library",
+        "inception_year": 1977,
+        "lat": 39.999583333,
+        "lng": -83.00875,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Billy_Ireland_Cartoon_Library_%26_Museum",
+        "wikipedia_title": "Billy Ireland Cartoon Library & Museum",
+        "summary": "The Billy Ireland Cartoon Library & Museum is a research library of American cartoons and comic art affiliated with the Ohio State University library system in Columbus, Ohio. Formerly known as the Cartoon Research Library and the Cartoon..."
+      },
+      {
+        "qid": "Q5035927",
+        "name": "Capitol Square",
+        "category": "skyscraper",
+        "inception_year": 1984,
+        "lat": 39.95996,
+        "lng": -82.99844,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/65_East_State_(Columbus%2C_Ohio)",
+        "wikipedia_title": "65 East State (Columbus, Ohio)",
+        "summary": "65 East State is a 350-foot-tall (110 m) skyscraper on Capitol Square in Downtown Columbus, Ohio. It was completed in 1984, has 26 floors, and 494,480 sq ft (45,939 m2) of floor space. The building was designed by the architectural firm..."
+      },
+      {
+        "qid": "Q65082993",
+        "name": "Cultural Arts Center",
+        "category": "museum",
+        "inception_year": 1976,
+        "lat": 39.95535,
+        "lng": -83.00333,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Cultural_Arts_Center",
+        "wikipedia_title": "Cultural Arts Center",
+        "summary": "The Priscilla R. Tyson Cultural Arts Center is a combination art gallery and teaching space, primarily for visual artists and crafters, in downtown Columbus, Ohio. It is a 38,500 square-foot space at 139 West Main Street, and is part of..."
+      },
+      {
+        "qid": "Q6386599",
+        "name": "Kelton House Museum and Garden",
+        "category": "museum",
+        "inception_year": 1976,
+        "lat": 39.9609,
+        "lng": -82.9844,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Kelton_House_Museum_and_Garden",
+        "wikipedia_title": "Kelton House Museum and Garden",
+        "summary": "The Kelton House Museum and Garden is a Greek Revival and Italianate mansion in the Discovery District of Downtown Columbus, Ohio. The museum was established by the Junior League of Columbus to promote an understanding of daily life..."
+      },
+      {
+        "qid": "Q774694",
+        "name": "Ohio Stadium",
+        "category": "stadium",
+        "inception_year": 1922,
+        "lat": 40.001667,
+        "lng": -83.019722,
+        "nrhp_ref": "74001494",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Ohio_Stadium",
+        "wikipedia_title": "Ohio Stadium",
+        "summary": "Ohio Stadium is an American football stadium in Columbus, Ohio, on the campus of Ohio State University. It primarily serves as the home venue of the Ohio State Buckeyes football team and is also the site for the university's Spring..."
+      },
+      {
+        "qid": "Q96397268",
+        "name": "Old Port Columbus Terminal",
+        "category": "heritage_site",
+        "inception_year": 1929,
+        "lat": 39.986854,
+        "lng": -82.87179,
+        "nrhp_ref": "79001839",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Old_Port_Columbus_Terminal",
+        "wikipedia_title": "Old Port Columbus Terminal",
+        "summary": "The Old Port Columbus Terminal, also known as the Old Port Columbus Airport Control Tower, is a historic building in Columbus, Ohio. It was built in 1929 as one of the first airport facilities in the United States. It was replaced by the..."
+      },
+      {
+        "qid": "Q7921883",
+        "name": "Vern Riffe State Office Tower",
+        "category": "skyscraper",
+        "inception_year": 1988,
+        "lat": 39.9603,
+        "lng": -83.0008,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Vern_Riffe_State_Office_Tower",
+        "wikipedia_title": "Vern Riffe State Office Tower",
+        "summary": "The Vern Riffe State Office Tower is a 503 ft-tall (153 m) skyscraper on Capitol Square in downtown Columbus, Ohio. It was completed in 1988 and has 32 floors. NBBJ designed the building, which is the fifth-tallest in Columbus, and has..."
+      },
+      {
+        "qid": "Q1112858",
+        "name": "Historic Crew Stadium",
+        "category": "stadium",
+        "inception_year": 1999,
+        "lat": 40.009444444,
+        "lng": -82.991111111,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Historic_Crew_Stadium",
+        "wikipedia_title": "Historic Crew Stadium",
+        "summary": "Historic Crew Stadium, previously known as Columbus Crew Stadium and Mapfre Stadium, is a soccer-specific stadium adjacent to Interstate 71 in Columbus, Ohio, United States. It primarily served as the home stadium of the Columbus Crew of..."
+      },
+      {
+        "qid": "Q72839254",
+        "name": "National Veterans Memorial and Museum",
+        "category": "museum",
+        "inception_year": 2018,
+        "lat": 39.9619,
+        "lng": -83.00817,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/National_Veterans_Memorial_and_Museum",
+        "wikipedia_title": "National Veterans Memorial and Museum",
+        "summary": "The National Veterans Memorial and Museum (NVMM) is the United States' national museum for veterans of the U.S. Armed Forces. The museum is located in Columbus, Ohio, along the Scioto River between Franklinton and Downtown Columbus. The..."
+      },
+      {
+        "qid": "Q5491406",
+        "name": "Franklin County Courthouse",
+        "category": "skyscraper",
+        "inception_year": 1991,
+        "lat": 39.9539,
+        "lng": -83.0003,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q5491406"
+      },
+      {
+        "qid": "Q6551046",
+        "name": "Lincoln Theatre",
+        "category": "theatre building",
+        "inception_year": 1928,
+        "lat": 39.966944,
+        "lng": -82.981111,
+        "nrhp_ref": "92001355",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Lincoln_Theatre_(Columbus,_Ohio)",
+        "wikipedia_title": "Lincoln Theatre (Columbus, Ohio)"
+      },
+      {
+        "qid": "Q7080981",
+        "name": "Ohio Theatre",
+        "category": "theatre building",
+        "inception_year": 1928,
+        "lat": 39.95988,
+        "lng": -82.99894,
+        "nrhp_ref": "73001437",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Ohio_Theatre_(Columbus,_Ohio)",
+        "wikipedia_title": "Ohio Theatre (Columbus, Ohio)"
+      },
+      {
+        "qid": "Q96397774",
+        "name": "Orton Memorial Laboratory",
+        "category": "heritage_site",
+        "inception_year": 1929,
+        "lat": 39.992442,
+        "lng": -83.002099,
+        "nrhp_ref": "83004292",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Orton_Memorial_Laboratory",
+        "wikipedia_title": "Orton Memorial Laboratory"
+      },
+      {
+        "qid": "Q7603404",
+        "name": "State Library of Ohio",
+        "category": "library",
+        "inception_year": 1817,
+        "lat": 39.9811221,
+        "lng": -82.9965616,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/State_Library_of_Ohio",
+        "wikipedia_title": "State Library of Ohio"
+      },
+      {
+        "qid": "Q7570545",
+        "name": "Great Southern Hotel & Theatre",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 39.956089,
+        "lng": -82.998729,
+        "nrhp_ref": "82001458",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Great_Southern_Hotel_%26_Theatre",
+        "wikipedia_title": "Great Southern Hotel & Theatre"
+      },
+      {
+        "qid": "Q92312860",
+        "name": "Joseph P. Kinneary United States Courthouse",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.963918,
+        "lng": -83.00521,
+        "nrhp_ref": "12000330",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Joseph_P._Kinneary_United_States_Courthouse",
+        "wikipedia_title": "Joseph P. Kinneary United States Courthouse"
+      },
+      {
+        "qid": "Q57902276",
+        "name": "Ohio Holocaust and Liberators Memorial",
+        "category": "monument",
+        "inception_year": null,
+        "lat": 39.960472222,
+        "lng": -82.999388888,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Ohio_Holocaust_and_Liberators_Memorial",
+        "wikipedia_title": "Ohio Holocaust and Liberators Memorial"
+      },
+      {
+        "qid": "Q60750735",
+        "name": "Ohio Police and Fire Memorial Park",
+        "category": "park",
+        "inception_year": null,
+        "lat": 39.959389,
+        "lng": -82.996917,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Ohio_Police_and_Fire_Memorial_Park",
+        "wikipedia_title": "Ohio Police and Fire Memorial Park"
+      },
+      {
+        "qid": "Q56676385",
+        "name": "Olentangy Park Theatre",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 40.0196457,
+        "lng": -83.0152449,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q56676385"
+      },
+      {
+        "qid": "Q7126207",
+        "name": "Palace Theatre",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 39.9624,
+        "lng": -83.002,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Palace_Theatre_(Columbus,_Ohio)",
+        "wikipedia_title": "Palace Theatre (Columbus, Ohio)"
+      },
+      {
+        "qid": "Q7263867",
+        "name": "Pythian Temple and James Pythian Theater",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 39.971111,
+        "lng": -82.978889,
+        "nrhp_ref": "83004295",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/King_Arts_Complex",
+        "wikipedia_title": "King Arts Complex"
+      },
+      {
+        "qid": "Q4552053",
+        "name": "16 East Broad Street",
+        "category": "skyscraper",
+        "inception_year": 1901,
+        "lat": 39.9625,
+        "lng": -83.0002,
+        "nrhp_ref": "09000413",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/16_East_Broad_Street",
+        "wikipedia_title": "16 East Broad Street"
+      },
+      {
+        "qid": "Q96373408",
+        "name": "Benjamin Smith House",
+        "category": "heritage_site",
+        "inception_year": 1860,
+        "lat": 39.962398,
+        "lng": -82.995788,
+        "nrhp_ref": "73001438",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Benjamin_Smith_House_(Columbus,_Ohio)",
+        "wikipedia_title": "Benjamin Smith House (Columbus, Ohio)"
+      },
+      {
+        "qid": "Q97356221",
+        "name": "Buckeye Building",
+        "category": "heritage_site",
+        "inception_year": 1927,
+        "lat": 39.964115,
+        "lng": -82.99977,
+        "nrhp_ref": "04001145",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Buckeye_Building",
+        "wikipedia_title": "Buckeye Building"
+      },
+      {
+        "qid": "Q94956982",
+        "name": "Columbus Dispatch Building",
+        "category": "heritage_site",
+        "inception_year": 1925,
+        "lat": 39.96173,
+        "lng": -82.99736,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Columbus_Dispatch_Building",
+        "wikipedia_title": "Columbus Dispatch Building"
+      }
+    ],
+    "newspapers": [
+      {
+        "qid": "Q55668440",
+        "name": "Columbus Post",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q55668440"
+      },
+      {
+        "qid": "Q56236867",
+        "name": "Business First",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q56236867"
+      },
+      {
+        "qid": "Q56236868",
+        "name": "Daily Reporter",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q56236868"
+      },
+      {
+        "qid": "Q56486772",
+        "name": "This Week",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q56486772"
+      },
+      {
+        "qid": "Q100289699",
+        "name": "Columbus Evening Dispatch",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100289699"
+      },
+      {
+        "qid": "Q100292290",
+        "name": "Daily Ohio Statesman",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100292290"
+      },
+      {
+        "qid": "Q124387938",
+        "name": "Ohio Jewish Chronicle",
+        "inception_year": 1922,
+        "source_url": "https://www.wikidata.org/wiki/Q124387938"
+      },
+      {
+        "qid": "Q3520347",
+        "name": "The Columbus Dispatch",
+        "inception_year": 1871,
+        "source_url": "https://en.wikipedia.org/wiki/The_Columbus_Dispatch",
+        "wikipedia_title": "The Columbus Dispatch"
+      },
+      {
+        "qid": "Q5150000",
+        "name": "Columbus Alive",
+        "inception_year": null,
+        "source_url": "https://en.wikipedia.org/wiki/Columbus_Alive",
+        "wikipedia_title": "Columbus Alive"
+      },
+      {
+        "qid": "Q5150076",
+        "name": "Columbus Messenger",
+        "inception_year": 1974,
+        "source_url": "https://en.wikipedia.org/wiki/Columbus_Messenger",
+        "wikipedia_title": "Columbus Messenger"
+      }
+    ]
+  },
+  "harvest_diagnostics": {
+    "cache_hits": 0,
+    "network_requests": 29,
+    "errors": 3,
+    "mode": "live",
+    "geosearch_radius_m": 5000,
+    "overpass_radius_m": 5000,
+    "warnings": [
+      "[overpass] ReadTimeout: HTTPSConnectionPool(host='overpass-api.de', port=443): Read timed out. (read timeout=14)",
+      "[overpass] JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "[chronicling_america] ReadTimeout: HTTPSConnectionPool(host='www.loc.gov', port=443): Read timed out. (read timeout=6)"
+    ]
+  }
+}

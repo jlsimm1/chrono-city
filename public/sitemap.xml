@@ -32,7 +32,19 @@
   </url>
   <url>
     <loc>https://canton.jeffhub.net/?pack=us_oh_north_canton</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://canton.jeffhub.net/?pack=us_oh_columbus</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://canton.jeffhub.net/?pack=us_pa_pittsburgh</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

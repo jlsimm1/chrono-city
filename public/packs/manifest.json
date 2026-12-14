@@ -25,6 +25,16 @@
       "pack_id": "us_oh_north_canton",
       "label": "North Canton, Ohio \u2014 Act 1: The North Canton Charter Crisis",
       "file": "packs/us_oh_north_canton.json"
+    },
+    {
+      "pack_id": "us_oh_columbus",
+      "label": "Columbus, Ohio \u2014 Act 1: The Columbus Charter Crisis",
+      "file": "packs/us_oh_columbus.json"
+    },
+    {
+      "pack_id": "us_pa_pittsburgh",
+      "label": "Pittsburgh, Pennsylvania \u2014 Act 1: The Pittsburgh Charter Crisis",
+      "file": "packs/us_pa_pittsburgh.json"
     }
   ]
 }
