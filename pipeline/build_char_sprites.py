@@ -32,6 +32,7 @@ ALPHA_VISIBLE_THRESHOLD = 14
 # Standard multi-pose sheet mappings for `raw_art/chars/` -> shared / pack sprites
 CANTON_PACK_ID = "us_oh_canton"
 RAW_SHEET_SPECS: Tuple[Tuple[str, Optional[str], Tuple[int, int], Tuple[str, ...]], ...] = (
+    ("sam_poses_sheet", None, (3, 1), ("sam_idle", "sam_talk")),
     ("sam_walk_sheet", None, (4, 1), ("sam_walk_1", "sam_walk_2", "sam_walk_3", "sam_walk_4")),
     ("npc_ralph_hay_sheet", CANTON_PACK_ID, (2, 1), ("ralph_hay_idle", "ralph_hay_talk")),
     ("npc_jim_thorpe_sheet", CANTON_PACK_ID, (2, 1), ("jim_thorpe_idle", "jim_thorpe_talk")),
@@ -453,8 +454,8 @@ def process_char_sprites(
                     dest = target_dir / f"{pose_name}.webp"
                     grounded.save(dest, "WEBP", quality=SPRITE_WEBP_QUALITY, method=6)
                     written.append(dest)
-                # Populate `sam_idle.webp` from standing pose 4 if no dedicated `sam_idle.*` exists
-                if key == "sam_walk_sheet" and "sam_idle" not in file_keys and len(grounded_frames) >= 4:
+                # Populate `sam_idle.webp` from standing pose 4 if no dedicated `sam_idle.*` or `sam_poses_sheet.*` exists
+                if key == "sam_walk_sheet" and "sam_idle" not in file_keys and "sam_poses_sheet" not in file_keys and len(grounded_frames) >= 4:
                     idle_dest = target_dir / "sam_idle.webp"
                     grounded_frames[3].save(idle_dest, "WEBP", quality=SPRITE_WEBP_QUALITY, method=6)
                     written.append(idle_dest)

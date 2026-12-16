@@ -151,6 +151,30 @@ class TestBuildCharSprites(unittest.TestCase):
             self.assertIn("act2_spangler_idle", manifest["packs"]["us_oh_canton"])
             self.assertIn("act2_spangler_talk", manifest["packs"]["us_oh_canton"])
 
+    def test_sam_poses_sheet_uses_frames_1_and_2_of_3_for_idle_and_talk(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            raw_dir = tmp / "raw_chars"
+            pub_dir = tmp / "public"
+            raw_dir.mkdir()
+
+            sheet = Image.new("RGBA", (900, 320), (0, 0, 0, 0))
+            colors = [(40, 140, 200, 255), (220, 90, 90, 255), (90, 200, 90, 255)]
+            draw = ImageDraw.Draw(sheet)
+            for idx, col in enumerate(colors):
+                x0 = idx * 300 + 80
+                draw.rectangle((x0, 40, x0 + 120, 290), fill=col)
+            sheet.save(raw_dir / "sam_poses_sheet.png", "PNG")
+
+            written = build_char_sprites.process_char_sprites(in_dir=raw_dir, public_dir=pub_dir)
+            self.assertEqual(len(written), 2)
+            idle_path = pub_dir / "assets" / "chars" / "sam_idle.webp"
+            talk_path = pub_dir / "assets" / "chars" / "sam_talk.webp"
+            self.assertTrue(idle_path.exists())
+            self.assertTrue(talk_path.exists())
+            manifest = json.loads((pub_dir / "assets" / "chars" / "sprites.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest["shared"], ["sam_idle", "sam_talk"])
+
 
 if __name__ == "__main__":
     unittest.main()
