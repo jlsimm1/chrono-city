@@ -219,7 +219,7 @@ const Engine = (() => {
   const SAVE_VERSION = 2;
   const SAVE_KEY_PREFIX = 'chrono_city_save_v1::';
   const WALK_SPEED_PX_PER_SEC = 155;
-  const WALK_FRAME_INTERVAL_MS = 200;
+  const WALK_FRAME_INTERVAL_MS = 115;
   const DEFAULT_WALK_BOX = { minX: 48, maxX: 912, minY: 325, maxY: 410 };
 
   let pack = null;
@@ -232,6 +232,10 @@ const Engine = (() => {
   let chronoFlashTimer = null;
   let walkRippleTimer = null;
   let walkAnim = null;
+  let blinkTimer = null;
+  let talkAnimTimer = null;
+  let talkClearTimer = null;
+  let spriteManifest = { shared: [], packs: {} };
   let previewActId = null;
   let bannerDismissed = false;
   let historyFilter = 'all';
@@ -739,6 +743,72 @@ const Engine = (() => {
     const sp = line.speaker || 'Narrator';
     const cls = sp.toLowerCase() === 'sam' ? 'sam' : sp.toLowerCase() === 'narrator' ? 'narrator' : '';
     dom.speechText.innerHTML = `<span class="speaker-tag ${cls}">${esc(sp)}</span>${esc(line.text)}`;
+    syncTalkingSpeaker(sp, line.text);
+  }
+
+  function stopTalkAnimation() {
+    if (talkAnimTimer) {
+      clearInterval(talkAnimTimer);
+      talkAnimTimer = null;
+    }
+    if (talkClearTimer) {
+      clearTimeout(talkClearTimer);
+      talkClearTimer = null;
+    }
+    document.querySelectorAll('.char-rig.is-talking').forEach(el => {
+      el.classList.remove('is-talking');
+      el.setAttribute('data-active-mouth', '0');
+    });
+  }
+
+  function findSpeakerRig(speaker) {
+    const sp = String(speaker || '').trim().toLowerCase();
+    if (!sp || sp === 'narrator') return null;
+    if (sp === 'sam') return document.querySelector('#sam-actor .char-rig');
+    const rigs = Array.from(document.querySelectorAll('#layer-1-sprites .char-rig[data-speaker-keys]'));
+    for (const rig of rigs) {
+      const keys = (rig.dataset.speakerKeys || '').toLowerCase().split('|').filter(Boolean);
+      if (keys.some(k => sp === k || sp.includes(k) || k.includes(sp))) {
+        return rig;
+      }
+    }
+    return null;
+  }
+
+  function syncTalkingSpeaker(speaker, text) {
+    stopTalkAnimation();
+    const rig = findSpeakerRig(speaker);
+    if (!rig) return;
+    rig.classList.add('is-talking');
+    const frames = ['1', '2', '1', '0', '2', '1'];
+    let idx = 0;
+    rig.setAttribute('data-active-mouth', frames[0]);
+    talkAnimTimer = setInterval(() => {
+      if (!rig.isConnected) {
+        stopTalkAnimation();
+        return;
+      }
+      idx = (idx + 1) % frames.length;
+      rig.setAttribute('data-active-mouth', frames[idx]);
+    }, 115);
+    const duration = clamp(String(text || '').length * 42, 1100, 4600);
+    talkClearTimer = setTimeout(stopTalkAnimation, duration);
+  }
+
+  function scheduleNextBlinkLoop() {
+    if (blinkTimer) clearTimeout(blinkTimer);
+    const delay = 2500 + Math.floor(Math.random() * 3000);
+    blinkTimer = setTimeout(() => {
+      const rigs = Array.from(document.querySelectorAll('#layer-1-sprites .char-rig'));
+      if (rigs.length > 0) {
+        const chosen = rigs[Math.floor(Math.random() * rigs.length)];
+        chosen.classList.add('blinking');
+        setTimeout(() => {
+          if (chosen.isConnected) chosen.classList.remove('blinking');
+        }, 140);
+      }
+      scheduleNextBlinkLoop();
+    }, delay);
   }
 
   function closeDialogue() {
@@ -1266,6 +1336,7 @@ const Engine = (() => {
       return;
     }
     cancelWalk();
+    stopTalkAnimation();
     const prevEra = state.currentEra;
     const nextEra = scr.era;
     const eraChanged = prevEra !== nextEra;
@@ -3197,40 +3268,312 @@ const Engine = (() => {
     `;
   }
 
+  function resolveCharSpriteUrl(packId, charId, pose) {
+    if (!charId || !spriteManifest) return null;
+    const stem = `${charId}_${pose}`;
+    const packStems = spriteManifest.packs?.[packId];
+    if (Array.isArray(packStems) && packStems.includes(stem)) {
+      return `./assets/packs/${packId}/chars/${stem}.webp`;
+    }
+    if (Array.isArray(spriteManifest.shared) && spriteManifest.shared.includes(stem)) {
+      return `./assets/chars/${stem}.webp`;
+    }
+    return null;
+  }
+
+  function getDeterministicDelaySec(seedStr) {
+    let h = 0;
+    for (let i = 0; i < seedStr.length; i += 1) {
+      h = (h * 31 + seedStr.charCodeAt(i)) % 997;
+    }
+    return ((h % 16) * 0.2).toFixed(2);
+  }
+
   function renderCharacterSprite(opts) {
     const {
-      shirt, shirtShade, hair, skin, skinShade, faceEmoji, label,
-      hatColor = null, apron = false, badge = false, clipboard = false,
+      shirt,
+      shirtShade,
+      shirtLight = null,
+      pants = '#262b44',
+      pantsShade = '#1a1e33',
+      hair,
+      skin,
+      skinShade,
+      label,
+      charId = '',
+      speakerKeys = '',
+      hatStyle = null,
+      hatColor = null,
+      apron = false,
+      apronColor = '#f4f1de',
+      vest = null,
+      tieColor = null,
+      bowtie = false,
+      badge = false,
+      clipboard = false,
+      wrench = false,
+      glasses = false,
+      loupe = false,
+      carnation = false,
+      mustache = null,
+      hairStyle = 'parted',
+      mood = 'neutral',
+      eyeDx = 0,
+      skewDeg = -2.5,
       offsetY = 0,
+      breatheDelay = null,
     } = opts;
-    return `
-      <ellipse cx="32" cy="110" rx="22" ry="5.5" fill="rgba(26,22,37,0.36)" />
-      <g transform="translate(0, ${offsetY})">
-        <!-- Legs -->
-        <rect x="20" y="79" width="9" height="27" rx="3" fill="#262b44" stroke="${INK}" stroke-width="2" />
-        <rect x="35" y="79" width="9" height="27" rx="3" fill="#1c2033" stroke="${INK}" stroke-width="2" />
-        <!-- Shoes -->
-        <rect x="17" y="101" width="13" height="7" rx="3" fill="#1a1625" stroke="${INK}" stroke-width="2" />
-        <rect x="34" y="101" width="13" height="7" rx="3" fill="#1a1625" stroke="${INK}" stroke-width="2" />
-        <!-- Torso (2-tone cel shaded) -->
-        <rect x="16" y="43" width="32" height="40" rx="8" fill="${shirt}" stroke="${INK}" stroke-width="2" />
-        <path d="M36,44 H42 A6,6 0 0,1 48,50 V76 A6,6 0 0,1 42,82 H36 Z" fill="${shirtShade}" />
-        ${apron ? `<rect x="21" y="54" width="22" height="28" rx="3" fill="#e9ecef" stroke="${INK}" stroke-width="2" />` : ''}
-        ${badge ? `<circle cx="24" cy="56" r="4" fill="#f5b82e" stroke="${INK}" stroke-width="1.5" />` : ''}
-        <!-- Arms -->
-        <rect x="10" y="47" width="8" height="25" rx="4" fill="${shirt}" stroke="${INK}" stroke-width="2" />
-        <rect x="46" y="47" width="8" height="25" rx="4" fill="${shirtShade}" stroke="${INK}" stroke-width="2" />
-        ${clipboard ? `<rect x="44" y="58" width="14" height="18" rx="2" fill="#f4f1de" stroke="${INK}" stroke-width="2" />` : ''}
-        <!-- Head -->
-        <circle cx="32" cy="26" r="16" fill="${skin}" stroke="${INK}" stroke-width="2" />
-        <path d="M32,10 A16,16 0 0,1 32,42 A11,16 0 0,0 32,10 Z" fill="${skinShade}" opacity="0.45" />
-        <path d="M16,22 Q32,7 48,22 Q45,10 32,10 Q19,10 16,22 Z" fill="${hair}" stroke="${INK}" stroke-width="2" />
-        ${hatColor ? `<rect x="16" y="12" width="32" height="7" rx="3" fill="${hatColor}" stroke="${INK}" stroke-width="2" /><rect x="21" y="5" width="22" height="9" rx="3" fill="${hatColor}" stroke="${INK}" stroke-width="2" />` : ''}
-        <text x="32" y="32" text-anchor="middle" font-size="13">${faceEmoji}</text>
+
+    const packId = pack?.pack_id || 'us_oh_canton';
+    const idleImgUrl = charId ? resolveCharSpriteUrl(packId, charId, 'idle') : null;
+    const talkImgUrl = charId ? resolveCharSpriteUrl(packId, charId, 'talk') : null;
+    const keysAttr = esc(speakerKeys || label || charId);
+    const delay = breatheDelay || getDeterministicDelaySec(charId || label || 'npc');
+
+    const resolvedHatStyle = hatStyle || (hatColor ? 'fedora' : 'none');
+    const resolvedLight = shirtLight || 'rgba(255,255,255,0.26)';
+    const eyeShift = clamp(eyeDx, -1.6, 1.6);
+
+    // Expressive DOTT eyebrows
+    let browMarkup = '';
+    if (mood === 'worried') {
+      browMarkup = `
+        <path d="M23,20 Q26,18 29,20" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M35,20 Q38,18 41,20" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" />
+      `;
+    } else if (mood === 'determined' || mood === 'intense') {
+      browMarkup = `
+        <path d="M23,19 L29,21" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M41,19 L35,21" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round" />
+      `;
+    } else if (mood === 'cheerful') {
+      browMarkup = `
+        <path d="M23,19 Q26,16.5 29,19" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M35,19 Q38,16.5 41,19" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linecap="round" />
+      `;
+    } else {
+      browMarkup = `
+        <path d="M23,19.5 Q26,18 29,19" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M35,19 Q38,18 41,19.5" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linecap="round" />
+      `;
+    }
+
+    // Hair styles
+    let hairMarkup = '';
+    if (hairStyle === 'swept') {
+      hairMarkup = `<path d="M17,22 Q19,7 34,8 Q46,9 46,21 Q39,14 28,15 Q21,16 17,22 Z" fill="${hair}" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round" />
+        <path d="M24,11 Q30,8 37,11" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.1" stroke-linecap="round" />`;
+    } else if (hairStyle === 'bob') {
+      hairMarkup = `<path d="M16,28 Q16,8 32,8 Q48,8 48,28 Q46,24 44,19 Q32,14 20,19 Q18,24 16,28 Z" fill="${hair}" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round" />`;
+    } else if (hairStyle === 'balding') {
+      hairMarkup = `<path d="M17,24 Q17,17 21,16 L21,22 Z M47,24 Q47,17 43,16 L43,22 Z" fill="${hair}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round" />`;
+    } else {
+      hairMarkup = `<path d="M17,22 Q18,8 32,8 Q46,8 46,22 Q37,14 27,15 Q21,16 17,22 Z" fill="${hair}" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round" />
+        <path d="M26,11 L29,15" fill="none" stroke="${INK}" stroke-width="1.1" stroke-linecap="round" />`;
+    }
+
+    // Period & profession hats
+    let hatMarkup = '';
+    const hc = hatColor || '#2f2938';
+    if (resolvedHatStyle === 'tophat') {
+      hatMarkup = `
+        <path d="M14,15 L50,15 Q48,18 32,18 Q16,18 14,15 Z" fill="${hc}" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round" />
+        <path d="M21,15 L22,1 L42,1 L43,15 Z" fill="${hc}" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round" />
+        <rect x="21.5" y="11" width="21" height="3.5" fill="#7f1d1d" stroke="${INK}" stroke-width="1.1" />
+      `;
+    } else if (resolvedHatStyle === 'fedora') {
+      hatMarkup = `
+        <ellipse cx="32" cy="14" rx="18" ry="3.6" fill="${hc}" stroke="${INK}" stroke-width="2.1" />
+        <path d="M20,13.5 L23,4 Q32,2 41,4 L44,13.5 Z" fill="${hc}" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round" />
+        <path d="M21,11 L43,11" stroke="#f5b82e" stroke-width="2" />
+      `;
+    } else if (resolvedHatStyle === 'bowler') {
+      hatMarkup = `
+        <ellipse cx="32" cy="14" rx="17" ry="3.2" fill="${hc}" stroke="${INK}" stroke-width="2.1" />
+        <path d="M20,13.5 A12,11 0 0,1 44,13.5 Z" fill="${hc}" stroke="${INK}" stroke-width="2.1" />
+      `;
+    } else if (resolvedHatStyle === 'nursecap') {
+      hatMarkup = `
+        <path d="M20,14 L23,4 L41,4 L44,14 Z" fill="#f8f9fa" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round" />
+        <rect x="22" y="10" width="20" height="3.2" fill="#2563eb" stroke="${INK}" stroke-width="1.1" />
+      `;
+    } else if (resolvedHatStyle === 'newsboy' || resolvedHatStyle === 'workcap') {
+      hatMarkup = `
+        <path d="M18,15 Q20,5 34,6 Q45,7 45,14 Z" fill="${hc}" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round" />
+        <path d="M34,13 L50,15 Q44,17 34,15 Z" fill="${hc}" stroke="${INK}" stroke-width="1.9" />
+      `;
+    } else if (resolvedHatStyle === 'ranger') {
+      hatMarkup = `
+        <ellipse cx="32" cy="14" rx="19" ry="3.2" fill="${hc}" stroke="${INK}" stroke-width="2.1" />
+        <path d="M22,13.5 L26,4 L32,6 L38,4 L42,13.5 Z" fill="${hc}" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round" />
+      `;
+    } else if (resolvedHatStyle === 'bellhop') {
+      hatMarkup = `
+        <path d="M22,13 L23,5 L41,5 L42,13 Z" fill="${hc}" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round" />
+        <line x1="23" y1="9" x2="41" y2="9" stroke="#171226" stroke-width="1.4" />
+      `;
+    } else if (resolvedHatStyle === 'chef') {
+      hatMarkup = `
+        <path d="M19,14 Q17,5 26,5 Q32,2 38,5 Q47,5 45,14 Z" fill="#f8f9fa" stroke="${INK}" stroke-width="2.1" />
+        <rect x="20" y="12" width="24" height="3.5" fill="${hc}" stroke="${INK}" stroke-width="1.2" />
+      `;
+    }
+
+    const svgRigHtml = `
+      <g class="char-breathe" style="animation-delay: ${delay}s;">
+        <g transform="translate(32, 108) skewX(${skewDeg}) translate(-32, -108)">
+          <!-- Legs & Trousers -->
+          <path d="M22,78 L21,103 L29,103 L30,78 Z" fill="${pants}" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round" />
+          <path d="M34,78 L35,103 L43,103 L42,78 Z" fill="${pantsShade}" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round" />
+          <line x1="25" y1="84" x2="25" y2="97" stroke="rgba(255,255,255,0.16)" stroke-width="1.1" />
+          <!-- Period Shoes with Rim Highlights -->
+          <path d="M18,103 Q20,100 30,101 L31,108 L17,108 Q16,105 18,103 Z" fill="#1b1726" stroke="${INK}" stroke-width="2" stroke-linejoin="round" />
+          <path d="M34,101 Q44,100 47,104 Q48,108 45,108 L34,108 Z" fill="#14111d" stroke="${INK}" stroke-width="2" stroke-linejoin="round" />
+          <line x1="19" y1="106" x2="29" y2="106" stroke="rgba(255,255,255,0.22)" stroke-width="1.1" />
+
+          <!-- Back Arm (slightly bent elbow) -->
+          <path d="M17,46 Q10,55 12,68 L18,68 Q17,58 20,51 Z" fill="${shirtShade}" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round" />
+          <circle cx="15" cy="70" r="3.6" fill="${skinShade}" stroke="${INK}" stroke-width="1.8" />
+
+          <!-- Layered Torso with 3-tone Cel Shading -->
+          <path d="M17,45 Q32,41 47,45 L45,80 Q32,82 19,80 Z" fill="${shirt}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M35,44 L47,45 L45,80 Q39,81 35,81 Z" fill="${shirtShade}" opacity="0.88" />
+          <path d="M19,46 Q25,44 28,45 L24,62 Q20,58 19,46 Z" fill="${resolvedLight}" />
+          ${vest ? `<path d="M23,45 L32,57 L41,45 L42,78 L22,78 Z" fill="${vest}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round" />` : ''}
+          <!-- Collar & Lapels -->
+          <path d="M25,44 L32,53 L39,44" fill="#f4f1de" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round" />
+          <path d="M22,45 L27,59 M42,45 L37,59" fill="none" stroke="${INK}" stroke-width="1.1" stroke-linecap="round" />
+          ${tieColor ? `<polygon points="30.5,51 33.5,51 34.5,68 32,71 29.5,68" fill="${tieColor}" stroke="${INK}" stroke-width="1.2" />` : ''}
+          ${bowtie ? `<polygon points="27,48 32,51 27,54" fill="#b91c1c" stroke="${INK}" stroke-width="1.2" /><polygon points="37,48 32,51 37,54" fill="#b91c1c" stroke="${INK}" stroke-width="1.2" /><circle cx="32" cy="51" r="1.6" fill="#f5b82e" />` : ''}
+          ${apron ? `<path d="M21,54 L43,54 L44,82 L20,82 Z" fill="${apronColor}" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round" /><line x1="23" y1="46" x2="24" y2="54" stroke="${apronColor}" stroke-width="2" /><line x1="41" y1="46" x2="40" y2="54" stroke="${apronColor}" stroke-width="2" />` : ''}
+          ${badge ? `<circle cx="24" cy="57" r="3.8" fill="#f5b82e" stroke="${INK}" stroke-width="1.4" /><circle cx="24" cy="57" r="1.3" fill="#fff" />` : ''}
+          ${carnation ? `<circle cx="39" cy="55" r="3.8" fill="#e63946" stroke="${INK}" stroke-width="1.3" /><circle cx="39" cy="55" r="1.4" fill="#ffb703" />` : ''}
+
+          <!-- Front Arm + Props -->
+          <path d="M46,46 Q53,55 50,69 L44,68 Q46,58 43,52 Z" fill="${shirt}" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round" />
+          <circle cx="47" cy="70" r="3.6" fill="${skin}" stroke="${INK}" stroke-width="1.8" />
+          ${clipboard ? `<rect x="44" y="61" width="13" height="17" rx="2" fill="#f4f1de" stroke="${INK}" stroke-width="1.8" /><line x1="47" y1="66" x2="54" y2="66" stroke="${INK}" stroke-width="1.1" /><line x1="47" y1="70" x2="54" y2="70" stroke="${INK}" stroke-width="1.1" />` : ''}
+          ${wrench ? `<path d="M47,69 L55,58" stroke="#adb5bd" stroke-width="3" stroke-linecap="round" /><circle cx="56" cy="57" r="2.8" fill="none" stroke="${INK}" stroke-width="1.5" />` : ''}
+
+          <!-- Neck & Contoured DOTT Head -->
+          <rect x="28" y="37" width="8" height="8" rx="2" fill="${skinShade}" stroke="${INK}" stroke-width="1.8" />
+          <path d="M18,23 Q18,10 32,10 Q46,10 46,24 Q46,37 33,39 Q20,38 18,23 Z" fill="${skin}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M35,11 Q45,13 45,25 Q45,36 34,38 Q39,30 35,11 Z" fill="${skinShade}" opacity="0.55" />
+          <!-- Ear -->
+          <path d="M17,23 Q14,25 17,29" fill="${skin}" stroke="${INK}" stroke-width="1.9" stroke-linecap="round" />
+          <!-- Expressive Sclera + Tracking Pupils + Blink Lids -->
+          <g class="char-eye-open">
+            <ellipse cx="27" cy="24" rx="3.4" ry="3.8" fill="#ffffff" stroke="${INK}" stroke-width="1.4" />
+            <ellipse cx="38" cy="24" rx="3.4" ry="3.8" fill="#ffffff" stroke="${INK}" stroke-width="1.4" />
+            <circle cx="${(27.3 + eyeShift).toFixed(1)}" cy="24.2" r="1.55" fill="${INK}" />
+            <circle cx="${(38.3 + eyeShift).toFixed(1)}" cy="24.2" r="1.55" fill="${INK}" />
+            <circle cx="${(27.8 + eyeShift).toFixed(1)}" cy="23.4" r="0.55" fill="#fff" />
+            <circle cx="${(38.8 + eyeShift).toFixed(1)}" cy="23.4" r="0.55" fill="#fff" />
+          </g>
+          <g class="char-eye-blink">
+            <path d="M23.5,24.5 Q27,26.5 30.5,24.5" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M34.5,24.5 Q38,26.5 41.5,24.5" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round" />
+          </g>
+          ${browMarkup}
+          ${glasses ? `<circle cx="27" cy="24" r="4.6" fill="none" stroke="#f5b82e" stroke-width="1.4" /><circle cx="38" cy="24" r="4.6" fill="none" stroke="#f5b82e" stroke-width="1.4" /><line x1="31.6" y1="24" x2="33.4" y2="24" stroke="#f5b82e" stroke-width="1.3" />` : ''}
+          ${loupe ? `<circle cx="38.5" cy="23.5" r="4.8" fill="rgba(72,229,194,0.28)" stroke="#d4a017" stroke-width="1.8" /><line x1="43" y1="22" x2="46" y2="20" stroke="#d4a017" stroke-width="1.4" />` : ''}
+          <!-- Cartoon Nose -->
+          <path d="M32.5,24 L36.5,28.5 L32.5,30" fill="none" stroke="${INK}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          ${mustache === 'handlebar' ? `<path d="M25,31 Q29,28.5 32.5,31 Q36,28.5 40,31 Q37,33 32.5,31.5 Q28,33 25,31 Z" fill="${hair}" stroke="${INK}" stroke-width="1.2" />` : ''}
+          <!-- 3-Frame Lip-Sync Mouth -->
+          <g>
+            <path class="char-mouth-frame" data-mouth="0" d="${mood === 'cheerful' ? 'M28,33 Q32.5,36 37,32.8' : mood === 'worried' ? 'M28,34.5 Q32.5,32.5 37,34.5' : 'M28.5,33.5 Q32.5,34.8 36.5,33.5'}" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round" />
+            <ellipse class="char-mouth-frame" data-mouth="1" cx="32.5" cy="34" rx="3.2" ry="2.2" fill="#7f1d1d" stroke="${INK}" stroke-width="1.6" />
+            <path class="char-mouth-frame" data-mouth="2" d="M28,32.5 Q32.5,32 37,32.5 Q36.5,37.2 32.5,37.2 Q28.5,37.2 28,32.5 Z" fill="#6b1414" stroke="${INK}" stroke-width="1.7" />
+          </g>
+          ${hairMarkup}
+          ${hatMarkup}
+        </g>
       </g>
-      <rect x="2" y="96" width="60" height="16" rx="4" fill="rgba(20,17,31,0.82)" />
-      <text x="32" y="107" text-anchor="middle" fill="#f4f1de" font-size="9.5" font-weight="800">${esc(label)}</text>
     `;
+
+    if (idleImgUrl) {
+      const talkTag = talkImgUrl
+        ? `<image class="char-sprite-img" data-pose="talk" href="${esc(talkImgUrl)}" x="0" y="0" width="64" height="115" preserveAspectRatio="xMidYMax meet" />`
+        : '';
+      return `
+        <g class="char-rig" data-char-id="${esc(charId)}" data-speaker-keys="${keysAttr}" data-active-mouth="0">
+          <ellipse cx="32" cy="110" rx="20" ry="5" fill="rgba(26,22,37,0.36)" />
+          <g transform="translate(0, ${offsetY})">
+            <image class="char-sprite-img" data-pose="idle" href="${esc(idleImgUrl)}" x="0" y="0" width="64" height="115" preserveAspectRatio="xMidYMax meet" onerror="this.style.display='none';const fb=this.closest('.char-rig')?.querySelector('.char-svg-fallback');if(fb)fb.style.display='inline';" />
+            ${talkTag}
+            <g class="char-svg-fallback" style="display:none;">${svgRigHtml}</g>
+          </g>
+          <rect x="2" y="96" width="60" height="16" rx="4" fill="rgba(20,17,31,0.84)" />
+          <text x="32" y="107" text-anchor="middle" fill="#f4f1de" font-size="9.5" font-weight="800">${esc(label)}</text>
+        </g>
+      `;
+    }
+
+    return `
+      <g class="char-rig" data-char-id="${esc(charId)}" data-speaker-keys="${keysAttr}" data-active-mouth="0">
+        <ellipse cx="32" cy="110" rx="20" ry="5" fill="rgba(26,22,37,0.38)" />
+        <g transform="translate(0, ${offsetY})">
+          ${svgRigHtml}
+        </g>
+        <rect x="2" y="96" width="60" height="16" rx="4" fill="rgba(20,17,31,0.84)" />
+        <text x="32" y="107" text-anchor="middle" fill="#f4f1de" font-size="9.5" font-weight="800">${esc(label)}</text>
+      </g>
+    `;
+  }
+
+  function getEraNpcArchetypeOpts(ent) {
+    const scrEra = Number(packMeta?.screensById?.[state?.screen]?.era || 2026);
+    const pal = pack?.city_metadata?.palette_seed || pack?.palette_seed || {};
+    const label = ent.label || (ent.name ? ent.name.split(' ')[0] : 'Guide');
+    const isActDone = Boolean(getActiveAct()?.completion_flag && evalCondition(getActiveAct().completion_flag));
+
+    if (scrEra >= 2100) {
+      return {
+        charId: ent.id,
+        speakerKeys: `${ent.name || ''}|${label}`,
+        shirt: '#0ea5e9', shirtShade: '#0369a1', vest: '#1e293b',
+        pants: '#1e293b', pantsShade: '#0f172a',
+        hair: '#e0f2fe', skin: '#ffd6a5', skinShade: '#eab676',
+        hairStyle: 'swept', badge: true, loupe: true,
+        mood: isActDone ? 'cheerful' : 'neutral',
+        label,
+      };
+    }
+    if (scrEra < 1900) {
+      return {
+        charId: ent.id,
+        speakerKeys: `${ent.name || ''}|${label}`,
+        shirt: '#2b2d42', shirtShade: '#1a1b28', vest: pal.accent_metal || '#8d5524',
+        pants: '#1f2937', pantsShade: '#111827',
+        hair: '#6b7280', skin: '#ffd6a5', skinShade: '#eab676',
+        hatStyle: 'tophat', hatColor: '#1f2937', bowtie: true,
+        mood: isActDone ? 'cheerful' : 'determined',
+        label,
+      };
+    }
+    if (scrEra < 1945) {
+      return {
+        charId: ent.id,
+        speakerKeys: `${ent.name || ''}|${label}`,
+        shirt: pal.masonry_primary || '#6b3e26', shirtShade: pal.masonry_secondary || '#432515',
+        vest: '#3a334d', pants: '#2c2538', pantsShade: '#1b1724',
+        hair: '#3b2820', skin: '#ffd6a5', skinShade: '#eab676',
+        hatStyle: 'fedora', hatColor: '#4a3b32', tieColor: '#f5b82e', clipboard: true,
+        mood: isActDone ? 'cheerful' : 'neutral',
+        label,
+      };
+    }
+    return {
+      charId: ent.id,
+      speakerKeys: `${ent.name || ''}|${label}`,
+      shirt: '#2b59c3', shirtShade: '#1d3f8f',
+      pants: '#262b44', pantsShade: '#1a1e33',
+      hair: '#3b2820', skin: '#ffd6a5', skinShade: '#eab676',
+      hairStyle: 'bob', badge: true, clipboard: true,
+      mood: isActDone ? 'cheerful' : 'worried',
+      label,
+    };
   }
 
   function renderDeclarativeEntitySprite(ent) {
@@ -3253,11 +3596,7 @@ const Engine = (() => {
           <text x="${ent.w / 2}" y="98" text-anchor="middle" fill="${accent}" font-size="9.5" font-weight="900">WARP ERA</text>
         `;
       case 'npc':
-        return renderCharacterSprite({
-          shirt: '#2b59c3', shirtShade: '#1d3f8f', hair: '#3b2820',
-          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: isActDone ? '😄' : '🧭',
-          label: ent.label || 'Guide', badge: true, clipboard: true,
-        });
+        return renderCharacterSprite(getEraNpcArchetypeOpts(ent));
       case 'pickup':
         return `
           <ellipse cx="${ent.w / 2}" cy="${ent.h - 4}" rx="${ent.w / 2 - 4}" ry="4.5" fill="rgba(26,22,37,0.34)" />
@@ -3310,39 +3649,60 @@ const Engine = (() => {
       }
       case 'tour_guide':
         return renderCharacterSprite({
-          shirt: '#e94f8a', shirtShade: '#b83265', hair: '#4a2c2a',
-          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.TIMELINE_RESTORED ? '😄' : '😱',
-          label: 'Guide', badge: true, clipboard: true,
+          charId: 'tour_guide',
+          speakerKeys: `${pack.city_metadata?.tour_guide_org || ''}|Tour Guide|Guide`,
+          shirt: '#e94f8a', shirtShade: '#b83265', hair: '#4a2c2a', hairStyle: 'bob',
+          skin: '#ffd6a5', skinShade: '#eab676',
+          mood: f.TIMELINE_RESTORED ? 'cheerful' : 'worried',
+          label: 'Guide', badge: true, clipboard: true, tieColor: '#f5b82e',
         });
       case 'mechanic':
         return renderCharacterSprite({
+          charId: 'mechanic',
+          speakerKeys: `${pack.templates?.LOCAL_INVENTION_FIX?.historical_payload?.mechanic_name || ''}|Mechanic`,
           shirt: '#2b59c3', shirtShade: '#1d3f8f', hair: '#3b2820',
-          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.FLAG_SEATING_FIXED ? '😎' : '🔧',
-          label: 'Mechanic', hatColor: '#3a404d', apron: true,
+          skin: '#ffd6a5', skinShade: '#eab676',
+          mood: f.FLAG_SEATING_FIXED ? 'cheerful' : 'determined',
+          label: 'Mechanic', hatStyle: 'workcap', hatColor: '#3a404d', apron: true, apronColor: '#d9d9d9', wrench: true,
         });
       case 'ralph_hay':
         return renderCharacterSprite({
-          shirt: '#7209b7', shirtShade: '#4f0582', hair: '#2d232e',
-          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.TIMELINE_RESTORED ? '🥳' : '😅',
-          label: hub.host_npc.name.split(' ')[0], hatColor: '#3a2d28',
+          charId: 'ralph_hay',
+          speakerKeys: `${hub.host_npc.name}|Ralph Hay|Civic Chair`,
+          shirt: '#5a189a', shirtShade: '#3c096c', vest: '#3c096c',
+          pants: '#240046', pantsShade: '#140028',
+          hair: '#2d232e', skin: '#ffd6a5', skinShade: '#eab676',
+          mood: f.TIMELINE_RESTORED ? 'cheerful' : 'worried',
+          label: hub.host_npc.name.split(' ')[0], hatStyle: 'bowler', hatColor: '#3a2d28', bowtie: true, badge: true,
         });
       case 'jim_thorpe':
         return renderCharacterSprite({
-          shirt: '#b5179e', shirtShade: '#820f72', hair: '#1a1625',
-          skin: '#e0a96d', skinShade: '#b88248', faceEmoji: f.FLAG_REFRESHMENTS_DELIVERED ? '🍺' : '😐',
-          label: hub.vip_npcs[0].name.split(' ')[0], offsetY: f.FLAG_SEATING_FIXED ? -8 : 0,
+          charId: 'jim_thorpe',
+          speakerKeys: `${hub.vip_npcs[0].name}|Jim Thorpe|Chief Delegate`,
+          shirt: '#9d174d', shirtShade: '#701a3c', vest: '#be185d',
+          hair: '#1a1625', hairStyle: 'swept',
+          skin: '#e0a96d', skinShade: '#b88248',
+          mood: f.FLAG_REFRESHMENTS_DELIVERED ? 'cheerful' : 'determined',
+          label: hub.vip_npcs[0].name.split(' ')[0], offsetY: f.FLAG_SEATING_FIXED ? -8 : 0, skewDeg: -1.5,
         });
       case 'george_halas':
         return renderCharacterSprite({
-          shirt: '#1d3557', shirtShade: '#122238', hair: '#2c221e',
-          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.FLAG_SEATING_FIXED ? '😁' : '😤',
-          label: hub.vip_npcs[1].name.split(' ')[0], offsetY: f.FLAG_SEATING_FIXED ? -8 : 0,
+          charId: 'george_halas',
+          speakerKeys: `${hub.vip_npcs[1].name}|George Halas|Board Treasurer`,
+          shirt: '#1d3557', shirtShade: '#122238', vest: '#2a4a75',
+          hair: '#2c221e', skin: '#ffd6a5', skinShade: '#eab676',
+          mood: f.FLAG_SEATING_FIXED ? 'cheerful' : 'determined',
+          label: hub.vip_npcs[1].name.split(' ')[0], hatStyle: 'fedora', hatColor: '#1d3557', tieColor: '#f5b82e',
+          offsetY: f.FLAG_SEATING_FIXED ? -8 : 0,
         });
       case 'parks_worker':
         return renderCharacterSprite({
+          charId: 'parks_worker',
+          speakerKeys: `${founder.past_trigger_objects?.worker_name || ''}|Parks Worker|Parks`,
           shirt: '#2b9348', shirtShade: '#1d6b33', hair: '#4a3525',
-          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.WORLD_TREE_MOVED ? '🫡' : '🧑‍🌾',
-          label: 'Parks', hatColor: '#c9973b',
+          skin: '#ffd6a5', skinShade: '#eab676',
+          mood: f.WORLD_TREE_MOVED ? 'cheerful' : 'neutral',
+          label: 'Parks', hatStyle: 'ranger', hatColor: '#c9973b', badge: true,
         });
       case 'kiosk':
         return `
@@ -3463,39 +3823,51 @@ const Engine = (() => {
       // --- ACT 2 SPRITES ---
       case 'act2_museum_docent':
         return renderCharacterSprite({
-          shirt: '#3b82f6', shirtShade: '#1d4ed8', hair: '#4a3525',
-          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.ACT2_COMPLETED ? '😄' : '😟',
+          charId: 'act2_museum_docent',
+          speakerKeys: 'Hoover Museum Docent|Docent',
+          shirt: '#3b82f6', shirtShade: '#1d4ed8', hair: '#4a3525', hairStyle: 'bob',
+          skin: '#ffd6a5', skinShade: '#eab676', mood: f.ACT2_COMPLETED ? 'cheerful' : 'worried',
           label: 'Docent', badge: true, clipboard: true,
         });
       case 'act2_spangler':
         return renderCharacterSprite({
-          shirt: '#6d597a', shirtShade: '#4a3b54', hair: '#7f8c8d',
-          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.ACT2_COMPLETED ? '🥳' : '🤧',
-          label: 'Spangler', apron: true,
+          charId: 'act2_spangler',
+          speakerKeys: 'James Murray Spangler|Spangler',
+          shirt: '#6d597a', shirtShade: '#4a3b54', vest: '#4a3b54', hair: '#9ca3af', hairStyle: 'balding',
+          skin: '#ffd6a5', skinShade: '#eab676', mood: f.ACT2_COMPLETED ? 'cheerful' : 'worried',
+          label: 'Spangler', apron: true, glasses: true, mustache: 'handlebar',
         });
       case 'act2_student_nurse':
         return renderCharacterSprite({
-          shirt: '#4ea8de', shirtShade: '#2d7ab0', hair: '#3d2817',
-          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.ACT2_GOT_LINEN_FILTER ? '😊' : '🩺',
-          label: 'Nurse', hatColor: '#f8f9fa', apron: true,
+          charId: 'act2_student_nurse',
+          speakerKeys: 'Aultman Student Nurse|Student Nurse|Nurse',
+          shirt: '#4ea8de', shirtShade: '#2d7ab0', hair: '#3d2817', hairStyle: 'bob',
+          skin: '#ffd6a5', skinShade: '#eab676', mood: f.ACT2_GOT_LINEN_FILTER ? 'cheerful' : 'neutral',
+          label: 'Nurse', hatStyle: 'nursecap', hatColor: '#f8f9fa', apron: true,
         });
       case 'act2_stagehand':
         return renderCharacterSprite({
-          shirt: '#9b2226', shirtShade: '#6e1619', hair: '#2b2118',
-          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.ACT2_ORGAN_LIFT_FREED ? '🎶' : '🎭',
-          label: 'Stagehand', hatColor: '#1a1625',
+          charId: 'act2_stagehand',
+          speakerKeys: 'Palace Theatre Stagehand|Stagehand',
+          shirt: '#9b2226', shirtShade: '#6e1619', vest: '#5c1417', hair: '#2b2118',
+          skin: '#ffd6a5', skinShade: '#eab676', mood: f.ACT2_ORGAN_LIFT_FREED ? 'cheerful' : 'determined',
+          label: 'Stagehand', hatStyle: 'newsboy', hatColor: '#1a1625',
         });
       case 'act2_mason':
         return renderCharacterSprite({
+          charId: 'act2_mason',
+          speakerKeys: 'Monument Master Mason|Master Mason|Mason',
           shirt: '#bc6c25', shirtShade: '#8c4e18', hair: '#3b2c1e',
-          skin: '#e0a96d', skinShade: '#b88248', faceEmoji: f.ACT2_CART_FIXED ? '💪' : '🧱',
-          label: 'Mason', hatColor: '#d4a373', apron: true,
+          skin: '#e0a96d', skinShade: '#b88248', mood: f.ACT2_CART_FIXED ? 'cheerful' : 'determined',
+          label: 'Mason', hatStyle: 'workcap', hatColor: '#d4a373', apron: true, apronColor: '#d4a373', wrench: true,
         });
       case 'act2_rotunda_ranger':
         return renderCharacterSprite({
+          charId: 'act2_rotunda_ranger',
+          speakerKeys: 'Monument Park Ranger|Park Ranger|Ranger',
           shirt: '#386641', shirtShade: '#24472b', hair: '#2f2219',
-          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.ACT2_KNOWS_HOOVER_CODE ? '✨' : '🧐',
-          label: 'Ranger', hatColor: '#6a994e', badge: true,
+          skin: '#ffd6a5', skinShade: '#eab676', mood: f.ACT2_KNOWS_HOOVER_CODE ? 'cheerful' : 'neutral',
+          label: 'Ranger', hatStyle: 'ranger', hatColor: '#6a994e', badge: true, tieColor: '#1b4332',
         });
       case 'act2_hoover_display':
         return `
@@ -3650,51 +4022,74 @@ const Engine = (() => {
     switch (ent.id) {
       case 'act3_hof_archivist':
         return renderCharacterSprite({
-          shirt: '#1d4ed8', shirtShade: '#1e3a8a', hair: '#2b2118',
-          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.ACT3_GOT_BID_BRIEFCASE ? '😄' : '😟',
-          label: 'Archivist', badge: true, clipboard: true,
+          charId: 'act3_hof_archivist',
+          speakerKeys: 'Hall of Fame Dome Archivist|Archivist',
+          shirt: '#1d4ed8', shirtShade: '#1e3a8a', hair: '#2b2118', hairStyle: 'bob',
+          skin: '#ffd6a5', skinShade: '#eab676', mood: f.ACT3_GOT_BID_BRIEFCASE ? 'cheerful' : 'worried',
+          label: 'Archivist', badge: true, clipboard: true, glasses: true,
         });
       case 'act3_mckinley_1896':
         return renderCharacterSprite({
-          shirt: '#1f2937', shirtShade: '#111827', hair: '#9ca3af',
-          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.ACT3_MCKINLEY_FLOWER ? '🌺' : '🎩',
-          label: 'McKinley', hatColor: '#111827', badge: f.ACT3_MCKINLEY_FLOWER,
+          charId: 'act3_mckinley_1896',
+          speakerKeys: 'Governor William McKinley|William McKinley|McKinley',
+          shirt: '#1f2937', shirtShade: '#111827', vest: '#374151',
+          pants: '#111827', pantsShade: '#030712',
+          hair: '#9ca3af', skin: '#ffd6a5', skinShade: '#eab676',
+          mood: f.ACT3_MCKINLEY_FLOWER ? 'cheerful' : 'determined',
+          label: 'McKinley', hatStyle: 'tophat', hatColor: '#111827', bowtie: true, carnation: f.ACT3_MCKINLEY_FLOWER,
         });
       case 'act3_watchmaker':
         return renderCharacterSprite({
-          shirt: '#78350f', shirtShade: '#451a03', hair: '#d6d3d1',
-          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: '🧐',
-          label: 'Watchmaker', apron: true, badge: true,
+          charId: 'act3_watchmaker',
+          speakerKeys: 'Dueber-Hampden Master Watchmaker|Master Watchmaker|Watchmaker',
+          shirt: '#78350f', shirtShade: '#451a03', vest: '#92400e',
+          hair: '#d6d3d1', hairStyle: 'balding',
+          skin: '#ffd6a5', skinShade: '#eab676', mood: 'neutral',
+          label: 'Watchmaker', apron: true, apronColor: '#d6ccc2', loupe: true, mustache: 'handlebar',
         });
       case 'act3_concierge_desk':
         return renderCharacterSprite({
-          shirt: '#7f1d1d', shirtShade: '#450a0a', hair: '#3b2c1e',
-          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.ACT3_GOT_ENSHRINEMENT_LEDGER ? '🗝️' : '🛎️',
-          label: 'Concierge', hatColor: '#f5b82e', badge: true,
+          charId: 'act3_concierge_desk',
+          speakerKeys: 'McKinley Grand Concierge Desk|Concierge',
+          shirt: '#7f1d1d', shirtShade: '#450a0a', vest: '#991b1b',
+          hair: '#3b2c1e', skin: '#ffd6a5', skinShade: '#eab676',
+          mood: f.ACT3_GOT_ENSHRINEMENT_LEDGER ? 'cheerful' : 'neutral',
+          label: 'Concierge', hatStyle: 'bellhop', hatColor: '#f5b82e', badge: true, bowtie: true,
         });
       case 'act3_george_lungociu':
         return renderCharacterSprite({
-          shirt: '#991b1b', shirtShade: '#7f1d1d', hair: '#1f2937',
-          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.ACT3_JUKEBOX_PLAYED ? '🎶' : '😄',
-          label: 'George', apron: true,
+          charId: 'act3_george_lungociu',
+          speakerKeys: "George Lungociu|George",
+          shirt: '#991b1b', shirtShade: '#7f1d1d', vest: '#450a0a',
+          hair: '#1f2937', skin: '#ffd6a5', skinShade: '#eab676',
+          mood: f.ACT3_JUKEBOX_PLAYED ? 'cheerful' : 'neutral',
+          label: 'George', apron: true, bowtie: true, mustache: 'handlebar',
         });
       case 'act3_arts_bartender':
         return renderCharacterSprite({
+          charId: 'act3_arts_bartender',
+          speakerKeys: 'Arts District Grill Chef & Host|Grill Chef',
           shirt: '#111827', shirtShade: '#030712', hair: '#4a2c2a',
-          skin: '#e0a96d', skinShade: '#b88248', faceEmoji: '🍔',
-          label: 'Grill Chef', hatColor: '#e94f8a', apron: true,
+          skin: '#e0a96d', skinShade: '#b88248', mood: 'cheerful',
+          label: 'Grill Chef', hatStyle: 'chef', hatColor: '#e94f8a', apron: true,
         });
       case 'act3_curator_1963':
         return renderCharacterSprite({
+          charId: 'act3_curator_1963',
+          speakerKeys: '1963 Opening Day Historian|Historian',
           shirt: '#2563eb', shirtShade: '#1d4ed8', hair: '#4b5563',
-          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.ACT3_GOT_BID_BRIEFCASE ? '🏈' : '📋',
-          label: 'Historian', badge: true, clipboard: true,
+          skin: '#ffd6a5', skinShade: '#eab676', mood: f.ACT3_GOT_BID_BRIEFCASE ? 'cheerful' : 'neutral',
+          label: 'Historian', badge: true, clipboard: true, glasses: true, tieColor: '#1e293b',
         });
       case 'act3_future_docent':
         return renderCharacterSprite({
-          shirt: '#0ea5e9', shirtShade: '#0369a1', hair: '#e0f2fe',
-          skin: '#ffd6a5', skinShade: '#eab676', faceEmoji: f.ACT3_COMPLETED ? '🌟' : '🤖',
-          label: '2126 Guide', badge: true,
+          charId: 'act3_future_docent',
+          speakerKeys: '2126 Skybridge Chrono-Guide|2126 Guide',
+          shirt: '#0ea5e9', shirtShade: '#0369a1', vest: '#171226',
+          pants: '#1e293b', pantsShade: '#0f172a',
+          hair: '#e0f2fe', hairStyle: 'swept',
+          skin: '#ffd6a5', skinShade: '#eab676', mood: f.ACT3_COMPLETED ? 'cheerful' : 'neutral',
+          label: '2126 Guide', badge: true, loupe: true,
         });
       case 'act3_carnation_garden':
         return `
@@ -3807,45 +4202,98 @@ const Engine = (() => {
   }
 
   function renderSamPoseMarkup(frame) {
-    const bob = frame === 'idle' ? 0 : -1.5;
-    const leftLeg = frame === 'walk-1' ? 'rotate(-16 24 80)' : frame === 'walk-2' ? 'rotate(14 24 80)' : '';
-    const rightLeg = frame === 'walk-1' ? 'rotate(14 38 80)' : frame === 'walk-2' ? 'rotate(-16 38 80)' : '';
-    const leftArm = frame === 'walk-1' ? 'rotate(16 16 50)' : frame === 'walk-2' ? 'rotate(-14 16 50)' : '';
-    const rightArm = frame === 'walk-1' ? 'rotate(-16 48 50)' : frame === 'walk-2' ? 'rotate(14 48 50)' : '';
+    const packId = pack?.pack_id || 'us_oh_canton';
+    const spritePose = frame === 'idle' ? 'idle' : frame.replace('-', '_');
+    const spriteUrl = resolveCharSpriteUrl(packId, 'sam', spritePose);
+
+    const bob = frame === 'walk-2' || frame === 'walk-4' ? -1.8 : frame === 'walk-1' || frame === 'walk-3' ? -0.6 : 0;
+    const leftLeg = frame === 'walk-1' ? 'rotate(-18 25 80)' : frame === 'walk-2' ? 'rotate(-5 25 80)' : frame === 'walk-3' ? 'rotate(16 25 80)' : frame === 'walk-4' ? 'rotate(6 25 80)' : '';
+    const rightLeg = frame === 'walk-1' ? 'rotate(16 38 80)' : frame === 'walk-2' ? 'rotate(6 38 80)' : frame === 'walk-3' ? 'rotate(-18 38 80)' : frame === 'walk-4' ? 'rotate(-5 38 80)' : '';
+    const leftArm = frame === 'walk-1' ? 'rotate(18 17 50)' : frame === 'walk-2' ? 'rotate(5 17 50)' : frame === 'walk-3' ? 'rotate(-16 17 50)' : frame === 'walk-4' ? 'rotate(-5 17 50)' : '';
+    const rightArm = frame === 'walk-1' ? 'rotate(-18 46 50)' : frame === 'walk-2' ? 'rotate(-5 46 50)' : frame === 'walk-3' ? 'rotate(16 46 50)' : frame === 'walk-4' ? 'rotate(5 46 50)' : '';
+
+    const samSvgRig = `
+      <g class="char-breathe" style="animation-delay: 0s;">
+        <g transform="translate(0, ${bob}) skewX(${frame === 'idle' ? -2 : -3})">
+          <!-- Leather Satchel -->
+          <path d="M10,56 Q10,52 14,52 L22,52 L22,74 Q14,76 10,73 Z" fill="#8f5319" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round" />
+          <line x1="12" y1="60" x2="21" y2="60" stroke="#f5b82e" stroke-width="1.4" />
+          <!-- Legs + Hi-Top Sneakers -->
+          <g transform="${leftLeg}">
+            <path d="M22,78 L21,100 L29,100 L30,78 Z" fill="#2b3a67" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round" />
+            <path d="M18,100 Q24,98 31,100 L32,107 L17,107 Z" fill="#f4f1de" stroke="${INK}" stroke-width="2" stroke-linejoin="round" />
+            <line x1="18" y1="105" x2="31" y2="105" stroke="#e94f8a" stroke-width="1.5" />
+          </g>
+          <g transform="${rightLeg}">
+            <path d="M34,78 L35,100 L43,100 L42,78 Z" fill="#1e294a" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round" />
+            <path d="M33,100 Q41,98 46,102 L47,107 L33,107 Z" fill="#e94f8a" stroke="${INK}" stroke-width="2" stroke-linejoin="round" />
+            <line x1="34" y1="105" x2="46" y2="105" stroke="#f4f1de" stroke-width="1.5" />
+          </g>
+          <!-- Back Arm -->
+          <g transform="${leftArm}">
+            <path d="M17,46 Q10,55 12,67 L18,67 Q17,57 20,51 Z" fill="#2aa88c" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round" />
+            <circle cx="15" cy="69" r="3.4" fill="#eab676" stroke="${INK}" stroke-width="1.8" />
+          </g>
+          <!-- Adventure Jacket Torso (3-tone cel shaded) -->
+          <path d="M17,44 Q32,40 47,44 L45,80 Q32,82 19,80 Z" fill="#48e5c2" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M35,43 L47,44 L45,80 Q39,81 35,81 Z" fill="#2bb89a" />
+          <path d="M19,45 Q24,43 27,44 L23,60 Z" fill="rgba(255,255,255,0.28)" />
+          <!-- Popped Collar + Cream Tee + Satchel Strap -->
+          <polygon points="26,44 38,44 35,79 29,79" fill="#171226" stroke="${INK}" stroke-width="1.1" />
+          <line x1="21" y1="45" x2="39" y2="79" stroke="#6f4518" stroke-width="3" stroke-linecap="round" />
+          <!-- Front Arm + Glowing Chrono-Watch -->
+          <g transform="${rightArm}">
+            <path d="M46,46 Q53,55 50,67 L44,67 Q46,57 43,51 Z" fill="#48e5c2" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round" />
+            <rect x="44" y="61" width="7.5" height="5" rx="1.5" fill="#f5b82e" stroke="${INK}" stroke-width="1.5" />
+            <circle cx="47.8" cy="63.5" r="1.4" fill="#48e5c2" />
+            <circle cx="47" cy="69" r="3.5" fill="#ffd6a5" stroke="${INK}" stroke-width="1.8" />
+          </g>
+          <!-- Neck & Contoured Head -->
+          <rect x="28" y="36" width="8" height="8" rx="2" fill="#eab676" stroke="${INK}" stroke-width="1.8" />
+          <path d="M18,23 Q18,10 32,10 Q46,10 46,24 Q46,36 33,38 Q20,37 18,23 Z" fill="#ffd6a5" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M17,23 Q14,25 17,28" fill="#ffd6a5" stroke="${INK}" stroke-width="1.8" stroke-linecap="round" />
+          <!-- Expressive Eyes + Blink -->
+          <g class="char-eye-open">
+            <ellipse cx="28" cy="24.5" rx="3.2" ry="3.7" fill="#ffffff" stroke="${INK}" stroke-width="1.4" />
+            <ellipse cx="38" cy="24.5" rx="3.2" ry="3.7" fill="#ffffff" stroke="${INK}" stroke-width="1.4" />
+            <circle cx="29" cy="24.5" r="1.5" fill="${INK}" />
+            <circle cx="39" cy="24.5" r="1.5" fill="${INK}" />
+            <circle cx="29.5" cy="23.6" r="0.55" fill="#fff" />
+            <circle cx="39.5" cy="23.6" r="0.55" fill="#fff" />
+          </g>
+          <g class="char-eye-blink">
+            <path d="M25,25 Q28,26.8 31,25" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M35,25 Q38,26.8 41,25" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round" />
+          </g>
+          <path d="M25,19.5 Q28,18 31,19.5 M35,19.5 Q38,18 41,19.5" fill="none" stroke="${INK}" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M33.5,24.5 L37,28.5 L33.5,30" fill="none" stroke="${INK}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- 3-Frame Lip-Sync Mouth -->
+          <g>
+            <path class="char-mouth-frame" data-mouth="0" d="M29,33 Q33.5,35.8 38,32.5" fill="none" stroke="${INK}" stroke-width="1.9" stroke-linecap="round" />
+            <ellipse class="char-mouth-frame" data-mouth="1" cx="33.5" cy="33.8" rx="3.1" ry="2.1" fill="#7f1d1d" stroke="${INK}" stroke-width="1.6" />
+            <path class="char-mouth-frame" data-mouth="2" d="M29,32.3 Q33.5,31.8 38,32.3 Q37.5,36.8 33.5,36.8 Q29.5,36.8 29,32.3 Z" fill="#6b1414" stroke="${INK}" stroke-width="1.7" />
+          </g>
+          <!-- Swept Chestnut Hair + Cowlick -->
+          <path d="M16,22 Q21,5 39,9 Q49,13 47,22 Q36,13 16,22 Z" fill="#5c3317" stroke="${INK}" stroke-width="2.1" stroke-linejoin="round" />
+          <path d="M25,7 Q29,3 35,7" fill="none" stroke="#5c3317" stroke-width="2.2" stroke-linecap="round" />
+        </g>
+      </g>
+    `;
+
+    if (spriteUrl) {
+      return `
+        <g class="char-rig" data-char-id="sam" data-speaker-keys="Sam" data-active-mouth="0">
+          <ellipse cx="32" cy="110" rx="20" ry="5.5" fill="rgba(26,22,37,0.4)" />
+          <image class="char-sprite-img" data-pose="idle" href="${esc(spriteUrl)}" x="0" y="0" width="64" height="115" preserveAspectRatio="xMidYMax meet" onerror="this.style.display='none';const fb=this.closest('.char-rig')?.querySelector('.char-svg-fallback');if(fb)fb.style.display='inline';" />
+          <g class="char-svg-fallback" style="display:none;">${samSvgRig}</g>
+        </g>
+      `;
+    }
 
     return `
-      <ellipse cx="32" cy="110" rx="20" ry="5.5" fill="rgba(26,22,37,0.4)" />
-      <g transform="translate(0, ${bob})">
-        <!-- Satchel -->
-        <rect x="11" y="54" width="12" height="22" rx="4" fill="#8f5319" stroke="${INK}" stroke-width="2" />
-        <!-- Legs -->
-        <g transform="${leftLeg}">
-          <rect x="21" y="79" width="9" height="26" rx="3" fill="#2b3a67" stroke="${INK}" stroke-width="2" />
-          <rect x="18" y="100" width="14" height="7" rx="3" fill="#f4f1de" stroke="${INK}" stroke-width="2" />
-        </g>
-        <g transform="${rightLeg}">
-          <rect x="34" y="79" width="9" height="26" rx="3" fill="#1e294a" stroke="${INK}" stroke-width="2" />
-          <rect x="33" y="100" width="14" height="7" rx="3" fill="#e94f8a" stroke="${INK}" stroke-width="2" />
-        </g>
-        <!-- Back Arm -->
-        <g transform="${leftArm}">
-          <rect x="12" y="47" width="8" height="24" rx="4" fill="#2aa88c" stroke="${INK}" stroke-width="2" />
-        </g>
-        <!-- Jacket Torso (2-tone cel shaded) -->
-        <rect x="17" y="43" width="30" height="39" rx="8" fill="#48e5c2" stroke="${INK}" stroke-width="2" />
-        <path d="M35,44 H41 A6,6 0 0,1 47,50 V75 A6,6 0 0,1 41,81 H35 Z" fill="#2bb89a" />
-        <rect x="28" y="46" width="8" height="34" rx="2" fill="#171226" />
-        <!-- Front Arm + Chrono Wristwatch -->
-        <g transform="${rightArm}">
-          <rect x="44" y="47" width="8" height="24" rx="4" fill="#48e5c2" stroke="${INK}" stroke-width="2" />
-          <rect x="44" y="64" width="8" height="5" rx="1.5" fill="#f5b82e" stroke="${INK}" stroke-width="1.5" />
-        </g>
-        <!-- Head -->
-        <circle cx="32" cy="26" r="15.5" fill="#ffd6a5" stroke="${INK}" stroke-width="2" />
-        <path d="M16,22 Q24,6 42,12 Q49,15 47,23 Q34,14 16,22 Z" fill="#5c3317" stroke="${INK}" stroke-width="2" />
-        <circle cx="37" cy="26" r="2.2" fill="${INK}" />
-        <circle cx="28" cy="26" r="2.2" fill="${INK}" />
-        <path d="M29,33 Q33,36 38,33" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" />
+      <g class="char-rig" data-char-id="sam" data-speaker-keys="Sam" data-active-mouth="0">
+        <ellipse cx="32" cy="110" rx="20" ry="5.5" fill="rgba(26,22,37,0.4)" />
+        ${samSvgRig}
       </g>
     `;
   }
@@ -3909,7 +4357,7 @@ const Engine = (() => {
   function getSamDepthScale(y, walkBox = getWalkBox()) {
     const span = Math.max(1, walkBox.maxY - walkBox.minY);
     const t = clamp((y - walkBox.minY) / span, 0, 1);
-    return Number((0.88 + t * 0.16).toFixed(3));
+    return Number((0.88 + t * 0.18).toFixed(3));
   }
 
   function clientToStageCoords(clientX, clientY) {
@@ -3967,11 +4415,13 @@ const Engine = (() => {
     const dist = Math.hypot(tx - sam.x, ty - sam.y);
     if (snap || dist < snapThreshold) {
       cancelWalk();
+    stopTalkAnimation();
       finishWalk();
       return;
     }
 
     cancelWalk();
+    stopTalkAnimation();
     const startX = sam.x;
     const startY = sam.y;
     const duration = Math.max(60, (dist / WALK_SPEED_PX_PER_SEC) * 1000);
@@ -3987,7 +4437,8 @@ const Engine = (() => {
       const t = Math.min(1, elapsed / duration);
       sam.x = startX + (tx - startX) * t;
       sam.y = startY + (ty - startY) * t;
-      sam.frame = Math.floor(elapsed / WALK_FRAME_INTERVAL_MS) % 2 === 0 ? 'walk-1' : 'walk-2';
+      const walkFrames = ['walk-1', 'walk-2', 'walk-3', 'walk-4'];
+      sam.frame = walkFrames[Math.floor(elapsed / WALK_FRAME_INTERVAL_MS) % 4];
       updateSamVisual();
 
       if (t < 1) {
@@ -4105,18 +4556,28 @@ const Engine = (() => {
       }
     }
 
-    // Layer 1: Scaled sprites + Walking Sam
+    // Layer 1: Scaled sprites + Walking Sam (with Y-axis floor perspective scaling for NPCs)
+    const walkBox = getWalkBox(state.screen);
     const propSpritesHtml = visibleEntities
-      .map(ent => `<g class="sprite-entity" data-sprite-id="${ent.id}" transform="translate(${ent.x}, ${ent.y})">${renderEntitySprite(ent)}</g>`)
+      .map(ent => {
+        const isNpc = ent.sprite_kind === 'npc' || (ent.w === 64 && ent.h === 115);
+        if (isNpc) {
+          const npcScale = getSamDepthScale(ent.y + 110, walkBox);
+          return `<g class="sprite-entity" data-sprite-id="${ent.id}" transform="translate(${ent.x + 32}, ${ent.y + 110}) scale(${npcScale}) translate(-32, -110)">${renderEntitySprite(ent)}</g>`;
+        }
+        return `<g class="sprite-entity" data-sprite-id="${ent.id}" transform="translate(${ent.x}, ${ent.y})">${renderEntitySprite(ent)}</g>`;
+      })
       .join('\n');
 
-    const initialScale = getSamDepthScale(sam.y);
+    const initialScale = getSamDepthScale(sam.y, walkBox);
     const samHtml = `
       <g id="sam-actor" class="sprite-entity" transform="translate(${sam.x.toFixed(1)}, ${sam.y.toFixed(1)}) scale(${initialScale}) translate(-32, -108)">
         <g class="sam-flip" transform="${sam.dir < 0 ? 'translate(64, 0) scale(-1, 1)' : ''}">
           <g class="sam-frame" data-frame="idle" display="${sam.frame === 'idle' ? 'inline' : 'none'}">${renderSamPoseMarkup('idle')}</g>
           <g class="sam-frame" data-frame="walk-1" display="${sam.frame === 'walk-1' ? 'inline' : 'none'}">${renderSamPoseMarkup('walk-1')}</g>
           <g class="sam-frame" data-frame="walk-2" display="${sam.frame === 'walk-2' ? 'inline' : 'none'}">${renderSamPoseMarkup('walk-2')}</g>
+          <g class="sam-frame" data-frame="walk-3" display="${sam.frame === 'walk-3' ? 'inline' : 'none'}">${renderSamPoseMarkup('walk-3')}</g>
+          <g class="sam-frame" data-frame="walk-4" display="${sam.frame === 'walk-4' ? 'inline' : 'none'}">${renderSamPoseMarkup('walk-4')}</g>
         </g>
       </g>
     `;
@@ -4141,7 +4602,6 @@ const Engine = (() => {
       </g>
     `;
 
-    const walkBox = getWalkBox(state.screen);
     const walkFloorCatcher = document.getElementById('walk-floor-catcher');
     if (walkFloorCatcher) {
       walkFloorCatcher.addEventListener('click', (ev) => {
@@ -4967,6 +5427,7 @@ const Engine = (() => {
     bannerDismissed = false;
     historyFilter = 'all';
     cancelWalk();
+    stopTalkAnimation();
     sam.screen = null;
     clearHotspotMagnifier();
     closeDialogue();
@@ -5205,6 +5666,23 @@ const Engine = (() => {
       };
       reader.readAsText(file);
     };
+
+    // Load optional hot-swap character sprite manifest (prevents 404 console spam when absent)
+    try {
+      const spriteRes = await fetch('./assets/chars/sprites.json');
+      if (spriteRes.ok) {
+        const parsedSprites = await spriteRes.json();
+        if (parsedSprites && typeof parsedSprites === 'object') {
+          spriteManifest = {
+            shared: Array.isArray(parsedSprites.shared) ? parsedSprites.shared : [],
+            packs: parsedSprites.packs && typeof parsedSprites.packs === 'object' ? parsedSprites.packs : {},
+          };
+        }
+      }
+    } catch (_) {
+      spriteManifest = { shared: [], packs: {} };
+    }
+    scheduleNextBlinkLoop();
 
     // Load manifest & default pack (or ?pack= query param)
     const params = new URLSearchParams(window.location.search);

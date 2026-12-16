@@ -185,8 +185,22 @@ class TestBetaReadinessAndScoutSeo(unittest.TestCase):
         self.assertIn("updateSeoMetadata", js)
         self.assertIn('id="beta-modal"', html)
         self.assertIn('id="btn-beta"', html)
-        for fn_name in ("buildBetaReportPayload", "sanitizeBetaText", "closeAllModals"):
+        for fn_name in (
+            "buildBetaReportPayload",
+            "sanitizeBetaText",
+            "closeAllModals",
+            "resolveCharSpriteUrl",
+            "syncTalkingSpeaker",
+            "scheduleNextBlinkLoop",
+            "getEraNpcArchetypeOpts",
+        ):
             self.assertIn(fn_name, js)
+        self.assertIn("walk-4", js)
+        self.assertTrue((PUBLIC_DIR / "assets" / "chars" / ".gitkeep").exists())
+        self.assertTrue((PUBLIC_DIR / "assets" / "chars" / "README.txt").exists())
+        sprites_manifest = json.loads((PUBLIC_DIR / "assets" / "chars" / "sprites.json").read_text(encoding="utf-8"))
+        self.assertIn("shared", sprites_manifest)
+        self.assertIn("packs", sprites_manifest)
 
 
 if __name__ == "__main__":
