@@ -4774,9 +4774,69 @@ const Engine = (() => {
     }, 2500);
   }
 
+  function updateSeoMetadata(loadedPack) {
+    try {
+      const meta = loadedPack?.city_metadata || {};
+      const city = meta.city_name || 'Canton';
+      const stateRegion = meta.state_region || 'Ohio';
+      const actTitle = meta.act_title || 'Time-Travel Adventure';
+      const packId = loadedPack?.pack_id || 'us_oh_canton';
+      const baseOrigin = 'https://canton.jeffhub.net';
+      const canonicalUrl = packId === 'us_oh_canton' ? `${baseOrigin}/` : `${baseOrigin}/?pack=${encodeURIComponent(packId)}`;
+      const pageTitle = packId === 'us_oh_canton'
+        ? 'CHRONO-CITY — Point & Click Time-Travel Adventure (Canton, OH)'
+        : `CHRONO-${city.toUpperCase()} — ${actTitle} | CHRONO-CITY`;
+      const desc = `${city}, ${stateRegion} — ${actTitle}. ${meta.subtitle || 'Explore verified local history in Chrono-City.'}`;
+
+      document.title = pageTitle;
+      const descEl = document.querySelector('meta[name="description"]');
+      if (descEl) descEl.setAttribute('content', desc);
+      const canonEl = document.getElementById('canonical-link');
+      if (canonEl) canonEl.setAttribute('href', canonicalUrl);
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      if (ogTitle) ogTitle.setAttribute('content', pageTitle);
+      const ogDesc = document.querySelector('meta[property="og:description"]');
+      if (ogDesc) ogDesc.setAttribute('content', desc);
+      const ogUrl = document.querySelector('meta[property="og:url"]');
+      if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
+
+      const gameLd = document.getElementById('jsonld-videogame');
+      if (gameLd) {
+        gameLd.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'VideoGame',
+          name: `CHRONO-${city.toUpperCase()}`,
+          url: canonicalUrl,
+          description: desc,
+          genre: ['Adventure', 'Point and Click', 'Educational'],
+          gamePlatform: 'Web Browser',
+          applicationCategory: 'Game',
+          operatingSystem: 'Any',
+          inLanguage: 'en-US',
+          playMode: 'SinglePlayer',
+          isAccessibleForFree: true,
+        });
+      }
+      const crumbLd = document.getElementById('jsonld-breadcrumb');
+      if (crumbLd) {
+        crumbLd.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Chrono-City', item: `${baseOrigin}/` },
+            { '@type': 'ListItem', position: 2, name: `${city}, ${stateRegion} — ${actTitle}`, item: `${baseOrigin}/?pack=${packId}` },
+          ],
+        });
+      }
+    } catch {
+      // Ignore SEO DOM update issues in non-browser contexts
+    }
+  }
+
   function bootPack(loadedPack, options = {}) {
     pack = loadedPack;
     packMeta = normalizePack(loadedPack);
+    updateSeoMetadata(loadedPack);
     previewActId = null;
     bannerDismissed = false;
     historyFilter = 'all';
@@ -4994,12 +5054,14 @@ const Engine = (() => {
       if (!res.ok) throw new Error('Manifest load failed');
       const manifest = await res.json();
       manifestPacks = Array.isArray(manifest.packs) ? manifest.packs : [];
+      const hasRequested = Boolean(requestedPack && manifestPacks.some(p => p.pack_id === requestedPack));
+      const targetPackId = hasRequested ? requestedPack : (manifest.default_pack || 'us_oh_canton');
       dom.packSelector.innerHTML = '';
       manifestPacks.forEach(p => {
         const opt = document.createElement('option');
         opt.value = p.file;
         opt.textContent = p.label;
-        if ((requestedPack && p.pack_id === requestedPack) || (!requestedPack && p.pack_id === manifest.default_pack)) {
+        if (p.pack_id === targetPackId) {
           opt.selected = true;
         }
         dom.packSelector.appendChild(opt);
