@@ -176,12 +176,17 @@ class TestBetaReadinessAndScoutSeo(unittest.TestCase):
             self.assertIn(f"https://canton.jeffhub.net/?pack={pid}", locs)
 
     def test_engine_supports_all_4_svg_themes_and_all_7_launcher_packs(self) -> None:
+        html = (PUBLIC_DIR / "index.html").read_text(encoding="utf-8")
         js = (PUBLIC_DIR / "engine.js").read_text(encoding="utf-8")
         for theme in ("rust_belt_brick", "riverfront", "prairie_town", "coastal"):
             self.assertIn(f"{theme}:", js)
         for pid in EXPECTED_PACK_IDS:
             self.assertIn(f"{pid}:", js)
         self.assertIn("updateSeoMetadata", js)
+        self.assertIn('id="beta-modal"', html)
+        self.assertIn('id="btn-beta"', html)
+        for fn_name in ("buildBetaReportPayload", "sanitizeBetaText", "closeAllModals"):
+            self.assertIn(fn_name, js)
 
 
 if __name__ == "__main__":

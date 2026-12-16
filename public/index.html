@@ -99,6 +99,7 @@
           <input type="file" id="custom-pack-input" accept=".json" />
         </label>
         <button id="btn-inspect-json" type="button">Inspect JSON</button>
+        <button id="btn-beta" type="button" title="Local Beta Feedback &amp; Bug Report">🐞 Beta</button>
         <button id="btn-hint" type="button" class="btn-gold desktop-only">Hint</button>
         <button id="btn-sfx" type="button">SFX: ON</button>
         <button id="btn-reset" type="button">Reset Progress</button>
@@ -135,7 +136,7 @@
 
     <!-- Animated 3-Layer SVG/DOM Stage -->
     <div id="stage-wrapper" class="stage-wrapper">
-      <img id="bg-plate-img" class="bg-plate-img" alt="" />
+      <img id="bg-plate-img" class="bg-plate-img" alt="" decoding="async" />
       <svg id="scene-svg" viewBox="0 0 960 430" xmlns="http://www.w3.org/2000/svg"></svg>
       <div id="chrono-flash" class="chrono-flash" aria-hidden="true"></div>
       <div id="hotspot-overlay" class="hotspot-overlay" aria-hidden="true"></div>
@@ -297,6 +298,38 @@
         Choose a playable city adventure below. Default launch opens <strong>Canton</strong>, and saved progress stays separate per city.
       </p>
       <div id="city-launcher-grid" class="city-launcher-grid"></div>
+    </div>
+  </div>
+
+  <!-- Local Beta Feedback & Bug Report Modal -->
+  <div id="beta-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="beta-modal-title">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <div id="beta-modal-title" class="modal-title">🐞 Local Beta Feedback &amp; Diagnostics</div>
+        <button type="button" id="btn-close-beta">Close</button>
+      </div>
+      <p class="city-launcher-intro">
+        Generate a sanitized local bug report or feedback snapshot (city, screen, inventory, flags, and recent local events — zero external requests or credentials).
+      </p>
+      <div class="beta-form-row">
+        <label for="beta-category" class="beta-label">Category</label>
+        <select id="beta-category">
+          <option value="General Feedback">General Feedback</option>
+          <option value="Puzzle / Soft-Lock">Puzzle / Soft-Lock</option>
+          <option value="Art / Layout">Art / Layout</option>
+          <option value="Dialogue / Typo">Dialogue / Typo</option>
+        </select>
+      </div>
+      <div class="beta-form-row">
+        <label for="beta-note" class="beta-label">What happened?</label>
+        <textarea id="beta-note" class="beta-textarea" rows="3" placeholder="Optional note (e.g., stuck at safe dial, overlapping label on mobile)..."></textarea>
+      </div>
+      <pre id="beta-preview" class="json-viewer" style="max-height: 28vh;"></pre>
+      <div id="beta-feedback-status" class="copy-debug-feedback" aria-live="polite"></div>
+      <div class="beta-actions-row">
+        <button type="button" id="btn-beta-copy" class="btn-gold">Copy Report</button>
+        <button type="button" id="btn-beta-export">Export JSON Log</button>
+      </div>
     </div>
   </div>
 

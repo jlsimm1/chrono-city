@@ -1432,6 +1432,58 @@ button:active { transform: translateY(1px); }
     gap: 6px;
   }
 
+.beta-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.beta-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.beta-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #0d0a16;
+  color: var(--text-main);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  resize: vertical;
+}
+
+.beta-actions-row {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+@media (max-width: 420px) {
+  .top-bar-actions-mobile {
+    gap: 4px;
+  }
+
+  .brand-title {
+    font-size: 1rem;
+  }
+}
+
   .dial-controls button {
     min-width: 44px;
     min-height: 44px;

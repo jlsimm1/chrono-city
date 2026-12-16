@@ -237,6 +237,8 @@ const Engine = (() => {
   let historyFilter = 'all';
   let activeSafeMode = 'act1_diebold';
   let manifestPacks = [];
+  const BETA_LOG_MAX = 25;
+  const betaEventLog = [];
   const sam = { x: 224, y: 356, dir: 1, frame: 'idle', screen: null };
 
   const dom = {
@@ -290,6 +292,11 @@ const Engine = (() => {
     historyBadgeMobile: document.getElementById('history-badge-mobile'),
     cityLauncherModal: document.getElementById('city-launcher-modal'),
     cityLauncherGrid: document.getElementById('city-launcher-grid'),
+    betaModal: document.getElementById('beta-modal'),
+    betaCategory: document.getElementById('beta-category'),
+    betaNote: document.getElementById('beta-note'),
+    betaPreview: document.getElementById('beta-preview'),
+    betaStatus: document.getElementById('beta-feedback-status'),
     resetModal: document.getElementById('reset-modal'),
     resetModalDesc: document.getElementById('reset-modal-desc'),
     victoryModal: document.getElementById('victory-modal'),
@@ -4709,6 +4716,124 @@ const Engine = (() => {
     }
   }
 
+  function sanitizeBetaText(val) {
+    return String(val || '')
+      .replace(/(Bearer\s+)[A-Za-z0-9._-]+/gi, '$1[REDACTED]')
+      .replace(/((?:token|password|secret|api_key)\s*[=:]\s*)[^\s&]+/gi, '$1[REDACTED]');
+  }
+
+  function recordBetaEvent(type, detail = '') {
+    betaEventLog.push({
+      ts: new Date().toISOString(),
+      type,
+      detail: sanitizeBetaText(detail).slice(0, 140),
+    });
+    if (betaEventLog.length > BETA_LOG_MAX) {
+      betaEventLog.shift();
+    }
+  }
+
+  function buildBetaReportPayload() {
+    const unlockedCount = state ? state.unlockedCards.length : 0;
+    const totalCards = packMeta ? packMeta.historyCards.length : 0;
+    const activeFlags = state
+      ? Object.keys(state.flags).filter(k => Boolean(state.flags[k]))
+      : [];
+    return {
+      app: 'Chrono-City Local Beta',
+      generated_at: new Date().toISOString(),
+      category: dom.betaCategory ? dom.betaCategory.value : 'General Feedback',
+      note: sanitizeBetaText(dom.betaNote ? dom.betaNote.value.trim() : ''),
+      pack_id: pack?.pack_id || null,
+      city: pack?.city_metadata?.city_name || null,
+      current_act: state?.currentAct || null,
+      current_era: state?.currentEra || null,
+      screen: state?.screen || null,
+      inventory: state ? [...state.inventory] : [],
+      history_cards: `${unlockedCount}/${totalCards}`,
+      active_flags: activeFlags,
+      viewport: { width: window.innerWidth, height: window.innerHeight },
+      recent_events: [...betaEventLog],
+    };
+  }
+
+  function refreshBetaPreview() {
+    if (!dom.betaPreview) return;
+    dom.betaPreview.textContent = JSON.stringify(buildBetaReportPayload(), null, 2);
+  }
+
+  function openBetaModal() {
+    SFX.click();
+    closeMobileMenu();
+    if (dom.betaStatus) dom.betaStatus.textContent = '';
+    refreshBetaPreview();
+    if (dom.betaModal) dom.betaModal.classList.add('open');
+  }
+
+  async function copyBetaReport() {
+    SFX.click();
+    const text = JSON.stringify(buildBetaReportPayload(), null, 2);
+    let copied = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch (_) {
+      copied = false;
+    }
+    if (!copied && dom.betaModal) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      dom.betaModal.appendChild(ta);
+      ta.select();
+      try {
+        copied = document.execCommand('copy');
+      } catch (_) {
+        copied = false;
+      }
+      dom.betaModal.removeChild(ta);
+    }
+    if (dom.betaStatus) {
+      dom.betaStatus.textContent = copied
+        ? 'Sanitized beta report copied to clipboard!'
+        : 'Copy blocked by browser; use Export JSON Log instead.';
+    }
+  }
+
+  function exportBetaJsonLog() {
+    SFX.click();
+    const payload = buildBetaReportPayload();
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `chrono-city-beta-${payload.pack_id || 'session'}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    if (dom.betaStatus) {
+      dom.betaStatus.textContent = `Downloaded ${a.download}`;
+    }
+  }
+
+  function closeAllModals() {
+    [
+      dom.cityLauncherModal,
+      dom.betaModal,
+      dom.mapModal,
+      dom.historyModal,
+      dom.jsonModal,
+      dom.safeModal,
+      dom.resetModal,
+      dom.victoryModal,
+    ].forEach(el => el?.classList.remove('open'));
+  }
+
   function openResetModal() {
     if (!pack) return;
     SFX.click();
@@ -4837,6 +4962,7 @@ const Engine = (() => {
     pack = loadedPack;
     packMeta = normalizePack(loadedPack);
     updateSeoMetadata(loadedPack);
+    recordBetaEvent('boot_pack', `${loadedPack?.pack_id || 'unknown'} (${options.skipLoad ? 'fresh' : 'init'})`);
     previewActId = null;
     bannerDismissed = false;
     historyFilter = 'all';
@@ -4995,6 +5121,41 @@ const Engine = (() => {
         if (e.target === dom.cityLauncherModal) dom.cityLauncherModal.classList.remove('open');
       };
     }
+
+    const btnBeta = document.getElementById('btn-beta');
+    if (btnBeta) btnBeta.onclick = openBetaModal;
+    const btnCloseBeta = document.getElementById('btn-close-beta');
+    if (btnCloseBeta) btnCloseBeta.onclick = () => dom.betaModal?.classList.remove('open');
+    if (dom.betaModal) {
+      dom.betaModal.onclick = (e) => {
+        if (e.target === dom.betaModal) dom.betaModal.classList.remove('open');
+      };
+    }
+    if (dom.betaCategory) dom.betaCategory.onchange = refreshBetaPreview;
+    if (dom.betaNote) dom.betaNote.oninput = refreshBetaPreview;
+    const btnBetaCopy = document.getElementById('btn-beta-copy');
+    if (btnBetaCopy) btnBetaCopy.onclick = copyBetaReport;
+    const btnBetaExport = document.getElementById('btn-beta-export');
+    if (btnBetaExport) btnBetaExport.onclick = exportBetaJsonLog;
+
+    window.addEventListener('error', (ev) => {
+      recordBetaEvent('runtime_error', ev.message || 'Unknown error');
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllModals();
+        closeMobileMenu();
+        return;
+      }
+      if (e.target && e.target.matches && e.target.matches('input, textarea, select')) return;
+      const anyModalOpen = document.querySelector('.modal-backdrop.open');
+      if (anyModalOpen) return;
+      if (e.key === 'm' || e.key === 'M') openMapModal();
+      else if (e.key === 'h' || e.key === 'H') openHistoryModal();
+      else if (e.key === 'f' || e.key === 'F') triggerHotspotMagnifier();
+      else if (e.key === 'b' || e.key === 'B') openBetaModal();
+    });
+
     document.getElementById('btn-reset').onclick = openResetModal;
     document.getElementById('btn-close-reset').onclick = () => dom.resetModal.classList.remove('open');
     document.getElementById('btn-cancel-reset').onclick = () => dom.resetModal.classList.remove('open');
