@@ -354,6 +354,7 @@ def update_sprite_manifest(public_dir: Path = DEFAULT_PUBLIC_DIR) -> Dict[str, o
         height_by_char[cid] = max(height_by_char.get(cid, 0), _sprite_drawn_height(p))
 
     packs_map: Dict[str, List[str]] = {}
+    props_map: Dict[str, List[str]] = {}
     packs_root = public_dir / "assets" / "packs"
     if packs_root.exists():
         for pack_dir in sorted(packs_root.iterdir()):
@@ -366,6 +367,9 @@ def update_sprite_manifest(public_dir: Path = DEFAULT_PUBLIC_DIR) -> Dict[str, o
                     for p in pack_files:
                         cid = _char_id_from_stem(p.stem)
                         height_by_char[cid] = max(height_by_char.get(cid, 0), _sprite_drawn_height(p))
+            prop_stems = sorted(p.stem for p in pack_dir.glob("prop_*.webp") if p.is_file())
+            if prop_stems:
+                props_map[pack_dir.name] = prop_stems
 
     # Height normalization so wide-arm poses (e.g. holding broom/record) stay adult-sized on stage
     target_drawn_h = 204.0
@@ -375,6 +379,8 @@ def update_sprite_manifest(public_dir: Path = DEFAULT_PUBLIC_DIR) -> Dict[str, o
             scales[cid] = round(min(1.38, target_drawn_h / h), 3)
 
     manifest: Dict[str, object] = {"shared": shared, "packs": packs_map}
+    if props_map:
+        manifest["props"] = props_map
     if scales:
         manifest["scales"] = scales
     (shared_dir / "sprites.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")

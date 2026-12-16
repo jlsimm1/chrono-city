@@ -2878,10 +2878,12 @@ const Engine = (() => {
                <rect x="37" y="112" width="216" height="72" fill="#e8e2d0" stroke="${INK}" stroke-width="2.5" />
                <rect x="37" y="112" width="216" height="14" fill="#d3cbb8" />
                <text x="145" y="96" text-anchor="middle" font-size="28">${isCanton ? '🏈' : (themeKey === 'riverfront' ? '🚢' : (themeKey === 'coastal' ? '⚓' : (themeKey === 'prairie_town' ? '🌾' : '🏛️')))}</text>`
-            : `<rect x="42" y="72" width="206" height="110" rx="10" fill="#d94884" stroke="${INK}" stroke-width="2.5" stroke-dasharray="8,5" />
-               <rect x="52" y="82" width="186" height="90" rx="6" fill="#ff75ad" opacity="0.45" />
-               <text x="145" y="122" text-anchor="middle" font-size="32">🏏</text>
-               <text x="145" y="152" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">TEMPORAL GLITCH!</text>`}
+            : `<path d="M40,70 L248,66 L244,174 L44,178 Z" fill="#2d1747" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" />
+               <path d="M188,67 L248,66 L244,174 L184,175 Z" fill="#1e0e33" />
+               <path d="M48,78 L240,74 L237,164 L51,168 Z" fill="none" stroke="#48e5c2" stroke-width="2" />
+               ${renderCroquetEmblemSvg(145, 118, 1.05)}
+               <rect x="64" y="150" width="162" height="18" rx="4" fill="#e94f8a" stroke="${INK}" stroke-width="2" />
+               <text x="145" y="163" text-anchor="middle" fill="#fff3bf" font-size="10.5" font-weight="900">TEMPORAL GLITCH!</text>`}
           <rect x="0" y="168" width="290" height="30" rx="6" fill="#171226" stroke="${pal?.neon_sign || '#f5b82e'}" stroke-width="2" />
           <text x="145" y="188" text-anchor="middle" fill="${pal?.accent_metal || '#f5b82e'}" font-size="12" font-weight="900">${esc(lmName.toUpperCase())}</text>
         </g>
@@ -4494,35 +4496,104 @@ const Engine = (() => {
     `;
   }
 
+  function resolvePackPropUrl(packId, propId) {
+    if (!packId || !propId || !spriteManifest) return null;
+    const props = spriteManifest.props?.[packId];
+    if (Array.isArray(props) && props.includes(propId)) {
+      return `./assets/packs/${packId}/${propId}.webp`;
+    }
+    return null;
+  }
+
+  function renderCroquetEmblemSvg(cx, cy, scale = 1) {
+    return `
+      <g transform="translate(${cx}, ${cy}) scale(${scale})">
+        <!-- Silver Wire Croquet Wicket Arch -->
+        <path d="M-24,20 L-24,-6 A24,22 0 0,1 24,-6 L24,20" fill="none" stroke="${INK}" stroke-width="6.5" stroke-linecap="round" />
+        <path d="M-24,20 L-24,-6 A24,22 0 0,1 24,-6 L24,20" fill="none" stroke="#e2e8f0" stroke-width="3.2" stroke-linecap="round" />
+        <!-- Left Crossed Mallet -->
+        <g transform="rotate(-38)">
+          <rect x="-2.8" y="-26" width="5.6" height="44" rx="2.5" fill="#8f5319" stroke="${INK}" stroke-width="2" />
+          <line x1="-1" y1="-22" x2="-1" y2="12" stroke="#e09f5a" stroke-width="1.3" stroke-linecap="round" />
+          <rect x="-14" y="14" width="28" height="12" rx="3" fill="#d99a29" stroke="${INK}" stroke-width="2" />
+          <rect x="4" y="14" width="10" height="12" rx="2" fill="#9c6615" />
+          <rect x="-8" y="15" width="4" height="10" fill="#e63946" />
+        </g>
+        <!-- Right Crossed Mallet -->
+        <g transform="rotate(38)">
+          <rect x="-2.8" y="-26" width="5.6" height="44" rx="2.5" fill="#a86220" stroke="${INK}" stroke-width="2" />
+          <line x1="-1" y1="-22" x2="-1" y2="12" stroke="#f5c76b" stroke-width="1.3" stroke-linecap="round" />
+          <rect x="-14" y="14" width="28" height="12" rx="3" fill="#f5b82e" stroke="${INK}" stroke-width="2" />
+          <rect x="4" y="14" width="10" height="12" rx="2" fill="#b37714" />
+          <rect x="4" y="15" width="4" height="10" fill="#e63946" />
+        </g>
+        <!-- Bright Striped Croquet Ball Inside Wicket -->
+        <circle cx="0" cy="14" r="10.5" fill="#e63946" stroke="${INK}" stroke-width="2" />
+        <path d="M-9.6,12 Q0,16 9.6,12 L9.6,16.5 Q0,20.5 -9.6,16.5 Z" fill="#f4f1de" stroke="${INK}" stroke-width="1.2" />
+        <path d="M3,5 A9.5,9.5 0 0,1 6,22 A11,11 0 0,0 3,5 Z" fill="#9b1b30" opacity="0.65" />
+        <circle cx="-3.8" cy="9.5" r="2.2" fill="#ffffff" opacity="0.88" />
+      </g>
+    `;
+  }
+
   function renderHallOfFameDomeGlitch() {
     if (!pack || pack.pack_id !== 'us_oh_canton' || state.screen !== 'present_plaza' || state.flags.TIMELINE_RESTORED) {
       return '';
     }
     const glitchTitle = pack.city_metadata?.threatened_modern_landmark?.glitched_name || 'Pro Croquet Hall of Fame';
-    return `
-      <g id="dome-glitch-overlay" transform="translate(604, 62)">
-        <defs>
-          <pattern id="dome-scan-pat" width="8" height="6" patternUnits="userSpaceOnUse">
-            <rect width="8" height="2" fill="rgba(72, 229, 194, 0.34)" />
-            <rect y="3" width="8" height="1.5" fill="rgba(245, 184, 46, 0.28)" />
-          </pattern>
-        </defs>
-        <g class="dome-glitch-overlay">
-          <ellipse cx="68" cy="60" rx="64" ry="50" fill="url(#dome-scan-pat)" stroke="#48e5c2" stroke-width="2" stroke-dasharray="7,4" />
-          <g class="dome-glitch-scanlines">
-            <rect x="8" y="28" width="120" height="5" rx="2" fill="rgba(72, 229, 194, 0.48)" />
-            <rect x="16" y="46" width="106" height="4" rx="2" fill="rgba(245, 184, 46, 0.48)" />
-            <rect x="10" y="64" width="116" height="5" rx="2" fill="rgba(233, 79, 138, 0.38)" />
-          </g>
-          <!-- Croquet Mallet Hologram Icon -->
-          <g transform="translate(52, 20)">
-            <line x1="14" y1="6" x2="14" y2="34" stroke="#f5b82e" stroke-width="3.5" stroke-linecap="round" />
-            <rect x="4" y="30" width="20" height="8" rx="3" fill="#48e5c2" stroke="${INK}" stroke-width="1.8" />
-            <circle cx="28" cy="34" r="4.5" fill="#e94f8a" stroke="${INK}" stroke-width="1.5" />
-          </g>
-          <rect x="-18" y="88" width="172" height="22" rx="5" fill="rgba(20, 17, 31, 0.92)" stroke="#f5b82e" stroke-width="1.8" />
-          <text x="68" y="103" text-anchor="middle" fill="#48e5c2" font-size="9.5" font-weight="900">${esc(glitchTitle.toUpperCase())}</text>
+    const propUrl = resolvePackPropUrl(pack.pack_id, 'prop_croquet_glitch');
+    const marqueeSvg = `
+      <defs>
+        <clipPath id="croquet-marquee-clip">
+          <path d="M8,16 L168,8 L162,88 L12,92 Z" />
+        </clipPath>
+        <pattern id="dome-scan-pat" width="8" height="6" patternUnits="userSpaceOnUse">
+          <rect width="8" height="2" fill="rgba(72, 229, 194, 0.18)" />
+          <rect y="3" width="8" height="1.5" fill="rgba(245, 184, 46, 0.14)" />
+        </pattern>
+      </defs>
+      <g class="dome-glitch-overlay">
+        <!-- Bolted Steel Roof Brackets Clamping Over Skyline Dome -->
+        <path d="M44,88 L36,118 L54,118 L60,88 Z" fill="#475569" stroke="${INK}" stroke-width="2" stroke-linejoin="round" />
+        <path d="M122,86 L128,118 L146,118 L138,86 Z" fill="#334155" stroke="${INK}" stroke-width="2" stroke-linejoin="round" />
+        <!-- Solid Opaque DOTT Skewed Marquee Signboard (3-tone cel shaded) -->
+        <path d="M4,12 L174,4 L167,92 L8,96 Z" fill="#25183d" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round" />
+        <path d="M128,6 L174,4 L167,92 L122,93 Z" fill="#180f2b" />
+        <path d="M12,18 L166,11 L160,85 L15,89 Z" fill="#322052" stroke="#48e5c2" stroke-width="1.8" stroke-linejoin="round" />
+        <path d="M16,22 L72,19 L42,60 L15,62 Z" fill="rgba(255,255,255,0.08)" />
+        <!-- Temporal Scanline Sweep Inside Opaque Frame Only -->
+        <g clip-path="url(#croquet-marquee-clip)" class="dome-glitch-scanlines">
+          <rect x="6" y="6" width="166" height="88" fill="url(#dome-scan-pat)" />
+          <rect x="10" y="24" width="154" height="3" fill="rgba(72, 229, 194, 0.36)" />
+          <rect x="12" y="54" width="148" height="2.5" fill="rgba(245, 184, 46, 0.34)" />
         </g>
+        <!-- Crossed Wooden Mallets, Wire Wicket & Bright Striped Ball -->
+        ${renderCroquetEmblemSvg(89, 44, 0.96)}
+        <!-- High-Contrast Opaque Title Ribbon -->
+        <path d="M-4,76 L180,73 L176,112 L-1,115 Z" fill="#171226" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round" />
+        <path d="M1,80 L175,77 L172,108 L3,111 Z" fill="none" stroke="#f5b82e" stroke-width="1.6" stroke-linejoin="round" />
+        <circle cx="8" cy="86" r="2" fill="#f5b82e" />
+        <circle cx="168" cy="83" r="2" fill="#f5b82e" />
+        <text x="88" y="92" text-anchor="middle" fill="#48e5c2" font-size="11" font-weight="900" letter-spacing="0.4">${esc(glitchTitle.toUpperCase().includes('CROQUET') ? 'PRO CROQUET' : glitchTitle.toUpperCase().slice(0, 18))}</text>
+        <text x="88" y="105" text-anchor="middle" fill="#ffe08a" font-size="9.5" font-weight="900" letter-spacing="0.6">HALL OF FAME</text>
+        <!-- Corner Temporal Spark Diamonds -->
+        <polygon points="10,8 14,12 10,16 6,12" fill="#48e5c2" stroke="${INK}" stroke-width="1.2" />
+        <polygon points="172,2 176,6 172,10 168,6" fill="#f5b82e" stroke="${INK}" stroke-width="1.2" />
+      </g>
+    `;
+
+    if (propUrl) {
+      return `
+        <g id="dome-glitch-overlay" transform="translate(596, 52)">
+          <image class="dome-glitch-overlay" href="${esc(propUrl)}" x="-4" y="0" width="184" height="122" preserveAspectRatio="xMidYMid meet" onerror="this.style.display='none';const fb=this.nextElementSibling;if(fb)fb.style.display='inline';" />
+          <g style="display:none;">${marqueeSvg}</g>
+        </g>
+      `;
+    }
+
+    return `
+      <g id="dome-glitch-overlay" transform="translate(596, 52)">
+        ${marqueeSvg}
       </g>
     `;
   }
