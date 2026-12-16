@@ -27,6 +27,20 @@ DEFAULT_PUBLIC_DIR = REPO_ROOT / "public"
 SPRITE_CANVAS_SIZE = (128, 230)
 SPRITE_WEBP_QUALITY = 88
 SUPPORTED_EXTS = frozenset({".png", ".jpg", ".jpeg", ".webp"})
+ALPHA_VISIBLE_THRESHOLD = 14
+
+# Standard multi-pose sheet mappings for `raw_art/chars/` -> shared / pack sprites
+CANTON_PACK_ID = "us_oh_canton"
+RAW_SHEET_SPECS: Tuple[Tuple[str, Optional[str], Tuple[int, int], Tuple[str, ...]], ...] = (
+    ("sam_walk_sheet", None, (4, 1), ("sam_walk_1", "sam_walk_2", "sam_walk_3", "sam_walk_4")),
+    ("npc_ralph_hay_sheet", CANTON_PACK_ID, (2, 1), ("ralph_hay_idle", "ralph_hay_talk")),
+    ("npc_jim_thorpe_sheet", CANTON_PACK_ID, (2, 1), ("jim_thorpe_idle", "jim_thorpe_talk")),
+    ("npc_george_halas_sheet", CANTON_PACK_ID, (2, 1), ("george_halas_idle", "george_halas_talk")),
+    ("npc_spangler_sheet", CANTON_PACK_ID, (2, 1), ("act2_spangler_idle", "act2_spangler_talk")),
+    ("npc_aultman_nurse_sheet", CANTON_PACK_ID, (2, 1), ("act2_student_nurse_idle", "act2_student_nurse_talk")),
+    ("npc_mckinley_sheet", CANTON_PACK_ID, (2, 1), ("act3_mckinley_1896_idle", "act3_mckinley_1896_talk")),
+    ("npc_george_lungociu_sheet", CANTON_PACK_ID, (2, 1), ("act3_george_lungociu_idle", "act3_george_lungociu_talk")),
+)
 
 
 def _sample_border_key_color(rgb_img: Image.Image) -> Tuple[int, int, int]:
@@ -64,6 +78,10 @@ def strip_background_to_rgba(
     w, h = rgba.size
     alpha_extrema = rgba.getchannel("A").getextrema()
     if alpha_extrema[0] < 245:
+        # Scrub faint compression haze (alpha <= 8) while keeping smooth AA edges
+        alpha_band = rgba.getchannel("A")
+        cleaned_alpha = alpha_band.point(lambda v: 0 if v <= 8 else v)
+        rgba.putalpha(cleaned_alpha)
         return rgba
 
     rgb = rgba.convert("RGB")
@@ -131,16 +149,51 @@ def strip_background_to_rgba(
     return rgba
 
 
+def _visible_bbox(
+    rgba: Image.Image,
+    alpha_threshold: int = ALPHA_VISIBLE_THRESHOLD,
+) -> Optional[Tuple[int, int, int, int]]:
+    """Return bounding box of pixels with alpha > alpha_threshold."""
+    alpha_band = rgba.getchannel("A")
+    mask = alpha_band.point(lambda v: 255 if v > alpha_threshold else 0)
+    return mask.getbbox()
+
+
+def _lower_body_anchor_x(
+    cropped: Image.Image,
+    alpha_threshold: int = ALPHA_VISIBLE_THRESHOLD,
+) -> float:
+    """Estimate horizontal centroid of the lower body/feet so poses stay planted."""
+    cw, ch = cropped.size
+    y_start = int(ch * 0.55)
+    y_end = max(y_start + 1, int(ch * 0.96))
+    alpha = cropped.getchannel("A").tobytes()
+    weighted_x = 0.0
+    total_w = 0.0
+    for y in range(y_start, y_end):
+        row_off = y * cw
+        for x in range(cw):
+            a = alpha[row_off + x]
+            if a > alpha_threshold:
+                weighted_x += x * a
+                total_w += a
+    if total_w > 0:
+        return weighted_x / total_w
+    return cw / 2.0
+
+
 def fit_and_ground_sprite(
     rgba: Image.Image,
     target_size: Tuple[int, int] = SPRITE_CANVAS_SIZE,
     bottom_margin: int = 8,
-    pad_x: int = 6,
-    pad_top: int = 6,
+    pad_x: int = 4,
+    pad_top: int = 4,
+    forced_scale: Optional[float] = None,
+    anchor_by_feet: bool = False,
 ) -> Image.Image:
     """Trim transparent margins and bottom-foot-align onto a `128x230` RGBA canvas."""
     tw, th = target_size
-    bbox = rgba.getbbox()
+    bbox = _visible_bbox(rgba) or rgba.getbbox()
     canvas = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
     if not bbox:
         return canvas
@@ -149,20 +202,117 @@ def fit_and_ground_sprite(
     cw, ch = cropped.size
     avail_w = max(1, tw - 2 * pad_x)
     avail_h = max(1, th - pad_top - bottom_margin)
-    scale = min(avail_w / cw, avail_h / ch)
+    fit_scale = min(avail_w / cw, avail_h / ch)
+    scale = min(fit_scale, forced_scale) if forced_scale is not None else fit_scale
     nw = max(1, int(round(cw * scale)))
     nh = max(1, int(round(ch * scale)))
 
     resized = cropped.resize((nw, nh), Image.Resampling.LANCZOS)
-    dest_x = (tw - nw) // 2
+    if anchor_by_feet:
+        anchor_x = _lower_body_anchor_x(cropped) * (nw / max(1, cw))
+        dest_x = int(round((tw / 2.0) - anchor_x))
+        dest_x = max(pad_x, min(tw - pad_x - nw, dest_x))
+    else:
+        dest_x = (tw - nw) // 2
     dest_y = th - bottom_margin - nh
     canvas.paste(resized, (dest_x, dest_y), resized)
     return canvas
 
 
+def fit_pose_group_uniform(
+    poses: List[Image.Image],
+    target_size: Tuple[int, int] = SPRITE_CANVAS_SIZE,
+    bottom_margin: int = 8,
+    pad_x: int = 4,
+    pad_top: int = 4,
+) -> List[Image.Image]:
+    """Scale all poses from one sheet uniformly so head size stays locked and feet planted."""
+    tw, th = target_size
+    avail_w = max(1, tw - 2 * pad_x)
+    avail_h = max(1, th - pad_top - bottom_margin)
+    bboxes = [(_visible_bbox(p) or p.getbbox()) for p in poses]
+    dims = [(b[2] - b[0], b[3] - b[1]) for b in bboxes if b]
+    shared_scale: Optional[float] = None
+    if dims:
+        max_w = max(w for w, _ in dims)
+        max_h = max(h for _, h in dims)
+        shared_scale = min(avail_w / max(1, max_w), avail_h / max(1, max_h))
+    return [
+        fit_and_ground_sprite(
+            p,
+            target_size=target_size,
+            bottom_margin=bottom_margin,
+            pad_x=pad_x,
+            pad_top=pad_top,
+            forced_scale=shared_scale,
+            anchor_by_feet=True,
+        )
+        for p in poses
+    ]
+
+
+def _find_horizontal_split_cuts(rgba: Image.Image, cols: int) -> Optional[List[int]]:
+    """Locate `cols - 1` clean vertical split X coordinates between horizontal sheet poses."""
+    if cols <= 1 or rgba.getchannel("A").getextrema()[0] >= 245:
+        return None
+    w, h = rgba.size
+    alpha = rgba.getchannel("A").tobytes()
+    col_max = [max(alpha[y * w + x] for y in range(h)) for x in range(w)]
+
+    # Group contiguous active character spans (col_max > 12), bridging gaps < 5px
+    spans: List[Tuple[int, int]] = []
+    in_span = False
+    start_x = 0
+    for x, val in enumerate(col_max):
+        if val > 12 and not in_span:
+            start_x = x
+            in_span = True
+        elif val <= 12 and in_span:
+            spans.append((start_x, x))
+            in_span = False
+    if in_span:
+        spans.append((start_x, w))
+
+    merged: List[Tuple[int, int]] = []
+    for s, e in spans:
+        if merged and s - merged[-1][1] < 5:
+            merged[-1] = (merged[-1][0], e)
+        else:
+            merged.append((s, e))
+
+    if len(merged) == cols:
+        return [(merged[i][1] + merged[i + 1][0]) // 2 for i in range(cols - 1)]
+
+    # Fallback for close poses: choose lowest-alpha valley column near expected divisions
+    cell_w = w / cols
+    cuts: List[int] = []
+    prev_cut = 0
+    for c in range(1, cols):
+        target = int(round(c * cell_w))
+        lo = max(prev_cut + 20, int(round((c - 0.35) * cell_w)))
+        hi = min(w - 20, int(round((c + 0.35) * cell_w)))
+        if lo >= hi:
+            cuts.append(target)
+        else:
+            best_x = min(
+                range(lo, hi),
+                key=lambda x: (col_max[x], sum(alpha[y * w + x] for y in range(0, h, 4))),
+            )
+            cuts.append(best_x)
+        prev_cut = cuts[-1]
+    return cuts
+
+
 def split_sprite_grid(im: Image.Image, cols: int, rows: int) -> List[Image.Image]:
-    """Slice a multi-frame sprite sheet into `cols * rows` frames in row-major order."""
+    """Slice a multi-frame sprite sheet into `cols * rows` frames using clean gutters when available."""
     w, h = im.size
+    if rows == 1 and cols > 1:
+        rgba = im.convert("RGBA")
+        cuts = _find_horizontal_split_cuts(rgba, cols)
+        if cuts is not None:
+            xs = [0] + cuts + [w]
+            return [im.crop((xs[c], 0, xs[c + 1], h)) for c in range(cols)]
+
     cell_w = w // max(1, cols)
     cell_h = h // max(1, rows)
     frames: List[Image.Image] = []
@@ -173,13 +323,34 @@ def split_sprite_grid(im: Image.Image, cols: int, rows: int) -> List[Image.Image
     return frames
 
 
+def _sprite_drawn_height(webp_path: Path) -> int:
+    """Measure visible character height inside a 128x230 WebP sprite."""
+    with Image.open(webp_path) as im:
+        rgba = im.convert("RGBA")
+        bbox = _visible_bbox(rgba) or rgba.getbbox()
+        if not bbox:
+            return 0
+        return bbox[3] - bbox[1]
+
+
+def _char_id_from_stem(stem: str) -> str:
+    for suffix in ("_idle", "_talk", "_walk_1", "_walk_2", "_walk_3", "_walk_4"):
+        if stem.endswith(suffix):
+            return stem[: -len(suffix)]
+    return stem
+
+
 def update_sprite_manifest(public_dir: Path = DEFAULT_PUBLIC_DIR) -> Dict[str, object]:
     """Scan `public/assets/chars` & `public/assets/packs/*/chars` and write `sprites.json`."""
     shared_dir = public_dir / "assets" / "chars"
     shared_dir.mkdir(parents=True, exist_ok=True)
-    shared = sorted(
-        p.stem for p in shared_dir.glob("*.webp") if p.is_file()
-    )
+    shared_files = sorted(p for p in shared_dir.glob("*.webp") if p.is_file())
+    shared = [p.stem for p in shared_files]
+
+    height_by_char: Dict[str, int] = {}
+    for p in shared_files:
+        cid = _char_id_from_stem(p.stem)
+        height_by_char[cid] = max(height_by_char.get(cid, 0), _sprite_drawn_height(p))
 
     packs_map: Dict[str, List[str]] = {}
     packs_root = public_dir / "assets" / "packs"
@@ -187,13 +358,47 @@ def update_sprite_manifest(public_dir: Path = DEFAULT_PUBLIC_DIR) -> Dict[str, o
         for pack_dir in sorted(packs_root.iterdir()):
             chars_dir = pack_dir / "chars"
             if chars_dir.is_dir():
-                stems = sorted(p.stem for p in chars_dir.glob("*.webp") if p.is_file())
+                pack_files = sorted(p for p in chars_dir.glob("*.webp") if p.is_file())
+                stems = [p.stem for p in pack_files]
                 if stems:
                     packs_map[pack_dir.name] = stems
+                    for p in pack_files:
+                        cid = _char_id_from_stem(p.stem)
+                        height_by_char[cid] = max(height_by_char.get(cid, 0), _sprite_drawn_height(p))
 
-    manifest = {"shared": shared, "packs": packs_map}
+    # Height normalization so wide-arm poses (e.g. holding broom/record) stay adult-sized on stage
+    target_drawn_h = 204.0
+    scales: Dict[str, float] = {}
+    for cid, h in sorted(height_by_char.items()):
+        if 40 <= h < 194:
+            scales[cid] = round(min(1.38, target_drawn_h / h), 3)
+
+    manifest: Dict[str, object] = {"shared": shared, "packs": packs_map}
+    if scales:
+        manifest["scales"] = scales
     (shared_dir / "sprites.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     return manifest
+
+
+_RAW_SHEET_BY_KEY: Dict[str, Tuple[Optional[str], Tuple[int, int], Tuple[str, ...]]] = {
+    key: (spec_pack, spec_grid, pose_names)
+    for key, spec_pack, spec_grid, pose_names in RAW_SHEET_SPECS
+}
+
+
+def _stem_key(path: Path) -> str:
+    """Return base stem stripping double extensions such as `.png.webp`."""
+    return path.name.split(".", 1)[0]
+
+
+def _resolve_char_out_dir(public_dir: Path, pack_id: Optional[str]) -> Path:
+    out_dir = (
+        public_dir / "assets" / "packs" / pack_id / "chars"
+        if pack_id
+        else public_dir / "assets" / "chars"
+    )
+    out_dir.mkdir(parents=True, exist_ok=True)
+    return out_dir
 
 
 def process_char_sprites(
@@ -206,12 +411,7 @@ def process_char_sprites(
     feather: float = 16.0,
 ) -> List[Path]:
     """Convert raw character poses/sheets into `128x230` transparent WebP sprites."""
-    out_dir = (
-        public_dir / "assets" / "packs" / pack_id / "chars"
-        if pack_id
-        else public_dir / "assets" / "chars"
-    )
-    out_dir.mkdir(parents=True, exist_ok=True)
+    default_out_dir = _resolve_char_out_dir(public_dir, pack_id)
     written: List[Path] = []
 
     if not in_dir.exists():
@@ -222,22 +422,46 @@ def process_char_sprites(
         p for p in in_dir.iterdir()
         if p.is_file() and p.suffix.lower() in SUPPORTED_EXTS
     )
+    file_keys = {_stem_key(p) for p in files}
+
     for src_path in files:
+        key = _stem_key(src_path)
         with Image.open(src_path) as im:
             if grid is not None:
                 cols, rows = grid
                 frames = split_sprite_grid(im, cols, rows)
-                base_name = prefix or src_path.stem.replace("_sheet", "")
-                for idx, frame in enumerate(frames, start=1):
-                    rgba = strip_background_to_rgba(frame, tolerance=tolerance, feather=feather)
-                    grounded = fit_and_ground_sprite(rgba)
-                    dest = out_dir / f"{base_name}_{idx}.webp"
+                rgba_frames = [
+                    strip_background_to_rgba(f, tolerance=tolerance, feather=feather)
+                    for f in frames
+                ]
+                grounded_frames = fit_pose_group_uniform(rgba_frames)
+                base_name = prefix or key.replace("_sheet", "")
+                for idx, grounded in enumerate(grounded_frames, start=1):
+                    dest = default_out_dir / f"{base_name}_{idx}.webp"
                     grounded.save(dest, "WEBP", quality=SPRITE_WEBP_QUALITY, method=6)
                     written.append(dest)
+            elif pack_id is None and prefix is None and key in _RAW_SHEET_BY_KEY:
+                spec_pack, (cols, rows), pose_names = _RAW_SHEET_BY_KEY[key]
+                target_dir = _resolve_char_out_dir(public_dir, spec_pack)
+                frames = split_sprite_grid(im, cols, rows)
+                rgba_frames = [
+                    strip_background_to_rgba(f, tolerance=tolerance, feather=feather)
+                    for f in frames
+                ]
+                grounded_frames = fit_pose_group_uniform(rgba_frames)
+                for pose_name, grounded in zip(pose_names, grounded_frames):
+                    dest = target_dir / f"{pose_name}.webp"
+                    grounded.save(dest, "WEBP", quality=SPRITE_WEBP_QUALITY, method=6)
+                    written.append(dest)
+                # Populate `sam_idle.webp` from standing pose 4 if no dedicated `sam_idle.*` exists
+                if key == "sam_walk_sheet" and "sam_idle" not in file_keys and len(grounded_frames) >= 4:
+                    idle_dest = target_dir / "sam_idle.webp"
+                    grounded_frames[3].save(idle_dest, "WEBP", quality=SPRITE_WEBP_QUALITY, method=6)
+                    written.append(idle_dest)
             else:
                 rgba = strip_background_to_rgba(im, tolerance=tolerance, feather=feather)
                 grounded = fit_and_ground_sprite(rgba)
-                dest = out_dir / f"{src_path.stem}.webp"
+                dest = default_out_dir / f"{key}.webp"
                 grounded.save(dest, "WEBP", quality=SPRITE_WEBP_QUALITY, method=6)
                 written.append(dest)
 

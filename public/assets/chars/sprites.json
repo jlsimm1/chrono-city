@@ -1,4 +1,32 @@
 {
-  "shared": [],
-  "packs": {}
+  "shared": [
+    "sam_idle",
+    "sam_walk_1",
+    "sam_walk_2",
+    "sam_walk_3",
+    "sam_walk_4"
+  ],
+  "packs": {
+    "us_oh_canton": [
+      "act2_spangler_idle",
+      "act2_spangler_talk",
+      "act2_student_nurse_idle",
+      "act2_student_nurse_talk",
+      "act3_george_lungociu_idle",
+      "act3_george_lungociu_talk",
+      "act3_mckinley_1896_idle",
+      "act3_mckinley_1896_talk",
+      "george_halas_idle",
+      "george_halas_talk",
+      "jim_thorpe_idle",
+      "jim_thorpe_talk",
+      "ralph_hay_idle",
+      "ralph_hay_talk"
+    ]
+  },
+  "scales": {
+    "act2_spangler": 1.259,
+    "act3_george_lungociu": 1.351,
+    "act3_mckinley_1896": 1.133
+  }
 }

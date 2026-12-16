@@ -117,6 +117,40 @@ class TestBuildCharSprites(unittest.TestCase):
             manifest = json.loads((pub_dir / "assets" / "chars" / "sprites.json").read_text(encoding="utf-8"))
             self.assertIn("ralph_hay_idle", manifest["packs"].get("us_oh_canton", []))
 
+    def test_offcenter_gutter_slicing_and_double_ext_sheet_routing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            raw_dir = tmp / "raw_chars"
+            pub_dir = tmp / "public"
+            raw_dir.mkdir()
+
+            # Build an off-center 2x1 transparent sheet where pose 2 reaches left of center
+            sheet = Image.new("RGBA", (600, 320), (0, 0, 0, 0))
+            draw = ImageDraw.Draw(sheet)
+            # Pose 1 shifted left (x=40..180)
+            draw.rectangle((60, 40, 160, 290), fill=(180, 140, 90, 255))
+            # Pose 2 extends left past x=300 (x=250..500) -> midpoint gutter is around x=215
+            draw.rectangle((340, 40, 460, 290), fill=(180, 140, 90, 255))
+            draw.rectangle((250, 120, 350, 145), fill=(255, 214, 165, 255))
+            sheet.save(raw_dir / "npc_spangler_sheet.png.webp", "WEBP")
+
+            written = build_char_sprites.process_char_sprites(in_dir=raw_dir, public_dir=pub_dir)
+            self.assertEqual(len(written), 2)
+            idle_path = pub_dir / "assets" / "packs" / "us_oh_canton" / "chars" / "act2_spangler_idle.webp"
+            talk_path = pub_dir / "assets" / "packs" / "us_oh_canton" / "chars" / "act2_spangler_talk.webp"
+            self.assertTrue(idle_path.exists())
+            self.assertTrue(talk_path.exists())
+            with Image.open(talk_path) as talk_im:
+                self.assertEqual(talk_im.size, (128, 230))
+                # Extended left arm should remain intact in talk frame (not cut off at x=300)
+                bbox = talk_im.getbbox()
+                self.assertIsNotNone(bbox)
+                self.assertGreater(bbox[2] - bbox[0], 70)
+
+            manifest = json.loads((pub_dir / "assets" / "chars" / "sprites.json").read_text(encoding="utf-8"))
+            self.assertIn("act2_spangler_idle", manifest["packs"]["us_oh_canton"])
+            self.assertIn("act2_spangler_talk", manifest["packs"]["us_oh_canton"])
+
 
 if __name__ == "__main__":
     unittest.main()
