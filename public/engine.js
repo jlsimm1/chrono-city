@@ -4028,14 +4028,26 @@ const Engine = (() => {
           <text x="58" y="44" text-anchor="middle" font-size="24">${f.ACT2_STAR_TEMPLATE_PLACED ? '⭐📐' : '📐'}</text>
           <text x="58" y="76" text-anchor="middle" fill="#f5b82e" font-size="8.5" font-weight="900">${f.ACT2_STAR_TEMPLATE_PLACED ? 'STAR LOCKED!' : 'BLUEPRINTS'}</text>
         `;
-      case 'act2_jammed_handcart':
-        return `
+      case 'act2_jammed_handcart': {
+        const cartSvg = `
           <ellipse cx="69" cy="81" rx="58" ry="5" fill="rgba(26,22,37,0.36)" />
           <rect x="14" y="14" width="110" height="50" rx="6" fill="#8f5319" stroke="${INK}" stroke-width="2" />
           <circle cx="38" cy="70" r="12" fill="#171226" stroke="${f.ACT2_CART_FIXED ? '#69db7c' : '#ff595e'}" stroke-width="2.5" />
           <circle cx="100" cy="70" r="12" fill="#171226" stroke="#f4f1de" stroke-width="2" />
           <text x="69" y="45" text-anchor="middle" font-size="22">${f.ACT2_CART_FIXED ? '✅' : '⚡📦'}</text>
         `;
+        const cartColor = f.ACT2_CART_FIXED ? '#69db7c' : '#ff595e';
+        const cartBadge = `
+          <rect x="${Math.round(ent.w / 2 - 42)}" y="${ent.h - 17}" width="84" height="15" rx="4" fill="#171226" stroke="${cartColor}" stroke-width="1.5" />
+          <text x="${Math.round(ent.w / 2)}" y="${ent.h - 6.5}" text-anchor="middle" fill="${cartColor}" font-size="8" font-weight="900">${f.ACT2_CART_FIXED ? 'BEARING FITTED ✓' : 'JAMMED WHEEL'}</text>
+        `;
+        return renderPackPropSprite(
+          ent,
+          f.ACT2_CART_FIXED ? 'prop_handcart_repaired' : 'prop_handcart_broken',
+          cartSvg,
+          cartBadge,
+        );
+      }
       case 'act2_skylight_beam':
         return `
           <circle cx="68" cy="36" r="32" fill="${f.ACT2_STAR_TEMPLATE_PLACED ? 'rgba(245,184,46,0.38)' : 'rgba(72,229,194,0.16)'}" stroke="#f5b82e" stroke-width="2" stroke-dasharray="6,4" />
@@ -4166,12 +4178,18 @@ const Engine = (() => {
           skin: '#ffd6a5', skinShade: '#eab676', mood: f.ACT3_COMPLETED ? 'cheerful' : 'neutral',
           label: '2126 Guide', badge: true, loupe: true,
         });
-      case 'act3_carnation_garden':
-        return `
+      case 'act3_carnation_garden': {
+        const gardenSvg = `
           <ellipse cx="54" cy="66" rx="46" ry="5" fill="rgba(26,22,37,0.34)" />
           <rect x="6" y="14" width="96" height="48" rx="8" fill="#2d6a4f" stroke="${INK}" stroke-width="2" />
           <text x="54" y="45" text-anchor="middle" font-size="24">${f.ACT3_GOT_CARNATION ? '🌿' : '🌺🌺'}</text>
         `;
+        const gardenBadge = f.ACT3_GOT_CARNATION
+          ? `<rect x="${Math.round(ent.w / 2 - 44)}" y="${ent.h - 17}" width="88" height="15" rx="4" fill="#171226" stroke="#69db7c" stroke-width="1.5" />
+             <text x="${Math.round(ent.w / 2)}" y="${ent.h - 6.5}" text-anchor="middle" fill="#69db7c" font-size="8" font-weight="900">CARNATION PICKED ✓</text>`
+          : '';
+        return renderPackPropSprite(ent, 'prop_carnation_fence', gardenSvg, gardenBadge);
+      }
       case 'act3_bo_bell':
         return `
           <ellipse cx="40" cy="104" rx="32" ry="5" fill="rgba(26,22,37,0.36)" />
@@ -4180,14 +4198,20 @@ const Engine = (() => {
           <rect x="8" y="80" width="64" height="18" rx="4" fill="#171226" />
           <text x="40" y="92" text-anchor="middle" fill="${f.ACT3_SYNCED_BELL ? '#69db7c' : '#f5b82e'}" font-size="8" font-weight="900">${f.ACT3_SYNCED_BELL ? 'B&O SYNCED' : '1896 BELL'}</text>
         `;
-      case 'act3_watchmaker_bench':
-        return `
+      case 'act3_watchmaker_bench': {
+        const benchSvg = `
           <ellipse cx="81" cy="90" rx="70" ry="5" fill="rgba(26,22,37,0.36)" />
           <rect x="8" y="12" width="146" height="68" rx="6" fill="#6f4518" stroke="${INK}" stroke-width="2" />
           <text x="81" y="46" text-anchor="middle" font-size="26">${f.ACT3_GOT_CHRONO_GEAR ? '⚙️✅' : '⏱️🔧'}</text>
           <rect x="16" y="56" width="130" height="18" rx="4" fill="#171226" />
           <text x="81" y="68" text-anchor="middle" fill="#f5b82e" font-size="8" font-weight="900">CHRONOMETER BENCH</text>
         `;
+        const gearBadge = f.ACT3_GOT_CHRONO_GEAR
+          ? `<rect x="${Math.round(ent.w / 2 - 46)}" y="${ent.h - 17}" width="92" height="15" rx="4" fill="#171226" stroke="#69db7c" stroke-width="1.5" />
+             <text x="${Math.round(ent.w / 2)}" y="${ent.h - 6.5}" text-anchor="middle" fill="#69db7c" font-size="8" font-weight="900">GEAR CALIBRATED ✓</text>`
+          : '';
+        return renderPackPropSprite(ent, 'prop_watchmaker_bench', benchSvg, gearBadge);
+      }
       case 'act3_export_crate':
         return `
           <ellipse cx="59" cy="80" rx="50" ry="5" fill="rgba(26,22,37,0.34)" />
@@ -4279,14 +4303,21 @@ const Engine = (() => {
           bustBadge,
         );
       }
-      case 'act3_chrono_pedestal':
-        return `
+      case 'act3_chrono_pedestal': {
+        const pedestalSvg = `
           <ellipse cx="77" cy="126" rx="66" ry="5" fill="rgba(26,22,37,0.4)" />
           <rect x="14" y="18" width="126" height="100" rx="10" fill="#1e293b" stroke="#48e5c2" stroke-width="2.5" />
           <text x="77" y="64" text-anchor="middle" font-size="28">${f.ACT3_COMPLETED ? '🏆⏱️🌟' : '🎖️ ➕ 💼'}</text>
           <rect x="20" y="86" width="114" height="22" rx="4" fill="#171226" />
           <text x="77" y="100" text-anchor="middle" fill="#48e5c2" font-size="8" font-weight="900">${f.ACT3_COMPLETED ? 'TRIPLE CROWN SYNCED' : 'CHRONO-PEDESTAL'}</text>
         `;
+        const pedBadge = `
+          <rect x="${Math.max(4, Math.round(ent.w / 2 - 50))}" y="${ent.h - 17}" width="100" height="15" rx="4" fill="#171226" stroke="${f.ACT3_COMPLETED ? '#69db7c' : '#48e5c2'}" stroke-width="1.5" />
+          <text x="${Math.round(ent.w / 2)}" y="${ent.h - 6.5}" text-anchor="middle" fill="${f.ACT3_COMPLETED ? '#69db7c' : '#48e5c2'}" font-size="7.5" font-weight="900">${f.ACT3_COMPLETED ? 'TRIPLE CROWN SYNCED' : 'CHRONO-PEDESTAL'}</text>
+        `;
+        const rendered = renderPackPropSprite(ent, 'prop_chrono_pedestal', pedestalSvg, pedBadge);
+        return `<g class="holo-pedestal-wrap">${rendered}</g>`;
+      }
       default:
         return '';
     }

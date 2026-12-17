@@ -221,6 +221,11 @@ class TestBetaReadinessAndScoutSeo(unittest.TestCase):
             "prop_georges_jukebox",
             "prop_hof_bust_glitched",
             "prop_hof_bust_restored",
+            "prop_handcart_broken",
+            "prop_handcart_repaired",
+            "prop_carnation_fence",
+            "prop_watchmaker_bench",
+            "prop_chrono_pedestal",
         ):
             self.assertTrue((PUBLIC_DIR / "assets" / "packs" / "us_oh_canton" / f"{prop_stem}.webp").exists())
         sprites_manifest = json.loads((PUBLIC_DIR / "assets" / "chars" / "sprites.json").read_text(encoding="utf-8"))
@@ -251,6 +256,11 @@ class TestBetaReadinessAndScoutSeo(unittest.TestCase):
             "prop_georges_jukebox",
             "prop_hof_bust_glitched",
             "prop_hof_bust_restored",
+            "prop_handcart_broken",
+            "prop_handcart_repaired",
+            "prop_carnation_fence",
+            "prop_watchmaker_bench",
+            "prop_chrono_pedestal",
         ):
             self.assertIn(prop_stem, sprites_manifest.get("props", {}).get("us_oh_canton", []))
 

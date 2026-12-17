@@ -574,8 +574,8 @@
           "name": "Jammed Motor Handcart",
           "sprite": "act2_jammed_handcart",
           "interaction": "act2_jammed_handcart",
-          "x": 686, "y": 266, "w": 138, "h": 86,
-          "stand_x": 658, "stand_y": 356
+          "x": 660, "y": 222, "w": 146, "h": 134,
+          "stand_x": 632, "stand_y": 358
         }
       ]
     },
@@ -689,8 +689,8 @@
           "name": "Scarlet Carnation Porch Garden",
           "sprite": "act3_carnation_garden",
           "interaction": "act3_carnation_garden",
-          "x": 92, "y": 274, "w": 108, "h": 72,
-          "stand_x": 158, "stand_y": 356
+          "x": 66, "y": 220, "w": 170, "h": 128,
+          "stand_x": 158, "stand_y": 358
         },
         {
           "entity_id": "act3_mckinley_1896",
@@ -741,8 +741,8 @@
           "name": "Precision Chronometer Bench",
           "sprite": "act3_watchmaker_bench",
           "interaction": "act3_watchmaker_bench",
-          "x": 472, "y": 248, "w": 162, "h": 96,
-          "stand_x": 444, "stand_y": 356
+          "x": 462, "y": 206, "w": 164, "h": 140,
+          "stand_x": 438, "stand_y": 356
         },
         {
           "entity_id": "act3_export_crate",
@@ -976,8 +976,8 @@
           "name": "Tricentennial Chrono-Pedestal",
           "sprite": "act3_chrono_pedestal",
           "interaction": "act3_chrono_pedestal",
-          "x": 492, "y": 208, "w": 154, "h": 132,
-          "stand_x": 462, "stand_y": 356
+          "x": 498, "y": 166, "w": 130, "h": 184,
+          "stand_x": 464, "stand_y": 358
         }
       ]
     }

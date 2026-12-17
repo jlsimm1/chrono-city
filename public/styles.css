@@ -498,6 +498,21 @@ button:active { transform: translateY(1px); }
   100% { transform: translateY(0); }
 }
 
+.holo-pedestal-wrap {
+  animation: holo-pedestal-pulse 3s ease-in-out infinite;
+}
+
+@keyframes holo-pedestal-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(72, 229, 194, 0.36));
+    transform: translateY(0px);
+  }
+  50% {
+    filter: drop-shadow(0 0 13px rgba(245, 184, 46, 0.56));
+    transform: translateY(-1.5px);
+  }
+}
+
 .scene-label-overlay {
   position: absolute;
   top: 10px;

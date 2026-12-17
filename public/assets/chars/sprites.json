@@ -35,18 +35,23 @@
   "props": {
     "us_oh_canton": [
       "prop_buckeye_tree",
+      "prop_carnation_fence",
       "prop_chrono_booth",
+      "prop_chrono_pedestal",
       "prop_croquet_glitch",
       "prop_diebold_safe_locked",
       "prop_diebold_safe_open",
       "prop_georges_jukebox",
+      "prop_handcart_broken",
+      "prop_handcart_repaired",
       "prop_hof_bust_glitched",
       "prop_hof_bust_restored",
       "prop_hupmobile_broken",
       "prop_hupmobile_repaired",
       "prop_kilgen_organ",
       "prop_spangler_vacuum",
-      "prop_timken_kiosk"
+      "prop_timken_kiosk",
+      "prop_watchmaker_bench"
     ]
   },
   "scales": {
