@@ -21,17 +21,23 @@
       "jim_thorpe_idle",
       "jim_thorpe_talk",
       "ralph_hay_idle",
-      "ralph_hay_talk"
+      "ralph_hay_talk",
+      "tour_guide_idle",
+      "tour_guide_talk"
     ]
   },
   "props": {
     "us_oh_canton": [
-      "prop_croquet_glitch"
+      "prop_buckeye_tree",
+      "prop_chrono_booth",
+      "prop_croquet_glitch",
+      "prop_timken_kiosk"
     ]
   },
   "scales": {
     "act2_spangler": 1.259,
     "act3_george_lungociu": 1.351,
-    "act3_mckinley_1896": 1.133
+    "act3_mckinley_1896": 1.133,
+    "tour_guide": 1.179
   }
 }

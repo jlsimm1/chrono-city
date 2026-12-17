@@ -2492,31 +2492,31 @@ const Engine = (() => {
           {
             id: 'chrono_booth',
             name: `Chrono-Booth (${meta.time_machine_core.historic_brand})`,
-            x: 38, y: 196, w: 92, h: 156, standX: 150, standY: 354,
+            x: 24, y: 178, w: 118, h: 174, standX: 162, standY: 356,
           },
           {
             id: 'tour_guide',
             name: `${meta.tour_guide_org} Tour Guide`,
-            x: 334, y: 232, w: 64, h: 115, standX: 304, standY: 352,
+            x: 324, y: 232, w: 64, h: 115, standX: 292, standY: 352,
           },
           {
             id: 'kiosk',
             name: `${invFix.local_manufacturer.kiosk_label} Kiosk`,
-            x: 438, y: 210, w: 138, h: 134, standX: 507, standY: 356,
+            x: 424, y: 152, w: 146, h: 196, standX: 497, standY: 356,
           },
           {
             id: 'archive_lockbox',
             name: founder.present_blocked_prop.name,
-            x: 682, y: 298, w: 66, h: 50, standX: 650, standY: 356,
+            x: 686, y: 300, w: 66, h: 50, standX: 652, standY: 356,
           },
           {
             id: 'buckeye_tree',
             name: `Giant ${founder.regional_tree_species}`,
-            x: f.WORLD_TREE_MOVED ? 168 : 632,
-            y: 162,
-            w: f.WORLD_TREE_MOVED ? 156 : 168,
-            h: 184,
-            standX: f.WORLD_TREE_MOVED ? 246 : 608,
+            x: f.WORLD_TREE_MOVED ? 154 : 644,
+            y: 164,
+            w: 156,
+            h: 194,
+            standX: f.WORLD_TREE_MOVED ? 232 : 608,
             standY: 354,
           },
           {
@@ -2563,7 +2563,7 @@ const Engine = (() => {
           {
             id: 'chrono_booth',
             name: `Return to ${meta.eras.present_year} Plaza`,
-            x: 16, y: 208, w: 80, h: 140, standX: 112, standY: 354,
+            x: 14, y: 204, w: 96, h: 142, standX: 118, standY: 354,
           },
           {
             id: 'shop_rag',
@@ -3649,8 +3649,8 @@ const Engine = (() => {
       case 'chrono_booth': {
         const unlocked = f.CHRONO_UNLOCKED;
         const isReturn = state.screen === 'past_hub';
-        return `
-          <ellipse cx="44" cy="${ent.h - 4}" rx="38" ry="6" fill="rgba(26,22,37,0.38)" />
+        const boothSvg = `
+          <ellipse cx="${ent.w / 2}" cy="${ent.h - 4}" rx="${Math.round(ent.w * 0.38)}" ry="6" fill="rgba(26,22,37,0.38)" />
           <rect x="6" y="10" width="${ent.w - 12}" height="${ent.h - 18}" rx="10" fill="#2b6cb0" stroke="${INK}" stroke-width="2" />
           <rect x="${ent.w - 28}" y="12" width="16" height="${ent.h - 22}" rx="6" fill="#1e4e8c" />
           <rect x="14" y="20" width="${ent.w - 28}" height="52" rx="6" fill="${unlocked ? '#48e5c2' : '#ff595e'}" stroke="${INK}" stroke-width="2" />
@@ -3660,6 +3660,13 @@ const Engine = (() => {
           <text x="${ent.w / 2}" y="98" text-anchor="middle" fill="#f5b82e" font-size="10" font-weight="900">${isReturn ? 'TO ' + meta.eras.present_year : (unlocked ? 'JUMP ' + meta.eras.past_year : 'LOCKED')}</text>
           <rect x="20" y="114" width="${ent.w - 40}" height="10" rx="3" fill="#f5b82e" stroke="${INK}" stroke-width="2" />
         `;
+        const statusColor = isReturn ? '#48e5c2' : (unlocked ? '#f5b82e' : '#ff595e');
+        const statusLabel = isReturn ? `TO ${meta.eras.present_year}` : (unlocked ? `JUMP ${meta.eras.past_year}` : 'LOCKED');
+        const badgeSvg = `
+          <rect x="${Math.max(4, Math.round(ent.w / 2 - 34))}" y="${ent.h - 17}" width="68" height="15" rx="4" fill="#171226" stroke="${statusColor}" stroke-width="1.6" />
+          <text x="${ent.w / 2}" y="${ent.h - 6.5}" text-anchor="middle" fill="${statusColor}" font-size="8.5" font-weight="900">${esc(statusLabel)}</text>
+        `;
+        return renderPackPropSprite(ent, 'prop_chrono_booth', boothSvg, badgeSvg);
       }
       case 'tour_guide':
         return renderCharacterSprite({
@@ -3718,8 +3725,8 @@ const Engine = (() => {
           mood: f.WORLD_TREE_MOVED ? 'cheerful' : 'neutral',
           label: 'Parks', hatStyle: 'ranger', hatColor: '#c9973b', badge: true,
         });
-      case 'kiosk':
-        return `
+      case 'kiosk': {
+        const kioskSvg = `
           <ellipse cx="69" cy="129" rx="58" ry="6" fill="rgba(26,22,37,0.36)" />
           <rect x="8" y="12" width="122" height="114" rx="8" fill="#f5b82e" stroke="${INK}" stroke-width="2" />
           <rect x="106" y="14" width="22" height="110" rx="4" fill="#d99a16" />
@@ -3729,6 +3736,12 @@ const Engine = (() => {
           <rect x="22" y="68" width="94" height="42" rx="6" fill="#fff3bf" stroke="${INK}" stroke-width="2" />
           <text x="69" y="96" text-anchor="middle" font-size="22">${f.HAS_TOOK_BEARING ? '✅' : '⚙️'}</text>
         `;
+        const takenBadge = f.HAS_TOOK_BEARING
+          ? `<rect x="${Math.round(ent.w / 2 - 42)}" y="${ent.h - 17}" width="84" height="15" rx="4" fill="#171226" stroke="#69db7c" stroke-width="1.5" />
+             <text x="${ent.w / 2}" y="${ent.h - 6.5}" text-anchor="middle" fill="#69db7c" font-size="8.5" font-weight="900">✓ PART TAKEN</text>`
+          : '';
+        return renderPackPropSprite(ent, 'prop_timken_kiosk', kioskSvg, takenBadge);
+      }
       case 'archive_lockbox':
         return `
           <ellipse cx="33" cy="46" rx="28" ry="5" fill="rgba(26,22,37,0.36)" />
@@ -3739,8 +3752,8 @@ const Engine = (() => {
         `;
       case 'buckeye_tree': {
         const cx = ent.w / 2;
-        return `
-          <ellipse cx="${cx}" cy="179" rx="56" ry="7" fill="rgba(26,22,37,0.36)" />
+        const treeSvg = `
+          <ellipse cx="${cx}" cy="${ent.h - 5}" rx="56" ry="7" fill="rgba(26,22,37,0.36)" />
           <path d="M${cx - 12},160 Q${cx - 34},178 ${cx - 52},180 M${cx + 12},160 Q${cx + 34},178 ${cx + 52},180" stroke="#5c3a21" stroke-width="7" fill="none" stroke-linecap="round" />
           <rect x="${cx - 14}" y="82" width="28" height="90" rx="4" fill="#6f4518" stroke="${INK}" stroke-width="2" />
           <rect x="${cx + 2}" y="84" width="10" height="86" fill="#523210" />
@@ -3750,6 +3763,7 @@ const Engine = (() => {
           <rect x="${cx - 46}" y="52" width="92" height="18" rx="5" fill="rgba(20,17,31,0.82)" />
           <text x="${cx}" y="64" text-anchor="middle" fill="#a8f0c6" font-size="9.5" font-weight="900">${f.WORLD_TREE_MOVED ? 'MOVED TREE' : 'CRUSHING ROOTS'}</text>
         `;
+        return renderPackPropSprite(ent, 'prop_buckeye_tree', treeSvg);
       }
       case 'historic_menu':
         return `
@@ -4511,6 +4525,25 @@ const Engine = (() => {
     return null;
   }
 
+  function renderPackPropSprite(ent, propId, fallbackSvg, badgeHtml = '') {
+    const packId = pack?.pack_id || 'us_oh_canton';
+    const propUrl = resolvePackPropUrl(packId, propId);
+    if (!propUrl) {
+      return fallbackSvg;
+    }
+    const cx = Math.round(ent.w / 2);
+    const cy = Math.max(8, ent.h - 4);
+    const rx = Math.max(18, Math.round(ent.w * 0.37));
+    return `
+      <g data-prop-wrap="${esc(propId)}">
+        <ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="6" fill="rgba(26,22,37,0.34)" />
+        <image href="${esc(propUrl)}" x="0" y="0" width="${ent.w}" height="${ent.h}" preserveAspectRatio="xMidYMax meet" onerror="this.style.display='none';const fb=this.closest('[data-prop-wrap]')?.querySelector('.prop-svg-fallback');if(fb)fb.style.display='inline';" />
+        ${badgeHtml}
+        <g class="prop-svg-fallback" style="display:none;">${fallbackSvg}</g>
+      </g>
+    `;
+  }
+
   function renderCroquetEmblemSvg(cx, cy, scale = 1) {
     return `
       <g transform="translate(${cx}, ${cy}) scale(${scale})">
@@ -4590,7 +4623,7 @@ const Engine = (() => {
 
     if (propUrl) {
       return `
-        <g id="dome-glitch-overlay" class="sprite-entity" data-sprite-id="croquet_dome_glitch" transform="translate(597, 34)">
+        <g id="dome-glitch-overlay" class="sprite-entity" data-sprite-id="croquet_dome_glitch" transform="translate(597, 22)">
           <image class="dome-glitch-overlay" href="${esc(propUrl)}" x="0" y="0" width="180" height="144" preserveAspectRatio="xMidYMid meet" onerror="this.style.display='none';const fb=this.nextElementSibling;if(fb)fb.style.display='inline';" />
           <g style="display:none;">${marqueeSvg}</g>
         </g>
@@ -4598,7 +4631,7 @@ const Engine = (() => {
     }
 
     return `
-      <g id="dome-glitch-overlay" class="sprite-entity" data-sprite-id="croquet_dome_glitch" transform="translate(597, 34)">
+      <g id="dome-glitch-overlay" class="sprite-entity" data-sprite-id="croquet_dome_glitch" transform="translate(597, 22)">
         ${marqueeSvg}
       </g>
     `;
@@ -4678,7 +4711,7 @@ const Engine = (() => {
     const croquetHotspotName = pack?.city_metadata?.threatened_modern_landmark?.glitched_name || 'Pro Croquet Hall of Fame';
     const hotspotsHtml = [
       ...visibleEntities.map(ent => `<rect class="hotspot" data-id="${ent.id}" data-name="${esc(ent.name)}" x="${ent.x}" y="${ent.y}" width="${ent.w}" height="${ent.h}" rx="6" />`),
-      showCroquetHotspot ? `<rect class="hotspot" data-id="croquet_dome_glitch" data-name="${esc(croquetHotspotName)}" x="597" y="34" width="180" height="144" rx="8" />` : '',
+      showCroquetHotspot ? `<rect class="hotspot" data-id="croquet_dome_glitch" data-name="${esc(croquetHotspotName)}" x="597" y="22" width="180" height="144" rx="8" />` : '',
     ].filter(Boolean).join('\n');
 
     dom.sceneSvg.innerHTML = `

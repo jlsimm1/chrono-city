@@ -207,11 +207,15 @@ class TestBetaReadinessAndScoutSeo(unittest.TestCase):
         self.assertIn("walk-4", js)
         self.assertTrue((PUBLIC_DIR / "assets" / "chars" / ".gitkeep").exists())
         self.assertTrue((PUBLIC_DIR / "assets" / "chars" / "README.txt").exists())
-        self.assertTrue((PUBLIC_DIR / "assets" / "packs" / "us_oh_canton" / "prop_croquet_glitch.webp").exists())
+        for prop_stem in ("prop_chrono_booth", "prop_timken_kiosk", "prop_buckeye_tree", "prop_croquet_glitch"):
+            self.assertTrue((PUBLIC_DIR / "assets" / "packs" / "us_oh_canton" / f"{prop_stem}.webp").exists())
         sprites_manifest = json.loads((PUBLIC_DIR / "assets" / "chars" / "sprites.json").read_text(encoding="utf-8"))
         self.assertIn("shared", sprites_manifest)
         self.assertIn("packs", sprites_manifest)
-        self.assertIn("prop_croquet_glitch", sprites_manifest.get("props", {}).get("us_oh_canton", []))
+        for char_stem in ("tour_guide_idle", "tour_guide_talk"):
+            self.assertIn(char_stem, sprites_manifest.get("packs", {}).get("us_oh_canton", []))
+        for prop_stem in ("prop_chrono_booth", "prop_timken_kiosk", "prop_buckeye_tree", "prop_croquet_glitch"):
+            self.assertIn(prop_stem, sprites_manifest.get("props", {}).get("us_oh_canton", []))
 
 
 if __name__ == "__main__":

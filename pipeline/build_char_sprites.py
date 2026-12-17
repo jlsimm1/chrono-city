@@ -34,6 +34,7 @@ CANTON_PACK_ID = "us_oh_canton"
 RAW_SHEET_SPECS: Tuple[Tuple[str, Optional[str], Tuple[int, int], Tuple[str, ...]], ...] = (
     ("sam_poses_sheet", None, (3, 1), ("sam_idle", "sam_talk")),
     ("sam_walk_sheet", None, (4, 1), ("sam_walk_1", "sam_walk_2", "sam_walk_3", "sam_walk_4")),
+    ("npc_tour_guide_sheet", CANTON_PACK_ID, (2, 1), ("tour_guide_idle", "tour_guide_talk")),
     ("npc_ralph_hay_sheet", CANTON_PACK_ID, (2, 1), ("ralph_hay_idle", "ralph_hay_talk")),
     ("npc_jim_thorpe_sheet", CANTON_PACK_ID, (2, 1), ("jim_thorpe_idle", "jim_thorpe_talk")),
     ("npc_george_halas_sheet", CANTON_PACK_ID, (2, 1), ("george_halas_idle", "george_halas_talk")),
@@ -465,6 +466,9 @@ def process_char_sprites(
                     idle_dest = target_dir / "sam_idle.webp"
                     grounded_frames[3].save(idle_dest, "WEBP", quality=SPRITE_WEBP_QUALITY, method=6)
                     written.append(idle_dest)
+            elif key.endswith("_sheet") and pack_id is None:
+                # Skip unmapped multi-frame sheets in auto mode unless explicit --grid/--pack-id is supplied
+                continue
             else:
                 rgba = strip_background_to_rgba(im, tolerance=tolerance, feather=feather)
                 grounded = fit_and_ground_sprite(rgba)

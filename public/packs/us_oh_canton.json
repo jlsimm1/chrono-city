@@ -109,42 +109,42 @@
           "name": "Chrono-Booth (Dueber-Hampden Watch Works)",
           "sprite": "chrono_booth",
           "interaction": "chrono_booth",
-          "x": 38, "y": 196, "w": 92, "h": 156,
-          "stand_x": 150, "stand_y": 354
+          "x": 24, "y": 178, "w": 118, "h": 174,
+          "stand_x": 162, "stand_y": 356
         },
         {
           "entity_id": "tour_guide",
           "name": "Visit Canton Tour Guide",
           "sprite": "tour_guide",
           "interaction": "tour_guide",
-          "x": 334, "y": 232, "w": 64, "h": 115,
-          "stand_x": 304, "stand_y": 352
+          "x": 324, "y": 232, "w": 64, "h": 115,
+          "stand_x": 292, "stand_y": 352
         },
         {
           "entity_id": "kiosk",
           "name": "MADE IN CANTON: TIMKEN (1901) Kiosk",
           "sprite": "kiosk",
           "interaction": "kiosk",
-          "x": 438, "y": 210, "w": 138, "h": 134,
-          "stand_x": 507, "stand_y": 356
+          "x": 424, "y": 152, "w": 146, "h": 196,
+          "stand_x": 497, "stand_y": 356
         },
         {
           "entity_id": "archive_lockbox",
           "name": "Ralph Hay Estate Lockbox",
           "sprite": "archive_lockbox",
           "interaction": "archive_lockbox",
-          "x": 682, "y": 298, "w": 66, "h": 50,
-          "stand_x": 650, "stand_y": 356
+          "x": 686, "y": 300, "w": 66, "h": 50,
+          "stand_x": 652, "stand_y": 356
         },
         {
           "entity_id": "buckeye_tree",
           "name": "Giant Ohio Buckeye Tree",
           "sprite": "buckeye_tree",
           "interaction": "buckeye_tree",
-          "x": 632, "y": 162, "w": 168, "h": 184,
+          "x": 644, "y": 164, "w": 156, "h": 194,
           "stand_x": 608, "stand_y": 354,
           "state_overrides": {
-            "WORLD_TREE_MOVED": { "x": 168, "w": 156, "stand_x": 246 }
+            "WORLD_TREE_MOVED": { "x": 154, "w": 156, "stand_x": 232 }
           }
         }
       ]
@@ -216,8 +216,8 @@
           "name": "Return to 2026 Plaza",
           "sprite": "chrono_booth",
           "interaction": "chrono_booth",
-          "x": 16, "y": 208, "w": 80, "h": 140,
-          "stand_x": 112, "stand_y": 354
+          "x": 14, "y": 204, "w": 96, "h": 142,
+          "stand_x": 118, "stand_y": 354
         },
         {
           "entity_id": "shop_rag",
