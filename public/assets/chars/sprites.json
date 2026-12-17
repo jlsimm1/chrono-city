@@ -24,6 +24,11 @@
       "ralph_hay_talk"
     ]
   },
+  "props": {
+    "us_oh_canton": [
+      "prop_croquet_glitch"
+    ]
+  },
   "scales": {
     "act2_spangler": 1.259,
     "act3_george_lungociu": 1.351,

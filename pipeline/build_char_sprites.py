@@ -476,6 +476,29 @@ def process_char_sprites(
     return written
 
 
+def process_pack_prop(
+    src_path: Path,
+    dest_path: Path,
+    target_width: int = 360,
+    tolerance: float = 34.0,
+    feather: float = 16.0,
+    public_dir: Path = DEFAULT_PUBLIC_DIR,
+) -> Path:
+    """Trim exterior transparency/backdrop, resize to @2x width, save transparent WebP, and update manifest."""
+    with Image.open(src_path) as im:
+        rgba = strip_background_to_rgba(im, tolerance=tolerance, feather=feather)
+        bbox = _visible_bbox(rgba, alpha_threshold=8) or rgba.getbbox()
+        cropped = rgba.crop(bbox) if bbox else rgba
+        cw, ch = cropped.size
+        nw = max(1, target_width)
+        nh = max(1, int(round(nw * ch / max(1, cw))))
+        resized = cropped.resize((nw, nh), Image.Resampling.LANCZOS)
+        dest_path.parent.mkdir(parents=True, exist_ok=True)
+        resized.save(dest_path, "WEBP", quality=SPRITE_WEBP_QUALITY, method=6)
+    update_sprite_manifest(public_dir=public_dir)
+    return dest_path
+
+
 def _parse_grid(val: Optional[str]) -> Optional[Tuple[int, int]]:
     if not val:
         return None
@@ -494,9 +517,31 @@ def main() -> int:
     parser.add_argument("--pack-id", default=None, help="Optional pack ID (outputs to public/assets/packs/<pack_id>/chars)")
     parser.add_argument("--grid", default=None, help="Optional sheet grid COLSxROWS (e.g. 4x1)")
     parser.add_argument("--prefix", default=None, help="Optional output filename prefix for --grid frames (e.g. sam_walk)")
+    parser.add_argument("--prop-in", default=None, help="Optional single prop image path to convert (e.g. raw_art/prop_croquet_glitch.png)")
+    parser.add_argument("--prop-out", default=None, help="Optional output path for --prop-in WebP")
+    parser.add_argument("--prop-width", type=int, default=360, help="Target @2x width for --prop-in (default: 360)")
     parser.add_argument("--tolerance", type=float, default=34.0, help="Background color distance tolerance (default: 34)")
     parser.add_argument("--feather", type=float, default=16.0, help="Edge feather ramp width (default: 16)")
     args = parser.parse_args()
+
+    if args.prop_in:
+        src = Path(args.prop_in)
+        if args.prop_out:
+            dest = Path(args.prop_out)
+        elif args.pack_id:
+            dest = Path(args.public_dir) / "assets" / "packs" / args.pack_id / f"{src.stem}.webp"
+        else:
+            dest = Path(args.public_dir) / "assets" / f"{src.stem}.webp"
+        out = process_pack_prop(
+            src_path=src,
+            dest_path=dest,
+            target_width=args.prop_width,
+            tolerance=args.tolerance,
+            feather=args.feather,
+            public_dir=Path(args.public_dir),
+        )
+        print(f"[OK] Processed prop sprite -> {out} (manifest updated).")
+        return 0
 
     grid = _parse_grid(args.grid)
     written = process_char_sprites(

@@ -198,15 +198,20 @@ class TestBetaReadinessAndScoutSeo(unittest.TestCase):
         ):
             self.assertIn(fn_name, js)
         self.assertIn("prop_croquet_glitch", js)
+        self.assertIn("croquet_dome_glitch", js)
+        self.assertIn("parsedSprites.props", js)
+        self.assertIn("parsedSprites.scales", js)
         self.assertIn("PRO CROQUET", js)
         glitch_block = js.split("function renderHallOfFameDomeGlitch()", 1)[1].split("function renderScene()", 1)[0]
         self.assertNotIn("stroke-dasharray", glitch_block)
         self.assertIn("walk-4", js)
         self.assertTrue((PUBLIC_DIR / "assets" / "chars" / ".gitkeep").exists())
         self.assertTrue((PUBLIC_DIR / "assets" / "chars" / "README.txt").exists())
+        self.assertTrue((PUBLIC_DIR / "assets" / "packs" / "us_oh_canton" / "prop_croquet_glitch.webp").exists())
         sprites_manifest = json.loads((PUBLIC_DIR / "assets" / "chars" / "sprites.json").read_text(encoding="utf-8"))
         self.assertIn("shared", sprites_manifest)
         self.assertIn("packs", sprites_manifest)
+        self.assertIn("prop_croquet_glitch", sprites_manifest.get("props", {}).get("us_oh_canton", []))
 
 
 if __name__ == "__main__":

@@ -470,17 +470,25 @@ button:active { transform: translateY(1px); }
 }
 
 @keyframes dome-glitch-flicker {
-  0%, 91%, 100% {
-    opacity: 1;
+  0%, 88%, 100% {
+    opacity: 0.98;
+    filter: drop-shadow(0 0 6px rgba(72, 229, 194, 0.32));
     transform: translate(0, 0);
   }
-  94% {
-    opacity: 0.94;
+  91% {
+    opacity: 0.88;
+    filter: drop-shadow(-2px 0 8px rgba(72, 229, 194, 0.55));
     transform: translate(-1px, 0);
   }
-  97% {
+  94% {
     opacity: 1;
+    filter: drop-shadow(2px 0 8px rgba(245, 184, 46, 0.45));
     transform: translate(1px, -0.5px);
+  }
+  97% {
+    opacity: 0.93;
+    filter: drop-shadow(0 0 7px rgba(72, 229, 194, 0.4));
+    transform: translate(0, 0.5px);
   }
 }
 

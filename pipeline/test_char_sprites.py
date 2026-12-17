@@ -175,6 +175,30 @@ class TestBuildCharSprites(unittest.TestCase):
             manifest = json.loads((pub_dir / "assets" / "chars" / "sprites.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["shared"], ["sam_idle", "sam_talk"])
 
+    def test_process_pack_prop_trims_resizes_and_registers_props_manifest(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            raw_prop = tmp / "prop_croquet_glitch.png"
+            pub_dir = tmp / "public"
+            dest = pub_dir / "assets" / "packs" / "us_oh_canton" / "prop_croquet_glitch.webp"
+
+            # Solid white exterior around an outlined white ellipse dome (preserve interior white + transparent corners!)
+            im = Image.new("RGB", (720, 560), (255, 255, 255))
+            draw = ImageDraw.Draw(im)
+            draw.ellipse((100, 80, 620, 480), fill=(255, 255, 255), outline=(26, 22, 37), width=6)
+            im.save(raw_prop)
+
+            out = build_char_sprites.process_pack_prop(raw_prop, dest, target_width=360, public_dir=pub_dir)
+            self.assertTrue(out.exists())
+            with Image.open(out) as prop_im:
+                self.assertEqual(prop_im.size[0], 360)
+                self.assertEqual(prop_im.format, "WEBP")
+                self.assertEqual(prop_im.getpixel((0, 0))[3], 0)
+                self.assertEqual(prop_im.getpixel((180, 140))[3], 255)
+
+            manifest = json.loads((pub_dir / "assets" / "chars" / "sprites.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest.get("props", {}).get("us_oh_canton"), ["prop_croquet_glitch"])
+
 
 if __name__ == "__main__":
     unittest.main()

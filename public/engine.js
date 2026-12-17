@@ -235,7 +235,7 @@ const Engine = (() => {
   let blinkTimer = null;
   let talkAnimTimer = null;
   let talkClearTimer = null;
-  let spriteManifest = { shared: [], packs: {} };
+  let spriteManifest = { shared: [], packs: {}, props: {}, scales: {} };
   let previewActId = null;
   let bannerDismissed = false;
   let historyFilter = 'all';
@@ -1568,6 +1568,12 @@ const Engine = (() => {
       return say('Sam', f.WORLD_TREE_MOVED
         ? `A majestic 100-year-old ${founder.regional_tree_species} standing harmlessly on the far side of the plaza.`
         : `A massive 100-year-old ${founder.regional_tree_species} whose roots are crushing the estate archive lockbox shut!`);
+    }
+
+    if (id === 'croquet_dome_glitch') {
+      SFX.click();
+      const lm = meta.threatened_modern_landmark;
+      return say('Sam', `A flickering temporal anomaly over the dome: "${lm?.glitched_name || 'Pro Croquet Hall of Fame'}"! Somebody rewrote ${hub.host_npc.name}'s ${meta.eras.past_year} meeting — I have to get back to Auto Row and restore ${lm?.real_name || 'the Pro Football Hall of Fame'}!`);
     }
 
     // --- 2026 ALLEY ---
@@ -4584,15 +4590,15 @@ const Engine = (() => {
 
     if (propUrl) {
       return `
-        <g id="dome-glitch-overlay" transform="translate(596, 52)">
-          <image class="dome-glitch-overlay" href="${esc(propUrl)}" x="-4" y="0" width="184" height="122" preserveAspectRatio="xMidYMid meet" onerror="this.style.display='none';const fb=this.nextElementSibling;if(fb)fb.style.display='inline';" />
+        <g id="dome-glitch-overlay" class="sprite-entity" data-sprite-id="croquet_dome_glitch" transform="translate(597, 34)">
+          <image class="dome-glitch-overlay" href="${esc(propUrl)}" x="0" y="0" width="180" height="144" preserveAspectRatio="xMidYMid meet" onerror="this.style.display='none';const fb=this.nextElementSibling;if(fb)fb.style.display='inline';" />
           <g style="display:none;">${marqueeSvg}</g>
         </g>
       `;
     }
 
     return `
-      <g id="dome-glitch-overlay" transform="translate(596, 52)">
+      <g id="dome-glitch-overlay" class="sprite-entity" data-sprite-id="croquet_dome_glitch" transform="translate(597, 34)">
         ${marqueeSvg}
       </g>
     `;
@@ -4668,9 +4674,12 @@ const Engine = (() => {
     `;
 
     // Layer 2: Walk-floor catcher + invisible SVG hitbox polygons/rects from exact (x, y, w, h) bounds
-    const hotspotsHtml = visibleEntities
-      .map(ent => `<rect class="hotspot" data-id="${ent.id}" data-name="${esc(ent.name)}" x="${ent.x}" y="${ent.y}" width="${ent.w}" height="${ent.h}" rx="6" />`)
-      .join('\n');
+    const showCroquetHotspot = pack?.pack_id === 'us_oh_canton' && state.screen === 'present_plaza' && !state.flags.TIMELINE_RESTORED;
+    const croquetHotspotName = pack?.city_metadata?.threatened_modern_landmark?.glitched_name || 'Pro Croquet Hall of Fame';
+    const hotspotsHtml = [
+      ...visibleEntities.map(ent => `<rect class="hotspot" data-id="${ent.id}" data-name="${esc(ent.name)}" x="${ent.x}" y="${ent.y}" width="${ent.w}" height="${ent.h}" rx="6" />`),
+      showCroquetHotspot ? `<rect class="hotspot" data-id="croquet_dome_glitch" data-name="${esc(croquetHotspotName)}" x="597" y="34" width="180" height="144" rx="8" />` : '',
+    ].filter(Boolean).join('\n');
 
     dom.sceneSvg.innerHTML = `
       <g id="layer-0-backdrop">${renderBackdrop(state.screen)}</g>
@@ -5761,11 +5770,13 @@ const Engine = (() => {
           spriteManifest = {
             shared: Array.isArray(parsedSprites.shared) ? parsedSprites.shared : [],
             packs: parsedSprites.packs && typeof parsedSprites.packs === 'object' ? parsedSprites.packs : {},
+            props: parsedSprites.props && typeof parsedSprites.props === 'object' ? parsedSprites.props : {},
+            scales: parsedSprites.scales && typeof parsedSprites.scales === 'object' ? parsedSprites.scales : {},
           };
         }
       }
     } catch (_) {
-      spriteManifest = { shared: [], packs: {} };
+      spriteManifest = { shared: [], packs: {}, props: {}, scales: {} };
     }
     scheduleNextBlinkLoop();
 
