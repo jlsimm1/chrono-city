@@ -3955,14 +3955,21 @@ const Engine = (() => {
           <rect x="8" y="12" width="30" height="28" rx="6" fill="#e9c46a" stroke="${INK}" stroke-width="2" />
           <text x="23" y="32" text-anchor="middle" font-size="18">🛢️</text>
         `;
-      case 'act2_workbench':
-        return `
+      case 'act2_workbench': {
+        const benchSvg = `
           <ellipse cx="98" cy="91" rx="86" ry="5" fill="rgba(26,22,37,0.34)" />
           <rect x="10" y="14" width="176" height="58" rx="6" fill="rgba(111,69,24,0.75)" stroke="${INK}" stroke-width="2" />
           <rect x="20" y="22" width="156" height="24" rx="4" fill="#171226" stroke="#f5b82e" stroke-width="1.5" />
           <text x="98" y="38" text-anchor="middle" fill="${f.ACT2_COMPLETED ? '#69db7c' : '#f5b82e'}" font-size="9.5" font-weight="900">${f.ACT2_COMPLETED ? 'MODEL O COMPLETE!' : 'ASSEMBLY BENCH'}</text>
           <text x="98" y="64" text-anchor="middle" font-size="18">${f.ACT2_COMPLETED ? '✨🧹' : '🔧📐'}</text>
         `;
+        if (!f.ACT2_COMPLETED) return benchSvg;
+        const vacBadge = `
+          <rect x="${Math.max(4, Math.round(ent.w / 2 - 48))}" y="${ent.h - 17}" width="96" height="15" rx="4" fill="#171226" stroke="#69db7c" stroke-width="1.5" />
+          <text x="${Math.round(ent.w / 2)}" y="${ent.h - 6.5}" text-anchor="middle" fill="#69db7c" font-size="8" font-weight="900">MODEL O COMPLETE!</text>
+        `;
+        return renderPackPropSprite(ent, 'prop_spangler_vacuum', benchSvg, vacBadge);
+      }
       case 'act2_soapbox_shelf':
         return `
           <rect x="4" y="6" width="60" height="44" rx="5" fill="#d97f09" stroke="${INK}" stroke-width="2" />
@@ -3993,8 +4000,8 @@ const Engine = (() => {
           <rect x="6" y="6" width="56" height="76" rx="5" fill="rgba(244,241,222,0.22)" stroke="#f5b82e" stroke-width="2" />
           <text x="34" y="48" text-anchor="middle" font-size="22">🛏️</text>
         `;
-      case 'act2_organ_lift':
-        return `
+      case 'act2_organ_lift': {
+        const organSvg = `
           <ellipse cx="70" cy="103" rx="60" ry="5" fill="rgba(26,22,37,0.36)" />
           <rect x="8" y="14" width="124" height="82" rx="8" fill="#5e3023" stroke="${INK}" stroke-width="2" />
           <rect x="20" y="22" width="100" height="32" rx="4" fill="#f5b82e" stroke="${INK}" stroke-width="2" />
@@ -4002,6 +4009,13 @@ const Engine = (() => {
           <rect x="18" y="62" width="104" height="22" rx="4" fill="#171226" />
           <text x="70" y="76" text-anchor="middle" fill="${f.ACT2_ORGAN_LIFT_FREED ? '#69db7c' : '#ff9f1c'}" font-size="8.5" font-weight="900">${f.ACT2_ORGAN_LIFT_FREED ? 'ORGAN FREED!' : 'STUCK ORGAN'}</text>
         `;
+        const organColor = f.ACT2_ORGAN_LIFT_FREED ? '#69db7c' : '#ff9f1c';
+        const organBadge = `
+          <rect x="${Math.round(ent.w / 2 - 42)}" y="${ent.h - 17}" width="84" height="15" rx="4" fill="#171226" stroke="${organColor}" stroke-width="1.5" />
+          <text x="${Math.round(ent.w / 2)}" y="${ent.h - 6.5}" text-anchor="middle" fill="${organColor}" font-size="8" font-weight="900">${f.ACT2_ORGAN_LIFT_FREED ? 'ORGAN FREED!' : 'STUCK ORGAN'}</text>
+        `;
+        return renderPackPropSprite(ent, 'prop_kilgen_organ', organSvg, organBadge);
+      }
       case 'act2_star_gel':
         return `
           <ellipse cx="26" cy="42" rx="18" ry="4" fill="rgba(26,22,37,0.34)" />
@@ -4201,8 +4215,8 @@ const Engine = (() => {
           <rect x="8" y="8" width="38" height="28" rx="6" fill="#f5b82e" stroke="${INK}" stroke-width="2" />
           <text x="27" y="28" text-anchor="middle" font-size="18">🪙</text>
         `;
-      case 'act3_classic_jukebox':
-        return `
+      case 'act3_classic_jukebox': {
+        const jukeboxSvg = `
           <ellipse cx="47" cy="148" rx="40" ry="5" fill="rgba(26,22,37,0.38)" />
           <path d="M12,142 V54 A35,44 0 0,1 82,54 V142 Z" fill="#b91c1c" stroke="#f5b82e" stroke-width="2.5" />
           <circle cx="47" cy="64" r="22" fill="${f.ACT3_JUKEBOX_PLAYED ? '#48e5c2' : '#fde047'}" stroke="${INK}" stroke-width="2" />
@@ -4210,6 +4224,12 @@ const Engine = (() => {
           <rect x="18" y="102" width="58" height="22" rx="4" fill="#171226" />
           <text x="47" y="116" text-anchor="middle" fill="#f5b82e" font-size="8" font-weight="900">${f.ACT3_JUKEBOX_PLAYED ? 'PLAYED ✓' : 'JUKEBOX'}</text>
         `;
+        const jbBadge = f.ACT3_JUKEBOX_PLAYED
+          ? `<rect x="${Math.round(ent.w / 2 - 28)}" y="${ent.h - 17}" width="56" height="15" rx="4" fill="#171226" stroke="#48e5c2" stroke-width="1.5" />
+             <text x="${Math.round(ent.w / 2)}" y="${ent.h - 6.5}" text-anchor="middle" fill="#48e5c2" font-size="8" font-weight="900">PLAYED ✓</text>`
+          : '';
+        return renderPackPropSprite(ent, 'prop_georges_jukebox', jukeboxSvg, jbBadge);
+      }
       case 'act3_celebration_table':
         return `
           <ellipse cx="70" cy="88" rx="60" ry="5" fill="rgba(26,22,37,0.36)" />
@@ -4242,12 +4262,22 @@ const Engine = (() => {
         `;
       case 'act3_bronze_bust_row': {
         const clear = f.ACT3_GOT_BID_BRIEFCASE;
-        return `
+        const bustSvg = `
           <rect x="6" y="8" width="224" height="136" rx="10" fill="${clear ? '#1e293b' : '#2e1065'}" stroke="${clear ? '#f5b82e' : '#48e5c2'}" stroke-width="2.5" />
           <text x="118" y="58" text-anchor="middle" font-size="30">${clear ? '🏆 🗿 🗿 🏈' : '⚡ 📡 🗿 ⚡'}</text>
           <rect x="18" y="92" width="200" height="34" rx="6" fill="#14111f" />
           <text x="118" y="113" text-anchor="middle" fill="${clear ? '#69db7c' : '#e94f8a'}" font-size="9.5" font-weight="900">${clear ? '17 CHARTER BUSTS CRYSTAL CLEAR' : 'TEMPORAL STATIC SCRAMBLE'}</text>
         `;
+        const bustBadge = `
+          <rect x="${Math.max(2, Math.round(ent.w / 2 - 46))}" y="${ent.h - 17}" width="92" height="15" rx="4" fill="#14111f" stroke="${clear ? '#69db7c' : '#48e5c2'}" stroke-width="1.5" />
+          <text x="${Math.round(ent.w / 2)}" y="${ent.h - 6.5}" text-anchor="middle" fill="${clear ? '#69db7c' : '#e94f8a'}" font-size="7.5" font-weight="900">${clear ? '17 BUSTS RESTORED' : 'STATIC SCRAMBLE'}</text>
+        `;
+        return renderPackPropSprite(
+          ent,
+          clear ? 'prop_hof_bust_restored' : 'prop_hof_bust_glitched',
+          bustSvg,
+          bustBadge,
+        );
       }
       case 'act3_chrono_pedestal':
         return `

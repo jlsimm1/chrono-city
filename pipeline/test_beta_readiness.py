@@ -216,6 +216,11 @@ class TestBetaReadinessAndScoutSeo(unittest.TestCase):
             "prop_hupmobile_repaired",
             "prop_diebold_safe_locked",
             "prop_diebold_safe_open",
+            "prop_spangler_vacuum",
+            "prop_kilgen_organ",
+            "prop_georges_jukebox",
+            "prop_hof_bust_glitched",
+            "prop_hof_bust_restored",
         ):
             self.assertTrue((PUBLIC_DIR / "assets" / "packs" / "us_oh_canton" / f"{prop_stem}.webp").exists())
         sprites_manifest = json.loads((PUBLIC_DIR / "assets" / "chars" / "sprites.json").read_text(encoding="utf-8"))
@@ -241,6 +246,11 @@ class TestBetaReadinessAndScoutSeo(unittest.TestCase):
             "prop_hupmobile_repaired",
             "prop_diebold_safe_locked",
             "prop_diebold_safe_open",
+            "prop_spangler_vacuum",
+            "prop_kilgen_organ",
+            "prop_georges_jukebox",
+            "prop_hof_bust_glitched",
+            "prop_hof_bust_restored",
         ):
             self.assertIn(prop_stem, sprites_manifest.get("props", {}).get("us_oh_canton", []))
 

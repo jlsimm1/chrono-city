@@ -39,8 +39,13 @@
       "prop_croquet_glitch",
       "prop_diebold_safe_locked",
       "prop_diebold_safe_open",
+      "prop_georges_jukebox",
+      "prop_hof_bust_glitched",
+      "prop_hof_bust_restored",
       "prop_hupmobile_broken",
       "prop_hupmobile_repaired",
+      "prop_kilgen_organ",
+      "prop_spangler_vacuum",
       "prop_timken_kiosk"
     ]
   },

@@ -422,7 +422,10 @@
           "sprite": "act2_workbench",
           "interaction": "act2_workbench",
           "x": 242, "y": 242, "w": 196, "h": 96,
-          "stand_x": 340, "stand_y": 354
+          "stand_x": 340, "stand_y": 354,
+          "state_overrides": {
+            "ACT2_COMPLETED": { "x": 280, "y": 190, "w": 120, "h": 152, "stand_x": 340 }
+          }
         },
         {
           "entity_id": "act2_soapbox_shelf",
@@ -518,8 +521,8 @@
           "name": "Kilgen Wonder Organ Lift",
           "sprite": "act2_organ_lift",
           "interaction": "act2_organ_lift",
-          "x": 410, "y": 234, "w": 140, "h": 108,
-          "stand_x": 480, "stand_y": 356
+          "x": 388, "y": 174, "w": 184, "h": 172,
+          "stand_x": 480, "stand_y": 360
         },
         {
           "entity_id": "act2_star_gel",
@@ -658,8 +661,8 @@
           "name": "17 Charter Class Bronze Bust Gallery",
           "sprite": "act3_bronze_bust_row",
           "interaction": "act3_bronze_bust_row",
-          "x": 454, "y": 184, "w": 236, "h": 150,
-          "stand_x": 424, "stand_y": 356
+          "x": 492, "y": 164, "w": 100, "h": 176,
+          "stand_x": 454, "stand_y": 356
         }
       ]
     },
@@ -842,8 +845,8 @@
           "name": "George Lungociu's Classic Jukebox",
           "sprite": "act3_classic_jukebox",
           "interaction": "act3_classic_jukebox",
-          "x": 416, "y": 186, "w": 94, "h": 154,
-          "stand_x": 388, "stand_y": 356
+          "x": 412, "y": 196, "w": 102, "h": 144,
+          "stand_x": 386, "stand_y": 356
         },
         {
           "entity_id": "act3_celebration_table",

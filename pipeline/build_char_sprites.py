@@ -551,6 +551,7 @@ def process_pack_prop_sheet(
     tolerance: float = 34.0,
     feather: float = 16.0,
     public_dir: Path = DEFAULT_PUBLIC_DIR,
+    anchor_by_base: bool = False,
 ) -> List[Path]:
     """Slice a horizontal multi-state prop sheet onto identical bottom-aligned canvases."""
     with Image.open(src_path) as im:
@@ -570,7 +571,12 @@ def process_pack_prop_sheet(
         rh = max(1, int(round(crop.size[1] * scale)))
         resized = crop.resize((rw, rh), Image.Resampling.LANCZOS)
         canvas = Image.new("RGBA", (out_w, out_h), (0, 0, 0, 0))
-        dest_x = (out_w - rw) // 2
+        if anchor_by_base:
+            anchor_x = _lower_body_anchor_x(crop, alpha_threshold=8) * (rw / max(1, crop.size[0]))
+            dest_x = int(round((out_w / 2.0) - anchor_x))
+            dest_x = max(0, min(out_w - rw, dest_x))
+        else:
+            dest_x = (out_w - rw) // 2
         dest_y = out_h - rh
         canvas.paste(resized, (dest_x, dest_y), resized)
         dest.parent.mkdir(parents=True, exist_ok=True)
