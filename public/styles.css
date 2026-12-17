@@ -1421,7 +1421,7 @@ button:active { transform: translateY(1px); }
   }
 
   .scumm-deck {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 8px 10px;
     gap: 8px;
   }
@@ -1432,22 +1432,26 @@ button:active { transform: translateY(1px); }
 
   .mobile-verb-strip {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .mobile-verb-btn {
     min-height: 44px;
-    min-width: 44px;
-    padding: 8px 6px;
-    font-size: 0.82rem;
+    min-width: 0;
+    padding: 8px 4px;
+    font-size: 0.78rem;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.3px;
     background: #261f3d;
   }
 
   .inventory-panel {
     padding: 8px;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .inventory-grid {

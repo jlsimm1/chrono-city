@@ -20,6 +20,12 @@
       "george_halas_talk",
       "jim_thorpe_idle",
       "jim_thorpe_talk",
+      "mechanic_idle",
+      "mechanic_talk",
+      "npc_benders_bartender_idle",
+      "npc_benders_bartender_talk",
+      "parks_worker_idle",
+      "parks_worker_talk",
       "ralph_hay_idle",
       "ralph_hay_talk",
       "tour_guide_idle",
@@ -31,6 +37,10 @@
       "prop_buckeye_tree",
       "prop_chrono_booth",
       "prop_croquet_glitch",
+      "prop_diebold_safe_locked",
+      "prop_diebold_safe_open",
+      "prop_hupmobile_broken",
+      "prop_hupmobile_repaired",
       "prop_timken_kiosk"
     ]
   },
@@ -38,6 +48,8 @@
     "act2_spangler": 1.259,
     "act3_george_lungociu": 1.351,
     "act3_mckinley_1896": 1.133,
+    "mechanic": 1.146,
+    "parks_worker": 1.193,
     "tour_guide": 1.179
   }
 }

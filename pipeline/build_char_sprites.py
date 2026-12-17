@@ -38,6 +38,9 @@ RAW_SHEET_SPECS: Tuple[Tuple[str, Optional[str], Tuple[int, int], Tuple[str, ...
     ("npc_ralph_hay_sheet", CANTON_PACK_ID, (2, 1), ("ralph_hay_idle", "ralph_hay_talk")),
     ("npc_jim_thorpe_sheet", CANTON_PACK_ID, (2, 1), ("jim_thorpe_idle", "jim_thorpe_talk")),
     ("npc_george_halas_sheet", CANTON_PACK_ID, (2, 1), ("george_halas_idle", "george_halas_talk")),
+    ("npc_mechanic_sheet", CANTON_PACK_ID, (2, 1), ("mechanic_idle", "mechanic_talk")),
+    ("npc_bartender_sheet", CANTON_PACK_ID, (2, 1), ("npc_benders_bartender_idle", "npc_benders_bartender_talk")),
+    ("npc_parks_worker_sheet", CANTON_PACK_ID, (2, 1), ("parks_worker_idle", "parks_worker_talk")),
     ("npc_spangler_sheet", CANTON_PACK_ID, (2, 1), ("act2_spangler_idle", "act2_spangler_talk")),
     ("npc_aultman_nurse_sheet", CANTON_PACK_ID, (2, 1), ("act2_student_nurse_idle", "act2_student_nurse_talk")),
     ("npc_mckinley_sheet", CANTON_PACK_ID, (2, 1), ("act3_mckinley_1896_idle", "act3_mckinley_1896_talk")),
@@ -501,6 +504,79 @@ def process_pack_prop(
         resized.save(dest_path, "WEBP", quality=SPRITE_WEBP_QUALITY, method=6)
     update_sprite_manifest(public_dir=public_dir)
     return dest_path
+
+
+def process_pack_prop_pair(
+    src_paths: List[Path],
+    dest_paths: List[Path],
+    target_width: int = 440,
+    tolerance: float = 34.0,
+    feather: float = 16.0,
+    public_dir: Path = DEFAULT_PUBLIC_DIR,
+) -> List[Path]:
+    """Convert aligned multi-state prop frames using a shared union bbox so state swaps never jump."""
+    rgbas: List[Image.Image] = []
+    bboxes: List[Tuple[int, int, int, int]] = []
+    for src in src_paths:
+        with Image.open(src) as im:
+            rgba = strip_background_to_rgba(im, tolerance=tolerance, feather=feather)
+            rgbas.append(rgba)
+            b = _visible_bbox(rgba, alpha_threshold=8) or rgba.getbbox()
+            if b:
+                bboxes.append(b)
+    union_bbox = (
+        min(b[0] for b in bboxes),
+        min(b[1] for b in bboxes),
+        max(b[2] for b in bboxes),
+        max(b[3] for b in bboxes),
+    ) if bboxes else (0, 0, rgbas[0].size[0], rgbas[0].size[1])
+    uw = max(1, union_bbox[2] - union_bbox[0])
+    uh = max(1, union_bbox[3] - union_bbox[1])
+    nw = max(1, target_width)
+    nh = max(1, int(round(nw * uh / uw)))
+    for rgba, dest in zip(rgbas, dest_paths):
+        cropped = rgba.crop(union_bbox)
+        resized = cropped.resize((nw, nh), Image.Resampling.LANCZOS)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        resized.save(dest, "WEBP", quality=SPRITE_WEBP_QUALITY, method=6)
+    update_sprite_manifest(public_dir=public_dir)
+    return dest_paths
+
+
+def process_pack_prop_sheet(
+    src_path: Path,
+    dest_paths: List[Path],
+    cols: int = 2,
+    target_width: int = 220,
+    tolerance: float = 34.0,
+    feather: float = 16.0,
+    public_dir: Path = DEFAULT_PUBLIC_DIR,
+) -> List[Path]:
+    """Slice a horizontal multi-state prop sheet onto identical bottom-aligned canvases."""
+    with Image.open(src_path) as im:
+        frames = split_sprite_grid(im, cols, 1)
+    crops: List[Image.Image] = []
+    for frame in frames[:len(dest_paths)]:
+        rgba = strip_background_to_rgba(frame, tolerance=tolerance, feather=feather)
+        bbox = _visible_bbox(rgba, alpha_threshold=8) or rgba.getbbox()
+        crops.append(rgba.crop(bbox) if bbox else rgba)
+    max_w = max((c.size[0] for c in crops), default=1)
+    max_h = max((c.size[1] for c in crops), default=1)
+    scale = max(1, target_width) / max(1, max_w)
+    out_w = max(1, target_width)
+    out_h = max(1, int(round(max_h * scale)))
+    for crop, dest in zip(crops, dest_paths):
+        rw = max(1, int(round(crop.size[0] * scale)))
+        rh = max(1, int(round(crop.size[1] * scale)))
+        resized = crop.resize((rw, rh), Image.Resampling.LANCZOS)
+        canvas = Image.new("RGBA", (out_w, out_h), (0, 0, 0, 0))
+        dest_x = (out_w - rw) // 2
+        dest_y = out_h - rh
+        canvas.paste(resized, (dest_x, dest_y), resized)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        canvas.save(dest, "WEBP", quality=SPRITE_WEBP_QUALITY, method=6)
+    update_sprite_manifest(public_dir=public_dir)
+    return dest_paths
 
 
 def _parse_grid(val: Optional[str]) -> Optional[Tuple[int, int]]:

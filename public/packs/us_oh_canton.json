@@ -233,27 +233,24 @@
           "name": "Showroom Mechanic",
           "sprite": "mechanic",
           "interaction": "mechanic",
-          "x": 186, "y": 224, "w": 64, "h": 115,
-          "stand_x": 218, "stand_y": 354
+          "x": 202, "y": 224, "w": 64, "h": 115,
+          "stand_x": 234, "stand_y": 356
         },
         {
           "entity_id": "hupmobile",
           "name": "1920 Hupmobile Touring Car",
           "sprite": "hupmobile",
           "interaction": "hupmobile",
-          "x": 332, "y": 238, "w": 184, "h": 102,
-          "stand_x": 422, "stand_y": 356,
-          "state_overrides": {
-            "FLAG_SEATING_FIXED": { "x": 352, "stand_x": 444 }
-          }
+          "x": 312, "y": 196, "w": 224, "h": 148,
+          "stand_x": 424, "stand_y": 360
         },
         {
           "entity_id": "george_halas",
           "name": "George Halas",
           "sprite": "george_halas",
           "interaction": "george_halas",
-          "x": 536, "y": 224, "w": 64, "h": 115,
-          "stand_x": 568, "stand_y": 356,
+          "x": 554, "y": 224, "w": 64, "h": 115,
+          "stand_x": 586, "stand_y": 358,
           "state_overrides": {
             "FLAG_SEATING_FIXED": { "y": 216 }
           }
@@ -263,8 +260,8 @@
           "name": "Jim Thorpe",
           "sprite": "jim_thorpe",
           "interaction": "jim_thorpe",
-          "x": 676, "y": 224, "w": 64, "h": 115,
-          "stand_x": 708, "stand_y": 356,
+          "x": 626, "y": 224, "w": 64, "h": 115,
+          "stand_x": 658, "stand_y": 358,
           "state_overrides": {
             "FLAG_SEATING_FIXED": { "y": 216 }
           }
@@ -274,16 +271,16 @@
           "name": "Ralph Hay",
           "sprite": "ralph_hay",
           "interaction": "ralph_hay",
-          "x": 746, "y": 224, "w": 64, "h": 115,
-          "stand_x": 778, "stand_y": 356
+          "x": 698, "y": 224, "w": 64, "h": 115,
+          "stand_x": 730, "stand_y": 358
         },
         {
           "entity_id": "diebold_safe",
           "name": "Diebold Steel Safe",
           "sprite": "diebold_safe",
           "interaction": "diebold_safe",
-          "x": 824, "y": 204, "w": 114, "h": 132,
-          "stand_x": 804, "stand_y": 352
+          "x": 800, "y": 212, "w": 112, "h": 128,
+          "stand_x": 784, "stand_y": 354
         }
       ]
     },
@@ -310,7 +307,7 @@
           "name": "Bender's Tavern Speakeasy Back Door",
           "sprite": "speakeasy_door",
           "interaction": "speakeasy_door",
-          "x": 136, "y": 162, "w": 86, "h": 174,
+          "x": 146, "y": 196, "w": 84, "h": 142,
           "stand_x": 244, "stand_y": 350
         },
         {
@@ -318,8 +315,8 @@
           "name": "Empty Tin Mop Pail",
           "sprite": "mop_pail",
           "interaction": "mop_pail",
-          "x": 258, "y": 292, "w": 52, "h": 52,
-          "stand_x": 284, "stand_y": 352,
+          "x": 262, "y": 294, "w": 52, "h": 52,
+          "stand_x": 290, "stand_y": 352,
           "visible_if": "!HAS_TOOK_PAIL"
         },
         {
@@ -327,16 +324,16 @@
           "name": "Muddy Metal Plate",
           "sprite": "muddy_plate",
           "interaction": "muddy_plate",
-          "x": 562, "y": 334, "w": 64, "h": 38,
-          "stand_x": 540, "stand_y": 356
+          "x": 550, "y": 332, "w": 64, "h": 38,
+          "stand_x": 530, "stand_y": 356
         },
         {
           "entity_id": "parks_worker",
           "name": "Canton Parks Worker",
           "sprite": "parks_worker",
           "interaction": "parks_worker",
-          "x": 720, "y": 228, "w": 64, "h": 115,
-          "stand_x": 696, "stand_y": 354
+          "x": 718, "y": 226, "w": 64, "h": 115,
+          "stand_x": 690, "stand_y": 354
         }
       ]
     },

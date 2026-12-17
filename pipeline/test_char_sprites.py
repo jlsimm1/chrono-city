@@ -199,6 +199,50 @@ class TestBuildCharSprites(unittest.TestCase):
             manifest = json.loads((pub_dir / "assets" / "chars" / "sprites.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest.get("props", {}).get("us_oh_canton"), ["prop_croquet_glitch"])
 
+    def test_multi_state_prop_pair_and_sheet_preserve_uniform_dimensions(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            pub_dir = tmp / "public"
+            pack_dir = pub_dir / "assets" / "packs" / "us_oh_canton"
+
+            p1 = tmp / "broken.png"
+            p2 = tmp / "repaired.png"
+            im1 = Image.new("RGBA", (400, 300), (0, 0, 0, 0))
+            im2 = Image.new("RGBA", (400, 300), (0, 0, 0, 0))
+            ImageDraw.Draw(im1).rectangle((50, 20, 350, 280), fill=(40, 110, 90, 255))
+            ImageDraw.Draw(im2).rectangle((50, 60, 350, 280), fill=(40, 110, 90, 255))
+            im1.save(p1)
+            im2.save(p2)
+
+            out_pair = build_char_sprites.process_pack_prop_pair(
+                [p1, p2],
+                [pack_dir / "prop_hupmobile_broken.webp", pack_dir / "prop_hupmobile_repaired.webp"],
+                target_width=440,
+                public_dir=pub_dir,
+            )
+            with Image.open(out_pair[0]) as a, Image.open(out_pair[1]) as b:
+                self.assertEqual(a.size, b.size)
+                self.assertEqual(a.size[0], 440)
+
+            sheet = Image.new("RGBA", (600, 300), (0, 0, 0, 0))
+            d = ImageDraw.Draw(sheet)
+            d.rectangle((50, 40, 230, 270), fill=(60, 90, 80, 255))
+            d.rectangle((360, 40, 560, 270), fill=(60, 90, 80, 255))
+            sheet_p = tmp / "safe_sheet.png"
+            sheet.save(sheet_p)
+
+            out_sheet = build_char_sprites.process_pack_prop_sheet(
+                sheet_p,
+                [pack_dir / "prop_diebold_safe_locked.webp", pack_dir / "prop_diebold_safe_open.webp"],
+                cols=2,
+                target_width=220,
+                public_dir=pub_dir,
+            )
+            with Image.open(out_sheet[0]) as s1, Image.open(out_sheet[1]) as s2:
+                self.assertEqual(s1.size, s2.size)
+                self.assertEqual(s1.size[0], 220)
+                self.assertEqual(s1.getbbox()[3], s2.getbbox()[3])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -2574,37 +2574,37 @@ const Engine = (() => {
           {
             id: 'mechanic',
             name: invFix.mechanic_name,
-            x: 186, y: 224, w: 64, h: 115, standX: 218, standY: 354,
+            x: 202, y: 224, w: 64, h: 115, standX: 234, standY: 356,
           },
           {
             id: 'hupmobile',
             name: invFix.broken_prop_past.name,
-            x: f.FLAG_SEATING_FIXED ? 352 : 332,
-            y: 238,
-            w: 184,
-            h: 102,
-            standX: f.FLAG_SEATING_FIXED ? 444 : 422,
-            standY: 356,
+            x: 312,
+            y: 196,
+            w: 224,
+            h: 148,
+            standX: 424,
+            standY: 360,
           },
           {
             id: 'george_halas',
             name: hub.vip_npcs[1].name,
-            x: 536, y: f.FLAG_SEATING_FIXED ? 216 : 224, w: 64, h: 115, standX: 568, standY: 356,
+            x: 554, y: f.FLAG_SEATING_FIXED ? 216 : 224, w: 64, h: 115, standX: 586, standY: 358,
           },
           {
             id: 'jim_thorpe',
             name: hub.vip_npcs[0].name,
-            x: 676, y: f.FLAG_SEATING_FIXED ? 216 : 224, w: 64, h: 115, standX: 708, standY: 356,
+            x: 626, y: f.FLAG_SEATING_FIXED ? 216 : 224, w: 64, h: 115, standX: 658, standY: 358,
           },
           {
             id: 'ralph_hay',
             name: hub.host_npc.name,
-            x: 746, y: 224, w: 64, h: 115, standX: 778, standY: 356,
+            x: 698, y: 224, w: 64, h: 115, standX: 730, standY: 358,
           },
           {
             id: 'diebold_safe',
             name: hub.locked_container.name,
-            x: 824, y: 204, w: 114, h: 132, standX: 804, standY: 352,
+            x: 800, y: 212, w: 112, h: 128, standX: 784, standY: 354,
           },
           {
             id: 'exit_to_past_alley',
@@ -2626,23 +2626,23 @@ const Engine = (() => {
         {
           id: 'speakeasy_door',
           name: `${biz.business_name} Speakeasy Back Door`,
-          x: 136, y: 162, w: 86, h: 174, standX: 244, standY: 350,
+          x: 146, y: 196, w: 84, h: 142, standX: 244, standY: 350,
         },
         {
           id: 'mop_pail',
           name: itemName('item_empty_mop_pail'),
-          x: 258, y: 292, w: 52, h: 52, standX: 284, standY: 352,
+          x: 262, y: 294, w: 52, h: 52, standX: 290, standY: 352,
           visible: !f.HAS_TOOK_PAIL,
         },
         {
           id: 'muddy_plate',
           name: f.FLAG_PIN_CLEANED ? founder.past_trigger_objects.revealed_object_name : 'Muddy Metal Plate',
-          x: 562, y: 334, w: 64, h: 38, standX: 540, standY: 356,
+          x: 550, y: 332, w: 64, h: 38, standX: 530, standY: 356,
         },
         {
           id: 'parks_worker',
           name: founder.past_trigger_objects.worker_name,
-          x: 720, y: 228, w: 64, h: 115, standX: 696, standY: 354,
+          x: 718, y: 226, w: 64, h: 115, standX: 690, standY: 354,
         },
       ],
     };
@@ -3640,6 +3640,7 @@ const Engine = (() => {
     const hub = pack.templates.FOUNDING_EVENT_NODE.historical_payload;
     const invFix = pack.templates.LOCAL_INVENTION_FIX.historical_payload;
     const founder = pack.templates.FOUNDER_RIPPLE_BLOCKER.historical_payload;
+    const biz = pack.templates.LONGEST_RUNNING_BIZ_CLUE?.historical_payload;
 
     if (ent.sprite_kind) {
       return renderDeclarativeEntitySprite(ent);
@@ -3791,9 +3792,9 @@ const Engine = (() => {
           <circle cx="102" cy="70" r="12" fill="#171226" stroke="#f4f1de" stroke-width="2" />
           <text x="68" y="47" text-anchor="middle" font-size="24">${f.HAS_TOOK_GREASE ? '🧰' : '🛢️'}</text>
         `;
-      case 'hupmobile':
-        return `
-          <ellipse cx="92" cy="96" rx="80" ry="6" fill="rgba(26,22,37,0.36)" />
+      case 'hupmobile': {
+        const hupSvg = `
+          <ellipse cx="${Math.round(ent.w / 2)}" cy="${ent.h - 4}" rx="${Math.round(ent.w * 0.42)}" ry="6" fill="rgba(26,22,37,0.36)" />
           <g transform="${f.FLAG_SEATING_FIXED ? '' : 'rotate(-3 92 70)'}">
             <rect x="38" y="12" width="102" height="38" rx="8" fill="#9cc5a1" stroke="${INK}" stroke-width="2" />
             <rect x="50" y="18" width="35" height="22" rx="3" fill="#d8f3dc" stroke="${INK}" stroke-width="1.5" />
@@ -3806,8 +3807,14 @@ const Engine = (() => {
             <text x="92" y="58" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="900">${f.FLAG_SEATING_FIXED ? 'LUXURY SEATING' : 'JAMMED AXLE'}</text>
           </g>
         `;
-      case 'diebold_safe':
-        return `
+        return renderPackPropSprite(
+          ent,
+          f.FLAG_SEATING_FIXED ? 'prop_hupmobile_repaired' : 'prop_hupmobile_broken',
+          hupSvg,
+        );
+      }
+      case 'diebold_safe': {
+        const safeSvg = `
           <ellipse cx="57" cy="127" rx="50" ry="6" fill="rgba(26,22,37,0.38)" />
           <rect x="8" y="8" width="98" height="116" rx="8" fill="#3a404d" stroke="${INK}" stroke-width="2" />
           <rect x="82" y="10" width="22" height="112" rx="4" fill="#272b35" />
@@ -3820,13 +3827,38 @@ const Engine = (() => {
                <text x="55" y="74" text-anchor="middle" font-size="16">🔒</text>`}
           <text x="57" y="21" text-anchor="middle" fill="#f4f1de" font-size="8.5" font-weight="900">${esc(hub.locked_container.name.slice(0, 14).toUpperCase())}</text>
         `;
+        return renderPackPropSprite(
+          ent,
+          f.FLAG_CHARTER_RETRIEVED ? 'prop_diebold_safe_open' : 'prop_diebold_safe_locked',
+          safeSvg,
+        );
+      }
       case 'shop_rag':
         return `
           <ellipse cx="24" cy="32" rx="20" ry="4" fill="rgba(26,22,37,0.3)" />
           <rect x="4" y="4" width="40" height="26" rx="5" fill="#f4f1de" stroke="${INK}" stroke-width="2" />
           <text x="24" y="22" text-anchor="middle" font-size="16">🧻</text>
         `;
-      case 'speakeasy_door':
+      case 'speakeasy_door': {
+        const bartenderUrl = resolveCharSpriteUrl(pack?.pack_id || 'us_oh_canton', 'npc_benders_bartender', 'idle');
+        if (bartenderUrl) {
+          const bx = Math.round((ent.w - 64) / 2);
+          const by = Math.max(0, ent.h - 115);
+          return `
+            <rect x="10" y="6" width="${ent.w - 20}" height="15" rx="4" fill="#171226" stroke="#f5b82e" stroke-width="1.5" />
+            <text x="${Math.round(ent.w / 2)}" y="16.5" text-anchor="middle" fill="#f5b82e" font-size="8" font-weight="900">SPEAKEASY</text>
+            <g transform="translate(${bx}, ${by})">
+              ${renderCharacterSprite({
+                charId: 'npc_benders_bartender',
+                speakerKeys: `${biz?.past_gatekeeper?.name || ''}|Speakeasy Bartender|Bartender`,
+                shirt: '#f4f1de', shirtShade: '#d6ccc2', vest: '#7f1d1d',
+                hair: '#1f2937', skin: '#ffd6a5', skinShade: '#eab676',
+                mood: f.FLAG_REFRESHMENTS_DELIVERED ? 'cheerful' : 'neutral',
+                label: 'Bartender', apron: true, mustache: 'handlebar',
+              })}
+            </g>
+          `;
+        }
         return `
           <ellipse cx="43" cy="170" rx="38" ry="5" fill="rgba(26,22,37,0.36)" />
           <rect x="6" y="18" width="74" height="150" rx="5" fill="rgba(54,32,19,0.55)" stroke="${INK}" stroke-width="2" />
@@ -3836,6 +3868,7 @@ const Engine = (() => {
           <rect x="5" y="0" width="76" height="16" rx="4" fill="#171226" stroke="#f5b82e" stroke-width="1.5" />
           <text x="43" y="11" text-anchor="middle" fill="#f5b82e" font-size="8" font-weight="900">SPEAKEASY</text>
         `;
+      }
       case 'mop_pail':
         return `
           <ellipse cx="26" cy="48" rx="22" ry="4.5" fill="rgba(26,22,37,0.36)" />
