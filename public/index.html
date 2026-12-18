@@ -135,16 +135,18 @@
     </div>
 
     <!-- Animated 3-Layer SVG/DOM Stage -->
-    <div id="stage-wrapper" class="stage-wrapper">
-      <img id="bg-plate-img" class="bg-plate-img" alt="" decoding="async" />
-      <svg id="scene-svg" viewBox="0 0 960 430" xmlns="http://www.w3.org/2000/svg"></svg>
-      <div id="chrono-flash" class="chrono-flash" aria-hidden="true"></div>
-      <div id="hotspot-overlay" class="hotspot-overlay" aria-hidden="true"></div>
-      <div class="scene-label-overlay">
-        <div id="scene-title" class="scene-label-title">Loading...</div>
-        <div id="scene-sub" class="scene-label-sub"></div>
+    <div class="stage-band">
+      <div id="stage-wrapper" class="stage-wrapper">
+        <img id="bg-plate-img" class="bg-plate-img" alt="" decoding="async" />
+        <svg id="scene-svg" viewBox="0 0 960 430" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div id="chrono-flash" class="chrono-flash" aria-hidden="true"></div>
+        <div id="hotspot-overlay" class="hotspot-overlay" aria-hidden="true"></div>
+        <div class="scene-label-overlay">
+          <div id="scene-title" class="scene-label-title">Loading...</div>
+          <div id="scene-sub" class="scene-label-sub"></div>
+        </div>
+        <button id="btn-magnify" type="button" class="magnify-btn" title="Highlight interactive hotspots (3s)" aria-label="Highlight hotspots">🔍</button>
       </div>
-      <button id="btn-magnify" type="button" class="magnify-btn" title="Highlight interactive hotspots (3s)" aria-label="Highlight hotspots">🔍</button>
     </div>
 
     <!-- Subtitle & Speech Bar -->
@@ -161,21 +163,36 @@
 
     <!-- SCUMM Verbs + Inventory -->
     <div class="scumm-deck">
-      <div class="verb-grid" id="verb-grid">
-        <button class="verb-btn selected" data-verb="smart">Smart Action</button>
-        <button class="verb-btn" data-verb="look">Look At</button>
-        <button class="verb-btn" data-verb="talk">Talk To</button>
-        <button class="verb-btn" data-verb="pickup">Pick Up</button>
-        <button class="verb-btn" data-verb="use">Use</button>
-        <button class="verb-btn" data-verb="open">Open</button>
-        <button class="verb-btn" data-verb="give">Give</button>
-        <button class="verb-btn" data-verb="combine">Combine</button>
+      <div class="smart-toggle-group" role="group" aria-label="Smart interaction mode">
+        <button type="button" id="btn-smart-toggle" class="smart-toggle-btn active" aria-pressed="true" title="Toggle context-aware Smart interaction mode ON or OFF">
+          <span class="smart-toggle-title">Smart</span>
+          <span id="smart-toggle-badge" class="smart-toggle-badge">ON</span>
+        </button>
+        <span class="smart-toggle-caption">Auto-verb click</span>
       </div>
 
-      <div class="mobile-verb-strip" id="mobile-verb-strip" role="group" aria-label="Touch action modes">
-        <button type="button" class="mobile-verb-btn" data-verb="look">👁️ Look</button>
-        <button type="button" class="mobile-verb-btn" data-verb="talk">💬 Talk</button>
-        <button type="button" class="mobile-verb-btn" data-verb="combine">🔗 Combine</button>
+      <div class="verb-divider" aria-hidden="true"></div>
+
+      <div class="verb-controls-group">
+        <div class="verb-grid" id="verb-grid">
+          <button type="button" class="verb-btn" data-verb="look">Look At</button>
+          <button type="button" class="verb-btn" data-verb="talk">Talk To</button>
+          <button type="button" class="verb-btn" data-verb="pickup">Pick Up</button>
+          <button type="button" class="verb-btn" data-verb="use">Use</button>
+          <button type="button" class="verb-btn" data-verb="open">Open</button>
+          <button type="button" class="verb-btn" data-verb="give">Give</button>
+          <button type="button" class="verb-btn" data-verb="combine">Combine</button>
+        </div>
+
+        <div class="mobile-verb-strip" id="mobile-verb-strip" role="group" aria-label="Touch action modes">
+          <button type="button" class="mobile-verb-btn" data-verb="look">👁️ Look</button>
+          <button type="button" class="mobile-verb-btn" data-verb="talk">💬 Talk</button>
+          <button type="button" class="mobile-verb-btn" data-verb="pickup">✋ Pick</button>
+          <button type="button" class="mobile-verb-btn" data-verb="use">⚙️ Use</button>
+          <button type="button" class="mobile-verb-btn" data-verb="open">🚪 Open</button>
+          <button type="button" class="mobile-verb-btn" data-verb="give">🎁 Give</button>
+          <button type="button" class="mobile-verb-btn" data-verb="combine">🔗 Comb</button>
+        </div>
       </div>
 
       <div class="inventory-panel">

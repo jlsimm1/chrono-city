@@ -272,6 +272,8 @@ const Engine = (() => {
     btnNextLine: document.getElementById('btn-next-line'),
     dialogueDrawer: document.getElementById('dialogue-drawer'),
     sentenceBar: document.getElementById('sentence-bar'),
+    btnSmartToggle: document.getElementById('btn-smart-toggle'),
+    smartToggleBadge: document.getElementById('smart-toggle-badge'),
     verbGrid: document.getElementById('verb-grid'),
     mobileVerbStrip: document.getElementById('mobile-verb-strip'),
     inventoryGrid: document.getElementById('inventory-grid'),
@@ -318,6 +320,8 @@ const Engine = (() => {
       currentAct: defaultAct,
       currentEra: presentYear,
       screen: defaultScreen,
+      smartMode: true,
+      manualVerb: 'look',
       verb: 'smart',
       selectedItem: null,
       inventory: ['item_quarter'],
@@ -987,8 +991,31 @@ const Engine = (() => {
     });
   }
 
+  function syncSmartToggleUi() {
+    const isOn = Boolean(state?.smartMode);
+    if (dom.btnSmartToggle) {
+      dom.btnSmartToggle.classList.toggle('active', isOn);
+      dom.btnSmartToggle.setAttribute('aria-pressed', String(isOn));
+    }
+    if (dom.smartToggleBadge) {
+      dom.smartToggleBadge.textContent = isOn ? 'ON' : 'OFF';
+    }
+  }
+
+  function setSmartMode(enabled, opts = {}) {
+    state.smartMode = Boolean(enabled);
+    if (opts.verb && opts.verb !== 'smart') {
+      state.manualVerb = opts.verb;
+    }
+    syncSmartToggleUi();
+    setVerb(state.smartMode ? 'smart' : (opts.verb || state.manualVerb || 'look'));
+  }
+
   function setVerb(v) {
     state.verb = v;
+    if (v !== 'smart') {
+      state.manualVerb = v;
+    }
     if (v !== 'use' && v !== 'give' && v !== 'combine') {
       state.selectedItem = null;
     }
@@ -1016,8 +1043,10 @@ const Engine = (() => {
       text = `${verbLabels[state.verb === 'smart' ? 'use' : state.verb]} ${itemName(state.selectedItem)} ${prep} ${hoverName || '...'}`;
     } else if (hoverName) {
       text = `${text}: ${hoverName}`;
+    } else if (state.smartMode) {
+      text = 'Smart Mode ON — click any character, prop, or inventory item.';
     } else {
-      text = `${text} — click any highlighted character, prop, or inventory item.`;
+      text = `${text} — select any character, prop, or inventory item.`;
     }
     dom.sentenceBar.textContent = text;
   }
@@ -1397,7 +1426,7 @@ const Engine = (() => {
         removeItem('item_timken_bearing');
         addItem('item_greased_bearing');
         state.selectedItem = null;
-        setVerb('smart');
+        setVerb(state.smartMode ? 'smart' : (state.manualVerb || 'look'));
         say('Sam', `Nice! Coated the ${itemName('item_timken_bearing')} with ${itemName('item_timken_grease')} to make a ${itemName('item_greased_bearing')}!`);
         return;
       }
@@ -1408,7 +1437,7 @@ const Engine = (() => {
         recipe.items.forEach(ri => removeItem(ri));
         addItem(recipe.result);
         state.selectedItem = null;
-        setVerb('smart');
+        setVerb(state.smartMode ? 'smart' : (state.manualVerb || 'look'));
         say('Sam', recipe.text || `Combined items into ${itemName(recipe.result)}!`);
         return;
       }
@@ -4674,7 +4703,8 @@ const Engine = (() => {
       return '';
     }
     const glitchTitle = pack.city_metadata?.threatened_modern_landmark?.glitched_name || 'Pro Croquet Hall of Fame';
-    const propUrl = resolvePackPropUrl(pack.pack_id, 'prop_croquet_glitch');
+    const propUrl = resolvePackPropUrl(pack.pack_id, 'prop_croquet_glitch')
+      || (pack.pack_id === 'us_oh_canton' ? './assets/packs/us_oh_canton/prop_croquet_glitch.webp' : null);
     const marqueeSvg = `
       <defs>
         <clipPath id="croquet-marquee-clip">
@@ -4717,15 +4747,17 @@ const Engine = (() => {
 
     if (propUrl) {
       return `
-        <g id="dome-glitch-overlay" class="sprite-entity" data-sprite-id="croquet_dome_glitch" transform="translate(597, 22)">
-          <image class="dome-glitch-overlay" href="${esc(propUrl)}" x="0" y="0" width="180" height="144" preserveAspectRatio="xMidYMid meet" onerror="this.style.display='none';const fb=this.nextElementSibling;if(fb)fb.style.display='inline';" />
+        <g id="dome-glitch-overlay" data-sprite-id="croquet_dome_glitch" transform="translate(597, 22)" pointer-events="none">
+          <g class="dome-glitch-overlay">
+            <image href="${esc(propUrl)}" x="0" y="0" width="180" height="144" preserveAspectRatio="xMidYMid meet" onerror="this.style.display='none';const fb=this.parentElement?.nextElementSibling;if(fb)fb.style.display='inline';" />
+          </g>
           <g style="display:none;">${marqueeSvg}</g>
         </g>
       `;
     }
 
     return `
-      <g id="dome-glitch-overlay" class="sprite-entity" data-sprite-id="croquet_dome_glitch" transform="translate(597, 22)">
+      <g id="dome-glitch-overlay" data-sprite-id="croquet_dome_glitch" transform="translate(597, 22)" pointer-events="none">
         ${marqueeSvg}
       </g>
     `;
@@ -4844,15 +4876,10 @@ const Engine = (() => {
     const entityById = Object.fromEntries(visibleEntities.map(e => [e.id, e]));
     dom.sceneSvg.querySelectorAll('.hotspot').forEach(el => {
       const id = el.dataset.id;
-      const spriteEl = dom.sceneSvg.querySelector(`[data-sprite-id="${id}"]`);
       el.addEventListener('mouseenter', () => {
-        el.classList.add('hovered');
-        if (spriteEl) spriteEl.classList.add('hovered');
         updateSentence(el.dataset.name);
       });
       el.addEventListener('mouseleave', () => {
-        el.classList.remove('hovered');
-        if (spriteEl) spriteEl.classList.remove('hovered');
         updateSentence();
       });
       el.addEventListener('click', (ev) => {
@@ -5670,7 +5697,7 @@ const Engine = (() => {
     renderInventory();
     renderScene();
     updateBadges();
-    setVerb('smart');
+    setSmartMode(true);
     if (loaded.restored) {
       const scrTitle = packMeta.screensById[state.screen]?.title || state.screen;
       say('Narrator', `Resumed saved ${pack.city_metadata.city_name} progress in ${scrTitle}.`);
@@ -5703,19 +5730,24 @@ const Engine = (() => {
     window.addEventListener('keydown', unlockOnce, { passive: true });
 
     // Wire up UI controls
-    dom.verbGrid.querySelectorAll('.verb-btn').forEach(btn => {
-      btn.onclick = () => {
+    if (dom.btnSmartToggle) {
+      dom.btnSmartToggle.onclick = () => {
         SFX.click();
-        setVerb(btn.dataset.verb);
+        setSmartMode(!state.smartMode);
       };
+    }
+
+    const onManualVerbSelect = (chosenVerb) => {
+      SFX.click();
+      setSmartMode(false, { verb: chosenVerb });
+    };
+
+    dom.verbGrid.querySelectorAll('.verb-btn').forEach(btn => {
+      btn.onclick = () => onManualVerbSelect(btn.dataset.verb);
     });
 
     dom.mobileVerbStrip.querySelectorAll('.mobile-verb-btn').forEach(btn => {
-      btn.onclick = () => {
-        SFX.click();
-        const nextVerb = state.verb === btn.dataset.verb ? 'smart' : btn.dataset.verb;
-        setVerb(nextVerb);
-      };
+      btn.onclick = () => onManualVerbSelect(btn.dataset.verb);
     });
 
     dom.btnMenuToggle.onclick = toggleMobileMenu;

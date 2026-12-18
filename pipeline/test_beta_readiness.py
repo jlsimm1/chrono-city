@@ -264,6 +264,22 @@ class TestBetaReadinessAndScoutSeo(unittest.TestCase):
         ):
             self.assertIn(prop_stem, sprites_manifest.get("props", {}).get("us_oh_canton", []))
 
+    def test_smart_toggle_separated_large_stage_and_no_hover_glow(self) -> None:
+        html = (PUBLIC_DIR / "index.html").read_text(encoding="utf-8")
+        css = (PUBLIC_DIR / "styles.css").read_text(encoding="utf-8")
+        js = (PUBLIC_DIR / "engine.js").read_text(encoding="utf-8")
+
+        self.assertIn('id="btn-smart-toggle"', html)
+        self.assertIn('aria-pressed="true"', html)
+        verb_grid_section = html.split('id="verb-grid"', 1)[1].split("</div>", 1)[0]
+        self.assertNotIn('data-verb="smart"', verb_grid_section)
+        self.assertIn("setSmartMode", js)
+
+        self.assertIn("aspect-ratio: 960 / 430", css)
+        self.assertNotIn("max-width: 1060px", css)
+        self.assertNotIn(".sprite-entity.hovered", css)
+        self.assertNotIn(".classList.add('hovered')", js)
+
 
 if __name__ == "__main__":
     unittest.main()
