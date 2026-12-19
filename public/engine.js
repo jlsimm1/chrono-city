@@ -1,6 +1,6 @@
 /**
  * CHRONO-CITY Adventure Engine (v1.0)
- * Data-driven SCUMM-style point-and-click engine that dynamically loads
+ * Data-driven retro point-and-click engine that dynamically loads
  * any City Pack JSON conforming to packs/schema-v1.json.
  */
 

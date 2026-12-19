@@ -7,3 +7,6 @@ Thumbs.db
 .env
 raw_art/
 pipeline/.cache/
+
+# Agent working rules stay local and private
+.antigravity/

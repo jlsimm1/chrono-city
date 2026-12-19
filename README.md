@@ -1,86 +1,64 @@
-# Chrono-City — Point & Click Time-Travel Adventure Starter
+# Chrono-City
 
-A modular, data-driven *Day of the Tentacle*-inspired point-and-click adventure engine that launches with **Canton, Ohio (Act 1: Kickoff at Auto Row)** and dynamically loads interchangeable City Pack JSON files.
+**A point-and-click time-travel adventure set in real cities, with a pipeline that builds a new city from open data.**
 
-## Folder Structure
+![Centennial Plaza, Canton, Ohio, in the present day](public/assets/packs/us_oh_canton/bg_present_plaza.webp)
 
-```text
-chrono-city-starter/
-├── public/                        # Static web root (deployed to SetraHost cPanel or GitHub Pages)
-│   ├── index.html                 # Game UI shell
-│   ├── styles.css                 # Retro SCUMM-style theme
-│   ├── engine.js                  # 100% data-driven game engine (fetches JSON packs dynamically)
-│   └── packs/
-│       ├── manifest.json          # Lists available city packs for the in-game switcher
-│       ├── schema-v1.json         # Formal JSON Schema for all city packs
-│       ├── us_oh_canton.json      # Hand-crafted Canton, Ohio Act 1 pack (default)
-│       └── us_oh_akron.json       # Demo second city pack (Akron, Ohio) to test live city swapping
-├── pipeline/                      # Off-server Python tooling (never uploaded to public_html)
-│   ├── generate_city.py           # Queries OpenStreetMap, Wikidata & Overpass to build new city packs
-│   ├── validate_packs.py          # Validates all packs against schema-v1.json
-│   └── requirements.txt
-├── .github/workflows/
-│   ├── deploy.yml                 # Auto-deploys ./public/ to SetraHost cPanel via FTP on every push
-│   └── generate-city.yml          # Manual GitHub Action to generate a new city pack from GitHub UI
-├── .cpanel.yml                    # Optional config if using cPanel's built-in Git Version Control
-└── README.md
-```
+> In development. Built by Jeff Simmons with a team of AI agents in Google Antigravity. The preview site is not public yet.
 
----
+## The game
 
-## 1. Run Locally (30 Seconds)
+Something has gone wrong with time in Canton, Ohio. You walk the city across more than two centuries, talk to the people there, pick up and combine objects, and put history back on track.
 
-Because modern browsers block `fetch()` calls on local `file://` paths, start a tiny local web server from inside `public/`:
+- **A three-act campaign in Canton, Ohio,** that moves between 1896, the early 1900s, 1963, the present day and a future Canton in 2126.
+- **Illustrated scenes:** 18 background plates for Canton, animated characters with walk cycles, idle breathing, blinks and lip-sync, and props that change on screen when you fix them.
+- **Classic verbs, modern play:** Look, Talk, Pick Up, Use, Open, Give and Combine, a map, a history log, a hotspot magnifier, full keyboard play, and a stage that scales from a phone to a large desktop.
+- **Real history in every scene.** Each city's places, people and dates come from public sources, and history cards tell the player what really happened there.
+
+| 1896 | 2126 |
+| --- | --- |
+| ![A Victorian front porch in 1896](public/assets/packs/us_oh_canton/bg_act3_front_porch_1896.webp) | ![A future Canton skyline in 2126](public/assets/packs/us_oh_canton/bg_act3_future_2126.webp) |
+
+## Any city, built from open data
+
+The game engine knows nothing about Canton. Every city is a JSON pack that follows a published schema, and the engine loads whichever pack the player picks. Seven packs are playable now: Canton, Akron, Cleveland, Columbus, Marietta and North Canton in Ohio, and Pittsburgh in Pennsylvania.
+
+A Python pipeline builds a new city in stages:
+
+1. **Gather** a city dossier from Wikidata, Wikipedia and OpenStreetMap, keeping out places that belong to neighbouring towns.
+2. **Compile** the dossier into scenes, items and a puzzle graph.
+3. **Add humour** with a comedy pass that may not change any fact.
+4. **Fetch art** that is openly licensed on Wikimedia.
+5. **Prove it can be finished:** a solver walks the puzzle graph and the build fails if any city cannot be completed.
+
+A new city can be generated from GitHub's Actions tab with a city and state name.
+
+## How it is tested
+
+- 39 Python unit tests cover the city pipeline, the character sprites and beta readiness.
+- On every push, GitHub Actions checks each city pack against the schema and proves it can be finished, and deploys only if every pack passes.
+
+## Built with
+
+JavaScript, HTML and CSS (no framework) for the game. Python for the city pipeline. JSON Schema for the city packs. GitHub Actions for tests and deploys.
+
+## Run it locally
 
 ```bash
 cd public
 python3 -m http.server 8000
 ```
 
-Then open **http://localhost:8000** in your browser.
-*(Tip: You can also open a specific pack directly via URL, e.g., `http://localhost:8000/?pack=us_oh_akron`, or click **Load JSON Pack** in the top bar to test any local `.json` file.)*
+Then open http://localhost:8000. Add `?pack=us_pa_pittsburgh` (or any pack name in `public/packs/manifest.json`) to load another city.
 
----
-
-## 2. Upload to GitHub
-
-1. Create a new repository on GitHub (e.g., `chrono-city`).
-2. Unzip this starter folder and push it up:
-   ```bash
-   cd chrono-city-starter
-   git init
-   git add .
-   git commit -m "Initial Chrono-City starter with Canton Act 1 dynamic JSON engine"
-   git branch -M main
-   git remote add origin https://github.com/YOUR_USERNAME/chrono-city.git
-   git push -u origin main
-   ```
-
----
-
-## 3. Auto-Deploy to SetraHost (cPanel)
-
-### Option A: Automated FTP Deploy via GitHub Actions (Recommended)
-1. In your SetraHost **cPanel**, open **FTP Accounts** and create a dedicated FTP user pointing to `/public_html` (or your subdomain directory).
-2. In your GitHub repo, go to **Settings → Secrets and variables → Actions → New repository secret** and add:
-   - `FTP_SERVER` (e.g., `ftp.yourdomain.com`)
-   - `FTP_USERNAME` (e.g., `deploy@yourdomain.com`)
-   - `FTP_PASSWORD`
-3. Every push to `main` now validates your JSON packs and automatically syncs `public/` live to SetraHost.
-
-### Option B: GitHub Pages (Instant Free Preview)
-In GitHub **Settings → Pages**, deploy from a GitHub Action or point a domain directly to your `public/` files.
-
----
-
-## 4. Generate a New City Pack
-
-Run the generator locally:
+To build a city pack yourself:
 
 ```bash
 pip install -r pipeline/requirements.txt
-python pipeline/generate_city.py --city "Pittsburgh" --state "Pennsylvania" --tree "Eastern Hemlock"
+python pipeline/build_city.py --city Toledo --state OH
 python pipeline/validate_packs.py
 ```
 
-Or run it directly from GitHub's **Actions → Generate New City Pack → Run workflow** tab!
+## About
+
+Chrono-City is one of several products I build with AI agents. More about me and my work: [github.com/jlsimm1](https://github.com/jlsimm1).

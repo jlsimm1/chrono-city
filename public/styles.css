@@ -360,7 +360,7 @@ button:active { transform: translateY(1px); }
   display: block;
 }
 
-/* Day-of-the-Tentacle Character Idle, Blink & Lip-Sync Animations */
+/* Character Idle, Blink & Lip-Sync Animations */
 .char-breathe {
   transform-box: fill-box;
   transform-origin: center bottom;
@@ -657,7 +657,7 @@ button:active { transform: translateY(1px); }
   font-weight: 900;
 }
 
-/* Sentence Line (Classic SCUMM) */
+/* Sentence Line (classic verb style) */
 .sentence-bar {
   text-align: center;
   padding: 4px 10px;
@@ -670,8 +670,8 @@ button:active { transform: translateY(1px); }
   min-height: 26px;
 }
 
-/* SCUMM Bottom Deck */
-.scumm-deck {
+/* Verb Bottom Deck */
+.verb-deck {
   display: flex;
   align-items: stretch;
   gap: 10px;
@@ -680,7 +680,7 @@ button:active { transform: translateY(1px); }
 }
 
 @media (max-width: 820px) {
-  .scumm-deck {
+  .verb-deck {
     flex-wrap: wrap;
   }
 }
@@ -1303,7 +1303,7 @@ button:active { transform: translateY(1px); }
 
 .cors-banner.show { display: block; }
 
-/* Mobile & Touch SCUMM UX (< 680px) */
+/* Mobile & Touch Verb UX (< 680px) */
 @media (max-width: 679px) {
   body {
     padding: 0;
@@ -1535,7 +1535,7 @@ button:active { transform: translateY(1px); }
     padding: 5px 8px;
   }
 
-  .scumm-deck {
+  .verb-deck {
     flex-direction: column;
     padding: 8px 10px;
     gap: 8px;
