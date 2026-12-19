@@ -3,7 +3,7 @@ Chrono-City Character Sprite Drop-In Guide
 
 engine.js automatically checks `public/assets/chars/sprites.json` to hot-swap
 high-resolution transparent character sprites (`128x230` @2x WebP) onto Layer 1
-and falls back cleanly to the cel-shaded Day-of-the-Tentacle SVG rigs when absent.
+and falls back cleanly to the cel-shaded SVG rigs when absent.
 
 1. Shared Protagonist (`public/assets/chars/`):
    - sam_idle.webp

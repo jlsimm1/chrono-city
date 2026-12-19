@@ -3,7 +3,7 @@
 Chrono-City Comedy & Banter Polish Pass (Phase 4C)
 ===================================================
 Polishes NPC dialogue, intro banners, and interactive entity feedback into
-snappy LucasArts/Day-of-the-Tentacle-style comedic banter while strictly locking
+snappy classic adventure-game comedic banter while strictly locking
 immutable puzzle tokens (`item_id`, `combination_code`, flag names, verified
 years, and proper nouns) and falling back safely to the original line on any
 token mismatch.
@@ -263,7 +263,7 @@ def _deterministic_comedy_rewrite(
     original: str, context: Dict[str, Any], pack_tokens: Dict[str, Any]
 ) -> str:
     """
-    Apply deterministic LucasArts-inspired comedic banter polish while keeping
+    Apply deterministic classic adventure-game comedic banter polish while keeping
     every immutable token verbatim.
     """
     slot = context.get("slot", "")
