@@ -426,11 +426,11 @@ button:active { transform: translateY(1px); }
   display: none;
 }
 
-.char-rig.is-talking .char-sprite-img[data-pose="idle"] {
+.char-rig.has-talk-pose.is-talking .char-sprite-img[data-pose="idle"] {
   display: none;
 }
 
-.char-rig.is-talking .char-sprite-img[data-pose="talk"] {
+.char-rig.has-talk-pose.is-talking .char-sprite-img[data-pose="talk"] {
   display: inline;
 }
 

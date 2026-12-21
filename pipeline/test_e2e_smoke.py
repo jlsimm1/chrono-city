@@ -167,6 +167,24 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
         complete_act_block = self.engine_js.split("if (type === 'complete_act')", 1)[1].split("function handleAct3Hotspot", 1)[0]
         self.assertIn("alreadyDone", complete_act_block)
 
+        # Verify bootPack resets transient UI/walk/filter state & clears bgPlateImg when switching to SVG-only packs (Akron)
+        boot_block = self.engine_js.split("function bootPack(", 1)[1].split("async function loadPackByUrl(", 1)[0]
+        for reset_stmt in (
+            "previewActId = null;",
+            "bannerDismissed = false;",
+            "historyFilter = 'all';",
+            "cancelWalk();",
+            "stopTalkAnimation();",
+            "sam.screen = null;",
+            "clearHotspotMagnifier();",
+            "closeDialogue();",
+            "closeAllModals();",
+            "setSmartMode(true);",
+        ):
+            self.assertIn(reset_stmt, boot_block, msg=f"bootPack missing state reset: {reset_stmt}")
+        self.assertIn("dom.bgPlateImg.removeAttribute('src');", self.engine_js)
+        self.assertIn("if (saved.pack_id && saved.pack_id !== loadedPack.pack_id)", self.engine_js)
+
     def test_notebook_and_clue_state_persistence_contracts_on_non_canton_packs(self) -> None:
         # Engine persistence & notebook contracts
         for contract in (
@@ -194,6 +212,21 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
             for card in cards:
                 self.assertRegex(str(card.get("source_url") or ""), r"^https?://")
                 self.assertTrue(card.get("unlock_flag"), msg=f"{pid}/{card['card_id']} missing unlock_flag")
+
+        # Canton flagship 20-card notebook persistence & fresh-state flag coverage
+        canton = self.packs_by_id["us_oh_canton"]
+        canton_cards = canton.get("history_cards") or []
+        self.assertEqual(len(canton_cards), 20)
+        fresh_flags_block = self.engine_js.split("function createFreshState(", 1)[1].split("function normalizePack(", 1)[0]
+        for card in canton_cards:
+            uflag = card.get("unlock_flag") or ""
+            self.assertTrue(uflag, msg=f"us_oh_canton/{card['card_id']} missing unlock_flag")
+            for ckey in ("title", "landmark", "summary", "fun_fact"):
+                self.assertTrue(card.get(ckey), msg=f"us_oh_canton/{card['card_id']} missing {ckey}")
+            self.assertIn(f"{uflag}: false" if uflag != "VISITED_PRESENT_PLAZA" else f"{uflag}: true", fresh_flags_block)
+        # Safe handling when a v1 pack (e.g. Akron) has 0 history_cards
+        self.assertIn("total > 0 ? `${Math.round((discovered / total) * 100)}%` : '0%'", self.engine_js)
+        self.assertIn("if (mergedScreen.startsWith('past_') && !mergedFlags.CHRONO_UNLOCKED)", self.engine_js)
 
     def test_act_1_to_3_progression_on_non_canton_packs(self) -> None:
         # Akron (schema v1, Act 1)
@@ -340,12 +373,18 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
             self.assertEqual(unlocked_cards, all_card_ids, msg=f"{pid} failed to unlock all history cards")
 
     def test_zero_missing_webp_and_svg_references_across_sprites_and_packs(self) -> None:
-        # 1. All WebP entries in sprites.json exist & are valid WebP files
+        # 1. All WebP entries in sprites.json exist, are valid WebP files, and char sprites are 128x230 transparent RGBA
+        known_char_ids: Set[str] = set()
         for stem in self.sprites.get("shared") or []:
             p = PUBLIC_DIR / "assets" / "chars" / f"{stem}.webp"
             self.assertTrue(p.is_file(), msg=f"Missing shared sprite: {p}")
             with Image.open(p) as im:
                 self.assertEqual(im.format, "WEBP", msg=str(p))
+                self.assertEqual(im.size, (128, 230), msg=f"{p} expected 128x230")
+                self.assertIn("A", im.getbands(), msg=f"{p} missing alpha channel")
+            for sfx in ("_idle", "_talk", "_walk_1", "_walk_2", "_walk_3", "_walk_4"):
+                if stem.endswith(sfx):
+                    known_char_ids.add(stem[: -len(sfx)])
 
         for pid, stems in (self.sprites.get("packs") or {}).items():
             for stem in stems:
@@ -353,6 +392,11 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
                 self.assertTrue(p.is_file(), msg=f"Missing pack char sprite: {p}")
                 with Image.open(p) as im:
                     self.assertEqual(im.format, "WEBP", msg=str(p))
+                    self.assertEqual(im.size, (128, 230), msg=f"{p} expected 128x230")
+                    self.assertIn("A", im.getbands(), msg=f"{p} missing alpha channel")
+                for sfx in ("_idle", "_talk", "_walk_1", "_walk_2", "_walk_3", "_walk_4"):
+                    if stem.endswith(sfx):
+                        known_char_ids.add(stem[: -len(sfx)])
 
         for pid, stems in (self.sprites.get("props") or {}).items():
             for stem in stems:
@@ -360,6 +404,17 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
                 self.assertTrue(p.is_file(), msg=f"Missing pack prop sprite: {p}")
                 with Image.open(p) as im:
                     self.assertEqual(im.format, "WEBP", msg=str(p))
+                    self.assertGreaterEqual(im.size[0], 100, msg=f"{p} unexpectedly narrow")
+
+        for cid in (self.sprites.get("scales") or {}):
+            self.assertIn(cid, known_char_ids, msg=f"sprites.json scales key '{cid}' has no matching sprite")
+
+        # Sam & NPC talk-pose / SVG fallback contracts (prevents invisible sprite when sam_talk.webp is absent)
+        self.assertIn(".char-rig.has-talk-pose.is-talking .char-sprite-img[data-pose=\"idle\"]", self.styles_css)
+        self.assertIn(".char-rig.has-talk-pose.is-talking .char-sprite-img[data-pose=\"talk\"]", self.styles_css)
+        self.assertNotIn(".char-rig.is-talking .char-sprite-img[data-pose=\"idle\"]", self.styles_css)
+        self.assertIn("has-talk-pose", self.engine_js)
+        self.assertIn("char-svg-fallback", self.engine_js)
 
         # 2. All .webp/.svg/.png asset refs in engine.js, index.html, styles.css, and public/packs/*.json exist
         for fname, txt in (

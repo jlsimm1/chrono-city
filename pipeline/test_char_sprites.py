@@ -243,6 +243,49 @@ class TestBuildCharSprites(unittest.TestCase):
                 self.assertEqual(s1.size[0], 220)
                 self.assertEqual(s1.getbbox()[3], s2.getbbox()[3])
 
+    def test_sam_walk_fallback_when_sam_poses_sheet_is_absent(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            raw_dir = tmp / "raw_chars"
+            pub_dir = tmp / "public"
+            raw_dir.mkdir()
+
+            sheet = Image.new("RGBA", (800, 320), (0, 255, 0))
+            for i in range(4):
+                frame = _make_solid_bg_character((200, 320), bg_color=(0, 255, 0))
+                sheet.paste(frame, (i * 200, 0))
+            sheet.save(raw_dir / "sam_walk_sheet.png", "PNG")
+
+            written = build_char_sprites.process_char_sprites(in_dir=raw_dir, public_dir=pub_dir)
+            self.assertEqual(len(written), 5)
+            for stem in ("sam_idle", "sam_walk_1", "sam_walk_2", "sam_walk_3", "sam_walk_4"):
+                p = pub_dir / "assets" / "chars" / f"{stem}.webp"
+                self.assertTrue(p.is_file(), msg=f"Missing {stem}.webp")
+                with Image.open(p) as im:
+                    self.assertEqual(im.size, (128, 230))
+                    self.assertEqual(im.format, "WEBP")
+            self.assertFalse((pub_dir / "assets" / "chars" / "sam_talk.webp").exists())
+
+            manifest = json.loads((pub_dir / "assets" / "chars" / "sprites.json").read_text(encoding="utf-8"))
+            self.assertEqual(
+                manifest["shared"],
+                ["sam_idle", "sam_walk_1", "sam_walk_2", "sam_walk_3", "sam_walk_4"],
+            )
+            self.assertNotIn("sam_talk", manifest["shared"])
+
+    def test_missing_raw_dir_writes_clean_empty_manifest(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            pub_dir = tmp / "public"
+            written = build_char_sprites.process_char_sprites(
+                in_dir=tmp / "does_not_exist",
+                public_dir=pub_dir,
+            )
+            self.assertEqual(written, [])
+            manifest = json.loads((pub_dir / "assets" / "chars" / "sprites.json").read_text(encoding="utf-8"))
+            self.assertEqual(manifest.get("shared"), [])
+            self.assertEqual(manifest.get("packs"), {})
+
 
 if __name__ == "__main__":
     unittest.main()

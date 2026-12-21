@@ -3568,15 +3568,16 @@ const Engine = (() => {
       const scaleTransform = spriteScale > 1.01
         ? `translate(32, 111) scale(${spriteScale.toFixed(3)}) translate(-32, -111)`
         : '';
+      const hasTalkPose = Boolean(talkImgUrl);
       const talkTag = talkImgUrl
-        ? `<image class="char-sprite-img" data-pose="talk" href="${esc(talkImgUrl)}" x="0" y="0" width="64" height="115" preserveAspectRatio="xMidYMax meet" />`
+        ? `<image class="char-sprite-img" data-pose="talk" href="${esc(talkImgUrl)}" x="0" y="0" width="64" height="115" preserveAspectRatio="xMidYMax meet" onerror="this.style.display='none';this.closest('.char-rig')?.classList.remove('has-talk-pose');" />`
         : '';
       return `
-        <g class="char-rig" data-char-id="${esc(charId)}" data-speaker-keys="${keysAttr}" data-active-mouth="0">
+        <g class="char-rig${hasTalkPose ? ' has-talk-pose' : ''}" data-char-id="${esc(charId)}" data-speaker-keys="${keysAttr}" data-active-mouth="0">
           <ellipse cx="32" cy="110" rx="20" ry="5" fill="rgba(26,22,37,0.36)" />
           <g transform="translate(0, ${offsetY}) ${scaleTransform}">
             <g class="char-breathe" style="animation-delay: ${delay}s;">
-              <image class="char-sprite-img" data-pose="idle" href="${esc(idleImgUrl)}" x="0" y="0" width="64" height="115" preserveAspectRatio="xMidYMax meet" onerror="this.style.display='none';const fb=this.closest('.char-rig')?.querySelector('.char-svg-fallback');if(fb)fb.style.display='inline';" />
+              <image class="char-sprite-img" data-pose="idle" href="${esc(idleImgUrl)}" x="0" y="0" width="64" height="115" preserveAspectRatio="xMidYMax meet" onerror="this.style.display='none';const rig=this.closest('.char-rig');if(rig){rig.classList.remove('has-talk-pose');const fb=rig.querySelector('.char-svg-fallback');if(fb)fb.style.display='inline';}" />
               ${talkTag}
             </g>
             <g class="char-svg-fallback" style="display:none;">${svgRigHtml}</g>
@@ -4467,15 +4468,16 @@ const Engine = (() => {
 
     if (spriteUrl) {
       const samTalkUrl = frame === 'idle' ? resolveCharSpriteUrl(packId, 'sam', 'talk') : null;
+      const hasTalkPose = Boolean(samTalkUrl);
       const samTalkTag = samTalkUrl
-        ? `<image class="char-sprite-img" data-pose="talk" href="${esc(samTalkUrl)}" x="0" y="0" width="64" height="115" preserveAspectRatio="xMidYMax meet" />`
+        ? `<image class="char-sprite-img" data-pose="talk" href="${esc(samTalkUrl)}" x="0" y="0" width="64" height="115" preserveAspectRatio="xMidYMax meet" onerror="this.style.display='none';this.closest('.char-rig')?.classList.remove('has-talk-pose');" />`
         : '';
       const imgBody = `
-        <image class="char-sprite-img" data-pose="idle" href="${esc(spriteUrl)}" x="0" y="0" width="64" height="115" preserveAspectRatio="xMidYMax meet" onerror="this.style.display='none';const fb=this.closest('.char-rig')?.querySelector('.char-svg-fallback');if(fb)fb.style.display='inline';" />
+        <image class="char-sprite-img" data-pose="idle" href="${esc(spriteUrl)}" x="0" y="0" width="64" height="115" preserveAspectRatio="xMidYMax meet" onerror="this.style.display='none';const rig=this.closest('.char-rig');if(rig){rig.classList.remove('has-talk-pose');const fb=rig.querySelector('.char-svg-fallback');if(fb)fb.style.display='inline';}" />
         ${samTalkTag}
       `;
       return `
-        <g class="char-rig" data-char-id="sam" data-speaker-keys="Sam" data-active-mouth="0">
+        <g class="char-rig${hasTalkPose ? ' has-talk-pose' : ''}" data-char-id="sam" data-speaker-keys="Sam" data-active-mouth="0">
           <ellipse cx="32" cy="110" rx="20" ry="5.5" fill="rgba(26,22,37,0.4)" />
           ${frame === 'idle' ? `<g class="char-breathe" style="animation-delay: 0s;">${imgBody}</g>` : imgBody}
           <g class="char-svg-fallback" style="display:none;">${samSvgRig}</g>
