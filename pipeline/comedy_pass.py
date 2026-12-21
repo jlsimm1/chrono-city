@@ -151,10 +151,16 @@ def extract_immutable_tokens(pack: Dict[str, Any]) -> Dict[str, Any]:
     pto = founder.get("past_trigger_objects") or {}
     _add_noun(proper_nouns, pto.get("worker_name"))
 
-    for scr in pack.get("screens") or []:
+    raw_screens = pack.get("screens")
+    screens_iter = raw_screens.values() if isinstance(raw_screens, dict) else (raw_screens or [])
+    for scr in screens_iter:
+        if not isinstance(scr, dict):
+            continue
         if scr.get("era") is not None:
             verified_years.add(str(scr["era"]))
         for ent in scr.get("entities") or []:
+            if not isinstance(ent, dict):
+                continue
             _collect_flags_from_value(ent.get("visible_if"), flag_names, item_ids)
             _collect_flags_from_value(ent.get("action"), flag_names, item_ids)
             _collect_flags_from_value(ent.get("state_overrides"), flag_names, item_ids)
@@ -269,9 +275,9 @@ def _deterministic_comedy_rewrite(
     slot = context.get("slot", "")
     city = context.get("city_name", "town")
 
-    # Targeted high-impact banter polish per narrative slot
+    # Targeted high-impact banter polish per narrative slot (idempotent)
     if slot == "intro_banner":
-        if "flickers into" in original and "That can't be zoning-board approved." not in original:
+        if "flickers into" in original and "zoning board" not in original.lower():
             return f"{original} (No, the zoning board definitely didn't approve that.)"
     elif slot == "tour_guide.glitched":
         if "Help!" in original and "chronometer" not in original.lower():
@@ -284,61 +290,61 @@ def _deterministic_comedy_rewrite(
         if "Amazing!" in original:
             return original.replace("Amazing!", "Phew—my tour brochure stopped vibrating!", 1)
     elif slot == "showroom_intro.1":
-        if "nowhere to sit" in original:
+        if "nowhere to sit" in original and "standing-room-only upholstery" not in original:
             return f"{original} Nothing kills a historic vote like standing-room-only upholstery."
     elif slot == "showroom_intro.2":
-        if "sweltering in here" in original:
+        if "sweltering in here" in original and "hydrate before signing" not in original:
             return f"{original} Even time travelers hydrate before signing history."
     elif slot == "ralph_hay.greeting_default":
         if "Quick, traveler!" in original:
             return original.replace("Quick, traveler!", "Thank goodness—someone who actually looks like they own a wrench!", 1)
     elif slot == "ralph_hay.greeting_progress":
-        if "Great headway!" in original:
+        if "Great headway!" in original and "becoming a footnote" not in original:
             return f"{original} We're one signature away from not becoming a footnote."
     elif slot == "jim_thorpe.before_beer":
-        if "stay for the vote!" in original:
+        if "stay for the vote!" in original and "delegate bylaws" not in original:
             return f"{original} Dry charters are strictly against delegate bylaws."
     elif slot == "jim_thorpe.after_beer":
         if "Refreshing!" in original:
             return "Cold, crisp, and historically accurate! Now crack that iron safe before the ice melts!"
     elif slot == "george_halas.before_car":
-        if "running-board seating!" in original:
+        if "running-board seating!" in original and "tool crate" not in original:
             return f"{original} I refuse to ratify history while squatting on a tool crate."
     elif slot == "george_halas.after_car":
         if "executive seating!" in original:
             return "Now THAT'S first-class running-board ergonomics! Hand over the charter!"
     elif slot == "mechanic.before_fix":
-        if "Bring me" in original:
+        if "Bring me" in original and "mechanic cry" not in original:
             return f"{original} Dry metal makes this mechanic cry."
     elif slot == "mechanic.on_fix":
-        if "Fits like a dream!" in original:
+        if "Fits like a dream!" in original and "pocket watch" not in original:
             return f"Spins smoother than a pocket watch! {original}"
     elif slot == "bartender.no_password":
         if "no pour!" in original:
             return "Back-alley house rules, pal. No secret password, no tin pail—not even for a time traveler."
     elif slot == "bartender.on_pour":
-        if "keep it discreet!" in original:
+        if "keep it discreet!" in original and "radiator coolant" not in original:
             return f"{original} If the constable asks, it's artisanal {city} radiator coolant."
     elif slot == "bartender.after_pour":
-        if "Good luck" in original:
+        if "Good luck" in original and "cobblestones" not in original:
             return f"{original} Try not to spill history on the cobblestones."
     elif slot == "parks_worker.before_pin":
-        if "City orders" in original:
+        if "City orders" in original and "extra mystery" not in original:
             return f"{original} Nobody told me the soil came with extra mystery."
     elif slot == "parks_worker.after_pin":
-        if "Safely replanted" in original:
+        if "Safely replanted" in original and "Zero future lockboxes harmed" not in original:
             return f"{original} Zero future lockboxes harmed in the making of this park!"
     elif slot == "act2.intro_banner":
-        if "CHRONOMETER ALERT:" in original and "broom" not in original.lower():
+        if "CHRONOMETER ALERT:" in original and "swept under the rug" not in original.lower():
             return f"{original} Better grab a wrench before history gets swept under the rug!"
     elif slot == "act3.intro_banner":
         if "FINAL CHRONOMETER SURGE:" in original and "buckle" not in original.lower():
             return f"{original} Time-buckle up!"
     elif slot == "entity.action.missing_text":
-        if original.startswith("Locked:") or original.startswith("Socket both"):
+        if (original.startswith("Locked:") or original.startswith("Socket both")) and "No brute-forcing the timeline today!" not in original:
             return f"{original} (No brute-forcing the timeline today!)"
     elif slot == "entity.action.done_text":
-        if original.startswith("Already"):
+        if original.startswith("Already") and "One miracle per visit!" not in original:
             return f"{original} One miracle per visit!"
 
     return original
@@ -489,7 +495,11 @@ def apply_comedy_pass(
         "done_text",
         "restored_text",
     )
-    for scr in out.get("screens") or []:
+    raw_screens = out.get("screens")
+    screens_iter = raw_screens.values() if isinstance(raw_screens, dict) else (raw_screens or [])
+    for scr in screens_iter:
+        if not isinstance(scr, dict):
+            continue
         for ent in scr.get("entities") or []:
             act = ent.get("action")
             if isinstance(act, dict):

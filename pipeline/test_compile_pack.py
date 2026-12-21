@@ -238,6 +238,107 @@ class TestCompilePack(unittest.TestCase):
         ok_akron, errs_akron = verify_graph.verify_pack_solvability(akron)
         self.assertTrue(ok_akron, msg=f"us_oh_akron.json failed: {errs_akron}")
 
+    def test_compiled_act2_act3_use_declarative_sprites_and_comedy_gate(self) -> None:
+        dossier = ingest_city.harvest_city(
+            city="Cleveland",
+            state="OH",
+            country="US",
+            acts="auto",
+            offline_mock=True,
+            mock_profile="rich",
+        )
+        pack, diag = compile_pack.compile_and_verify(dossier, acts="auto", apply_comedy=True)
+        self.assertIsNotNone(diag["comedy_stats"])
+        self.assertEqual(diag["comedy_stats"]["fallbacks_triggered"], 0)
+        self.assertGreater(diag["comedy_stats"]["lines_polished"], 0)
+
+        expansion_screens = [
+            s for s in pack["screens"] if s["screen_id"].startswith(("act2_", "act3_"))
+        ]
+        self.assertGreaterEqual(len(expansion_screens), 6)
+        for scr in expansion_screens:
+            for ent in scr.get("entities") or []:
+                self.assertTrue(
+                    ent.get("sprite_kind"),
+                    msg=f"Expansion entity {ent['entity_id']} missing declarative sprite_kind",
+                )
+                self.assertNotIn("prop_", str(ent.get("sprite") or ""))
+
+    def test_compiled_offline_art_produces_zero_404_assets(self) -> None:
+        dossier = ingest_city.harvest_city(
+            city="Oberlin",
+            state="OH",
+            country="US",
+            acts="2",
+            offline_mock=True,
+            mock_profile="rich",
+        )
+        with tempfile.TemporaryDirectory() as tmpdir:
+            pub_dir = Path(tmpdir) / "public"
+            pack, diag = compile_pack.compile_and_verify(
+                dossier,
+                acts="2",
+                art_mode="wikimedia",
+                art_offline=True,
+                public_dir=pub_dir,
+            )
+            self.assertIsNotNone(diag["art_stats"])
+            for scr in pack["screens"]:
+                bg = scr.get("bg_asset")
+                if bg:
+                    self.assertTrue((pub_dir / bg).is_file(), msg=f"Missing compiled bg_asset {bg}")
+            ok, errs = verify_graph.verify_pack_solvability(pack)
+            self.assertTrue(ok, msg=errs)
+
+    def test_cross_pack_zero_404_assets_and_non_canton_svg_fallback_isolation(self) -> None:
+        public_dir = REPO_ROOT / "public"
+        manifest = json.loads((public_dir / "packs" / "manifest.json").read_text(encoding="utf-8"))
+        sprites = json.loads((public_dir / "assets" / "chars" / "sprites.json").read_text(encoding="utf-8"))
+
+        for entry in manifest["packs"]:
+            pid = entry["pack_id"]
+            pack_path = public_dir / entry["file"]
+            self.assertTrue(pack_path.is_file(), msg=f"Missing pack file {pack_path}")
+            pack_data = json.loads(pack_path.read_text(encoding="utf-8"))
+            screens = pack_data.get("screens")
+            if isinstance(screens, list):
+                for scr in screens:
+                    bg = scr.get("bg_asset")
+                    if bg:
+                        self.assertTrue(
+                            (public_dir / bg).is_file(),
+                            msg=f"{pid}/{scr['screen_id']} missing bg_asset {bg}",
+                        )
+            if pid != "us_oh_canton":
+                self.assertEqual(
+                    sprites.get("props", {}).get(pid, []),
+                    [],
+                    msg=f"Non-Canton pack {pid} should fall back to SVG instead of referencing Canton props",
+                )
+
+        for stem in sprites.get("shared") or []:
+            self.assertTrue((public_dir / "assets" / "chars" / f"{stem}.webp").is_file())
+        for pid, stems in (sprites.get("packs") or {}).items():
+            for stem in stems:
+                self.assertTrue((public_dir / "assets" / "packs" / pid / "chars" / f"{stem}.webp").is_file())
+        for pid, stems in (sprites.get("props") or {}).items():
+            for stem in stems:
+                self.assertTrue((public_dir / "assets" / "packs" / pid / f"{stem}.webp").is_file())
+
+        engine_js = (public_dir / "engine.js").read_text(encoding="utf-8")
+        self.assertIn("if (ent.sprite_kind)", engine_js)
+        self.assertIn("renderDeclarativeEntitySprite(ent)", engine_js)
+        self.assertIn("if (!propUrl) {\n      return fallbackSvg;", engine_js.replace("\r\n", "\n"))
+        for prop_stem in (
+            "prop_spangler_vacuum",
+            "prop_kilgen_organ",
+            "prop_georges_jukebox",
+            "prop_hof_bust_glitched",
+            "prop_hof_bust_restored",
+        ):
+            self.assertIn(prop_stem, engine_js)
+            self.assertIn(prop_stem, sprites.get("props", {}).get("us_oh_canton", []))
+
 
 if __name__ == "__main__":
     unittest.main()
