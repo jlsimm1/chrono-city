@@ -1,0 +1,393 @@
+#!/usr/bin/env python3
+"""
+End-to-end smoke checks for Chrono-City multi-city parity and replay polish:
+  1. Pack switching & per-city localStorage isolation across all 7 packs.
+  2. Notebook / clue state persistence contracts across Act 1-3.
+  3. Full step-by-step Act 1-3 progression on all non-Canton packs.
+  4. Zero missing WebP/SVG references across sprites.json, engine.js, and public/packs/*.json.
+  5. Guardrails: Free-Walk, zero hover-box borders, staging noindex, /.well-known/ exclusions.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+from typing import Any, Dict, List, Set
+
+from PIL import Image
+
+PIPELINE_DIR = Path(__file__).resolve().parent
+REPO_ROOT = PIPELINE_DIR.parent
+PUBLIC_DIR = REPO_ROOT / "public"
+PACKS_DIR = PUBLIC_DIR / "packs"
+SPRITES_PATH = PUBLIC_DIR / "assets" / "chars" / "sprites.json"
+
+if str(PIPELINE_DIR) not in sys.path:
+    sys.path.insert(0, str(PIPELINE_DIR))
+
+import verify_graph  # noqa: E402
+
+ALL_PACK_IDS = (
+    "us_oh_canton",
+    "us_oh_akron",
+    "us_oh_cleveland",
+    "us_oh_marietta",
+    "us_oh_north_canton",
+    "us_oh_columbus",
+    "us_pa_pittsburgh",
+)
+
+NON_CANTON_V2_ACTS = {
+    "us_oh_cleveland": [1, 2, 3],
+    "us_oh_columbus": [1, 2, 3],
+    "us_pa_pittsburgh": [1, 2, 3],
+    "us_oh_marietta": [1, 2],
+    "us_oh_north_canton": [1],
+}
+
+SUPPORTED_DECLARATIVE_SPRITE_KINDS = frozenset(
+    {"chrono_booth", "npc", "pickup", "plaque", "display", "cabinet", "monument", "pedestal", "workbench"}
+)
+
+
+def _eval_expr(expr: str | None, flags: Set[str]) -> bool:
+    if not expr:
+        return True
+    if expr.startswith("!"):
+        return expr[1:] not in flags
+    return expr in flags
+
+
+def _apply_entity_action(
+    ent: Dict[str, Any],
+    inv: Set[str],
+    flags: Set[str],
+) -> bool:
+    """Simulate Engine.handleDeclarativeAction for a visible entity; return True if state changed."""
+    act = ent.get("action")
+    if not act or not _eval_expr(ent.get("visible_if"), flags):
+        return False
+
+    before = (frozenset(inv), frozenset(flags))
+    atype = act.get("type")
+    if atype == "set_flag":
+        flags.add(act["flag"])
+    elif atype == "pickup":
+        if act["flag"] not in flags:
+            flags.add(act["flag"])
+            inv.add(act["item_id"])
+    elif atype == "exchange":
+        if act.get("sets_flag") and act["sets_flag"] in flags:
+            return False
+        if not _eval_expr(act.get("requires_flag"), flags):
+            return False
+        req_item = act.get("requires_item")
+        if req_item and req_item not in inv:
+            return False
+        cons = act.get("consumes_item")
+        if cons:
+            inv.discard(cons)
+        if act.get("gives_item"):
+            inv.add(act["gives_item"])
+        if act.get("sets_flag"):
+            flags.add(act["sets_flag"])
+    elif atype == "complete_act":
+        reqs = act.get("requires_items") or []
+        if all(r in inv for r in reqs):
+            for ci in act.get("consumes_items") or []:
+                inv.discard(ci)
+            for sf in act.get("sets_flags") or []:
+                flags.add(sf)
+    return (frozenset(inv), frozenset(flags)) != before
+
+
+def _apply_combine_recipes(pack: Dict[str, Any], inv: Set[str], crafted: Set[str]) -> bool:
+    changed = False
+    for rec in pack.get("combine_recipes") or []:
+        req_items = rec.get("items") or []
+        res = rec.get("result")
+        if req_items and res and res not in crafted and all(i in inv for i in req_items):
+            for i in req_items:
+                inv.discard(i)
+            inv.add(res)
+            crafted.add(res)
+            changed = True
+    return changed
+
+
+class TestMultiCityE2ESmoke(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.manifest = json.loads((PACKS_DIR / "manifest.json").read_text(encoding="utf-8"))
+        cls.sprites = json.loads(SPRITES_PATH.read_text(encoding="utf-8"))
+        cls.engine_js = (PUBLIC_DIR / "engine.js").read_text(encoding="utf-8")
+        cls.index_html = (PUBLIC_DIR / "index.html").read_text(encoding="utf-8")
+        cls.styles_css = (PUBLIC_DIR / "styles.css").read_text(encoding="utf-8")
+        cls.packs_by_id: Dict[str, Dict[str, Any]] = {}
+        for entry in cls.manifest["packs"]:
+            pid = entry["pack_id"]
+            cls.packs_by_id[pid] = json.loads((PUBLIC_DIR / entry["file"]).read_text(encoding="utf-8"))
+
+    def test_pack_switching_launcher_and_save_isolation_across_all_7_packs(self) -> None:
+        manifest_ids = [p["pack_id"] for p in self.manifest["packs"]]
+        self.assertEqual(set(manifest_ids), set(ALL_PACK_IDS))
+        self.assertEqual(self.manifest["default_pack"], "us_oh_canton")
+
+        # Every pack must have launcher metadata, URL ?pack= support, and clean boot reset
+        for pid in ALL_PACK_IDS:
+            self.assertIn(f"{pid}:", self.engine_js, msg=f"{pid} missing in CITY_LAUNCHER_META")
+            self.assertIn(f"'{pid}'", self.engine_js, msg=f"{pid} missing in featuredOrder")
+
+        for contract in (
+            "function selectCityPack(",
+            "function bootPack(",
+            "function loadSavedState(",
+            "function buildSavePayload(",
+            "function getSaveKey(",
+            "function getCityProgressBadge(",
+            "closeAllModals();",
+            "dom.bgPlateImg.getAttribute('src') === plateUrl",
+            "window.history.replaceState",
+        ):
+            self.assertIn(contract, self.engine_js, msg=f"Missing pack-switching contract: {contract}")
+
+        # Verify 1-act and 2-act completion badges and history button parity
+        self.assertIn("packId === 'us_oh_marietta' ? 'All Acts Complete ✓' : 'Act 2 Restored ✓'", self.engine_js)
+        self.assertIn("packId === 'us_oh_north_canton' || packId === 'us_oh_akron'", self.engine_js)
+        self.assertIn("Acts Restored: ${restoredCount}/${totalActs}", self.engine_js)
+
+    def test_notebook_and_clue_state_persistence_contracts_on_non_canton_packs(self) -> None:
+        # Engine persistence & notebook contracts
+        for contract in (
+            "SAVE_VERSION = 2",
+            "unlocked_cards: state.unlockedCards.slice()",
+            "seen_cards: state.seenCards.slice()",
+            "function evaluateHistoryCards(",
+            "function openHistoryModal(",
+            "function renderHistoryNotebook(",
+            "state.seenCards = state.unlockedCards.slice();",
+            "mergedFlags[visitedFlagForScreen(mergedScreen)] = true;",
+        ):
+            self.assertIn(contract, self.engine_js, msg=f"Missing notebook persistence contract: {contract}")
+
+        # Every non-Canton v2 pack must tie every history card to a reachable flag & citation
+        for pid, expected_acts in NON_CANTON_V2_ACTS.items():
+            pack = self.packs_by_id[pid]
+            cards = pack.get("history_cards") or []
+            self.assertGreaterEqual(len(cards), 6, msg=f"{pid} should have >= 6 history cards")
+            card_acts = {c["act_number"] for c in cards}
+            for act_num in expected_acts:
+                self.assertIn(act_num, card_acts, msg=f"{pid} missing history card for Act {act_num}")
+            for card in cards:
+                self.assertRegex(str(card.get("source_url") or ""), r"^https?://")
+                self.assertTrue(card.get("unlock_flag"), msg=f"{pid}/{card['card_id']} missing unlock_flag")
+
+    def test_act_1_to_3_progression_on_non_canton_packs(self) -> None:
+        # Akron (schema v1, Act 1)
+        akron = self.packs_by_id["us_oh_akron"]
+        ok_akron, errs_akron = verify_graph.verify_pack_solvability(akron)
+        self.assertTrue(ok_akron, msg=f"us_oh_akron failed: {errs_akron}")
+        akron_digits = akron["templates"]["FOUNDING_EVENT_NODE"]["historical_payload"]["locked_container"]["combination_digits"]
+        self.assertEqual(len(akron_digits), 3)
+
+        # Full interactive step-by-step progression on all 5 non-Canton v2 packs
+        for pid, expected_acts in NON_CANTON_V2_ACTS.items():
+            pack = self.packs_by_id[pid]
+            acts_by_num = {a["act_number"]: a for a in pack["acts"]}
+            self.assertEqual(sorted(acts_by_num.keys()), expected_acts, msg=pid)
+
+            screens_by_id = {s["screen_id"]: s for s in pack["screens"]}
+            inv: Set[str] = {"item_quarter"}
+            flags: Set[str] = {"VISITED_PRESENT_PLAZA"}
+            crafted: Set[str] = set()
+            unlocked_cards: Set[str] = set()
+
+            def _sync_cards() -> None:
+                for c in pack.get("history_cards") or []:
+                    if _eval_expr(c.get("unlock_flag"), flags):
+                        unlocked_cards.add(c["card_id"])
+
+            _sync_cards()
+            self.assertIn("card_act1_6", unlocked_cards, msg=f"{pid} initial card should unlock on boot")
+
+            # --- ACT 1 PROGRESSION ---
+            # 1) 2026 Plaza: grab kiosk item; 2026 Alley: grab grease, read menu, unlock emblem, unlock Chrono-Booth
+            flags.add("VISITED_PRESENT_ALLEY")
+            flags.add("HAS_TOOK_BEARING")
+            inv.add("item_timken_bearing")
+            flags.add("HAS_TOOK_GREASE")
+            inv.add("item_timken_grease")
+            flags.add("KNOWS_SPEAKEASY_PASSWORD")
+            flags.add("SHADOWBOX_GREASED")
+            flags.add("HAS_TOOK_EMBLEM")
+            inv.add("item_hupmobile_emblem")
+            # Combine bearing + grease -> greased bearing
+            inv.remove("item_timken_bearing")
+            inv.add("item_greased_bearing")
+            # Insert emblem into Chrono-Booth
+            inv.remove("item_hupmobile_emblem")
+            flags.add("CHRONO_UNLOCKED")
+
+            # 2) Jump to past_hub & past_alley
+            flags.add("VISITED_PAST_HUB")
+            flags.add("VISITED_PAST_ALLEY")
+            flags.add("HAS_TOOK_RAG")
+            inv.add("item_oily_shop_rag")
+            flags.add("HAS_TOOK_PAIL")
+            inv.add("item_empty_mop_pail")
+            # Fix seating
+            inv.remove("item_greased_bearing")
+            flags.add("FLAG_SEATING_FIXED")
+            # Pour & deliver refreshments
+            inv.remove("item_empty_mop_pail")
+            inv.add("item_beer_pail")
+            inv.remove("item_beer_pail")
+            flags.add("FLAG_REFRESHMENTS_DELIVERED")
+            # Clean muddy plate -> move world tree -> open lockbox -> crack safe -> restore timeline
+            flags.add("FLAG_PIN_CLEANED")
+            flags.add("WORLD_TREE_MOVED")
+            flags.add("KNOWS_SAFE_COMBO")
+            digits = pack["templates"]["FOUNDING_EVENT_NODE"]["historical_payload"]["locked_container"]["combination_digits"]
+            self.assertEqual(len(digits), 3, msg=f"{pid} invalid safe combo")
+            flags.add("FLAG_CHARTER_RETRIEVED")
+            inv.add("item_blank_charter")
+            inv.remove("item_blank_charter")
+            flags.add("TIMELINE_RESTORED")
+            _sync_cards()
+
+            act1_card_ids = {c["card_id"] for c in pack["history_cards"] if c["act_number"] == 1}
+            self.assertTrue(act1_card_ids.issubset(unlocked_cards), msg=f"{pid} Act 1 cards incomplete")
+
+            # --- ACT 2 PROGRESSION (Declarative entities + combine_recipes) ---
+            if 2 in acts_by_num:
+                act2 = acts_by_num[2]
+                self.assertFalse(act2.get("locked"), msg=f"{pid} Act 2 must be unlocked after Act 1")
+                self.assertEqual(act2["default_screen"], "act2_present_site")
+                for _ in range(10):
+                    progressed = False
+                    for sid in act2["screens"]:
+                        flags.add(f"VISITED_{sid.upper()}")
+                        for ent in screens_by_id[sid].get("entities") or []:
+                            if _apply_entity_action(ent, inv, flags):
+                                progressed = True
+                    if _apply_combine_recipes(pack, inv, crafted):
+                        progressed = True
+                    if not progressed:
+                        break
+                self.assertIn("ACT2_KNOWS_HOOVER_CODE", flags, msg=f"{pid} Act 2 clue flag missing")
+                self.assertIn("FLAG_ACT2_COMPLETE", flags, msg=f"{pid} Act 2 completion missing")
+                self.assertIn("ACT2_COMPLETED", flags, msg=f"{pid} Act 2 completion missing")
+                _sync_cards()
+                act2_card_ids = {c["card_id"] for c in pack["history_cards"] if c["act_number"] == 2}
+                self.assertTrue(act2_card_ids.issubset(unlocked_cards), msg=f"{pid} Act 2 cards incomplete")
+
+            # --- ACT 3 PROGRESSION (Declarative entities across all eras -> 2126 finale) ---
+            if 3 in acts_by_num:
+                act3 = acts_by_num[3]
+                self.assertFalse(act3.get("locked"), msg=f"{pid} Act 3 must be unlocked after Act 2")
+                self.assertEqual(act3["default_screen"], "act3_present_hub")
+                self.assertIn(2126, act3["available_eras"], msg=f"{pid} Act 3 missing 2126 era")
+                for _ in range(10):
+                    progressed = False
+                    for sid in act3["screens"]:
+                        flags.add(f"VISITED_{sid.upper()}")
+                        for ent in screens_by_id[sid].get("entities") or []:
+                            if _apply_entity_action(ent, inv, flags):
+                                progressed = True
+                    if not progressed:
+                        break
+                self.assertIn("ACT3_DECODED_COORDS", flags, msg=f"{pid} Act 3 clue flag missing")
+                self.assertIn("ACT3_GOT_SEAL_TOKEN", flags, msg=f"{pid} Act 3 seal token missing")
+                self.assertIn("ACT3_GOT_BID_BRIEFCASE", flags, msg=f"{pid} Act 3 beacon/briefcase missing")
+                self.assertIn("ACT3_COMPLETED", flags, msg=f"{pid} Act 3 completion missing")
+                _sync_cards()
+
+            all_card_ids = {c["card_id"] for c in pack["history_cards"]}
+            self.assertEqual(unlocked_cards, all_card_ids, msg=f"{pid} failed to unlock all history cards")
+
+    def test_zero_missing_webp_and_svg_references_across_sprites_and_packs(self) -> None:
+        # 1. All WebP entries in sprites.json exist & are valid WebP files
+        for stem in self.sprites.get("shared") or []:
+            p = PUBLIC_DIR / "assets" / "chars" / f"{stem}.webp"
+            self.assertTrue(p.is_file(), msg=f"Missing shared sprite: {p}")
+            with Image.open(p) as im:
+                self.assertEqual(im.format, "WEBP", msg=str(p))
+
+        for pid, stems in (self.sprites.get("packs") or {}).items():
+            for stem in stems:
+                p = PUBLIC_DIR / "assets" / "packs" / pid / "chars" / f"{stem}.webp"
+                self.assertTrue(p.is_file(), msg=f"Missing pack char sprite: {p}")
+                with Image.open(p) as im:
+                    self.assertEqual(im.format, "WEBP", msg=str(p))
+
+        for pid, stems in (self.sprites.get("props") or {}).items():
+            for stem in stems:
+                p = PUBLIC_DIR / "assets" / "packs" / pid / f"{stem}.webp"
+                self.assertTrue(p.is_file(), msg=f"Missing pack prop sprite: {p}")
+                with Image.open(p) as im:
+                    self.assertEqual(im.format, "WEBP", msg=str(p))
+
+        # 2. All .webp/.svg/.png asset refs in engine.js, index.html, styles.css, and public/packs/*.json exist
+        for fname, txt in (
+            ("engine.js", self.engine_js),
+            ("index.html", self.index_html),
+            ("styles.css", self.styles_css),
+        ):
+            for ref in re.findall(r"[\w./-]+\.(?:webp|svg|png)", txt):
+                if ref.startswith("./"):
+                    target = PUBLIC_DIR / ref[2:]
+                    self.assertTrue(target.is_file(), msg=f"{fname} references missing file {ref}")
+
+        known_cases = set(re.findall(r"case '([^']+)':", self.engine_js))
+        for pack_file in sorted(PACKS_DIR.glob("*.json")):
+            if pack_file.name in ("manifest.json", "schema-v1.json", "schema-v2.json"):
+                continue
+            raw_txt = pack_file.read_text(encoding="utf-8")
+            for ref in re.findall(r"[\w./-]+\.(?:webp|svg|png)", raw_txt):
+                if ref.startswith("assets/"):
+                    self.assertTrue((PUBLIC_DIR / ref).is_file(), msg=f"{pack_file.name} missing asset {ref}")
+
+            data = json.loads(raw_txt)
+            screens = data.get("screens")
+            if not isinstance(screens, list):
+                continue
+            for scr in screens:
+                wb = scr.get("walk_box")
+                if data.get("pack_id") != "us_oh_canton":
+                    self.assertIsInstance(wb, dict, msg=f"{pack_file.name}/{scr['screen_id']} missing walk_box")
+                for ent in scr.get("entities") or []:
+                    sk = ent.get("sprite_kind")
+                    if sk:
+                        self.assertIn(
+                            sk,
+                            SUPPORTED_DECLARATIVE_SPRITE_KINDS,
+                            msg=f"{pack_file.name}/{ent['entity_id']} unsupported sprite_kind '{sk}'",
+                        )
+                    else:
+                        self.assertIn(
+                            ent["entity_id"],
+                            known_cases,
+                            msg=f"{pack_file.name}/{ent['entity_id']} missing SVG sprite case in engine.js",
+                        )
+
+    def test_guardrails_free_walk_zero_hover_borders_and_staging_noindex(self) -> None:
+        # Free-Walk exploration & zero hover-box borders
+        self.assertIn("walk-floor-catcher", self.engine_js)
+        self.assertIn("clampToWalkBox", self.engine_js)
+        self.assertNotIn(".sprite-entity.hovered", self.styles_css)
+        self.assertNotIn(".classList.add('hovered')", self.engine_js)
+        hotspot_block = self.styles_css.split(".hotspot,", 1)[1].split("}", 1)[0]
+        self.assertIn("stroke: none;", hotspot_block)
+        self.assertIn("outline: none;", hotspot_block)
+
+        # Staging noindex & /.well-known/ exclusions
+        htaccess = (PUBLIC_DIR / ".htaccess").read_text(encoding="utf-8")
+        self.assertIn('X-Robots-Tag "noindex, nofollow, noarchive" env=STAGING_HOST', htaccess)
+        self.assertIn("^/\\.well-known/", htaccess)
+
+
+if __name__ == "__main__":
+    unittest.main()

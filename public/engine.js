@@ -888,8 +888,15 @@ const Engine = (() => {
       const btnAct3 = document.getElementById('btn-victory-act3');
       if (btnAct3) btnAct3.style.display = 'none';
       const btnHist = document.getElementById('btn-victory-history');
-      if (btnHist) btnHist.style.display = 'none';
-      if (dom.victoryStats) dom.victoryStats.style.display = 'none';
+      if (btnHist) btnHist.style.display = (!hasAct2 && packMeta?.historyCards?.length > 0) ? 'inline-flex' : 'none';
+      if (dom.victoryStats) {
+        if (!hasAct2 && packMeta?.historyCards?.length > 0) {
+          dom.victoryStats.textContent = `Total Acts Completed: 1 / 1  •  Real History Cards Unlocked: ${state.unlockedCards.length} / ${packMeta.historyCards.length}`;
+          dom.victoryStats.style.display = 'block';
+        } else {
+          dom.victoryStats.style.display = 'none';
+        }
+      }
       const btnReplay = document.getElementById('btn-play-again');
       if (btnReplay) btnReplay.textContent = 'Replay Act 1';
       dom.victoryModal.classList.add('open');
@@ -932,8 +939,19 @@ const Engine = (() => {
         btnAct3.style.display = hasAct3 ? 'inline-flex' : 'none';
       }
       const btnHist = document.getElementById('btn-victory-history');
-      if (btnHist) btnHist.style.display = 'none';
-      if (dom.victoryStats) dom.victoryStats.style.display = 'none';
+      if (btnHist) {
+        const hasAct3 = Boolean(packMeta?.actsById?.act_3 && !packMeta.actsById.act_3.locked);
+        btnHist.style.display = (!hasAct3 && packMeta?.historyCards?.length > 0) ? 'inline-flex' : 'none';
+      }
+      if (dom.victoryStats) {
+        const hasAct3 = Boolean(packMeta?.actsById?.act_3 && !packMeta.actsById.act_3.locked);
+        if (!hasAct3 && packMeta?.historyCards?.length > 0) {
+          dom.victoryStats.textContent = `Total Acts Completed: 2 / 2  •  Real History Cards Unlocked: ${state.unlockedCards.length} / ${packMeta.historyCards.length}`;
+          dom.victoryStats.style.display = 'block';
+        } else {
+          dom.victoryStats.style.display = 'none';
+        }
+      }
       const btnReplay = document.getElementById('btn-play-again');
       if (btnReplay) btnReplay.textContent = 'Replay Adventure';
       dom.victoryModal.classList.add('open');
@@ -1328,7 +1346,13 @@ const Engine = (() => {
     const totalCards = packMeta.historyCards.length;
     const unlockedCount = state.unlockedCards.length;
     const act2Done = state.flags.FLAG_ACT2_COMPLETE || state.flags.ACT2_COMPLETED;
-    dom.jsonActStatus.textContent = `Schema v${packMeta.isV2 ? 2 : 1} | Active Act: ${act?.act_id || state.currentAct} (${act?.available_eras?.join('/')}) | Era: ${state.currentEra} | History: ${unlockedCount}/${totalCards} | Acts Restored: ${[state.flags.TIMELINE_RESTORED, act2Done, state.flags.ACT3_COMPLETED].filter(Boolean).length}/3`;
+    const totalActs = packMeta.acts.length || 1;
+    const restoredCount = [
+      state.flags.TIMELINE_RESTORED,
+      packMeta.actsById?.act_2 ? act2Done : false,
+      packMeta.actsById?.act_3 ? state.flags.ACT3_COMPLETED : false,
+    ].filter(Boolean).length;
+    dom.jsonActStatus.textContent = `Schema v${packMeta.isV2 ? 2 : 1} | Active Act: ${act?.act_id || state.currentAct} (${act?.available_eras?.join('/')}) | Era: ${state.currentEra} | History: ${unlockedCount}/${totalCards} | Acts Restored: ${restoredCount}/${totalActs}`;
   }
 
   function triggerChronoFlash() {
@@ -1375,6 +1399,7 @@ const Engine = (() => {
     sam.screen = null;
     clearHotspotMagnifier();
     closeDialogue();
+    closeAllModals();
     SFX.setEra(nextEra < packMeta.presentYear ? 'past' : 'present');
     if (eraChanged) {
       triggerChronoFlash();
@@ -4796,8 +4821,14 @@ const Engine = (() => {
           const backdrop = document.getElementById('layer-0-backdrop');
           if (backdrop) backdrop.style.display = '';
         };
-        dom.bgPlateImg.classList.remove('loaded');
-        dom.bgPlateImg.src = plateUrl;
+        if (dom.bgPlateImg.getAttribute('src') === plateUrl && dom.bgPlateImg.complete && dom.bgPlateImg.naturalWidth > 0) {
+          dom.bgPlateImg.classList.add('loaded');
+          const backdrop = document.getElementById('layer-0-backdrop');
+          if (backdrop) backdrop.style.display = 'none';
+        } else {
+          dom.bgPlateImg.classList.remove('loaded');
+          dom.bgPlateImg.src = plateUrl;
+        }
       } else {
         dom.bgPlateImg.onload = null;
         dom.bgPlateImg.onerror = null;
@@ -5332,7 +5363,14 @@ const Engine = (() => {
       const saved = JSON.parse(raw);
       const flags = saved?.flags || {};
       if (flags.ACT3_COMPLETED) return 'All Acts Complete ✓';
-      if (flags.TIMELINE_RESTORED) return 'Act 1 Restored ✓';
+      if (flags.FLAG_ACT2_COMPLETE || flags.ACT2_COMPLETED) {
+        return packId === 'us_oh_marietta' ? 'All Acts Complete ✓' : 'Act 2 Restored ✓';
+      }
+      if (flags.TIMELINE_RESTORED) {
+        return (packId === 'us_oh_north_canton' || packId === 'us_oh_akron')
+          ? 'All Acts Complete ✓'
+          : 'Act 1 Restored ✓';
+      }
       return 'In Progress';
     } catch {
       return 'New Adventure';
@@ -5679,6 +5717,7 @@ const Engine = (() => {
     sam.screen = null;
     clearHotspotMagnifier();
     closeDialogue();
+    closeAllModals();
     const loaded = options.skipLoad
       ? { state: createFreshState(packMeta), restored: false, migrated: false }
       : loadSavedState(loadedPack, packMeta);
