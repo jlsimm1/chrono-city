@@ -154,10 +154,18 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
         ):
             self.assertIn(contract, self.engine_js, msg=f"Missing pack-switching contract: {contract}")
 
-        # Verify 1-act and 2-act completion badges and history button parity
+        # Verify 1-act and 2-act completion badges, victory scoping, and history button parity
         self.assertIn("packId === 'us_oh_marietta' ? 'All Acts Complete ✓' : 'Act 2 Restored ✓'", self.engine_js)
         self.assertIn("packId === 'us_oh_north_canton' || packId === 'us_oh_akron'", self.engine_js)
         self.assertIn("Acts Restored: ${restoredCount}/${totalActs}", self.engine_js)
+        victory_block = self.engine_js.split("function triggerVictory()", 1)[1].split("function triggerAct2Victory()", 1)[0]
+        self.assertLess(
+            victory_block.index("const hasAct2 ="),
+            victory_block.index("if (btnAct2)"),
+            msg="hasAct2 must be declared before if (btnAct2) to avoid ReferenceError",
+        )
+        complete_act_block = self.engine_js.split("if (type === 'complete_act')", 1)[1].split("function handleAct3Hotspot", 1)[0]
+        self.assertIn("alreadyDone", complete_act_block)
 
     def test_notebook_and_clue_state_persistence_contracts_on_non_canton_packs(self) -> None:
         # Engine persistence & notebook contracts
@@ -170,6 +178,8 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
             "function renderHistoryNotebook(",
             "state.seenCards = state.unlockedCards.slice();",
             "mergedFlags[visitedFlagForScreen(mergedScreen)] = true;",
+            "const screenEra = validScreens[mergedScreen]?.era;",
+            "const ownerAct = meta.acts.find(a => Array.isArray(a.screens) && a.screens.includes(mergedScreen));",
         ):
             self.assertIn(contract, self.engine_js, msg=f"Missing notebook persistence contract: {contract}")
 
@@ -194,12 +204,33 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
         self.assertEqual(len(akron_digits), 3)
 
         # Full interactive step-by-step progression on all 5 non-Canton v2 packs
+        required_dialogue_keys = (
+            "intro_banner",
+            "showroom_intro",
+            "tour_guide",
+            "ralph_hay",
+            "jim_thorpe",
+            "george_halas",
+            "mechanic",
+            "bartender",
+            "parks_worker",
+            "victory",
+        )
         for pid, expected_acts in NON_CANTON_V2_ACTS.items():
             pack = self.packs_by_id[pid]
+            dlg = pack.get("dialogue") or {}
+            for dkey in required_dialogue_keys:
+                self.assertTrue(dlg.get(dkey), msg=f"{pid} missing dialogue.{dkey}")
+            for rec in pack.get("combine_recipes") or []:
+                for req_id in rec.get("items") or []:
+                    self.assertIn(req_id, pack.get("items") or {}, msg=f"{pid} combine recipe unknown item {req_id}")
+                self.assertIn(rec.get("result"), pack.get("items") or {}, msg=f"{pid} combine recipe unknown result")
             acts_by_num = {a["act_number"]: a for a in pack["acts"]}
             self.assertEqual(sorted(acts_by_num.keys()), expected_acts, msg=pid)
 
             screens_by_id = {s["screen_id"]: s for s in pack["screens"]}
+            for req_scr in ("present_plaza", "present_alley", "past_hub", "past_alley"):
+                self.assertIn(req_scr, screens_by_id, msg=f"{pid} missing Act 1 screen {req_scr}")
             inv: Set[str] = {"item_quarter"}
             flags: Set[str] = {"VISITED_PRESENT_PLAZA"}
             crafted: Set[str] = set()
@@ -382,6 +413,30 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
         hotspot_block = self.styles_css.split(".hotspot,", 1)[1].split("}", 1)[0]
         self.assertIn("stroke: none;", hotspot_block)
         self.assertIn("outline: none;", hotspot_block)
+
+        # 3. Verify every asset file in public/assets/ is referenced (zero orphaned WebP/SVG/PNG)
+        referenced_assets: Set[Path] = set()
+        for stem in self.sprites.get("shared") or []:
+            referenced_assets.add((PUBLIC_DIR / "assets" / "chars" / f"{stem}.webp").resolve())
+        for pid, stems in (self.sprites.get("packs") or {}).items():
+            for stem in stems:
+                referenced_assets.add((PUBLIC_DIR / "assets" / "packs" / pid / "chars" / f"{stem}.webp").resolve())
+        for pid, stems in (self.sprites.get("props") or {}).items():
+            for stem in stems:
+                referenced_assets.add((PUBLIC_DIR / "assets" / "packs" / pid / f"{stem}.webp").resolve())
+        for pack_data in self.packs_by_id.values():
+            scrs = pack_data.get("screens")
+            if isinstance(scrs, list):
+                for scr in scrs:
+                    bg = scr.get("bg_asset")
+                    if bg:
+                        referenced_assets.add((PUBLIC_DIR / bg).resolve())
+        disk_assets = {
+            p.resolve()
+            for p in (PUBLIC_DIR / "assets").rglob("*")
+            if p.is_file() and p.suffix in (".webp", ".svg", ".png")
+        }
+        self.assertEqual(disk_assets - referenced_assets, set(), msg="Unreferenced assets found in public/assets/")
 
         # Staging noindex & /.well-known/ exclusions
         htaccess = (PUBLIC_DIR / ".htaccess").read_text(encoding="utf-8")

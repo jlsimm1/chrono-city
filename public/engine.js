@@ -598,13 +598,16 @@ const Engine = (() => {
         mergedFlags.FLAG_ACT2_COMPLETE = true;
       }
 
-      const mergedAct = (typeof saved.current_act === 'string' && meta.actsById[saved.current_act] && !meta.actsById[saved.current_act].locked)
-        ? saved.current_act
-        : fresh.currentAct;
       const screenEra = validScreens[mergedScreen]?.era;
-      const mergedEra = typeof saved.current_era === 'number'
-        ? saved.current_era
-        : (screenEra || fresh.currentEra);
+      const mergedEra = typeof screenEra === 'number'
+        ? screenEra
+        : (typeof saved.current_era === 'number' ? saved.current_era : fresh.currentEra);
+      const ownerAct = meta.acts.find(a => Array.isArray(a.screens) && a.screens.includes(mergedScreen));
+      const mergedAct = (ownerAct && !ownerAct.locked)
+        ? ownerAct.act_id
+        : (typeof saved.current_act === 'string' && meta.actsById[saved.current_act] && !meta.actsById[saved.current_act].locked)
+          ? saved.current_act
+          : fresh.currentAct;
 
       const validCardIds = new Set(meta.historyCards.map(c => c.card_id));
       const unlockedSet = new Set(
@@ -880,9 +883,9 @@ const Engine = (() => {
       dom.victoryHeading.textContent = `${pack.city_metadata.city_name}, ${pack.city_metadata.state_region} — Timeline Restored!`;
       dom.victorySummary.textContent = `The ${lm} shimmers back onto the ${pack.city_metadata.eras.present_year} skyline! You solved all four modular templates using real local history.`;
       dom.victoryHook.textContent = pack.act2_hook;
+      const hasAct2 = Boolean(packMeta?.actsById?.act_2 && !packMeta.actsById.act_2.locked);
       const btnAct2 = document.getElementById('btn-victory-act2');
       if (btnAct2) {
-        const hasAct2 = Boolean(packMeta?.actsById?.act_2 && !packMeta.actsById.act_2.locked);
         btnAct2.style.display = hasAct2 ? 'inline-flex' : 'none';
       }
       const btnAct3 = document.getElementById('btn-victory-act3');
@@ -931,20 +934,18 @@ const Engine = (() => {
         ? 'Spangler\'s 1907 Electric Suction Sweeper cleared the dust storm and restored the 2026 Hoover Historical Center from "Canton Manual Broom & Feather-Duster Emporium"!'
         : `Timeline anomaly resolved across ${cityName}! ${act2Obj?.subtitle || 'All Act 2 historical anchors are preserved.'}`;
       dom.victoryHook.textContent = packMeta?.actsById?.act_3?.teaser || `Act 3 is now unlocked for ${cityName}!`;
+      const hasAct3 = Boolean(packMeta?.actsById?.act_3 && !packMeta.actsById.act_3.locked);
       const btnAct2 = document.getElementById('btn-victory-act2');
       if (btnAct2) btnAct2.style.display = 'none';
       const btnAct3 = document.getElementById('btn-victory-act3');
       if (btnAct3) {
-        const hasAct3 = Boolean(packMeta?.actsById?.act_3 && !packMeta.actsById.act_3.locked);
         btnAct3.style.display = hasAct3 ? 'inline-flex' : 'none';
       }
       const btnHist = document.getElementById('btn-victory-history');
       if (btnHist) {
-        const hasAct3 = Boolean(packMeta?.actsById?.act_3 && !packMeta.actsById.act_3.locked);
         btnHist.style.display = (!hasAct3 && packMeta?.historyCards?.length > 0) ? 'inline-flex' : 'none';
       }
       if (dom.victoryStats) {
-        const hasAct3 = Boolean(packMeta?.actsById?.act_3 && !packMeta.actsById.act_3.locked);
         if (!hasAct3 && packMeta?.historyCards?.length > 0) {
           dom.victoryStats.textContent = `Total Acts Completed: 2 / 2  •  Real History Cards Unlocked: ${state.unlockedCards.length} / ${packMeta.historyCards.length}`;
           dom.victoryStats.style.display = 'block';
@@ -977,7 +978,7 @@ const Engine = (() => {
         : (packMeta.screensById?.act3_future_finale ? 'act3_future_finale' : (act3Obj?.default_screen || 'present_plaza'));
       goToScreen(finaleScreen, true);
       const unlocked = state.unlockedCards.length;
-      const total = packMeta?.historyCards?.length || 20;
+      const total = packMeta?.historyCards?.length ?? 0;
       const actsCompleted = [
         Boolean(state.flags.TIMELINE_RESTORED),
         Boolean(state.flags.FLAG_ACT2_COMPLETE || state.flags.ACT2_COMPLETED),
@@ -2118,6 +2119,14 @@ const Engine = (() => {
       return say('Sam', act.success_text || 'Success!');
     }
     if (type === 'complete_act') {
+      const alreadyDone = act.act_number === 3
+        ? Boolean(f.ACT3_COMPLETED)
+        : Boolean(f.ACT2_COMPLETED || f.FLAG_ACT2_COMPLETE);
+      if (alreadyDone) {
+        if (act.act_number === 3) return triggerAct3Victory();
+        SFX.click();
+        return say('Sam', act.done_text || act.success_text || 'Timeline already restored for this act!');
+      }
       const reqs = act.requires_items || [];
       const hasAll = reqs.every(id => hasItem(id));
       if (!hasAll) {
@@ -5025,7 +5034,11 @@ const Engine = (() => {
     if (!f.TIMELINE_RESTORED) {
       return say('Hint', `You have everything! Talk to ${hub.host_npc.name} or give the charter to ${hub.vip_npcs[0].name} to save history!`);
     }
-    return say('Hint', `Timeline restored! Try switching cities in the top dropdown (e.g., Akron) to see the exact same engine run on a new JSON pack!`);
+    const hasAct2 = Boolean(packMeta?.actsById?.act_2 && !packMeta.actsById.act_2.locked);
+    if (hasAct2) {
+      return say('Hint', 'Act 1 timeline restored! Click "Start Act 2 ▶" in the banner (or use the Act Selector) to continue, or switch cities via Cities!');
+    }
+    return say('Hint', 'Timeline restored! Try switching cities via the Cities launcher or top dropdown to explore another city pack!');
   }
 
   // Interactive Downtown Street Map Modal
@@ -5192,8 +5205,8 @@ const Engine = (() => {
     const filterDefs = [
       { id: 'all', label: 'All Cards' },
       { id: 'act_1', label: 'Act 1' },
-      { id: 'act_2', label: 'Act 2' },
-      { id: 'act_3', label: 'Act 3' },
+      ...(packMeta.actsById?.act_2 ? [{ id: 'act_2', label: 'Act 2' }] : []),
+      ...(packMeta.actsById?.act_3 ? [{ id: 'act_3', label: 'Act 3' }] : []),
       { id: 'pre_1910', label: 'Pre-1910' },
       { id: '1920', label: '1920s' },
       { id: 'modern', label: '1960s+' },
