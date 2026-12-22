@@ -4234,7 +4234,7 @@ const Engine = (() => {
       case 'act3_arts_bartender':
         return renderCharacterSprite({
           charId: 'act3_arts_bartender',
-          speakerKeys: 'Arts District Grill Chef & Host|Grill Chef',
+          speakerKeys: 'Arts District Grill Chef & Host|Arts District Chef|Grill Chef',
           shirt: '#111827', shirtShade: '#030712', hair: '#4a2c2a',
           skin: '#e0a96d', skinShade: '#b88248', mood: 'cheerful',
           label: 'Grill Chef', hatStyle: 'chef', hatColor: '#e94f8a', apron: true,

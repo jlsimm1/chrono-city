@@ -48,7 +48,24 @@ RAW_SHEET_SPECS: Tuple[Tuple[str, Optional[str], Tuple[int, int], Tuple[str, ...
     ("npc_ranger_sheet", CANTON_PACK_ID, (2, 1), ("act2_rotunda_ranger_idle", "act2_rotunda_ranger_talk")),
     ("npc_historian_sheet", CANTON_PACK_ID, (2, 1), ("act3_curator_1963_idle", "act3_curator_1963_talk")),
     ("npc_2126_guide_sheet", CANTON_PACK_ID, (2, 1), ("act3_future_docent_idle", "act3_future_docent_talk")),
+    ("npc_stagehand_sheet", CANTON_PACK_ID, (2, 1), ("act2_stagehand_idle", "act2_stagehand_talk")),
+    ("npc_mason_sheet", CANTON_PACK_ID, (2, 1), ("act2_mason_idle", "act2_mason_talk")),
+    ("npc_watchmaker_sheet", CANTON_PACK_ID, (2, 1), ("act3_watchmaker_idle", "act3_watchmaker_talk")),
+    ("npc_concierge_sheet", CANTON_PACK_ID, (2, 1), ("act3_concierge_desk_idle", "act3_concierge_desk_talk")),
+    ("npc_grill_chef_sheet", CANTON_PACK_ID, (2, 1), ("act3_arts_bartender_idle", "act3_arts_bartender_talk")),
 )
+
+CLEAR_POCKETS_SHEET_KEYS = frozenset({
+    "sam_poses_sheet",
+    "npc_ranger_sheet",
+    "npc_historian_sheet",
+    "npc_2126_guide_sheet",
+    "npc_stagehand_sheet",
+    "npc_mason_sheet",
+    "npc_watchmaker_sheet",
+    "npc_concierge_sheet",
+    "npc_grill_chef_sheet",
+})
 
 
 def _sample_border_key_color(rgb_img: Image.Image) -> Tuple[int, int, int]:
@@ -71,10 +88,54 @@ def _color_dist(a: Tuple[int, int, int], b: Tuple[int, int, int]) -> float:
     return math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2)
 
 
+def _mark_enclosed_backdrop_pockets(
+    rgb_px: object,
+    w: int,
+    h: int,
+    key: Tuple[int, int, int],
+    visited: bytearray,
+    bg_mask: bytearray,
+    min_y_ratio: float = 0.40,
+    pocket_dist: float = 18.0,
+    min_area: int = 15,
+    max_area: int = 2200,
+) -> None:
+    """Clear enclosed backdrop gaps (arm loops, key rings, rope loops) below the head."""
+    min_y_cut = int(h * min_y_ratio)
+    seen = bytearray(visited)
+    for y in range(min_y_cut, h):
+        for x in range(w):
+            idx = y * w + x
+            if seen[idx]:
+                continue
+            seen[idx] = 1
+            if _color_dist(rgb_px[x, y], key) > pocket_dist:
+                continue
+            comp: List[int] = []
+            top_y = y
+            cq: deque[Tuple[int, int]] = deque([(x, y)])
+            while cq:
+                cx, cy = cq.popleft()
+                comp.append(cy * w + cx)
+                if cy < top_y:
+                    top_y = cy
+                for nx, ny in ((cx - 1, cy), (cx + 1, cy), (cx, cy - 1), (cx, cy + 1)):
+                    if 0 <= nx < w and 0 <= ny < h:
+                        nidx = ny * w + nx
+                        if not seen[nidx]:
+                            seen[nidx] = 1
+                            if _color_dist(rgb_px[nx, ny], key) <= pocket_dist:
+                                cq.append((nx, ny))
+            if top_y >= min_y_cut and min_area <= len(comp) <= max_area:
+                for pidx in comp:
+                    bg_mask[pidx] = 1
+
+
 def strip_background_to_rgba(
     im: Image.Image,
     tolerance: float = 34.0,
     feather: float = 16.0,
+    clear_enclosed_pockets: bool = False,
 ) -> Image.Image:
     """
     Remove solid/chroma background connected to image borders using flood-fill +
@@ -124,6 +185,9 @@ def strip_background_to_rgba(
         for nx, ny in ((cx - 1, cy), (cx + 1, cy), (cx, cy - 1), (cx, cy + 1)):
             if 0 <= nx < w and 0 <= ny < h:
                 _push_if_bg(nx, ny)
+
+    if clear_enclosed_pockets:
+        _mark_enclosed_backdrop_pockets(rgb_px, w, h, key, visited, bg_mask)
 
     # Apply alpha ramp + color defringing on flood-filled background & boundary
     for y in range(h):
@@ -458,8 +522,14 @@ def process_char_sprites(
                 spec_pack, (cols, rows), pose_names = _RAW_SHEET_BY_KEY[key]
                 target_dir = _resolve_char_out_dir(public_dir, spec_pack)
                 frames = split_sprite_grid(im, cols, rows)
+                clear_pockets = key in CLEAR_POCKETS_SHEET_KEYS
                 rgba_frames = [
-                    strip_background_to_rgba(f, tolerance=tolerance, feather=feather)
+                    strip_background_to_rgba(
+                        f,
+                        tolerance=tolerance,
+                        feather=feather,
+                        clear_enclosed_pockets=clear_pockets,
+                    )
                     for f in frames
                 ]
                 grounded_frames = fit_pose_group_uniform(rgba_frames)

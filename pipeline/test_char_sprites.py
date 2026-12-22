@@ -286,6 +286,21 @@ class TestBuildCharSprites(unittest.TestCase):
             self.assertEqual(manifest.get("shared"), [])
             self.assertEqual(manifest.get("packs"), {})
 
+    def test_clear_enclosed_pockets_removes_lower_arm_ring_gaps_preserves_face_whites(self) -> None:
+        raw = Image.new("RGB", (200, 320), (255, 255, 255))
+        draw = ImageDraw.Draw(raw)
+        # Upper head/eye white (y < 0.40 * 320 = 128) must stay opaque
+        draw.ellipse((68, 28, 132, 92), fill=(255, 214, 165), outline=(26, 22, 37), width=4)
+        draw.ellipse((84, 52, 98, 66), fill=(255, 255, 255), outline=(26, 22, 37), width=2)
+        # Torso + bent arm loop enclosing a pure-white pocket at y=160..210 (> 0.40 * 320)
+        draw.rectangle((60, 100, 140, 260), fill=(40, 110, 180), outline=(26, 22, 37), width=4)
+        draw.rectangle((36, 130, 62, 225), fill=(40, 110, 180), outline=(26, 22, 37), width=4)
+        draw.rectangle((46, 155, 58, 200), fill=(255, 255, 255))
+
+        rgba = build_char_sprites.strip_background_to_rgba(raw, clear_enclosed_pockets=True)
+        self.assertEqual(rgba.getpixel((91, 59))[3], 255)
+        self.assertEqual(rgba.getpixel((52, 178))[3], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

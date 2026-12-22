@@ -251,6 +251,16 @@ class TestBetaReadinessAndScoutSeo(unittest.TestCase):
             "act3_curator_1963_talk",
             "act3_future_docent_idle",
             "act3_future_docent_talk",
+            "act2_stagehand_idle",
+            "act2_stagehand_talk",
+            "act2_mason_idle",
+            "act2_mason_talk",
+            "act3_watchmaker_idle",
+            "act3_watchmaker_talk",
+            "act3_concierge_desk_idle",
+            "act3_concierge_desk_talk",
+            "act3_arts_bartender_idle",
+            "act3_arts_bartender_talk",
         ):
             self.assertIn(char_stem, sprites_manifest.get("packs", {}).get("us_oh_canton", []))
         for prop_stem in (
