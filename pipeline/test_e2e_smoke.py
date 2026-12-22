@@ -148,11 +148,15 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
             "function buildSavePayload(",
             "function getSaveKey(",
             "function getCityProgressBadge(",
+            "function resetActivePack(",
+            "localStorage.removeItem(getSaveKey(pack.pack_id));",
             "closeAllModals();",
             "dom.bgPlateImg.getAttribute('src') === plateUrl",
             "window.history.replaceState",
         ):
             self.assertIn(contract, self.engine_js, msg=f"Missing pack-switching contract: {contract}")
+        self.assertIn("btn-play-again", self.index_html)
+        self.assertIn("btn-confirm-reset", self.index_html)
 
         # Verify 1-act and 2-act completion badges, victory scoping, and history button parity
         self.assertIn("packId === 'us_oh_marietta' ? 'All Acts Complete ✓' : 'Act 2 Restored ✓'", self.engine_js)
@@ -235,6 +239,25 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
         self.assertTrue(ok_akron, msg=f"us_oh_akron failed: {errs_akron}")
         akron_digits = akron["templates"]["FOUNDING_EVENT_NODE"]["historical_payload"]["locked_container"]["combination_digits"]
         self.assertEqual(len(akron_digits), 3)
+        for tkey in (
+            "FOUNDING_EVENT_NODE",
+            "LOCAL_INVENTION_FIX",
+            "LONGEST_RUNNING_BIZ_CLUE",
+            "FOUNDER_RIPPLE_BLOCKER",
+        ):
+            self.assertIn(tkey, akron.get("templates") or {}, msg=f"us_oh_akron missing template {tkey}")
+        for req_item in (
+            "item_quarter",
+            "item_timken_bearing",
+            "item_timken_grease",
+            "item_greased_bearing",
+            "item_hupmobile_emblem",
+            "item_oily_shop_rag",
+            "item_empty_mop_pail",
+            "item_beer_pail",
+            "item_blank_charter",
+        ):
+            self.assertIn(req_item, akron.get("items") or {}, msg=f"us_oh_akron missing item {req_item}")
 
         # Full interactive step-by-step progression on all 5 non-Canton v2 packs
         required_dialogue_keys = (
@@ -367,7 +390,16 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
                 self.assertIn("ACT3_GOT_SEAL_TOKEN", flags, msg=f"{pid} Act 3 seal token missing")
                 self.assertIn("ACT3_GOT_BID_BRIEFCASE", flags, msg=f"{pid} Act 3 beacon/briefcase missing")
                 self.assertIn("ACT3_COMPLETED", flags, msg=f"{pid} Act 3 completion missing")
+                self.assertTrue(
+                    "act3_future_2126" in screens_by_id or "act3_future_finale" in screens_by_id,
+                    msg=f"{pid} missing Act 3 2126 finale screen",
+                )
                 _sync_cards()
+
+            # Verify every map_node references valid screens for this pack
+            for mn in pack.get("map_nodes") or []:
+                for era_k, tgt_scr in (mn.get("era_screens") or {}).items():
+                    self.assertIn(tgt_scr, screens_by_id, msg=f"{pid} map_node {mn['node_id']} ({era_k}) missing screen")
 
             all_card_ids = {c["card_id"] for c in pack["history_cards"]}
             self.assertEqual(unlocked_cards, all_card_ids, msg=f"{pid} failed to unlock all history cards")
@@ -433,14 +465,22 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
                 continue
             raw_txt = pack_file.read_text(encoding="utf-8")
             for ref in re.findall(r"[\w./-]+\.(?:webp|svg|png)", raw_txt):
-                if ref.startswith("assets/"):
-                    self.assertTrue((PUBLIC_DIR / ref).is_file(), msg=f"{pack_file.name} missing asset {ref}")
+                clean_ref = ref[2:] if ref.startswith("./") else ref
+                if clean_ref.startswith("assets/"):
+                    self.assertTrue((PUBLIC_DIR / clean_ref).is_file(), msg=f"{pack_file.name} missing asset {ref}")
 
             data = json.loads(raw_txt)
             screens = data.get("screens")
             if not isinstance(screens, list):
                 continue
             for scr in screens:
+                bg_asset = scr.get("bg_asset")
+                if bg_asset:
+                    bg_path = PUBLIC_DIR / bg_asset
+                    self.assertTrue(bg_path.is_file(), msg=f"{pack_file.name}/{scr['screen_id']} missing bg_asset {bg_asset}")
+                    with Image.open(bg_path) as im:
+                        self.assertEqual(im.format, "WEBP", msg=str(bg_path))
+                        self.assertEqual(im.size, (960, 430), msg=f"{bg_path} expected 960x430")
                 wb = scr.get("walk_box")
                 if data.get("pack_id") != "us_oh_canton":
                     self.assertIsInstance(wb, dict, msg=f"{pack_file.name}/{scr['screen_id']} missing walk_box")
@@ -493,10 +533,13 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
         }
         self.assertEqual(disk_assets - referenced_assets, set(), msg="Unreferenced assets found in public/assets/")
 
-        # Staging noindex & /.well-known/ exclusions
+        # Staging noindex & /.well-known/ exclusions + gitignore hygiene
         htaccess = (PUBLIC_DIR / ".htaccess").read_text(encoding="utf-8")
         self.assertIn('X-Robots-Tag "noindex, nofollow, noarchive" env=STAGING_HOST', htaccess)
         self.assertIn("^/\\.well-known/", htaccess)
+        gitignore = (REPO_ROOT / ".gitignore").read_text(encoding="utf-8")
+        for ignored_entry in ("raw_art/", ".env", "pipeline/.cache/", ".antigravity/"):
+            self.assertIn(ignored_entry, gitignore, msg=f".gitignore missing {ignored_entry}")
 
 
 if __name__ == "__main__":
