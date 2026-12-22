@@ -45,6 +45,9 @@ RAW_SHEET_SPECS: Tuple[Tuple[str, Optional[str], Tuple[int, int], Tuple[str, ...
     ("npc_aultman_nurse_sheet", CANTON_PACK_ID, (2, 1), ("act2_student_nurse_idle", "act2_student_nurse_talk")),
     ("npc_mckinley_sheet", CANTON_PACK_ID, (2, 1), ("act3_mckinley_1896_idle", "act3_mckinley_1896_talk")),
     ("npc_george_lungociu_sheet", CANTON_PACK_ID, (2, 1), ("act3_george_lungociu_idle", "act3_george_lungociu_talk")),
+    ("npc_ranger_sheet", CANTON_PACK_ID, (2, 1), ("act2_rotunda_ranger_idle", "act2_rotunda_ranger_talk")),
+    ("npc_historian_sheet", CANTON_PACK_ID, (2, 1), ("act3_curator_1963_idle", "act3_curator_1963_talk")),
+    ("npc_2126_guide_sheet", CANTON_PACK_ID, (2, 1), ("act3_future_docent_idle", "act3_future_docent_talk")),
 )
 
 

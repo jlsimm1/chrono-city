@@ -3339,9 +3339,23 @@ const Engine = (() => {
     `;
   }
 
+  const CANTON_CHAR_SPRITE_ALIASES = {
+    act2_museum_docent: 'tour_guide',
+    act3_hof_archivist: 'tour_guide',
+  };
+
+  function resolveSpriteCharId(packId, charId) {
+    if (!charId) return charId;
+    if (packId === 'us_oh_canton') {
+      return CANTON_CHAR_SPRITE_ALIASES[charId] || charId;
+    }
+    return charId;
+  }
+
   function resolveCharSpriteUrl(packId, charId, pose) {
     if (!charId || !spriteManifest) return null;
-    const stem = `${charId}_${pose}`;
+    const resolvedId = resolveSpriteCharId(packId, charId);
+    const stem = `${resolvedId}_${pose}`;
     const packStems = spriteManifest.packs?.[packId];
     if (Array.isArray(packStems) && packStems.includes(stem)) {
       return `./assets/packs/${packId}/chars/${stem}.webp`;
@@ -3564,7 +3578,8 @@ const Engine = (() => {
     `;
 
     if (idleImgUrl) {
-      const spriteScale = Number(spriteManifest?.scales?.[charId] || 1);
+      const spriteCharId = resolveSpriteCharId(packId, charId);
+      const spriteScale = Number(spriteManifest?.scales?.[spriteCharId] ?? spriteManifest?.scales?.[charId] ?? 1);
       const scaleTransform = spriteScale > 1.01
         ? `translate(32, 111) scale(${spriteScale.toFixed(3)}) translate(-32, -111)`
         : '';
@@ -4235,7 +4250,7 @@ const Engine = (() => {
       case 'act3_future_docent':
         return renderCharacterSprite({
           charId: 'act3_future_docent',
-          speakerKeys: '2126 Skybridge Chrono-Guide|2126 Guide',
+          speakerKeys: '2126 Skybridge Chrono-Guide|2126 Skybridge Guide|2126 Guide',
           shirt: '#0ea5e9', shirtShade: '#0369a1', vest: '#171226',
           pants: '#1e293b', pantsShade: '#0f172a',
           hair: '#e0f2fe', hairStyle: 'swept',

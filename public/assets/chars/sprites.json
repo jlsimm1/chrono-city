@@ -9,10 +9,16 @@
   ],
   "packs": {
     "us_oh_canton": [
+      "act2_rotunda_ranger_idle",
+      "act2_rotunda_ranger_talk",
       "act2_spangler_idle",
       "act2_spangler_talk",
       "act2_student_nurse_idle",
       "act2_student_nurse_talk",
+      "act3_curator_1963_idle",
+      "act3_curator_1963_talk",
+      "act3_future_docent_idle",
+      "act3_future_docent_talk",
       "act3_george_lungociu_idle",
       "act3_george_lungociu_talk",
       "act3_mckinley_1896_idle",

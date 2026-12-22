@@ -232,6 +232,11 @@ class TestBetaReadinessAndScoutSeo(unittest.TestCase):
         self.assertIn("shared", sprites_manifest)
         self.assertIn("packs", sprites_manifest)
         for char_stem in (
+            "sam_idle",
+            "sam_talk",
+        ):
+            self.assertIn(char_stem, sprites_manifest.get("shared", []))
+        for char_stem in (
             "tour_guide_idle",
             "tour_guide_talk",
             "mechanic_idle",
@@ -240,6 +245,12 @@ class TestBetaReadinessAndScoutSeo(unittest.TestCase):
             "npc_benders_bartender_talk",
             "parks_worker_idle",
             "parks_worker_talk",
+            "act2_rotunda_ranger_idle",
+            "act2_rotunda_ranger_talk",
+            "act3_curator_1963_idle",
+            "act3_curator_1963_talk",
+            "act3_future_docent_idle",
+            "act3_future_docent_talk",
         ):
             self.assertIn(char_stem, sprites_manifest.get("packs", {}).get("us_oh_canton", []))
         for prop_stem in (
