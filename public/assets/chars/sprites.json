@@ -1,6 +1,7 @@
 {
   "shared": [
     "sam_idle",
+    "sam_talk",
     "sam_walk_1",
     "sam_walk_2",
     "sam_walk_3",
