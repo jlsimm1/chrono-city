@@ -241,6 +241,7 @@ const Engine = (() => {
   let historyFilter = 'all';
   let activeSafeMode = 'act1_diebold';
   let manifestPacks = [];
+  let bgPlateLoadToken = 0;
   const BETA_LOG_MAX = 25;
   const betaEventLog = [];
   const sam = { x: 224, y: 356, dir: 1, frame: 'idle', screen: null };
@@ -4814,6 +4815,20 @@ const Engine = (() => {
     `;
   }
 
+  function setBgPlateVisible(visible) {
+    const show = Boolean(visible);
+    if (dom.bgPlateImg) {
+      dom.bgPlateImg.classList.toggle('loaded', show);
+    }
+    if (dom.stageWrapper) {
+      dom.stageWrapper.classList.toggle('has-bg-plate', show);
+    }
+    const backdrop = document.getElementById('layer-0-backdrop');
+    if (backdrop) {
+      backdrop.style.display = show ? 'none' : '';
+    }
+  }
+
   function renderScene() {
     const scr = packMeta.screensById[state.screen];
     dom.sceneTitle.textContent = scr.title;
@@ -4830,37 +4845,14 @@ const Engine = (() => {
 
     const visibleEntities = layout.entities.filter(e => e.visible !== false);
 
-    // Layer 0: Attempt data-driven bg_asset WebP plate, fallback cleanly to procedural SVG when absent/failed
+    // Invalidate any in-flight Layer 0 plate callbacks before rebuilding the SVG scene
     const plateUrl = scr.bg_asset ? `./${scr.bg_asset}` : null;
+    const loadToken = ++bgPlateLoadToken;
     if (dom.bgPlateImg) {
+      dom.bgPlateImg.onload = null;
+      dom.bgPlateImg.onerror = null;
       dom.bgPlateImg.dataset.expectedSrc = plateUrl || '';
-      if (plateUrl) {
-        dom.bgPlateImg.onload = () => {
-          if (dom.bgPlateImg.dataset.expectedSrc !== plateUrl) return;
-          dom.bgPlateImg.classList.add('loaded');
-          const backdrop = document.getElementById('layer-0-backdrop');
-          if (backdrop) backdrop.style.display = 'none';
-        };
-        dom.bgPlateImg.onerror = () => {
-          if (dom.bgPlateImg.dataset.expectedSrc !== plateUrl) return;
-          dom.bgPlateImg.classList.remove('loaded');
-          const backdrop = document.getElementById('layer-0-backdrop');
-          if (backdrop) backdrop.style.display = '';
-        };
-        if (dom.bgPlateImg.getAttribute('src') === plateUrl && dom.bgPlateImg.complete && dom.bgPlateImg.naturalWidth > 0) {
-          dom.bgPlateImg.classList.add('loaded');
-          const backdrop = document.getElementById('layer-0-backdrop');
-          if (backdrop) backdrop.style.display = 'none';
-        } else {
-          dom.bgPlateImg.classList.remove('loaded');
-          dom.bgPlateImg.src = plateUrl;
-        }
-      } else {
-        dom.bgPlateImg.onload = null;
-        dom.bgPlateImg.onerror = null;
-        dom.bgPlateImg.classList.remove('loaded');
-        dom.bgPlateImg.removeAttribute('src');
-      }
+      dom.bgPlateImg.dataset.loadToken = String(loadToken);
     }
 
     // Layer 1: Scaled sprites + Walking Sam (with Y-axis floor perspective scaling for NPCs)
@@ -4911,6 +4903,39 @@ const Engine = (() => {
         ${hotspotsHtml}
       </g>
     `;
+
+    // Layer 0: Sync data-driven bg_asset WebP plate AFTER #layer-0-backdrop is rebuilt in DOM
+    if (dom.bgPlateImg && plateUrl) {
+      const isCurrentPlateLoad = () => (
+        loadToken === bgPlateLoadToken
+        && dom.bgPlateImg.dataset.expectedSrc === plateUrl
+        && dom.bgPlateImg.dataset.loadToken === String(loadToken)
+      );
+      dom.bgPlateImg.onload = () => {
+        if (!isCurrentPlateLoad()) return;
+        setBgPlateVisible(true);
+      };
+      dom.bgPlateImg.onerror = () => {
+        if (!isCurrentPlateLoad()) return;
+        setBgPlateVisible(false);
+      };
+      if (dom.bgPlateImg.getAttribute('src') === plateUrl && dom.bgPlateImg.complete && dom.bgPlateImg.naturalWidth > 0) {
+        setBgPlateVisible(true);
+      } else {
+        setBgPlateVisible(false);
+        dom.bgPlateImg.src = plateUrl;
+        if (dom.bgPlateImg.complete && dom.bgPlateImg.naturalWidth > 0 && isCurrentPlateLoad()) {
+          setBgPlateVisible(true);
+        }
+      }
+    } else {
+      setBgPlateVisible(false);
+      if (dom.bgPlateImg) {
+        dom.bgPlateImg.onload = null;
+        dom.bgPlateImg.onerror = null;
+        dom.bgPlateImg.removeAttribute('src');
+      }
+    }
 
     const walkFloorCatcher = document.getElementById('walk-floor-catcher');
     if (walkFloorCatcher) {

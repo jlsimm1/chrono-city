@@ -189,6 +189,46 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
         self.assertIn("dom.bgPlateImg.removeAttribute('src');", self.engine_js)
         self.assertIn("if (saved.pack_id && saved.pack_id !== loadedPack.pack_id)", self.engine_js)
 
+    def test_bg_plate_load_token_and_reset_visibility_contracts(self) -> None:
+        render_block = self.engine_js.split("function renderScene()", 1)[1].split("const walkFloorCatcher", 1)[0]
+        # Monotonic load-token guard prevents stale onload/onerror callbacks from overriding newer screens/packs
+        for contract in (
+            "let bgPlateLoadToken = 0;",
+            "function setBgPlateVisible(",
+            "dom.bgPlateImg.classList.toggle('loaded', show);",
+            "dom.stageWrapper.classList.toggle('has-bg-plate', show);",
+            "backdrop.style.display = show ? 'none' : '';",
+        ):
+            self.assertIn(contract, self.engine_js, msg=f"Missing bgPlateImg contract: {contract}")
+
+        for render_contract in (
+            "const loadToken = ++bgPlateLoadToken;",
+            "dom.bgPlateImg.dataset.loadToken = String(loadToken);",
+            "loadToken === bgPlateLoadToken",
+            "dom.bgPlateImg.getAttribute('src') === plateUrl && dom.bgPlateImg.complete && dom.bgPlateImg.naturalWidth > 0",
+            "setBgPlateVisible(true);",
+            "setBgPlateVisible(false);",
+        ):
+            self.assertIn(render_contract, render_block, msg=f"renderScene missing plate contract: {render_contract}")
+
+        # Must rebuild dom.sceneSvg.innerHTML BEFORE syncing plate/backdrop visibility so same-URL fast-path
+        # after Reset Progress does not leave a freshly created #layer-0-backdrop visible on top of bgPlateImg
+        self.assertLess(
+            render_block.index("dom.sceneSvg.innerHTML ="),
+            render_block.index("if (dom.bgPlateImg && plateUrl)"),
+            msg="renderScene must rebuild #scene-svg before syncing Layer 0 plate/backdrop visibility",
+        )
+
+        # Must clear onload/onerror handlers before removeAttribute('src') on SVG-only screens
+        svg_only_branch = render_block.split("dom.bgPlateImg.removeAttribute('src');", 1)[0].rsplit("} else {", 1)[1]
+        self.assertIn("dom.bgPlateImg.onload = null;", svg_only_branch)
+        self.assertIn("dom.bgPlateImg.onerror = null;", svg_only_branch)
+
+        # CSS visibility and backdrop suppression classes
+        self.assertIn(".stage-wrapper.has-bg-plate .bg-plate-img", self.styles_css)
+        self.assertIn(".stage-wrapper.has-bg-plate #layer-0-backdrop", self.styles_css)
+        self.assertIn("opacity: 1;", self.styles_css.split(".bg-plate-img.loaded", 1)[1].split("}", 1)[0])
+
     def test_notebook_and_clue_state_persistence_contracts_on_non_canton_packs(self) -> None:
         # Engine persistence & notebook contracts
         for contract in (

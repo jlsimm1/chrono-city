@@ -353,11 +353,18 @@ button:active { transform: translateY(1px); }
   object-fit: cover;
   z-index: 1;
   display: none;
+  opacity: 0;
   pointer-events: none;
 }
 
-.bg-plate-img.loaded {
+.bg-plate-img.loaded,
+.stage-wrapper.has-bg-plate .bg-plate-img {
   display: block;
+  opacity: 1;
+}
+
+.stage-wrapper.has-bg-plate #layer-0-backdrop {
+  display: none;
 }
 
 /* Character Idle, Blink & Lip-Sync Animations */
