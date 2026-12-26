@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_oh_toledo",
+  "generated_at": "2026-12-26T22:43:20.044650+00:00",
+  "city_profile": {
+    "city_name": "Toledo",
+    "state_abbr": "OH",
+    "state_name": "Ohio",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1833,
+    "founder": "Jesup Wakeman Scott",
+    "regional_tree": "Ohio Buckeye Tree",
+    "coordinates": {
+      "lat": 41.6528,
+      "lng": -83.5379
+    },
+    "downtown_bbox": {
+      "south": 41.6408,
+      "north": 41.6648,
+      "west": -83.5529,
+      "east": -83.5229
+    },
+    "wikipedia_summary": "Toledo, Ohio (founded 1833 by Jesup Wakeman Scott) — Maumee River Anthony Wayne suspension bridge & Toledo Harbor lighthouse, Toledo Museum of Art white Ionic colonnade & Glass Pavilion, Valentine Theatre brick arches, and Libbey smokestacks..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Toledo%2C_Ohio",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "rust_belt_brick",
+  "theme_metadata": {
+    "architectural_theme": "rust_belt_brick",
+    "theme_label": "Rust Belt Brick & Steel",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Toledo Museum of Art",
+      "year": 1912,
+      "summary": "1912 Neoclassical white-marble museum on Monroe Street celebrated as the Glass City's crown jewel.",
+      "lat": 41.6568,
+      "lng": -83.5419,
+      "source_url": "https://en.wikipedia.org/wiki/Toledo_Museum_of_Art",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Valentine Theatre",
+      "year": 1895,
+      "summary": "1895 red-brick and terracotta performing arts palace in downtown Toledo.",
+      "lat": 41.6498,
+      "lng": -83.5329,
+      "source_url": "https://en.wikipedia.org/wiki/Valentine_Theatre",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Libbey Glass Company — precision blown-glass prism lens",
+      "year": 1888,
+      "summary": "Founded in Toledo in 1888, launching Toledo's global reputation as the Glass City.",
+      "lat": 41.6538,
+      "lng": -83.5369,
+      "source_url": "https://en.wikipedia.org/wiki/Libbey_Inc.",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Libbey Glass Company",
+        "product": "precision blown-glass prism lens",
+        "founder": "Edward Drummond Libbey"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Tony Packo's Cafe",
+      "year": 1932,
+      "summary": "Legendary 1932 East Toledo Hungarian-American cafe famous for signed hot-dog buns.",
+      "lat": 41.6478,
+      "lng": -83.5409,
+      "source_url": "https://en.wikipedia.org/wiki/Tony_Packo%27s_Cafe",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "1902 Front St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Jesup Wakeman Scott (1833) & Ohio Buckeye Tree",
+      "year": 1833,
+      "summary": "Toledo was founded in 1833 by Jesup Wakeman Scott; paired with regional shade tree (Ohio Buckeye Tree).",
+      "lat": 41.6548,
+      "lng": -83.5339,
+      "source_url": "https://en.wikipedia.org/wiki/Toledo%2C_Ohio",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Jesup Wakeman Scott",
+        "founding_year": 1833,
+        "regional_tree": "Ohio Buckeye Tree",
+        "monument": "Jesup Wakeman Scott Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Toledo Museum of Art",
+      "year": 1912,
+      "summary": "1912 Neoclassical white-marble museum on Monroe Street celebrated as the Glass City's crown jewel.",
+      "lat": 41.6568,
+      "lng": -83.5419,
+      "source_url": "https://en.wikipedia.org/wiki/Toledo_Museum_of_Art",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Valentine Theatre",
+      "year": 1895,
+      "summary": "1895 red-brick and terracotta performing arts palace in downtown Toledo.",
+      "lat": 41.6498,
+      "lng": -83.5329,
+      "source_url": "https://en.wikipedia.org/wiki/Valentine_Theatre",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Libbey Glass Company — precision blown-glass prism lens",
+      "year": 1888,
+      "summary": "Founded in Toledo in 1888, launching Toledo's global reputation as the Glass City.",
+      "lat": 41.6538,
+      "lng": -83.5369,
+      "source_url": "https://en.wikipedia.org/wiki/Libbey_Inc.",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Tony Packo's Cafe",
+      "year": 1932,
+      "summary": "Legendary 1932 East Toledo Hungarian-American cafe famous for signed hot-dog buns.",
+      "lat": 41.6478,
+      "lng": -83.5409,
+      "source_url": "https://en.wikipedia.org/wiki/Tony_Packo%27s_Cafe",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Jesup Wakeman Scott (1833) & Ohio Buckeye Tree",
+      "year": 1833,
+      "summary": "Toledo was founded in 1833 by Jesup Wakeman Scott; paired with regional shade tree (Ohio Buckeye Tree).",
+      "lat": 41.6548,
+      "lng": -83.5339,
+      "source_url": "https://en.wikipedia.org/wiki/Toledo%2C_Ohio",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Toledo Historic District",
+      "year": 1833,
+      "summary": "Maumee River Anthony Wayne suspension bridge & Toledo Harbor lighthouse, Toledo Museum of Art white Ionic colonnade & Glass Pavilion, Valentine Theatre brick arches, and Libbey smokestacks.",
+      "lat": 41.6528,
+      "lng": -83.5379,
+      "source_url": "https://en.wikipedia.org/wiki/Toledo%2C_Ohio",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

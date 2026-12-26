@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_wi_milwaukee",
+  "generated_at": "2026-12-26T22:43:20.087576+00:00",
+  "city_profile": {
+    "city_name": "Milwaukee",
+    "state_abbr": "WI",
+    "state_name": "Wisconsin",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1846,
+    "founder": "Solomon Juneau",
+    "regional_tree": "Sugar Maple",
+    "coordinates": {
+      "lat": 43.0389,
+      "lng": -87.9065
+    },
+    "downtown_bbox": {
+      "south": 43.0269,
+      "north": 43.0509,
+      "west": -87.9215,
+      "east": -87.8915
+    },
+    "wikipedia_summary": "Milwaukee, Wisconsin (founded 1846 by Solomon Juneau) — Milwaukee City Hall soaring Flemish Renaissance Cream City brick bell tower, Milwaukee River bascule bridges & brick Third Ward warehouses, Pabst Theater facade, and brewery copper domes..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Milwaukee%2C_Wisconsin",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "rust_belt_brick",
+  "theme_metadata": {
+    "architectural_theme": "rust_belt_brick",
+    "theme_label": "Rust Belt Brick & Steel",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Milwaukee City Hall",
+      "year": 1895,
+      "summary": "1895 Flemish Renaissance Revival Cream City brick civic tower with its soaring 353-foot bell spire.",
+      "lat": 43.0429,
+      "lng": -87.9105,
+      "source_url": "https://en.wikipedia.org/wiki/Milwaukee_City_Hall",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Pabst Theater",
+      "year": 1895,
+      "summary": "1895 German Renaissance Revival theater palace built in downtown Milwaukee by Captain Frederick Pabst.",
+      "lat": 43.0359,
+      "lng": -87.9015,
+      "source_url": "https://en.wikipedia.org/wiki/Pabst_Theater",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Harley-Davidson Motor Co. — v-twin brass carburetor jet",
+      "year": 1903,
+      "summary": "Founded in a Milwaukee backyard shed in 1903, becoming an American motorcycle icon.",
+      "lat": 43.0399,
+      "lng": -87.9055,
+      "source_url": "https://en.wikipedia.org/wiki/Harley-Davidson",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Harley-Davidson Motor Co.",
+        "product": "v-twin brass carburetor jet",
+        "founder": "William S. Harley"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Mader's Restaurant",
+      "year": 1902,
+      "summary": "Historic 1902 Bavarian-timbered Milwaukee dining institution on Old World Third Street.",
+      "lat": 43.0339,
+      "lng": -87.9095,
+      "source_url": "https://en.wikipedia.org/wiki/Mader%27s",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "1041 N Old World 3rd St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Solomon Juneau (1846) & Sugar Maple",
+      "year": 1846,
+      "summary": "Milwaukee was founded in 1846 by Solomon Juneau; paired with regional shade tree (Sugar Maple).",
+      "lat": 43.0409,
+      "lng": -87.9025,
+      "source_url": "https://en.wikipedia.org/wiki/Milwaukee%2C_Wisconsin",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Solomon Juneau",
+        "founding_year": 1846,
+        "regional_tree": "Sugar Maple",
+        "monument": "Solomon Juneau Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Milwaukee City Hall",
+      "year": 1895,
+      "summary": "1895 Flemish Renaissance Revival Cream City brick civic tower with its soaring 353-foot bell spire.",
+      "lat": 43.0429,
+      "lng": -87.9105,
+      "source_url": "https://en.wikipedia.org/wiki/Milwaukee_City_Hall",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Pabst Theater",
+      "year": 1895,
+      "summary": "1895 German Renaissance Revival theater palace built in downtown Milwaukee by Captain Frederick Pabst.",
+      "lat": 43.0359,
+      "lng": -87.9015,
+      "source_url": "https://en.wikipedia.org/wiki/Pabst_Theater",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Harley-Davidson Motor Co. — v-twin brass carburetor jet",
+      "year": 1903,
+      "summary": "Founded in a Milwaukee backyard shed in 1903, becoming an American motorcycle icon.",
+      "lat": 43.0399,
+      "lng": -87.9055,
+      "source_url": "https://en.wikipedia.org/wiki/Harley-Davidson",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Mader's Restaurant",
+      "year": 1902,
+      "summary": "Historic 1902 Bavarian-timbered Milwaukee dining institution on Old World Third Street.",
+      "lat": 43.0339,
+      "lng": -87.9095,
+      "source_url": "https://en.wikipedia.org/wiki/Mader%27s",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Solomon Juneau (1846) & Sugar Maple",
+      "year": 1846,
+      "summary": "Milwaukee was founded in 1846 by Solomon Juneau; paired with regional shade tree (Sugar Maple).",
+      "lat": 43.0409,
+      "lng": -87.9025,
+      "source_url": "https://en.wikipedia.org/wiki/Milwaukee%2C_Wisconsin",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Milwaukee Historic District",
+      "year": 1846,
+      "summary": "Milwaukee City Hall soaring Flemish Renaissance Cream City brick bell tower, Milwaukee River bascule bridges & brick Third Ward warehouses, Pabst Theater facade, and brewery copper domes.",
+      "lat": 43.0389,
+      "lng": -87.9065,
+      "source_url": "https://en.wikipedia.org/wiki/Milwaukee%2C_Wisconsin",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

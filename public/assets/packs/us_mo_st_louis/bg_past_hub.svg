@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#B9A57C" />
+<stop offset="0.6" stop-color="#D6C49E" />
+<stop offset="1" stop-color="#F0DDB0" />
+</linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#A89A84" />
+<stop offset="1" stop-color="#6F6659" />
+</linearGradient>
+</defs>
+<rect width="960" height="430" fill="url(#sky)" />
+<circle cx="150" cy="80" r="34" fill="#F6E9C2" opacity="0.8" />
+<path d="M60 120 q40 -22 90 -6 q50 -18 100 4 q-40 14 -100 10 q-50 8 -90 -8z" fill="#EADBB5" opacity="0.8" />
+<path d="M560 60 q50 -20 110 -4 q40 -10 80 6 q-60 14 -110 8 q-40 6 -80 -10z" fill="#EADBB5" opacity="0.8" />
+
+<rect x="0" y="248" width="960" height="70" fill="#8FA3A0" />
+<path d="M0 262 h960 M0 280 h960" stroke="#B5C4BC" stroke-width="2" opacity="0.6" />
+<g stroke="#1A1625" stroke-width="2.5">
+<rect x="0" y="214" width="330" height="12" fill="#4A6475" />
+<path d="M-40 250 Q50 196 140 250" fill="none" stroke-width="5" stroke="#34495A" />
+<path d="M150 250 Q235 196 320 250" fill="none" stroke-width="5" stroke="#34495A" />
+<path d="M20 226 v14 M50 226 v8 M80 226 v10 M110 226 v18 M180 226 v16 M210 226 v9 M240 226 v8 M270 226 v12 M300 226 v20" stroke-width="2" />
+<rect x="132" y="208" width="26" height="80" fill="#B9A78A" />
+<rect x="138" y="208" width="8" height="80" fill="#D4C4A6" stroke="none" />
+</g>
+
+<g stroke="#1A1625" stroke-width="2.5">
+<path d="M190 286 h120 l-10 16 h-104z" fill="#F3EBD6" />
+<rect x="204" y="270" width="84" height="16" fill="#E2D6BA" />
+<rect x="216" y="258" width="56" height="12" fill="#F3EBD6" />
+<rect x="226" y="232" width="9" height="26" fill="#2B2433" />
+<rect x="246" y="232" width="9" height="26" fill="#2B2433" />
+<path d="M296 268 a16 16 0 0 1 0 34z" fill="#A6402F" />
+<path d="M210 278 h70" stroke-width="1.5" />
+</g>
+<path d="M232 228 q-10 -18 6 -28 q-4 -16 14 -22 q-6 22 4 30 q-8 10 -6 20z" fill="#8C8474" opacity="0.7" />
+
+<rect x="0" y="300" width="340" height="18" fill="#6B4A36" stroke="#1A1625" stroke-width="2.5" />
+
+<g stroke="#1A1625" stroke-width="3">
+<polygon points="700,150 830,140 830,318 700,318" fill="#9C6B4F" />
+<polygon points="830,140 960,128 960,318 830,318" fill="#7E523B" />
+<polygon points="700,150 830,140 830,154 700,163" fill="#C49A45" />
+<polygon points="830,140 960,128 960,144 830,154" fill="#A17C33" />
+<rect x="700" y="150" width="14" height="168" fill="#B98566" stroke="none" />
+<g fill="#2E3D4A">
+<path d="M722 200 v-18 a11 11 0 0 1 22 0 v18z" /><path d="M756 198 v-18 a11 11 0 0 1 22 0 v18z" /><path d="M790 196 v-18 a11 11 0 0 1 22 0 v18z" />
+<path d="M722 252 v-18 a11 11 0 0 1 22 0 v18z" /><path d="M756 251 v-18 a11 11 0 0 1 22 0 v18z" /><path d="M790 250 v-18 a11 11 0 0 1 22 0 v18z" />
+<path d="M850 194 v-20 a12 12 0 0 1 24 0 v20z" /><path d="M896 191 v-20 a12 12 0 0 1 24 0 v20z" />
+<path d="M850 250 v-20 a12 12 0 0 1 24 0 v20z" /><path d="M896 248 v-20 a12 12 0 0 1 24 0 v20z" />
+</g>
+
+<path d="M808 318 v-44 a24 24 0 0 1 48 0 v44z" fill="#1F1A2B" />
+<path d="M832 250 v68" stroke-width="2" />
+<polygon points="712,268 800,264 800,282 712,286" fill="#2F6F4E" />
+<rect x="866" y="270" width="80" height="20" fill="#45B8AC" />
+</g>
+<text x="906" y="285" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#1A1625" text-anchor="middle">BREWERY</text>
+
+<circle cx="765" cy="222" r="0" />
+<g stroke="#1A1625" stroke-width="2.5">
+<circle cx="940" cy="215" r="13" fill="#C49A45" /><circle cx="940" cy="215" r="8" fill="#F3EBD6" /><path d="M940 215 l5 -6" />
+</g>
+
+<g stroke="#1A1625" stroke-width="3">
+<polygon points="330,170 700,170 716,200 316,200" fill="#8A4B3A" />
+<polygon points="330,170 700,170 704,178 326,178" fill="#B0634C" stroke="none" />
+<rect x="320" y="200" width="392" height="118" fill="#CBBE9F" />
+<rect x="320" y="200" width="392" height="12" fill="#E6DBBF" />
+<rect x="320" y="290" width="392" height="28" fill="#A2957A" />
+
+<polygon points="370,176 386,150 402,176" fill="#CBBE9F" /><polygon points="440,176 456,150 472,176" fill="#CBBE9F" /><polygon points="640,176 656,150 672,176" fill="#CBBE9F" />
+
+<g fill="#2E3D4A">
+<path d="M340 290 v-40 a18 18 0 0 1 36 0 v40z" /><path d="M390 290 v-40 a18 18 0 0 1 36 0 v40z" /><path d="M440 290 v-40 a18 18 0 0 1 36 0 v40z" />
+<path d="M618 290 v-40 a18 18 0 0 1 36 0 v40z" /><path d="M666 290 v-40 a18 18 0 0 1 36 0 v40z" />
+</g>
+<g fill="#F0D98A" stroke-width="2">
+<rect x="346" y="212" width="12" height="14" /><rect x="368" y="212" width="12" height="14" /><rect x="398" y="212" width="12" height="14" /><rect x="420" y="212" width="12" height="14" /><rect x="450" y="212" width="12" height="14" />
+<rect x="624" y="212" width="12" height="14" /><rect x="650" y="212" width="12" height="14" /><rect x="680" y="212" width="12" height="14" />
+</g>
+
+<path d="M494 318 v-62 a26 26 0 0 1 52 0 v62z" fill="#3A2A2A" />
+<path d="M486 318 v-64 a34 34 0 0 1 68 0 v64" fill="none" />
+<rect x="476" y="204" width="88" height="18" fill="#C49A45" />
+
+<rect x="556" y="70" width="56" height="248" fill="#CBBE9F" />
+<rect x="556" y="70" width="14" height="248" fill="#E6DBBF" stroke="none" />
+<rect x="598" y="70" width="14" height="248" fill="#A2957A" stroke="none" />
+<rect x="556" y="70" width="56" height="248" fill="none" />
+<rect x="548" y="62" width="72" height="12" fill="#E6DBBF" />
+<polygon points="552,62 584,-6 616,62" fill="#8A4B3A" />
+<polygon points="552,62 584,-6 584,62" fill="#B0634C" stroke="none" />
+<polygon points="552,62 584,-6 616,62" fill="none" />
+<rect x="608" y="34" width="14" height="30" fill="#CBBE9F" /><polygon points="606,34 615,12 624,34" fill="#8A4B3A" />
+<circle cx="584" cy="104" r="20" fill="#C49A45" />
+<circle cx="584" cy="104" r="15" fill="#F6EED8" />
+<path d="M584 104 v-11 M584 104 l8 5" stroke-width="2.5" />
+<path d="M572 168 v-22 a12 12 0 0 1 24 0 v22z" fill="#2E3D4A" />
+<rect x="576" y="186" width="16" height="30" fill="#2E3D4A" />
+<rect x="576" y="236" width="16" height="30" fill="#2E3D4A" />
+</g>
+<text x="520" y="218" font-family="Georgia,serif" font-size="12" font-weight="bold" fill="#1A1625" text-anchor="middle">UNION STA.</text>
+
+<g stroke="#1A1625" stroke-width="3">
+<polygon points="0,270 60,276 60,318 0,318" fill="#4A6475" />
+<path d="M0 292 l60 4 M30 273 v20 M16 294 v24 M44 296 v22" stroke-width="2" />
+<rect x="56" y="262" width="12" height="56" fill="#5A3B2A" />
+<circle cx="62" cy="260" r="7" fill="#C49A45" />
+</g>
+
+<g stroke="#1A1625" stroke-width="2.5">
+<rect x="282" y="218" width="6" height="100" fill="#2B2433" />
+<polygon points="275,218 295,218 291,196 279,196" fill="#F0D98A" />
+<polygon points="273,196 297,196 285,184" fill="#2B2433" />
+</g>
+<path d="M300 318 q14 -26 30 0z" fill="#2F6F4E" stroke="#1A1625" stroke-width="2.5" />
+
+<rect x="0" y="315" width="960" height="115" fill="url(#floor)" />
+<rect x="0" y="315" width="960" height="8" fill="#C9BCA2" stroke="#1A1625" stroke-width="2.5" />
+<g stroke="#1A1625" stroke-width="1.5" opacity="0.55">
+<path d="M0 345 h960 M0 375 h960 M0 408 h960" />
+<path d="M480 323 v107 M400 323 l-40 107 M320 323 l-90 107 M240 323 l-140 107 M160 323 l-190 107 M80 323 l-150 107 M560 323 l40 107 M640 323 l90 107 M720 323 l140 107 M800 323 l190 107 M880 323 l150 107" />
+</g>
+<path d="M0 323 h960" stroke="#E0D5BD" stroke-width="2" opacity="0.7" />
+<polygon points="808,323 856,323 880,345 790,345" fill="#4F483F" opacity="0.5" />
+</svg>

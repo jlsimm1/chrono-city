@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_sc_charleston",
+  "generated_at": "2026-12-26T22:43:20.057552+00:00",
+  "city_profile": {
+    "city_name": "Charleston",
+    "state_abbr": "SC",
+    "state_name": "South Carolina",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1670,
+    "founder": "William Sayle",
+    "regional_tree": "Sabal Palmetto",
+    "coordinates": {
+      "lat": 32.7765,
+      "lng": -79.9311
+    },
+    "downtown_bbox": {
+      "south": 32.7645,
+      "north": 32.7885,
+      "west": -79.9461,
+      "east": -79.9161
+    },
+    "wikipedia_summary": "Charleston, South Carolina (founded 1670 by William Sayle) — Rainbow Row pastel Georgian stucco townhouses along East Bay Street, U.S. Custom House white marble columns on Charleston Harbor, Sabal palmettos, and Ravenel cable-stayed bridge spires..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Charleston%2C_South_Carolina",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "coastal_harbor",
+  "theme_metadata": {
+    "architectural_theme": "coastal_harbor",
+    "theme_label": "Coastal Harbor & Maritime",
+    "palette_seed": {
+      "sky_present": "#5B9BD5",
+      "sky_past": "#D4C6AA",
+      "masonry_primary": "#788B99",
+      "masonry_secondary": "#A65E4E",
+      "accent_metal": "#D69E2E",
+      "foliage": "#376D5C",
+      "neon_sign": "#38B2AC"
+    },
+    "motif_hints": [
+      "timber_wharf_pilings",
+      "granite_customhouse",
+      "harbor_lighthouse",
+      "clapboard_storefronts"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Rainbow Row",
+      "year": 1740,
+      "summary": "Historic cluster of thirteen pastel-painted Georgian merchant rowhouses along East Bay Street.",
+      "lat": 32.7805,
+      "lng": -79.9351,
+      "source_url": "https://en.wikipedia.org/wiki/Rainbow_Row",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "U.S. Custom House",
+      "year": 1879,
+      "summary": "1879 white marble Corinthian-columned harbor landmark overlooking Cooper River wharves.",
+      "lat": 32.7735,
+      "lng": -79.9261,
+      "source_url": "https://en.wikipedia.org/wiki/U.S._Custom_House_(Charleston,_South_Carolina)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "South Carolina Canal & Rail Road — Best Friend brass steam valve",
+      "year": 1830,
+      "summary": "Charleston railroad that ran America's first regularly scheduled steam locomotive in 1830.",
+      "lat": 32.7775,
+      "lng": -79.9301,
+      "source_url": "https://en.wikipedia.org/wiki/Best_Friend_of_Charleston",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "South Carolina Canal & Rail Road",
+        "product": "Best Friend brass steam valve",
+        "founder": "Horatio Allen"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "The Post and Courier",
+      "year": 1803,
+      "summary": "Historic Charleston daily newspaper tracing its continuous lineage to 1803.",
+      "lat": 32.7715,
+      "lng": -79.9341,
+      "source_url": "https://en.wikipedia.org/wiki/The_Post_and_Courier",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "148 Williman St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "William Sayle (1670) & Sabal Palmetto",
+      "year": 1670,
+      "summary": "Charleston was founded in 1670 by William Sayle; paired with regional shade tree (Sabal Palmetto).",
+      "lat": 32.7785,
+      "lng": -79.9271,
+      "source_url": "https://en.wikipedia.org/wiki/Charleston%2C_South_Carolina",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "William Sayle",
+        "founding_year": 1670,
+        "regional_tree": "Sabal Palmetto",
+        "monument": "William Sayle Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Rainbow Row",
+      "year": 1740,
+      "summary": "Historic cluster of thirteen pastel-painted Georgian merchant rowhouses along East Bay Street.",
+      "lat": 32.7805,
+      "lng": -79.9351,
+      "source_url": "https://en.wikipedia.org/wiki/Rainbow_Row",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "U.S. Custom House",
+      "year": 1879,
+      "summary": "1879 white marble Corinthian-columned harbor landmark overlooking Cooper River wharves.",
+      "lat": 32.7735,
+      "lng": -79.9261,
+      "source_url": "https://en.wikipedia.org/wiki/U.S._Custom_House_(Charleston,_South_Carolina)",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "South Carolina Canal & Rail Road — Best Friend brass steam valve",
+      "year": 1830,
+      "summary": "Charleston railroad that ran America's first regularly scheduled steam locomotive in 1830.",
+      "lat": 32.7775,
+      "lng": -79.9301,
+      "source_url": "https://en.wikipedia.org/wiki/Best_Friend_of_Charleston",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "The Post and Courier",
+      "year": 1803,
+      "summary": "Historic Charleston daily newspaper tracing its continuous lineage to 1803.",
+      "lat": 32.7715,
+      "lng": -79.9341,
+      "source_url": "https://en.wikipedia.org/wiki/The_Post_and_Courier",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "William Sayle (1670) & Sabal Palmetto",
+      "year": 1670,
+      "summary": "Charleston was founded in 1670 by William Sayle; paired with regional shade tree (Sabal Palmetto).",
+      "lat": 32.7785,
+      "lng": -79.9271,
+      "source_url": "https://en.wikipedia.org/wiki/Charleston%2C_South_Carolina",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Charleston Historic District",
+      "year": 1670,
+      "summary": "Rainbow Row pastel Georgian stucco townhouses along East Bay Street, U.S. Custom House white marble columns on Charleston Harbor, Sabal palmettos, and Ravenel cable-stayed bridge spires.",
+      "lat": 32.7765,
+      "lng": -79.9311,
+      "source_url": "https://en.wikipedia.org/wiki/Charleston%2C_South_Carolina",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

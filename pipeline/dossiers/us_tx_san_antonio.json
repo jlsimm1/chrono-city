@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_tx_san_antonio",
+  "generated_at": "2026-12-26T22:43:20.066935+00:00",
+  "city_profile": {
+    "city_name": "San Antonio",
+    "state_abbr": "TX",
+    "state_name": "Texas",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1718,
+    "founder": "Martín de Alarcón",
+    "regional_tree": "Pecan Tree",
+    "coordinates": {
+      "lat": 29.4241,
+      "lng": -98.4936
+    },
+    "downtown_bbox": {
+      "south": 29.4121,
+      "north": 29.4361,
+      "west": -98.5086,
+      "east": -98.4786
+    },
+    "wikipedia_summary": "San Antonio, Texas (founded 1718 by Martín de Alarcón) — Alamo Mission iconic curved limestone parapet & carved doorway, San Antonio River Walk stone arch footbridges & cypress trees, Majestic Theatre terracotta tower, and Tower of the Americas..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/San_Antonio%2C_Texas",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "prairie_courthouse",
+  "theme_metadata": {
+    "architectural_theme": "prairie_courthouse",
+    "theme_label": "Prairie Courthouse Square",
+    "palette_seed": {
+      "sky_present": "#72A8D8",
+      "sky_past": "#DFC89B",
+      "masonry_primary": "#C2A67D",
+      "masonry_secondary": "#7A5C43",
+      "accent_metal": "#D4A74A",
+      "foliage": "#4E7A44",
+      "neon_sign": "#E07A38"
+    },
+    "motif_hints": [
+      "limestone_clocktower",
+      "gazebo_town_square",
+      "grain_elevator_horizon",
+      "cast_iron_streetlamps"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Alamo Mission",
+      "year": 1744,
+      "summary": "18th-century Spanish limestone mission chapel and Alamo Plaza landmark in downtown San Antonio.",
+      "lat": 29.4281,
+      "lng": -98.4976,
+      "source_url": "https://en.wikipedia.org/wiki/Alamo_Mission_in_San_Antonio",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Majestic Theatre",
+      "year": 1929,
+      "summary": "1929 Spanish Mediterranean Revival atmospheric theater and terracotta tower on Houston Street.",
+      "lat": 29.4211,
+      "lng": -98.4886,
+      "source_url": "https://en.wikipedia.org/wiki/Majestic_Theatre_(San_Antonio)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Pearl Brewing Company — brass brew-vat thermometer",
+      "year": 1883,
+      "summary": "1883 Second Empire red-brick brewhouse along the San Antonio River.",
+      "lat": 29.4251,
+      "lng": -98.4926,
+      "source_url": "https://en.wikipedia.org/wiki/Pearl_Brewing_Company",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Pearl Brewing Company",
+        "product": "brass brew-vat thermometer",
+        "founder": "Otto Koehler"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Menger Hotel",
+      "year": 1859,
+      "summary": "Opened in 1859 beside the Alamo, the oldest continuously operating hotel west of the Mississippi.",
+      "lat": 29.4191,
+      "lng": -98.4966,
+      "source_url": "https://en.wikipedia.org/wiki/Menger_Hotel",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "204 Alamo Plaza",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Martín de Alarcón (1718) & Pecan Tree",
+      "year": 1718,
+      "summary": "San Antonio was founded in 1718 by Martín de Alarcón; paired with regional shade tree (Pecan Tree).",
+      "lat": 29.4261,
+      "lng": -98.4896,
+      "source_url": "https://en.wikipedia.org/wiki/San_Antonio%2C_Texas",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Martín de Alarcón",
+        "founding_year": 1718,
+        "regional_tree": "Pecan Tree",
+        "monument": "Martín de Alarcón Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Alamo Mission",
+      "year": 1744,
+      "summary": "18th-century Spanish limestone mission chapel and Alamo Plaza landmark in downtown San Antonio.",
+      "lat": 29.4281,
+      "lng": -98.4976,
+      "source_url": "https://en.wikipedia.org/wiki/Alamo_Mission_in_San_Antonio",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Majestic Theatre",
+      "year": 1929,
+      "summary": "1929 Spanish Mediterranean Revival atmospheric theater and terracotta tower on Houston Street.",
+      "lat": 29.4211,
+      "lng": -98.4886,
+      "source_url": "https://en.wikipedia.org/wiki/Majestic_Theatre_(San_Antonio)",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Pearl Brewing Company — brass brew-vat thermometer",
+      "year": 1883,
+      "summary": "1883 Second Empire red-brick brewhouse along the San Antonio River.",
+      "lat": 29.4251,
+      "lng": -98.4926,
+      "source_url": "https://en.wikipedia.org/wiki/Pearl_Brewing_Company",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Menger Hotel",
+      "year": 1859,
+      "summary": "Opened in 1859 beside the Alamo, the oldest continuously operating hotel west of the Mississippi.",
+      "lat": 29.4191,
+      "lng": -98.4966,
+      "source_url": "https://en.wikipedia.org/wiki/Menger_Hotel",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Martín de Alarcón (1718) & Pecan Tree",
+      "year": 1718,
+      "summary": "San Antonio was founded in 1718 by Martín de Alarcón; paired with regional shade tree (Pecan Tree).",
+      "lat": 29.4261,
+      "lng": -98.4896,
+      "source_url": "https://en.wikipedia.org/wiki/San_Antonio%2C_Texas",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown San Antonio Historic District",
+      "year": 1718,
+      "summary": "Alamo Mission iconic curved limestone parapet & carved doorway, San Antonio River Walk stone arch footbridges & cypress trees, Majestic Theatre terracotta tower, and Tower of the Americas.",
+      "lat": 29.4241,
+      "lng": -98.4936,
+      "source_url": "https://en.wikipedia.org/wiki/San_Antonio%2C_Texas",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

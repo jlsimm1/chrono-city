@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_al_birmingham",
+  "generated_at": "2026-12-26T22:43:19.955135+00:00",
+  "city_profile": {
+    "city_name": "Birmingham",
+    "state_abbr": "AL",
+    "state_name": "Alabama",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1871,
+    "founder": "Elyton Land Company",
+    "regional_tree": "Southern Longleaf Pine",
+    "coordinates": {
+      "lat": 33.5186,
+      "lng": -86.8104
+    },
+    "downtown_bbox": {
+      "south": 33.5066,
+      "north": 33.5306,
+      "west": -86.8254,
+      "east": -86.7954
+    },
+    "wikipedia_summary": "Birmingham, Alabama (founded 1871 by Elyton Land Company) — Sloss Furnaces iron blast towers & smokestacks, Vulcan cast-iron statue atop Red Mountain, Alabama Theatre ornate marquee, and 20th Street brick skyscrapers..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Birmingham%2C_Alabama",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "rust_belt_brick",
+  "theme_metadata": {
+    "architectural_theme": "rust_belt_brick",
+    "theme_label": "Rust Belt Brick & Steel",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Vulcan Park and Museum",
+      "year": 1904,
+      "summary": "Cast-iron statue of Vulcan overlooking Birmingham from Red Mountain since its 1904 World's Fair debut.",
+      "lat": 33.5226,
+      "lng": -86.8144,
+      "source_url": "https://en.wikipedia.org/wiki/Vulcan_statue",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Sloss Furnaces",
+      "year": 1882,
+      "summary": "Pig iron blast furnace plant operating in Birmingham from 1882 to 1971, cornerstone of the Magic City steel boom.",
+      "lat": 33.5156,
+      "lng": -86.8054,
+      "source_url": "https://en.wikipedia.org/wiki/Sloss_Furnaces",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "American Cast Iron Pipe Company — cast-iron pressure valve",
+      "year": 1905,
+      "summary": "Founded in Birmingham in 1905 as a pioneering cast-iron pipe and industrial foundry.",
+      "lat": 33.5196,
+      "lng": -86.8094,
+      "source_url": "https://en.wikipedia.org/wiki/American_Cast_Iron_Pipe_Company",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "American Cast Iron Pipe Company",
+        "product": "cast-iron pressure valve",
+        "founder": "John J. Eagan"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Alabama Theatre",
+      "year": 1927,
+      "summary": "Historic 1927 Spanish-Moorish movie palace anchoring downtown Birmingham's theater district.",
+      "lat": 33.5136,
+      "lng": -86.8134,
+      "source_url": "https://en.wikipedia.org/wiki/Alabama_Theatre_(Birmingham)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "1817 3rd Ave N",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Elyton Land Company (1871) & Southern Longleaf Pine",
+      "year": 1871,
+      "summary": "Birmingham was founded in 1871 by Elyton Land Company; paired with regional shade tree (Southern Longleaf Pine).",
+      "lat": 33.5206,
+      "lng": -86.8064,
+      "source_url": "https://en.wikipedia.org/wiki/Birmingham%2C_Alabama",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Elyton Land Company",
+        "founding_year": 1871,
+        "regional_tree": "Southern Longleaf Pine",
+        "monument": "Elyton Land Company Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Vulcan Park and Museum",
+      "year": 1904,
+      "summary": "Cast-iron statue of Vulcan overlooking Birmingham from Red Mountain since its 1904 World's Fair debut.",
+      "lat": 33.5226,
+      "lng": -86.8144,
+      "source_url": "https://en.wikipedia.org/wiki/Vulcan_statue",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Sloss Furnaces",
+      "year": 1882,
+      "summary": "Pig iron blast furnace plant operating in Birmingham from 1882 to 1971, cornerstone of the Magic City steel boom.",
+      "lat": 33.5156,
+      "lng": -86.8054,
+      "source_url": "https://en.wikipedia.org/wiki/Sloss_Furnaces",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "American Cast Iron Pipe Company — cast-iron pressure valve",
+      "year": 1905,
+      "summary": "Founded in Birmingham in 1905 as a pioneering cast-iron pipe and industrial foundry.",
+      "lat": 33.5196,
+      "lng": -86.8094,
+      "source_url": "https://en.wikipedia.org/wiki/American_Cast_Iron_Pipe_Company",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Alabama Theatre",
+      "year": 1927,
+      "summary": "Historic 1927 Spanish-Moorish movie palace anchoring downtown Birmingham's theater district.",
+      "lat": 33.5136,
+      "lng": -86.8134,
+      "source_url": "https://en.wikipedia.org/wiki/Alabama_Theatre_(Birmingham)",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Elyton Land Company (1871) & Southern Longleaf Pine",
+      "year": 1871,
+      "summary": "Birmingham was founded in 1871 by Elyton Land Company; paired with regional shade tree (Southern Longleaf Pine).",
+      "lat": 33.5206,
+      "lng": -86.8064,
+      "source_url": "https://en.wikipedia.org/wiki/Birmingham%2C_Alabama",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Birmingham Historic District",
+      "year": 1871,
+      "summary": "Sloss Furnaces iron blast towers & smokestacks, Vulcan cast-iron statue atop Red Mountain, Alabama Theatre ornate marquee, and 20th Street brick skyscrapers.",
+      "lat": 33.5186,
+      "lng": -86.8104,
+      "source_url": "https://en.wikipedia.org/wiki/Birmingham%2C_Alabama",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

@@ -103,7 +103,7 @@
       "act_id": "act_2",
       "act_number": 2,
       "title": "Act 2: The 1901 16 East Broad Street Crisis",
-      "subtitle": "Gilded & Industrial Boom (1870\u20131909) \u2014 16 East Broad Street & Oscar Lear Automobile Company",
+      "subtitle": "Gilded & Industrial Boom (1870–1909) — 16 East Broad Street & Oscar Lear Automobile Company",
       "default_screen": "act2_present_site",
       "available_eras": [
         1901,
@@ -117,12 +117,12 @@
       "completion_flag": "FLAG_ACT2_COMPLETE",
       "next_act_id": "act_3",
       "locked": false,
-      "teaser": "CHRONOMETER ALERT: 1901 ANOMALY AT 16 EAST BROAD STREET \u2014 History is flickering into 'Columbus Inflatable Flamingo Conservatory'!"
+      "teaser": "CHRONOMETER ALERT: 1901 ANOMALY AT 16 EAST BROAD STREET — History is flickering into 'Columbus Inflatable Flamingo Conservatory'!"
     },
     {
       "act_id": "act_3",
       "act_number": 3,
-      "title": "Act 3: Columbus's Centennial Horizon (1984\u20132126)",
+      "title": "Act 3: Columbus's Centennial Horizon (1984–2126)",
       "subtitle": "Capitol Square (1984), State Library of Ohio (1817) & 2126 Future Columbus",
       "default_screen": "act3_present_hub",
       "available_eras": [
@@ -149,7 +149,7 @@
       "era": 2026,
       "short_label": "2026 Plaza",
       "title": "Downtown Columbus Plaza (2026)",
-      "subtitle": "Downtown Columbus, Ohio \u2014 Landmark Watch: Billy Ireland Cartoon Library & Museum",
+      "subtitle": "Downtown Columbus, Ohio — Landmark Watch: Billy Ireland Cartoon Library & Museum",
       "bg_asset": "assets/packs/us_oh_columbus/bg_present_plaza.webp",
       "map_node_id": "node_present_plaza",
       "sam_default": {
@@ -258,7 +258,7 @@
       "era": 2026,
       "short_label": "2026 Alley",
       "title": "Schmidt's Sausage Haus & Historic Alley (2026)",
-      "subtitle": "240 Kossuth Street \u2014 Record Since 1886",
+      "subtitle": "240 Kossuth Street — Record Since 1886",
       "bg_asset": "assets/packs/us_oh_columbus/bg_present_alley.webp",
       "map_node_id": "node_historic_alley",
       "sam_default": {
@@ -336,7 +336,7 @@
       "era": 1922,
       "short_label": "1922 Hub",
       "title": "Ohio Stadium (1922)",
-      "subtitle": "Historic Columbus \u2014 Charter Signing Crisis",
+      "subtitle": "Historic Columbus — Charter Signing Crisis",
       "bg_asset": "assets/packs/us_oh_columbus/bg_past_hub.webp",
       "map_node_id": "node_past_hub",
       "sam_default": {
@@ -580,9 +580,9 @@
     {
       "screen_id": "act2_present_site",
       "era": 2026,
-      "short_label": "2026 16 East\u2026",
+      "short_label": "2026 16 East…",
       "title": "16 East Broad Street (2026)",
-      "subtitle": "Act 2 Present Anchor \u2014 Columbus, Ohio",
+      "subtitle": "Act 2 Present Anchor — Columbus, Ohio",
       "bg_asset": "assets/packs/us_oh_columbus/bg_act2_present_site.webp",
       "map_node_id": "node_act2_anchor",
       "sam_default": {
@@ -631,7 +631,7 @@
           "name": "16 East Broad Street Archive Plaque",
           "sprite": "historic_menu",
           "sprite_kind": "plaque",
-          "icon": "\ud83d\udcdc",
+          "icon": "📜",
           "badge_label": "1901 CODE",
           "x": 500,
           "y": 150,
@@ -652,8 +652,8 @@
           "name": "16 East Broad Street Exhibit Case",
           "sprite": "kiosk",
           "sprite_kind": "display",
-          "icon": "\ud83c\udfdb\ufe0f",
-          "badge_label": "16 EAST\u2026",
+          "icon": "🏛️",
+          "badge_label": "16 EAST…",
           "x": 700,
           "y": 208,
           "w": 138,
@@ -687,9 +687,9 @@
     {
       "screen_id": "act2_past_site",
       "era": 1901,
-      "short_label": "1901 16 East\u2026",
+      "short_label": "1901 16 East…",
       "title": "16 East Broad Street (1901)",
-      "subtitle": "Gilded & Industrial Boom (1870\u20131909) \u2014 Columbus, Ohio",
+      "subtitle": "Gilded & Industrial Boom (1870–1909) — Columbus, Ohio",
       "bg_asset": "assets/packs/us_oh_columbus/bg_act2_past_site.webp",
       "map_node_id": "node_act2_anchor",
       "sam_default": {
@@ -740,17 +740,17 @@
           "action": {
             "type": "dialogue",
             "speaker": "1901 Steward",
-            "text": "Grab the 1901 Blueprint Relic here, then visit Oscar Lear Automobile Company for the Archive Seal Key\u2014combine both and set them on the Restoration Bench!",
+            "text": "Grab the 1901 Blueprint Relic here, then visit Oscar Lear Automobile Company for the Archive Seal Key—combine both and set them on the Restoration Bench!",
             "restored_flag": "FLAG_ACT2_COMPLETE",
             "restored_text": "Magnificent! 16 East Broad Street is locked into Columbus's history!"
           }
         },
         {
           "entity_id": "act2_gen_relic",
-          "name": "1901 16 East Broad\u2026 Blueprint",
+          "name": "1901 16 East Broad… Blueprint",
           "sprite": "shop_rag",
           "sprite_kind": "pickup",
-          "icon": "\ud83d\udcd0",
+          "icon": "📐",
           "x": 380,
           "y": 288,
           "w": 54,
@@ -771,7 +771,7 @@
           "name": "16 East Broad Street Restoration Bench",
           "sprite": "diebold_safe",
           "sprite_kind": "workbench",
-          "icon": "\ud83d\udd27",
+          "icon": "🔧",
           "badge_label": "RESTORE ACT 2",
           "x": 590,
           "y": 220,
@@ -815,10 +815,10 @@
     {
       "screen_id": "act2_past_archive",
       "era": 1901,
-      "short_label": "1901 Oscar Lear\u2026",
+      "short_label": "1901 Oscar Lear…",
       "title": "Oscar Lear Automobile Company (1901)",
-      "subtitle": "Supporting 1901 Heritage Site \u2014 Columbus, Ohio",
-      "bg_asset": null,
+      "subtitle": "Supporting 1901 Heritage Site — Columbus, Ohio",
+      "bg_asset": "assets/packs/us_oh_columbus/bg_act2_past_archive.svg",
       "map_node_id": "node_act2_archive",
       "sam_default": {
         "x": 240,
@@ -843,7 +843,7 @@
           "name": "Brass Archive Wrench",
           "sprite": "mop_pail",
           "sprite_kind": "pickup",
-          "icon": "\ud83d\udd11",
+          "icon": "🔑",
           "x": 290,
           "y": 286,
           "w": 54,
@@ -864,7 +864,7 @@
           "name": "Oscar Lear Automobile Company Sealed Vault",
           "sprite": "diebold_safe",
           "sprite_kind": "cabinet",
-          "icon": "\ud83d\uddc4\ufe0f",
+          "icon": "🗄️",
           "badge_label": "SEAL VAULT",
           "x": 580,
           "y": 204,
@@ -880,7 +880,7 @@
             "gives_item": "item_act2_archive_key",
             "sets_flag": "ACT2_GOT_LINEN_FILTER",
             "missing_flag_text": "Locked by a 1901 cipher! Inspect the archive plaque at 16 East Broad Street (2026) first.",
-            "missing_item_text": "Latch is stuck\u2014grab the Brass Archive Wrench nearby first.",
+            "missing_item_text": "Latch is stuck—grab the Brass Archive Wrench nearby first.",
             "success_text": "Unlocked Oscar Lear Automobile Company's vault and recovered the 1901 Archive Seal Key! Combine it with the 1901 Blueprint!",
             "done_text": "Already recovered the 1901 Archive Seal Key from Oscar Lear Automobile Company. One miracle per visit!"
           }
@@ -898,8 +898,8 @@
       "era": 2026,
       "short_label": "2026 Horizon",
       "title": "Columbus Civic Horizon (2026)",
-      "subtitle": "Act 3 Present Hub \u2014 Static Distortion Over State Library of Ohio",
-      "bg_asset": null,
+      "subtitle": "Act 3 Present Hub — Static Distortion Over State Library of Ohio",
+      "bg_asset": "assets/packs/us_oh_columbus/bg_act3_present_hub.svg",
       "map_node_id": "node_act3_modern",
       "sam_default": {
         "x": 220,
@@ -939,7 +939,7 @@
             "speaker": "Columbus Archivist",
             "text": "Decode the Tricentennial Coordinates at the terminal, then gather the 1984 Charter Seal from Capitol Square and the 1817 Civic Beacon from State Library of Ohio for 2126!",
             "restored_flag": "ACT3_COMPLETED",
-            "restored_text": "Every century of Columbus's history\u2014from 1984 to 2126\u2014is crystal clear!"
+            "restored_text": "Every century of Columbus's history—from 1984 to 2126—is crystal clear!"
           }
         },
         {
@@ -947,7 +947,7 @@
           "name": "2026 Temporal Decoder",
           "sprite": "kiosk",
           "sprite_kind": "display",
-          "icon": "\ud83d\udce1",
+          "icon": "📡",
           "badge_label": "DECODE COORDS",
           "x": 540,
           "y": 208,
@@ -976,7 +976,7 @@
       "era": 1984,
       "short_label": "1984 Origin",
       "title": "Capitol Square (1984)",
-      "subtitle": "Mid-Century & Modern Cultural Era (1946\u20132005) \u2014 Columbus, Ohio",
+      "subtitle": "Mid-Century & Modern Cultural Era (1946–2005) — Columbus, Ohio",
       "bg_asset": "assets/packs/us_oh_columbus/bg_act3_early_origin.webp",
       "map_node_id": "node_act3_early",
       "sam_default": {
@@ -1005,7 +1005,7 @@
           "name": "1984 Founder Brass Token",
           "sprite": "shop_rag",
           "sprite_kind": "pickup",
-          "icon": "\ud83e\ude99",
+          "icon": "🪙",
           "x": 300,
           "y": 288,
           "w": 54,
@@ -1026,7 +1026,7 @@
           "name": "Capitol Square Survey Pedestal",
           "sprite": "diebold_safe",
           "sprite_kind": "monument",
-          "icon": "\ud83c\udfdb\ufe0f",
+          "icon": "🏛️",
           "badge_label": "1984 PEDESTAL",
           "x": 580,
           "y": 208,
@@ -1041,7 +1041,7 @@
             "consumes_item": "item_act3_origin_token",
             "gives_item": "item_act3_charter_seal",
             "sets_flag": "ACT3_GOT_SEAL_TOKEN",
-            "missing_flag_text": "Coordinates uncalibrated\u2014inspect the 2026 Temporal Decoder first!",
+            "missing_flag_text": "Coordinates uncalibrated—inspect the 2026 Temporal Decoder first!",
             "missing_item_text": "Needs the 1984 Founder Brass Token nearby.",
             "success_text": "Calibrated Capitol Square and forged the 1984 City Origin Seal!",
             "done_text": "Already forged the 1984 City Origin Seal. One miracle per visit!"
@@ -1068,7 +1068,7 @@
       "era": 1817,
       "short_label": "1817 Modern",
       "title": "State Library of Ohio (1817)",
-      "subtitle": "Frontier & Canal Origins (Pre-1870) \u2014 Columbus, Ohio",
+      "subtitle": "Frontier & Canal Origins (Pre-1870) — Columbus, Ohio",
       "bg_asset": "assets/packs/us_oh_columbus/bg_act3_midcentury_hub.webp",
       "map_node_id": "node_act3_modern",
       "sam_default": {
@@ -1097,7 +1097,7 @@
           "name": "1817 Architectural Blueprint",
           "sprite": "mop_pail",
           "sprite_kind": "pickup",
-          "icon": "\ud83d\udcd8",
+          "icon": "📘",
           "x": 310,
           "y": 288,
           "w": 54,
@@ -1118,7 +1118,7 @@
           "name": "State Library of Ohio Time Capsule",
           "sprite": "diebold_safe",
           "sprite_kind": "cabinet",
-          "icon": "\ud83d\udcbc",
+          "icon": "💼",
           "badge_label": "1817 CAPSULE",
           "x": 580,
           "y": 208,
@@ -1133,7 +1133,7 @@
             "consumes_item": "item_act3_blueprint",
             "gives_item": "item_act3_civic_beacon",
             "sets_flag": "ACT3_GOT_BID_BRIEFCASE",
-            "missing_flag_text": "Capsule seal locked\u2014inspect the 2026 Temporal Decoder first!",
+            "missing_flag_text": "Capsule seal locked—inspect the 2026 Temporal Decoder first!",
             "missing_item_text": "Needs the 1817 Architectural Blueprint nearby.",
             "success_text": "Claimed the 1817 Civic Beacon from State Library of Ohio! Bring both Act 3 anchors to 2126!",
             "done_text": "Already claimed the 1817 Civic Beacon. One miracle per visit!"
@@ -1161,7 +1161,7 @@
       "short_label": "2126 Future",
       "title": "2126 Future Columbus Skybridge",
       "subtitle": "Tricentennial Chrono-Pedestal",
-      "bg_asset": null,
+      "bg_asset": "assets/packs/us_oh_columbus/bg_act3_future_finale.svg",
       "map_node_id": "node_act3_future",
       "sam_default": {
         "x": 220,
@@ -1209,7 +1209,7 @@
           "name": "Tricentennial Chrono-Pedestal",
           "sprite": "diebold_safe",
           "sprite_kind": "pedestal",
-          "icon": "\ud83c\udfc6",
+          "icon": "🏆",
           "badge_label": "CHRONO-PEDESTAL",
           "x": 540,
           "y": 208,
@@ -1249,7 +1249,7 @@
   "map_nodes": [
     {
       "node_id": "node_present_plaza",
-      "label": "Downtown Columbus\u2026",
+      "label": "Downtown Columbus…",
       "district": "Downtown Columbus",
       "act_number": 1,
       "era_screens": {
@@ -1264,7 +1264,7 @@
     },
     {
       "node_id": "node_historic_alley",
-      "label": "Schmidt's Sausage\u2026",
+      "label": "Schmidt's Sausage…",
       "district": "240 Kossuth Street",
       "act_number": 1,
       "era_screens": {
@@ -1305,13 +1305,13 @@
       "unlock_flag": "TIMELINE_RESTORED",
       "glitch_flag": "!FLAG_ACT2_COMPLETE",
       "restored_flag": "FLAG_ACT2_COMPLETE",
-      "description": "16 East Broad Street (1901) anchor for Gilded & Industrial Boom (1870\u20131909).",
+      "description": "16 East Broad Street (1901) anchor for Gilded & Industrial Boom (1870–1909).",
       "x": 360.1,
       "y": 278.9
     },
     {
       "node_id": "node_act2_archive",
-      "label": "Oscar Lear\u2026",
+      "label": "Oscar Lear…",
       "district": "1901 Supporting Site",
       "act_number": 2,
       "era_screens": {
@@ -1341,7 +1341,7 @@
     },
     {
       "node_id": "node_act3_modern",
-      "label": "State Library of\u2026",
+      "label": "State Library of…",
       "district": "Act 3 (1817 / 2026)",
       "act_number": 3,
       "era_screens": {
@@ -1398,8 +1398,8 @@
       "card_id": "card_act1_3",
       "act_number": 1,
       "year": 1901,
-      "title": "Lane Bryant \u2014 clothing",
-      "landmark": "Lane Bryant \u2014 clothing (Columbus, Ohio)",
+      "title": "Lane Bryant — clothing",
+      "landmark": "Lane Bryant — clothing (Columbus, Ohio)",
       "summary": "Lane Bryant Inc. is an American women's apparel and intimates specialty retailer focusing on plus-size clothing. The company began in 1904 with maternity designs created by Lena Himmelstein Bryant Malsin. Lane Bryant, Inc., is the...",
       "fun_fact": "Documented Columbus heritage (1901).",
       "source_url": "https://en.wikipedia.org/wiki/Lane_Bryant",
@@ -1444,7 +1444,7 @@
       "year": 1901,
       "title": "16 East Broad Street",
       "landmark": "16 East Broad Street (Columbus, Ohio)",
-      "summary": "16 East Broad Street (1901) anchor for Gilded & Industrial Boom (1870\u20131909).",
+      "summary": "16 East Broad Street (1901) anchor for Gilded & Industrial Boom (1870–1909).",
       "fun_fact": "Act 2 industrial/civic era anchor (1901) in Columbus.",
       "source_url": "https://en.wikipedia.org/wiki/16_East_Broad_Street",
       "unlock_flag": "VISITED_ACT2_PAST_SITE"
@@ -1455,7 +1455,7 @@
       "year": 1904,
       "title": "Oscar Lear Automobile Company",
       "landmark": "Oscar Lear Automobile Company (Columbus, Ohio)",
-      "summary": "Oscar Lear Automobile Company stands alongside 16 East Broad Street in Columbus's Gilded & Industrial Boom (1870\u20131909) record.",
+      "summary": "Oscar Lear Automobile Company stands alongside 16 East Broad Street in Columbus's Gilded & Industrial Boom (1870–1909) record.",
       "fun_fact": "Supporting Act 2 heritage site in Columbus.",
       "source_url": "https://en.wikipedia.org/wiki/Oscar_Lear_Automobile_Company",
       "unlock_flag": "VISITED_ACT2_PAST_ARCHIVE"
@@ -1497,7 +1497,7 @@
       "card_id": "card_act3_3",
       "act_number": 3,
       "year": 2026,
-      "title": "Columbus Triple Crown Horizon (1984\u20132126)",
+      "title": "Columbus Triple Crown Horizon (1984–2126)",
       "landmark": "Capitol Square, Ohio Stadium & State Library of Ohio",
       "summary": "From 1984 Capitol Square through 1922 Ohio Stadium and 1817 State Library of Ohio, Columbus's complete multi-century timeline stands restored.",
       "fun_fact": "Full 3-act completion in Columbus.",
@@ -1655,103 +1655,103 @@
     "item_quarter": {
       "id": "item_quarter",
       "name": "Pocket Quarter",
-      "icon": "\ud83e\ude99",
+      "icon": "🪙",
       "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
     },
     "item_timken_grease": {
       "id": "item_timken_grease",
       "name": "Heavy Machine Grease",
-      "icon": "\ud83d\udee2\ufe0f",
+      "icon": "🛢️",
       "desc": "Industrial lubricant used across Columbus's historic workshops."
     },
     "item_hupmobile_emblem": {
       "id": "item_hupmobile_emblem",
       "name": "1922 Columbus Brass Emblem",
-      "icon": "\ud83d\udee1\ufe0f",
+      "icon": "🛡️",
       "desc": "Original 1922 brass emblem. Locks Sam's Chrono-Booth onto 1922."
     },
     "item_timken_bearing": {
       "id": "item_timken_bearing",
       "name": "Lane Bryant Clothing",
-      "icon": "\u2699\ufe0f",
+      "icon": "⚙️",
       "desc": "Souvenir clothing crafted by Lane Bryant in Columbus. Needs grease."
     },
     "item_greased_bearing": {
       "id": "item_greased_bearing",
       "name": "Greased Clothing",
-      "icon": "\u2728",
+      "icon": "✨",
       "desc": "Lubricated Lane Bryant part ready for the 1922 carriage axle."
     },
     "item_oily_shop_rag": {
       "id": "item_oily_shop_rag",
       "name": "Oily Shop Rag",
-      "icon": "\ud83e\uddfb",
+      "icon": "🧻",
       "desc": "Wipes century-old mud off buried brass survey markers."
     },
     "item_empty_mop_pail": {
       "id": "item_empty_mop_pail",
       "name": "Empty Tin Mop Pail",
-      "icon": "\ud83e\udea3",
+      "icon": "🪣",
       "desc": "Clean tin pail from Schmidt's Sausage Haus's 1922 alley."
     },
     "item_beer_pail": {
       "id": "item_beer_pail",
       "name": "Pail of Columbus Brew",
-      "icon": "\ud83c\udf7a",
+      "icon": "🍺",
       "desc": "Ice-cold local refreshment from Schmidt's Sausage Haus."
     },
     "item_blank_charter": {
       "id": "item_blank_charter",
       "name": "Columbus Historic Charter",
-      "icon": "\ud83d\udcdc",
+      "icon": "📜",
       "desc": "Official 1922 civic charter locked inside the Columbus Iron Safe."
     },
     "item_act2_relic_a": {
       "id": "item_act2_relic_a",
       "name": "1901 Blueprint Relic",
-      "icon": "\ud83d\udcd0",
+      "icon": "📐",
       "desc": "Original 1901 architectural record from 16 East Broad Street."
     },
     "item_act2_tool": {
       "id": "item_act2_tool",
       "name": "Brass Archive Wrench",
-      "icon": "\ud83d\udd11",
+      "icon": "🔑",
       "desc": "Opens the sealed vault at Oscar Lear Automobile Company."
     },
     "item_act2_archive_key": {
       "id": "item_act2_archive_key",
       "name": "1901 Archive Seal Key",
-      "icon": "\ud83d\udddd\ufe0f",
+      "icon": "🗝️",
       "desc": "Combine with the 1901 Blueprint Relic to forge the Restoration Seal."
     },
     "item_act2_restoration_seal": {
       "id": "item_act2_restoration_seal",
       "name": "1901 Restoration Seal",
-      "icon": "\u2728",
+      "icon": "✨",
       "desc": "Calibrated seal ready for the 16 East Broad Street Restoration Bench."
     },
     "item_act3_origin_token": {
       "id": "item_act3_origin_token",
       "name": "1984 Founder Brass Token",
-      "icon": "\ud83e\ude99",
+      "icon": "🪙",
       "desc": "Survey token recovered from Capitol Square (1984)."
     },
     "item_act3_charter_seal": {
       "id": "item_act3_charter_seal",
       "name": "1984 City Origin Seal",
-      "icon": "\ud83c\udf96\ufe0f",
+      "icon": "🎖️",
       "desc": "Calibrated origin seal of Capitol Square for the 2126 Chrono-Pedestal."
     },
     "item_act3_blueprint": {
       "id": "item_act3_blueprint",
       "name": "1817 Architectural Blueprint",
-      "icon": "\ud83d\udcd8",
+      "icon": "📘",
       "desc": "Structural folio from State Library of Ohio (1817)."
     },
     "item_act3_civic_beacon": {
       "id": "item_act3_civic_beacon",
       "name": "1817 Civic Beacon",
-      "icon": "\ud83d\udcbc",
+      "icon": "💼",
       "desc": "Restored 1817 beacon from State Library of Ohio for the 2126 Chrono-Pedestal."
     }
   },
@@ -1768,15 +1768,15 @@
       },
       {
         "speaker": "Chief Delegate",
-        "text": "And it's sweltering in here\u2014bring us a cold pail from the back alley and crack that iron safe! Even time travelers hydrate before signing history."
+        "text": "And it's sweltering in here—bring us a cold pail from the back alley and crack that iron safe! Even time travelers hydrate before signing history."
       }
     ],
     "tour_guide": {
       "glitched": "Code red! My Visit Columbus guide says Billy Ireland Cartoon Library & Museum has turned into 'Columbus Competitive Croquet Pavilion'! Check Schmidt's Sausage Haus Alley for a 1922 emblem to lock your Chrono-Booth! Apparently time-travel doesn't come with a warranty!",
-      "restored": "Phew\u2014my tour brochure stopped vibrating! Billy Ireland Cartoon Library & Museum is restored across the Columbus skyline!"
+      "restored": "Phew—my tour brochure stopped vibrating! Billy Ireland Cartoon Library & Museum is restored across the Columbus skyline!"
     },
     "ralph_hay": {
-      "greeting_default": "Thank goodness\u2014someone who actually looks like they own a wrench! Help save Columbus's 1922 charter meeting at Ohio Stadium!",
+      "greeting_default": "Thank goodness—someone who actually looks like they own a wrench! Help save Columbus's 1922 charter meeting at Ohio Stadium!",
       "greeting_progress": "Great headway! Clear the remaining blockers so we can sign the charter! We're one signature away from not becoming a footnote.",
       "options": [
         {
@@ -1807,7 +1807,7 @@
           "lines": [
             {
               "speaker": "Columbus Civic Chair",
-              "text": "It's based on Columbus's 1812 founding and 1922\u2014the backup ledger is inside my estate lockbox by the plaza!"
+              "text": "It's based on Columbus's 1812 founding and 1922—the backup ledger is inside my estate lockbox by the plaza!"
             }
           ]
         },
@@ -1818,7 +1818,7 @@
           "lines": [
             {
               "speaker": "Columbus Civic Chair",
-              "text": "Try Schmidt's Sausage Haus's back alley door\u2014if you know their secret 1922 password!"
+              "text": "Try Schmidt's Sausage Haus's back alley door—if you know their secret 1922 password!"
             }
           ]
         }
@@ -1835,17 +1835,17 @@
     },
     "mechanic": {
       "before_fix": "Bring me a greased clothing from Lane Bryant! Dry metal makes this mechanic cry.",
-      "need_grease": "Genuine Lane Bryant craftsmanship\u2014coat that clothing in heavy machine grease first!",
+      "need_grease": "Genuine Lane Bryant craftsmanship—coat that clothing in heavy machine grease first!",
       "on_fix": "Spins smoother than a pocket watch! Fits like a dream! Rolling the carriage inside!"
     },
     "bartender": {
-      "no_password": "Back-alley house rules, pal. No secret password, no tin pail\u2014not even for a time traveler.",
+      "no_password": "Back-alley house rules, pal. No secret password, no tin pail—not even for a time traveler.",
       "need_pail": "You know 'Columbus Schmidt Sarsaparilla'! Bring me an empty tin pail to fill.",
-      "on_pour": "One cold tin pail coming up\u2014keep it discreet! If the constable asks, it's artisanal Columbus radiator coolant.",
+      "on_pour": "One cold tin pail coming up—keep it discreet! If the constable asks, it's artisanal Columbus radiator coolant.",
       "after_pour": "Good luck over at Ohio Stadium, kid. Try not to spill history on the cobblestones."
     },
     "parks_worker": {
-      "before_pin": "City orders\u2014plant this Ohio Buckeye Tree sapling right here in the alley patch. Nobody told me the soil came with extra mystery.",
+      "before_pin": "City orders—plant this Ohio Buckeye Tree sapling right here in the alley patch. Nobody told me the soil came with extra mystery.",
       "on_pin": "WHOA! That's Columbus Town Surveyor's 1812 survey marker (Capitol Square)! Replanting this sapling across the alley right away!",
       "after_pin": "Safely replanted across the alley! Zero future lockboxes harmed in the making of this park!"
     },
@@ -1860,7 +1860,7 @@
       }
     ],
     "act2": {
-      "intro_banner": "CHRONOMETER ALERT: 1901 ANOMALY AT 16 EAST BROAD STREET \u2014 History is flickering into 'Columbus Inflatable Flamingo Conservatory'! Better grab a wrench before history gets swept under the rug!",
+      "intro_banner": "CHRONOMETER ALERT: 1901 ANOMALY AT 16 EAST BROAD STREET — History is flickering into 'Columbus Inflatable Flamingo Conservatory'! Better grab a wrench before history gets swept under the rug!",
       "victory": [
         {
           "speaker": "Sam",
@@ -1886,7 +1886,7 @@
       ]
     }
   },
-  "act2_hook": "CHRONOMETER ALERT: 1901 ANOMALY AT 16 EAST BROAD STREET \u2014 History is flickering into 'Columbus Inflatable Flamingo Conservatory'!",
+  "act2_hook": "CHRONOMETER ALERT: 1901 ANOMALY AT 16 EAST BROAD STREET — History is flickering into 'Columbus Inflatable Flamingo Conservatory'!",
   "combine_recipes": [
     {
       "items": [

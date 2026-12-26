@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_in_indianapolis",
+  "generated_at": "2026-12-26T22:43:19.988192+00:00",
+  "city_profile": {
+    "city_name": "Indianapolis",
+    "state_abbr": "IN",
+    "state_name": "Indiana",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1821,
+    "founder": "Alexander Ralston",
+    "regional_tree": "Tulip Poplar",
+    "coordinates": {
+      "lat": 39.7684,
+      "lng": -86.1581
+    },
+    "downtown_bbox": {
+      "south": 39.7564,
+      "north": 39.7804,
+      "west": -86.1731,
+      "east": -86.1431
+    },
+    "wikipedia_summary": "Indianapolis, Indiana (founded 1821 by Alexander Ralston) — Soldiers' and Sailors' Monument limestone obelisk on Monument Circle, Indianapolis Union Station Romanesque red-brick clocktower & rose window, and Indiana Statehouse copper dome..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Indianapolis%2C_Indiana",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "prairie_courthouse",
+  "theme_metadata": {
+    "architectural_theme": "prairie_courthouse",
+    "theme_label": "Prairie Courthouse Square",
+    "palette_seed": {
+      "sky_present": "#72A8D8",
+      "sky_past": "#DFC89B",
+      "masonry_primary": "#C2A67D",
+      "masonry_secondary": "#7A5C43",
+      "accent_metal": "#D4A74A",
+      "foliage": "#4E7A44",
+      "neon_sign": "#E07A38"
+    },
+    "motif_hints": [
+      "limestone_clocktower",
+      "gazebo_town_square",
+      "grain_elevator_horizon",
+      "cast_iron_streetlamps"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Soldiers' and Sailors' Monument",
+      "year": 1902,
+      "summary": "284-foot Indiana limestone neoclassical obelisk at the center of Monument Circle since 1902.",
+      "lat": 39.7724,
+      "lng": -86.1621,
+      "source_url": "https://en.wikipedia.org/wiki/Soldiers%27_and_Sailors%27_Monument_(Indianapolis)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Indianapolis Union Station",
+      "year": 1888,
+      "summary": "1888 Richardsonian Romanesque red-brick and granite terminal, America's first union railway station.",
+      "lat": 39.7654,
+      "lng": -86.1531,
+      "source_url": "https://en.wikipedia.org/wiki/Indianapolis_Union_Station",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Duesenberg Motor Company — precision twin-cam brass gear",
+      "year": 1920,
+      "summary": "Legendary Indianapolis luxury and Indy-500 racecar manufacturer established in 1920.",
+      "lat": 39.7694,
+      "lng": -86.1571,
+      "source_url": "https://en.wikipedia.org/wiki/Duesenberg",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Duesenberg Motor Company",
+        "product": "precision twin-cam brass gear",
+        "founder": "Fred Duesenberg"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "St. Elmo Steak House",
+      "year": 1902,
+      "summary": "Landmark 1902 downtown Indianapolis dining room steps from Union Station.",
+      "lat": 39.7634,
+      "lng": -86.1611,
+      "source_url": "https://en.wikipedia.org/wiki/St._Elmo_Steak_House",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "127 S Illinois St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Alexander Ralston (1821) & Tulip Poplar",
+      "year": 1821,
+      "summary": "Indianapolis was founded in 1821 by Alexander Ralston; paired with regional shade tree (Tulip Poplar).",
+      "lat": 39.7704,
+      "lng": -86.1541,
+      "source_url": "https://en.wikipedia.org/wiki/Indianapolis%2C_Indiana",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Alexander Ralston",
+        "founding_year": 1821,
+        "regional_tree": "Tulip Poplar",
+        "monument": "Alexander Ralston Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Soldiers' and Sailors' Monument",
+      "year": 1902,
+      "summary": "284-foot Indiana limestone neoclassical obelisk at the center of Monument Circle since 1902.",
+      "lat": 39.7724,
+      "lng": -86.1621,
+      "source_url": "https://en.wikipedia.org/wiki/Soldiers%27_and_Sailors%27_Monument_(Indianapolis)",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Indianapolis Union Station",
+      "year": 1888,
+      "summary": "1888 Richardsonian Romanesque red-brick and granite terminal, America's first union railway station.",
+      "lat": 39.7654,
+      "lng": -86.1531,
+      "source_url": "https://en.wikipedia.org/wiki/Indianapolis_Union_Station",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Duesenberg Motor Company — precision twin-cam brass gear",
+      "year": 1920,
+      "summary": "Legendary Indianapolis luxury and Indy-500 racecar manufacturer established in 1920.",
+      "lat": 39.7694,
+      "lng": -86.1571,
+      "source_url": "https://en.wikipedia.org/wiki/Duesenberg",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "St. Elmo Steak House",
+      "year": 1902,
+      "summary": "Landmark 1902 downtown Indianapolis dining room steps from Union Station.",
+      "lat": 39.7634,
+      "lng": -86.1611,
+      "source_url": "https://en.wikipedia.org/wiki/St._Elmo_Steak_House",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Alexander Ralston (1821) & Tulip Poplar",
+      "year": 1821,
+      "summary": "Indianapolis was founded in 1821 by Alexander Ralston; paired with regional shade tree (Tulip Poplar).",
+      "lat": 39.7704,
+      "lng": -86.1541,
+      "source_url": "https://en.wikipedia.org/wiki/Indianapolis%2C_Indiana",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Indianapolis Historic District",
+      "year": 1821,
+      "summary": "Soldiers' and Sailors' Monument limestone obelisk on Monument Circle, Indianapolis Union Station Romanesque red-brick clocktower & rose window, and Indiana Statehouse copper dome.",
+      "lat": 39.7684,
+      "lng": -86.1581,
+      "source_url": "https://en.wikipedia.org/wiki/Indianapolis%2C_Indiana",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

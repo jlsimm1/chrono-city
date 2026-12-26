@@ -1,0 +1,926 @@
+{
+  "$schema": "./schema-v2.json",
+  "schema_version": 2,
+  "pack_id": "us_mi_detroit",
+  "architectural_theme": "rust_belt_brick",
+  "palette_seed": {
+    "sky_present": "#6D8BA6",
+    "sky_past": "#C9B08B",
+    "masonry_primary": "#8B4535",
+    "masonry_secondary": "#5E3A32",
+    "accent_metal": "#B8860B",
+    "foliage": "#3B6E4C",
+    "neon_sign": "#E85D3F"
+  },
+  "theme_metadata": {
+    "architectural_theme": "rust_belt_brick",
+    "theme_label": "Rust Belt Brick & Steel",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "city_metadata": {
+    "city_name": "Detroit",
+    "state_region": "Michigan",
+    "act_title": "Act 1: The Detroit Charter Crisis",
+    "subtitle": "Michigan Central Station (1913) & Guardian Building",
+    "coordinates": {
+      "lat": 42.3314,
+      "lng": -83.0458
+    },
+    "eras": {
+      "present_year": 2026,
+      "past_year": 1913,
+      "past_years": [
+        1913
+      ]
+    },
+    "time_machine_core": {
+      "historic_brand": "Ford Highland Park Plant Chronometer Works",
+      "flavor_text": "Salvaged 1913 chronometer calibrated for Detroit, Michigan."
+    },
+    "threatened_modern_landmark": {
+      "real_name": "Guardian Building",
+      "glitched_name": "Detroit Competitive Croquet Pavilion"
+    },
+    "anchor_item_name": "1913 Detroit Brass Emblem",
+    "tour_guide_org": "Visit Detroit",
+    "architectural_theme": "rust_belt_brick",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "acts": [
+    {
+      "act_id": "act_1",
+      "act_number": 1,
+      "title": "Act 1: The Detroit Charter Crisis",
+      "subtitle": "Michigan Central Station (1913) & Guardian Building",
+      "default_screen": "present_plaza",
+      "available_eras": [
+        2026,
+        1913
+      ],
+      "screens": [
+        "present_plaza",
+        "present_alley",
+        "past_hub",
+        "past_alley"
+      ],
+      "completion_flag": "TIMELINE_RESTORED",
+      "next_act_id": null,
+      "locked": false
+    }
+  ],
+  "screens": [
+    {
+      "screen_id": "present_plaza",
+      "era": 2026,
+      "short_label": "2026 Plaza",
+      "title": "Downtown Detroit Plaza (2026)",
+      "subtitle": "Downtown Detroit, Michigan — Landmark Watch: Guardian Building",
+      "bg_asset": "assets/packs/us_mi_detroit/bg_present_plaza.svg",
+      "map_node_id": "node_present_plaza",
+      "sam_default": {
+        "x": 224,
+        "y": 356
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_alley",
+          "target_screen": "present_alley",
+          "label": "Walk to Lafayette Coney Island Alley",
+          "x": 822,
+          "y": 320,
+          "w": 116,
+          "h": 52,
+          "stand_x": 800,
+          "stand_y": 356
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Chrono-Booth (Ford Highland Park Plant Chronometer Works)",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "tour_guide",
+          "name": "Visit Detroit Tour Guide",
+          "sprite": "tour_guide",
+          "interaction": "tour_guide",
+          "x": 334,
+          "y": 232,
+          "w": 64,
+          "h": 115,
+          "stand_x": 304,
+          "stand_y": 352
+        },
+        {
+          "entity_id": "kiosk",
+          "name": "MADE IN DETROIT: FORD HIGHLAND PARK PLANT Kiosk",
+          "sprite": "kiosk",
+          "interaction": "kiosk",
+          "x": 438,
+          "y": 210,
+          "w": 138,
+          "h": 134,
+          "stand_x": 507,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "archive_lockbox",
+          "name": "Detroit Estate Archive Lockbox",
+          "sprite": "archive_lockbox",
+          "interaction": "archive_lockbox",
+          "x": 682,
+          "y": 298,
+          "w": 66,
+          "h": 50,
+          "stand_x": 650,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "buckeye_tree",
+          "name": "Giant Eastern White Pine",
+          "sprite": "buckeye_tree",
+          "interaction": "buckeye_tree",
+          "x": 632,
+          "y": 162,
+          "w": 168,
+          "h": 184,
+          "stand_x": 608,
+          "stand_y": 354,
+          "state_overrides": {
+            "WORLD_TREE_MOVED": {
+              "x": 168,
+              "w": 156,
+              "stand_x": 246
+            }
+          }
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "present_alley",
+      "era": 2026,
+      "short_label": "2026 Alley",
+      "title": "Lafayette Coney Island & Historic Alley (2026)",
+      "subtitle": "118 W Lafayette Blvd — Record Since 1914",
+      "bg_asset": "assets/packs/us_mi_detroit/bg_present_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 212,
+        "y": 360
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_plaza",
+          "target_screen": "present_plaza",
+          "label": "Back to Downtown Detroit Plaza",
+          "x": 20,
+          "y": 344,
+          "w": 126,
+          "h": 50,
+          "stand_x": 170,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "historic_menu",
+          "name": "Framed Historic Notice (1914)",
+          "sprite": "historic_menu",
+          "interaction": "historic_menu",
+          "x": 760,
+          "y": 120,
+          "w": 122,
+          "h": 94,
+          "stand_x": 734,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shadowbox",
+          "name": "Rusted 1913 Shadowbox",
+          "sprite": "shadowbox",
+          "interaction": "shadowbox",
+          "x": 274,
+          "y": 184,
+          "w": 112,
+          "h": 98,
+          "stand_x": 330,
+          "stand_y": 348
+        },
+        {
+          "entity_id": "maintenance_cart",
+          "name": "Street Maintenance Cart",
+          "sprite": "maintenance_cart",
+          "interaction": "maintenance_cart",
+          "x": 560,
+          "y": 262,
+          "w": 136,
+          "h": 88,
+          "stand_x": 530,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_hub",
+      "era": 1913,
+      "short_label": "1913 Hub",
+      "title": "Michigan Central Station (1913)",
+      "subtitle": "Historic Detroit — Charter Signing Crisis",
+      "bg_asset": "assets/packs/us_mi_detroit/bg_past_hub.svg",
+      "map_node_id": "node_past_hub",
+      "sam_default": {
+        "x": 292,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_alley",
+          "target_screen": "past_alley",
+          "label": "Walk to 1913 Back Alley",
+          "x": 832,
+          "y": 348,
+          "w": 112,
+          "h": 48,
+          "stand_x": 814,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Return to 2026 Plaza",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 16,
+          "y": 208,
+          "w": 80,
+          "h": 140,
+          "stand_x": 112,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shop_rag",
+          "name": "Oily Shop Rag",
+          "sprite": "shop_rag",
+          "interaction": "shop_rag",
+          "x": 114,
+          "y": 298,
+          "w": 48,
+          "h": 36,
+          "stand_x": 138,
+          "stand_y": 348,
+          "visible_if": "!HAS_TOOK_RAG"
+        },
+        {
+          "entity_id": "mechanic",
+          "name": "Detroit Master Mechanic",
+          "sprite": "mechanic",
+          "interaction": "mechanic",
+          "x": 186,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 218,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "hupmobile",
+          "name": "1913 Touring Carriage",
+          "sprite": "hupmobile",
+          "interaction": "hupmobile",
+          "x": 332,
+          "y": 238,
+          "w": 184,
+          "h": 102,
+          "stand_x": 422,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "x": 352,
+              "stand_x": 444
+            }
+          }
+        },
+        {
+          "entity_id": "george_halas",
+          "name": "Board Treasurer",
+          "sprite": "george_halas",
+          "interaction": "george_halas",
+          "x": 536,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 568,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "jim_thorpe",
+          "name": "Chief Delegate",
+          "sprite": "jim_thorpe",
+          "interaction": "jim_thorpe",
+          "x": 676,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 708,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "ralph_hay",
+          "name": "Detroit Civic Chair",
+          "sprite": "ralph_hay",
+          "interaction": "ralph_hay",
+          "x": 746,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 778,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "diebold_safe",
+          "name": "Detroit Iron Safe",
+          "sprite": "diebold_safe",
+          "interaction": "diebold_safe",
+          "x": 824,
+          "y": 204,
+          "w": 114,
+          "h": 132,
+          "stand_x": 804,
+          "stand_y": 352
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_alley",
+      "era": 1913,
+      "short_label": "1913 Alley",
+      "title": "Lafayette Coney Island Back Alley (1913)",
+      "subtitle": "Historic Detroit Service Corridor",
+      "bg_asset": "assets/packs/us_mi_detroit/bg_past_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 248,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_hub",
+          "target_screen": "past_hub",
+          "label": "Back to Michigan Central Station",
+          "x": 18,
+          "y": 344,
+          "w": 122,
+          "h": 50,
+          "stand_x": 162,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "speakeasy_door",
+          "name": "Lafayette Coney Island Back Door",
+          "sprite": "speakeasy_door",
+          "interaction": "speakeasy_door",
+          "x": 136,
+          "y": 162,
+          "w": 86,
+          "h": 174,
+          "stand_x": 244,
+          "stand_y": 350
+        },
+        {
+          "entity_id": "mop_pail",
+          "name": "Empty Tin Mop Pail",
+          "sprite": "mop_pail",
+          "interaction": "mop_pail",
+          "x": 258,
+          "y": 292,
+          "w": 52,
+          "h": 52,
+          "stand_x": 284,
+          "stand_y": 352,
+          "visible_if": "!HAS_TOOK_PAIL"
+        },
+        {
+          "entity_id": "muddy_plate",
+          "name": "Muddy Brass Plate",
+          "sprite": "muddy_plate",
+          "interaction": "muddy_plate",
+          "x": 562,
+          "y": 334,
+          "w": 64,
+          "h": 38,
+          "stand_x": 540,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "parks_worker",
+          "name": "Detroit Parks Worker",
+          "sprite": "parks_worker",
+          "interaction": "parks_worker",
+          "x": 720,
+          "y": 228,
+          "w": 64,
+          "h": 115,
+          "stand_x": 696,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    }
+  ],
+  "map_nodes": [
+    {
+      "node_id": "node_present_plaza",
+      "label": "Downtown Detroit…",
+      "district": "Downtown Detroit",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_plaza"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Civic plaza anchor housing Sam's Chrono-Booth, Ford Highland Park Plant kiosk, and Detroit's estate lockbox.",
+      "x": 316.8,
+      "y": 165.3
+    },
+    {
+      "node_id": "node_historic_alley",
+      "label": "Lafayette Coney…",
+      "district": "118 W Lafayette Blvd",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_alley",
+        "1913": "past_alley"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!FLAG_REFRESHMENTS_DELIVERED",
+      "restored_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "description": "Historic Detroit landmark (1914) connecting 2026 lore to 1913.",
+      "x": 337.6,
+      "y": 279.3
+    },
+    {
+      "node_id": "node_past_hub",
+      "label": "Michigan Central…",
+      "district": "1913 Civic Site",
+      "act_number": 1,
+      "era_screens": {
+        "1913": "past_hub"
+      },
+      "unlock_flag": "CHRONO_UNLOCKED",
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "1913 Beaux-Arts limestone rail terminal and 18-story office tower in Corktown, Detroit.",
+      "x": 504.0,
+      "y": 254.0
+    }
+  ],
+  "history_cards": [
+    {
+      "card_id": "card_act1_1",
+      "act_number": 1,
+      "year": 1929,
+      "title": "Guardian Building",
+      "landmark": "Guardian Building (Detroit, Michigan)",
+      "summary": "1929 Art Deco Cathedral of Finance clad in Pewabic tile and orange brick on Griswold Street.",
+      "fun_fact": "Documented Detroit heritage (1929).",
+      "source_url": "https://en.wikipedia.org/wiki/Guardian_Building",
+      "unlock_flag": "TIMELINE_RESTORED"
+    },
+    {
+      "card_id": "card_act1_2",
+      "act_number": 1,
+      "year": 1913,
+      "title": "Michigan Central Station",
+      "landmark": "Michigan Central Station (Detroit, Michigan)",
+      "summary": "1913 Beaux-Arts limestone rail terminal and 18-story office tower in Corktown, Detroit.",
+      "fun_fact": "Documented Detroit heritage (1913).",
+      "source_url": "https://en.wikipedia.org/wiki/Michigan_Central_Station",
+      "unlock_flag": "VISITED_PAST_HUB"
+    },
+    {
+      "card_id": "card_act1_3",
+      "act_number": 1,
+      "year": 1910,
+      "title": "Ford Highland Park Plant — assembly-line brass timing gear",
+      "landmark": "Ford Highland Park Plant — assembly-line brass timing gear (Detroit, Michigan)",
+      "summary": "1910 Crystal Palace factory where Ford introduced the moving automotive assembly line.",
+      "fun_fact": "Documented Detroit heritage (1910).",
+      "source_url": "https://en.wikipedia.org/wiki/Highland_Park_Ford_Plant",
+      "unlock_flag": "FLAG_SEATING_FIXED"
+    },
+    {
+      "card_id": "card_act1_4",
+      "act_number": 1,
+      "year": 1914,
+      "title": "Lafayette Coney Island",
+      "landmark": "Lafayette Coney Island (Detroit, Michigan)",
+      "summary": "Classic 1914 downtown Detroit chili-dog diner anchoring Lafayette Boulevard.",
+      "fun_fact": "Documented Detroit heritage (1914).",
+      "source_url": "https://en.wikipedia.org/wiki/Lafayette_Coney_Island",
+      "unlock_flag": "VISITED_PRESENT_ALLEY"
+    },
+    {
+      "card_id": "card_act1_5",
+      "act_number": 1,
+      "year": 1701,
+      "title": "Antoine de la Mothe Cadillac (1701) & Eastern White Pine",
+      "landmark": "Antoine de la Mothe Cadillac (1701) & Eastern White Pine (Detroit, Michigan)",
+      "summary": "Detroit was founded in 1701 by Antoine de la Mothe Cadillac; paired with regional shade tree (Eastern White Pine).",
+      "fun_fact": "Documented Detroit heritage (1701).",
+      "source_url": "https://en.wikipedia.org/wiki/Detroit%2C_Michigan",
+      "unlock_flag": "KNOWS_SAFE_COMBO"
+    },
+    {
+      "card_id": "card_act1_6",
+      "act_number": 1,
+      "year": 1701,
+      "title": "Downtown Detroit Historic District",
+      "landmark": "Downtown Detroit Historic District (Detroit, Michigan)",
+      "summary": "Michigan Central Station Beaux-Arts limestone depot & 18-story tower, Guardian Building Art Deco orange brick & tile arch, Fox Theatre marquee, and Ambassador suspension bridge.",
+      "fun_fact": "Documented Detroit heritage (1701).",
+      "source_url": "https://en.wikipedia.org/wiki/Detroit%2C_Michigan",
+      "unlock_flag": "VISITED_PRESENT_PLAZA"
+    }
+  ],
+  "templates": {
+    "FOUNDING_EVENT_NODE": {
+      "template_type": "HUB_CRISIS_RULE_OF_THREE",
+      "screen_id": "past_hub",
+      "present_counterpart_screen_id": "present_plaza",
+      "historical_payload": {
+        "event_date": "September 17, 1913",
+        "venue_name": "Michigan Central Station",
+        "modern_site_name": "Downtown Detroit Plaza",
+        "host_npc": {
+          "id": "npc_ralph_hay",
+          "name": "Detroit Civic Chair",
+          "role": "Event Organizer",
+          "personality_tags": [
+            "frantic",
+            "proud"
+          ]
+        },
+        "vip_npcs": [
+          {
+            "id": "npc_jim_thorpe",
+            "name": "Chief Delegate",
+            "role": "Keynote Signer",
+            "personality_tags": [
+              "deadpan",
+              "thirsty"
+            ]
+          },
+          {
+            "id": "npc_george_halas",
+            "name": "Board Treasurer",
+            "role": "Charter Witness",
+            "personality_tags": [
+              "intense"
+            ]
+          }
+        ],
+        "locked_container": {
+          "object_id": "obj_diebold_safe",
+          "name": "Detroit Iron Safe",
+          "local_connection": "Historic vault in Detroit, Michigan",
+          "contents_item_id": "item_blank_charter",
+          "combination_code": "17-01-13",
+          "combination_digits": [
+            17,
+            1,
+            13
+          ],
+          "combination_lore": "1701 (Detroit founded) & 1913 (Michigan Central Station)"
+        }
+      },
+      "win_conditions": {
+        "required_flags": [
+          "FLAG_SEATING_FIXED",
+          "FLAG_REFRESHMENTS_DELIVERED",
+          "FLAG_CHARTER_RETRIEVED"
+        ],
+        "on_complete_event": "trigger_act1_climax_restore_timeline"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "template_type": "PRESENT_TO_PAST_MECHANICAL_TRANSFER",
+      "resolves_flag": "FLAG_SEATING_FIXED",
+      "historical_payload": {
+        "broken_prop_past": {
+          "object_id": "obj_hupmobile_1920",
+          "name": "1913 Touring Carriage",
+          "problem_description": "Seized front axle jammed in the doorway."
+        },
+        "mechanic_npc_id": "npc_showroom_mechanic",
+        "mechanic_name": "Detroit Master Mechanic",
+        "local_manufacturer": {
+          "company_name": "Ford Highland Park Plant",
+          "founding_city_year": 1910,
+          "founder_name": "Henry Ford",
+          "kiosk_label": "MADE IN DETROIT: FORD HIGHLAND PARK PLANT"
+        },
+        "required_items": [
+          {
+            "item_id": "item_timken_bearing",
+            "display_name": "Ford Highland Park Plant Assembly-Line Brass Timing Gear",
+            "found_era": "present",
+            "found_location_id": "obj_made_in_canton_kiosk"
+          },
+          {
+            "item_id": "item_timken_grease",
+            "display_name": "Heavy Machine Grease",
+            "found_era": "present",
+            "found_location_id": "obj_alley_maintenance_cart"
+          }
+        ],
+        "combined_item": {
+          "item_id": "item_greased_bearing",
+          "display_name": "Greased Assembly-Line Brass Timing Gear"
+        }
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "template_type": "FUTURE_LORE_TO_PAST_PASSWORD",
+      "resolves_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "historical_payload": {
+        "business_name": "Lafayette Coney Island",
+        "established_year": 1914,
+        "street_address": "118 W Lafayette Blvd",
+        "era_obstacle": "Historic Alley Gatekeeper (1913)",
+        "present_clue_object": {
+          "object_id": "obj_framed_historic_menu",
+          "clue_text": "1913 Local Lore: Regulars whispered 'Detroit Lafayette Sarsaparilla' at the alley door for a cold tin pail of Detroit brew.",
+          "unlocks_knowledge_flag": "KNOWS_SPEAKEASY_PASSWORD"
+        },
+        "past_gatekeeper": {
+          "npc_id": "npc_benders_bartender",
+          "name": "Alley Bartender",
+          "correct_password": "Detroit Lafayette Sarsaparilla",
+          "required_container_item_id": "item_empty_mop_pail",
+          "reward_item_id": "item_beer_pail",
+          "reward_display_name": "Pail of Detroit Brew"
+        }
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "template_type": "PAST_ACTION_TO_PRESENT_ENV_CHANGE",
+      "resolves_flag": "FLAG_CHARTER_RETRIEVED",
+      "historical_payload": {
+        "city_founder": {
+          "name": "Antoine de la Mothe Cadillac",
+          "founding_year": 1701,
+          "occupation": "City Founder"
+        },
+        "regional_tree_species": "Eastern White Pine",
+        "present_blocked_prop": {
+          "object_id": "obj_archive_lockbox",
+          "name": "Detroit Estate Archive Lockbox",
+          "blocker_description": "Crushed shut by 100-year-old Eastern White Pine roots.",
+          "unblocked_clue_flag": "KNOWS_SAFE_COMBO"
+        },
+        "past_trigger_objects": {
+          "dirty_object_id": "obj_muddy_plate",
+          "cleaning_item_id": "item_oily_shop_rag",
+          "revealed_object_name": "1701 Antoine de la Mothe Cadillac Survey Marker",
+          "worker_npc_id": "npc_parks_worker",
+          "worker_name": "Detroit Parks Worker"
+        }
+      }
+    }
+  },
+  "items": {
+    "item_quarter": {
+      "id": "item_quarter",
+      "name": "Pocket Quarter",
+      "icon": "🪙",
+      "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
+    },
+    "item_timken_grease": {
+      "id": "item_timken_grease",
+      "name": "Heavy Machine Grease",
+      "icon": "🛢️",
+      "desc": "Industrial lubricant used across Detroit's historic workshops."
+    },
+    "item_hupmobile_emblem": {
+      "id": "item_hupmobile_emblem",
+      "name": "1913 Detroit Brass Emblem",
+      "icon": "🛡️",
+      "desc": "Original 1913 brass emblem. Locks Sam's Chrono-Booth onto 1913."
+    },
+    "item_timken_bearing": {
+      "id": "item_timken_bearing",
+      "name": "Ford Highland Park Plant Assembly-Line Brass Timing Gear",
+      "icon": "⚙️",
+      "desc": "Souvenir assembly-line brass timing gear crafted by Ford Highland Park Plant in Detroit. Needs grease."
+    },
+    "item_greased_bearing": {
+      "id": "item_greased_bearing",
+      "name": "Greased Assembly-Line Brass Timing Gear",
+      "icon": "✨",
+      "desc": "Lubricated Ford Highland Park Plant part ready for the 1913 carriage axle."
+    },
+    "item_oily_shop_rag": {
+      "id": "item_oily_shop_rag",
+      "name": "Oily Shop Rag",
+      "icon": "🧻",
+      "desc": "Wipes century-old mud off buried brass survey markers."
+    },
+    "item_empty_mop_pail": {
+      "id": "item_empty_mop_pail",
+      "name": "Empty Tin Mop Pail",
+      "icon": "🪣",
+      "desc": "Clean tin pail from Lafayette Coney Island's 1913 alley."
+    },
+    "item_beer_pail": {
+      "id": "item_beer_pail",
+      "name": "Pail of Detroit Brew",
+      "icon": "🍺",
+      "desc": "Ice-cold local refreshment from Lafayette Coney Island."
+    },
+    "item_blank_charter": {
+      "id": "item_blank_charter",
+      "name": "Detroit Historic Charter",
+      "icon": "📜",
+      "desc": "Official 1913 civic charter locked inside the Detroit Iron Safe."
+    }
+  },
+  "dialogue": {
+    "intro_banner": "SPARK! FIZZLE! Your Ford Highland Park Plant Chronometer Works Chrono-Booth hiccups, and across Detroit, Guardian Building flickers into 'Detroit Competitive Croquet Pavilion'! History just took a mallet to the shins!",
+    "showroom_intro": [
+      {
+        "speaker": "Detroit Civic Chair",
+        "text": "Please, don't leave! We are moments away from signing Detroit's 1913 charter at Michigan Central Station, and I already practiced my fancy signature!"
+      },
+      {
+        "speaker": "Board Treasurer",
+        "text": "The touring carriage is wedged in the doorway, so there's nowhere to sit! It's the only thing here that's touring nothing!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "And it's sweltering in here! Fetch us a cold pail from the back alley and crack that iron safe before we all melt into the minutes!"
+      }
+    ],
+    "tour_guide": {
+      "glitched": "Help! My Visit Detroit guide says Guardian Building is now 'Detroit Competitive Croquet Pavilion'! Search Lafayette Coney Island Alley for a 1913 emblem to lock your Chrono-Booth, before I have to learn the rules!",
+      "restored": "Amazing! Guardian Building is back on the Detroit skyline, and I can finally return this rented mallet!"
+    },
+    "ralph_hay": {
+      "greeting_default": "Quick, traveler! Help save Detroit's 1913 charter meeting at Michigan Central Station! The agenda's falling apart, and so am I!",
+      "greeting_progress": "Great headway! Clear the remaining blockers and we can sign the charter before my pen dries out!",
+      "options": [
+        {
+          "id": "nfl_name",
+          "label": "Why is Guardian Building flickering in 2026?",
+          "lines": [
+            {
+              "speaker": "Detroit Civic Chair",
+              "text": "If this 1913 charter fails, Detroit's timeline unravels like a cheap sweater! Grab that oily shop rag off the counter if it helps. It's certainly not helping the counter!"
+            }
+          ]
+        },
+        {
+          "id": "hupmobile",
+          "hide_if": "FLAG_SEATING_FIXED",
+          "label": "Why is the touring carriage jammed in the doorway?",
+          "lines": [
+            {
+              "speaker": "Detroit Civic Chair",
+              "text": "Busted axle! Only a greased assembly-line brass timing gear from Ford Highland Park Plant can free it for seating. I tried asking it nicely!"
+            }
+          ]
+        },
+        {
+          "id": "safe",
+          "hide_if": "FLAG_CHARTER_RETRIEVED",
+          "label": "What's the safe combination?",
+          "lines": [
+            {
+              "speaker": "Detroit Civic Chair",
+              "text": "It's based on Detroit's 1701 founding and 1913. If your memory's like mine, the backup ledger is inside my estate lockbox by the plaza!"
+            }
+          ]
+        },
+        {
+          "id": "refreshments",
+          "hide_if": "FLAG_REFRESHMENTS_DELIVERED",
+          "label": "Where can we find cold refreshments?",
+          "lines": [
+            {
+              "speaker": "Detroit Civic Chair",
+              "text": "Try Lafayette Coney Island's back alley door, if you know their secret 1913 password! And no, \"please\" isn't it. I checked."
+            }
+          ]
+        }
+      ]
+    },
+    "jim_thorpe": {
+      "before_beer": "Bring me a cold tin pail from Lafayette Coney Island Alley and I'll stay for the vote! My civic duty runs on refreshments!",
+      "on_beer": "Now THAT tastes like genuine 'Detroit Lafayette Sarsaparilla'! We're staying, and I'm voting with both hands!",
+      "after_beer": "Ahh, refreshing! Now get that iron safe open while I guard this pail with my life!"
+    },
+    "george_halas": {
+      "before_car": "Fix that jammed touring carriage so we have proper running-board seating! I refuse to make history standing up!",
+      "after_car": "Now this is executive seating! Bring out the charter, and maybe a cushion!"
+    },
+    "mechanic": {
+      "before_fix": "Bring me a greased assembly-line brass timing gear from Ford Highland Park Plant! I'd whittle one, but the union of common sense objects!",
+      "need_grease": "Genuine Ford Highland Park Plant craftsmanship! But coat that assembly-line brass timing gear in heavy machine grease first. Dry gears are how I lost my good eyebrows!",
+      "on_fix": "Fits like a dream, and not the one where I'm late for my shift! Rolling the carriage inside!"
+    },
+    "bartender": {
+      "no_password": "Back-alley rule, kid. No secret password, no pour, and puppy-dog eyes don't count!",
+      "need_pail": "So you know 'Detroit Lafayette Sarsaparilla'! Now bring me an empty tin pail to fill, unless you plan on cupping your hands.",
+      "on_pour": "One cold tin pail coming up! Keep it discreet, and try not to slosh suspiciously!",
+      "after_pour": "Good luck over at Michigan Central Station, kid. If anyone asks, I'm just a very talkative door."
+    },
+    "parks_worker": {
+      "before_pin": "City orders: plant this Eastern White Pine sapling right here in the alley patch. I don't question the paperwork, I just dig the hole.",
+      "on_pin": "WHOA! That's Antoine de la Mothe Cadillac's 1701 survey marker (Antoine de la Mothe Cadillac Survey Marker)! I'm replanting this sapling across the alley before a historian faints!",
+      "after_pin": "Safely replanted across the alley! The sapling loves the new neighborhood, and my shovel needs a nap."
+    },
+    "victory": [
+      {
+        "speaker": "Sam",
+        "text": "One official Detroit Charter, fresh out of the Detroit Iron Safe and only slightly musty!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "Signed and sealed! Guardian Building and Detroit's 1913 timeline are saved, and croquet goes back to being a lawn problem!"
+      }
+    ]
+  },
+  "act2_hook": "CHRONOMETER ALERT: NEW TEMPORAL ANOMALY DETECTED IN DETROIT, MICHIGAN!"
+}

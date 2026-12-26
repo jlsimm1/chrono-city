@@ -403,6 +403,75 @@ class TestSvgArtPass(unittest.TestCase):
             for fpath in list(cache_dir.glob("*.json")) + list(packs_dir.glob("*.json")) + list((public_dir / "assets").rglob("*.svg")):
                 self.assertNotIn(fake_secret, fpath.read_text(encoding="utf-8"))
 
+    def test_fable_adaptive_low_effort_and_v1_dict_screens(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            packs_dir, public_dir = self._build_temp_packs(tmp, ["Akron"])
+            # Convert temp Akron copy to schema-v1 dict screens format
+            akron_path = packs_dir / "us_oh_akron.json"
+            akron_v1 = {
+                "pack_id": "us_oh_akron",
+                "city_metadata": {
+                    "city_name": "Akron",
+                    "state_region": "Ohio",
+                    "coordinates": {"lat": 41.0814, "lng": -81.519},
+                    "eras": {"present_year": 2026, "past_year": 1920},
+                    "time_machine_core": {"historic_brand": "Akron Works", "flavor_text": "1920 core"},
+                    "threatened_modern_landmark": {"real_name": "Goodyear Airdock", "glitched_name": "Balloon Museum"},
+                },
+                "screens": {
+                    "present_plaza": {"title": "Lock 3 Plaza (2026)", "subtitle": "Downtown Akron"},
+                    "past_hub": {"title": "Goodyear Plant #1 (1920)", "subtitle": "Hangar"},
+                },
+                "templates": {
+                    "FOUNDING_EVENT_NODE": {},
+                    "LOCAL_INVENTION_FIX": {},
+                    "LONGEST_RUNNING_BIZ_CLUE": {},
+                    "FOUNDER_RIPPLE_BLOCKER": {},
+                },
+                "items": {},
+                "dialogue": {},
+                "act2_hook": "Alert!",
+            }
+            akron_path.write_text(json.dumps(akron_v1, indent=2), encoding="utf-8")
+
+            transport = _MockSvgBatchTransport(batch_id="msgbatch_fable_v1_01")
+            client = anthropic_provider.AnthropicProvider(
+                api_key="sk-ant-test-fable-unused",
+                model="claude-fable-5-2",
+                batch_cache_dir=tmp / "cache",
+                http_request_fn=transport,
+                sleep_fn=lambda _s: None,
+            )
+            summary = svg_art_pass.run_svg_art_pass(
+                ["us_oh_akron"],
+                provider="anthropic",
+                model="claude-fable-5-2",
+                batch=True,
+                dry_run=False,
+                max_tokens=12288,
+                packs_dir=packs_dir,
+                public_dir=public_dir,
+                anthropic_client=client,
+            )
+            self.assertEqual(summary["total_svgs_generated"], 2)
+            self.assertEqual(summary["total_fallbacks"], 0)
+            for req in transport.requests_by_id.values():
+                self.assertEqual(req["params"].get("thinking"), {"type": "adaptive"})
+                self.assertEqual(req["params"].get("output_config"), {"effort": "low"})
+
+            updated = json.loads(akron_path.read_text(encoding="utf-8"))
+            self.assertIsInstance(updated["screens"], dict)
+            self.assertEqual(
+                updated["screens"]["present_plaza"]["bg_asset"],
+                "assets/packs/us_oh_akron/bg_present_plaza.svg",
+            )
+            self.assertEqual(
+                updated["screens"]["past_hub"]["bg_asset"],
+                "assets/packs/us_oh_akron/bg_past_hub.svg",
+            )
+            self.assertEqual(validate_packs.validate_all(packs_dir=packs_dir, public_dir=public_dir, verbose=False), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

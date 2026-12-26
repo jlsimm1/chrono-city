@@ -65,6 +65,256 @@
       "pack_id": "us_oh_cincinnati",
       "label": "Cincinnati, Ohio \u2014 Act 1: The Cincinnati Charter Crisis",
       "file": "packs/us_oh_cincinnati.json"
+    },
+    {
+      "pack_id": "us_al_birmingham",
+      "label": "Birmingham, Alabama \u2014 Act 1: The Birmingham Charter Crisis",
+      "file": "packs/us_al_birmingham.json"
+    },
+    {
+      "pack_id": "us_ak_juneau",
+      "label": "Juneau, Alaska \u2014 Act 1: The Juneau Charter Crisis",
+      "file": "packs/us_ak_juneau.json"
+    },
+    {
+      "pack_id": "us_az_tucson",
+      "label": "Tucson, Arizona \u2014 Act 1: The Tucson Charter Crisis",
+      "file": "packs/us_az_tucson.json"
+    },
+    {
+      "pack_id": "us_ar_little_rock",
+      "label": "Little Rock, Arkansas \u2014 Act 1: The Little Rock Charter Crisis",
+      "file": "packs/us_ar_little_rock.json"
+    },
+    {
+      "pack_id": "us_ca_san_francisco",
+      "label": "San Francisco, California \u2014 Act 1: The San Francisco Charter Crisis",
+      "file": "packs/us_ca_san_francisco.json"
+    },
+    {
+      "pack_id": "us_co_denver",
+      "label": "Denver, Colorado \u2014 Act 1: The Denver Charter Crisis",
+      "file": "packs/us_co_denver.json"
+    },
+    {
+      "pack_id": "us_ct_hartford",
+      "label": "Hartford, Connecticut \u2014 Act 1: The Hartford Charter Crisis",
+      "file": "packs/us_ct_hartford.json"
+    },
+    {
+      "pack_id": "us_de_wilmington",
+      "label": "Wilmington, Delaware \u2014 Act 1: The Wilmington Charter Crisis",
+      "file": "packs/us_de_wilmington.json"
+    },
+    {
+      "pack_id": "us_fl_st_augustine",
+      "label": "St. Augustine, Florida \u2014 Act 1: The St. Augustine Charter Crisis",
+      "file": "packs/us_fl_st_augustine.json"
+    },
+    {
+      "pack_id": "us_ga_savannah",
+      "label": "Savannah, Georgia \u2014 Act 1: The Savannah Charter Crisis",
+      "file": "packs/us_ga_savannah.json"
+    },
+    {
+      "pack_id": "us_hi_honolulu",
+      "label": "Honolulu, Hawaii \u2014 Act 1: The Honolulu Charter Crisis",
+      "file": "packs/us_hi_honolulu.json"
+    },
+    {
+      "pack_id": "us_id_boise",
+      "label": "Boise, Idaho \u2014 Act 1: The Boise Charter Crisis",
+      "file": "packs/us_id_boise.json"
+    },
+    {
+      "pack_id": "us_il_chicago",
+      "label": "Chicago, Illinois \u2014 Act 1: The Chicago Charter Crisis",
+      "file": "packs/us_il_chicago.json"
+    },
+    {
+      "pack_id": "us_in_indianapolis",
+      "label": "Indianapolis, Indiana \u2014 Act 1: The Indianapolis Charter Crisis",
+      "file": "packs/us_in_indianapolis.json"
+    },
+    {
+      "pack_id": "us_ia_des_moines",
+      "label": "Des Moines, Iowa \u2014 Act 1: The Des Moines Charter Crisis",
+      "file": "packs/us_ia_des_moines.json"
+    },
+    {
+      "pack_id": "us_ks_wichita",
+      "label": "Wichita, Kansas \u2014 Act 1: The Wichita Charter Crisis",
+      "file": "packs/us_ks_wichita.json"
+    },
+    {
+      "pack_id": "us_ky_louisville",
+      "label": "Louisville, Kentucky \u2014 Act 1: The Louisville Charter Crisis",
+      "file": "packs/us_ky_louisville.json"
+    },
+    {
+      "pack_id": "us_la_new_orleans",
+      "label": "New Orleans, Louisiana \u2014 Act 1: The New Orleans Charter Crisis",
+      "file": "packs/us_la_new_orleans.json"
+    },
+    {
+      "pack_id": "us_me_portland",
+      "label": "Portland, Maine \u2014 Act 1: The Portland Charter Crisis",
+      "file": "packs/us_me_portland.json"
+    },
+    {
+      "pack_id": "us_md_baltimore",
+      "label": "Baltimore, Maryland \u2014 Act 1: The Baltimore Charter Crisis",
+      "file": "packs/us_md_baltimore.json"
+    },
+    {
+      "pack_id": "us_ma_boston",
+      "label": "Boston, Massachusetts \u2014 Act 1: The Boston Charter Crisis",
+      "file": "packs/us_ma_boston.json"
+    },
+    {
+      "pack_id": "us_mi_detroit",
+      "label": "Detroit, Michigan \u2014 Act 1: The Detroit Charter Crisis",
+      "file": "packs/us_mi_detroit.json"
+    },
+    {
+      "pack_id": "us_mn_minneapolis",
+      "label": "Minneapolis, Minnesota \u2014 Act 1: The Minneapolis Charter Crisis",
+      "file": "packs/us_mn_minneapolis.json"
+    },
+    {
+      "pack_id": "us_ms_vicksburg",
+      "label": "Vicksburg, Mississippi \u2014 Act 1: The Vicksburg Charter Crisis",
+      "file": "packs/us_ms_vicksburg.json"
+    },
+    {
+      "pack_id": "us_mo_st_louis",
+      "label": "St. Louis, Missouri \u2014 Act 1: The St. Louis Charter Crisis",
+      "file": "packs/us_mo_st_louis.json"
+    },
+    {
+      "pack_id": "us_mt_butte",
+      "label": "Butte, Montana \u2014 Act 1: The Butte Charter Crisis",
+      "file": "packs/us_mt_butte.json"
+    },
+    {
+      "pack_id": "us_ne_omaha",
+      "label": "Omaha, Nebraska \u2014 Act 1: The Omaha Charter Crisis",
+      "file": "packs/us_ne_omaha.json"
+    },
+    {
+      "pack_id": "us_nv_reno",
+      "label": "Reno, Nevada \u2014 Act 1: The Reno Charter Crisis",
+      "file": "packs/us_nv_reno.json"
+    },
+    {
+      "pack_id": "us_nh_portsmouth",
+      "label": "Portsmouth, New Hampshire \u2014 Act 1: The Portsmouth Charter Crisis",
+      "file": "packs/us_nh_portsmouth.json"
+    },
+    {
+      "pack_id": "us_nj_paterson",
+      "label": "Paterson, New Jersey \u2014 Act 1: The Paterson Charter Crisis",
+      "file": "packs/us_nj_paterson.json"
+    },
+    {
+      "pack_id": "us_nm_santa_fe",
+      "label": "Santa Fe, New Mexico \u2014 Act 1: The Santa Fe Charter Crisis",
+      "file": "packs/us_nm_santa_fe.json"
+    },
+    {
+      "pack_id": "us_ny_buffalo",
+      "label": "Buffalo, New York \u2014 Act 1: The Buffalo Charter Crisis",
+      "file": "packs/us_ny_buffalo.json"
+    },
+    {
+      "pack_id": "us_nc_asheville",
+      "label": "Asheville, North Carolina \u2014 Act 1: The Asheville Charter Crisis",
+      "file": "packs/us_nc_asheville.json"
+    },
+    {
+      "pack_id": "us_nd_fargo",
+      "label": "Fargo, North Dakota \u2014 Act 1: The Fargo Charter Crisis",
+      "file": "packs/us_nd_fargo.json"
+    },
+    {
+      "pack_id": "us_oh_toledo",
+      "label": "Toledo, Ohio \u2014 Act 1: The Toledo Charter Crisis",
+      "file": "packs/us_oh_toledo.json"
+    },
+    {
+      "pack_id": "us_ok_tulsa",
+      "label": "Tulsa, Oklahoma \u2014 Act 1: The Tulsa Charter Crisis",
+      "file": "packs/us_ok_tulsa.json"
+    },
+    {
+      "pack_id": "us_or_portland",
+      "label": "Portland, Oregon \u2014 Act 1: The Portland Charter Crisis",
+      "file": "packs/us_or_portland.json"
+    },
+    {
+      "pack_id": "us_pa_philadelphia",
+      "label": "Philadelphia, Pennsylvania \u2014 Act 1: The Philadelphia Charter Crisis",
+      "file": "packs/us_pa_philadelphia.json"
+    },
+    {
+      "pack_id": "us_ri_providence",
+      "label": "Providence, Rhode Island \u2014 Act 1: The Providence Charter Crisis",
+      "file": "packs/us_ri_providence.json"
+    },
+    {
+      "pack_id": "us_sc_charleston",
+      "label": "Charleston, South Carolina \u2014 Act 1: The Charleston Charter Crisis",
+      "file": "packs/us_sc_charleston.json"
+    },
+    {
+      "pack_id": "us_sd_deadwood",
+      "label": "Deadwood, South Dakota \u2014 Act 1: The Deadwood Charter Crisis",
+      "file": "packs/us_sd_deadwood.json"
+    },
+    {
+      "pack_id": "us_tn_memphis",
+      "label": "Memphis, Tennessee \u2014 Act 1: The Memphis Charter Crisis",
+      "file": "packs/us_tn_memphis.json"
+    },
+    {
+      "pack_id": "us_tx_san_antonio",
+      "label": "San Antonio, Texas \u2014 Act 1: The San Antonio Charter Crisis",
+      "file": "packs/us_tx_san_antonio.json"
+    },
+    {
+      "pack_id": "us_ut_salt_lake_city",
+      "label": "Salt Lake City, Utah \u2014 Act 1: The Salt Lake City Charter Crisis",
+      "file": "packs/us_ut_salt_lake_city.json"
+    },
+    {
+      "pack_id": "us_vt_burlington",
+      "label": "Burlington, Vermont \u2014 Act 1: The Burlington Charter Crisis",
+      "file": "packs/us_vt_burlington.json"
+    },
+    {
+      "pack_id": "us_va_richmond",
+      "label": "Richmond, Virginia \u2014 Act 1: The Richmond Charter Crisis",
+      "file": "packs/us_va_richmond.json"
+    },
+    {
+      "pack_id": "us_wa_seattle",
+      "label": "Seattle, Washington \u2014 Act 1: The Seattle Charter Crisis",
+      "file": "packs/us_wa_seattle.json"
+    },
+    {
+      "pack_id": "us_wv_wheeling",
+      "label": "Wheeling, West Virginia \u2014 Act 1: The Wheeling Charter Crisis",
+      "file": "packs/us_wv_wheeling.json"
+    },
+    {
+      "pack_id": "us_wi_milwaukee",
+      "label": "Milwaukee, Wisconsin \u2014 Act 1: The Milwaukee Charter Crisis",
+      "file": "packs/us_wi_milwaukee.json"
+    },
+    {
+      "pack_id": "us_wy_cheyenne",
+      "label": "Cheyenne, Wyoming \u2014 Act 1: The Cheyenne Charter Crisis",
+      "file": "packs/us_wy_cheyenne.json"
     }
   ]
 }

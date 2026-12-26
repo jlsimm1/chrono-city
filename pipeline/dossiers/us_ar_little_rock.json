@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_ar_little_rock",
+  "generated_at": "2026-12-26T22:43:19.963848+00:00",
+  "city_profile": {
+    "city_name": "Little Rock",
+    "state_abbr": "AR",
+    "state_name": "Arkansas",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1821,
+    "founder": "William Russell",
+    "regional_tree": "Loblolly Pine",
+    "coordinates": {
+      "lat": 34.7465,
+      "lng": -92.2896
+    },
+    "downtown_bbox": {
+      "south": 34.7345,
+      "north": 34.7585,
+      "west": -92.3046,
+      "east": -92.2746
+    },
+    "wikipedia_summary": "Little Rock, Arkansas (founded 1821 by William Russell) — Arkansas River steel arch bridges, Capital Hotel cast-iron veranda & red brick facade, Old State House Greek Revival portico, and Little Rock Union Station clocktower..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Little_Rock%2C_Arkansas",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "riverfront",
+  "theme_metadata": {
+    "architectural_theme": "riverfront",
+    "theme_label": "Riverfront & Canal Landing",
+    "palette_seed": {
+      "sky_present": "#6CA6CD",
+      "sky_past": "#D6C49E",
+      "masonry_primary": "#9C6B4F",
+      "masonry_secondary": "#4A6475",
+      "accent_metal": "#C49A45",
+      "foliage": "#2F6F4E",
+      "neon_sign": "#45B8AC"
+    },
+    "motif_hints": [
+      "stone_canal_locks",
+      "arched_river_bridge",
+      "steamboat_wharf",
+      "brick_mercantile_row"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Arkansas State Capitol",
+      "year": 1915,
+      "summary": "Neoclassical Batesville marble and limestone capitol completed in 1915 in Little Rock.",
+      "lat": 34.7505,
+      "lng": -92.2936,
+      "source_url": "https://en.wikipedia.org/wiki/Arkansas_State_Capitol",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Little Rock Union Station",
+      "year": 1921,
+      "summary": "Missouri Pacific Romanesque brick rail depot opened in 1921 above the Arkansas River.",
+      "lat": 34.7435,
+      "lng": -92.2846,
+      "source_url": "https://en.wikipedia.org/wiki/Union_Station_(Little_Rock)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Arkansas Foundry Company — cast-iron truss coupling",
+      "year": 1910,
+      "summary": "Historic Little Rock structural ironworks fabricating bridge and rail hardware.",
+      "lat": 34.7475,
+      "lng": -92.2886,
+      "source_url": "https://en.wikipedia.org/wiki/Little_Rock,_Arkansas",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Arkansas Foundry Company",
+        "product": "cast-iron truss coupling",
+        "founder": "Fred Brown"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Capital Hotel",
+      "year": 1877,
+      "summary": "1877 Victorian cast-iron storefront hotel known as the Front Porch of Little Rock.",
+      "lat": 34.7415,
+      "lng": -92.2926,
+      "source_url": "https://en.wikipedia.org/wiki/Capital_Hotel_(Little_Rock,_Arkansas)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "111 W Markham St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "William Russell (1821) & Loblolly Pine",
+      "year": 1821,
+      "summary": "Little Rock was founded in 1821 by William Russell; paired with regional shade tree (Loblolly Pine).",
+      "lat": 34.7485,
+      "lng": -92.2856,
+      "source_url": "https://en.wikipedia.org/wiki/Little_Rock%2C_Arkansas",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "William Russell",
+        "founding_year": 1821,
+        "regional_tree": "Loblolly Pine",
+        "monument": "William Russell Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Arkansas State Capitol",
+      "year": 1915,
+      "summary": "Neoclassical Batesville marble and limestone capitol completed in 1915 in Little Rock.",
+      "lat": 34.7505,
+      "lng": -92.2936,
+      "source_url": "https://en.wikipedia.org/wiki/Arkansas_State_Capitol",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Little Rock Union Station",
+      "year": 1921,
+      "summary": "Missouri Pacific Romanesque brick rail depot opened in 1921 above the Arkansas River.",
+      "lat": 34.7435,
+      "lng": -92.2846,
+      "source_url": "https://en.wikipedia.org/wiki/Union_Station_(Little_Rock)",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Arkansas Foundry Company — cast-iron truss coupling",
+      "year": 1910,
+      "summary": "Historic Little Rock structural ironworks fabricating bridge and rail hardware.",
+      "lat": 34.7475,
+      "lng": -92.2886,
+      "source_url": "https://en.wikipedia.org/wiki/Little_Rock,_Arkansas",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Capital Hotel",
+      "year": 1877,
+      "summary": "1877 Victorian cast-iron storefront hotel known as the Front Porch of Little Rock.",
+      "lat": 34.7415,
+      "lng": -92.2926,
+      "source_url": "https://en.wikipedia.org/wiki/Capital_Hotel_(Little_Rock,_Arkansas)",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "William Russell (1821) & Loblolly Pine",
+      "year": 1821,
+      "summary": "Little Rock was founded in 1821 by William Russell; paired with regional shade tree (Loblolly Pine).",
+      "lat": 34.7485,
+      "lng": -92.2856,
+      "source_url": "https://en.wikipedia.org/wiki/Little_Rock%2C_Arkansas",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Little Rock Historic District",
+      "year": 1821,
+      "summary": "Arkansas River steel arch bridges, Capital Hotel cast-iron veranda & red brick facade, Old State House Greek Revival portico, and Little Rock Union Station clocktower.",
+      "lat": 34.7465,
+      "lng": -92.2896,
+      "source_url": "https://en.wikipedia.org/wiki/Little_Rock%2C_Arkansas",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

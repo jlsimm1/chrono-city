@@ -1,0 +1,926 @@
+{
+  "$schema": "./schema-v2.json",
+  "schema_version": 2,
+  "pack_id": "us_ri_providence",
+  "architectural_theme": "coastal_harbor",
+  "palette_seed": {
+    "sky_present": "#5B9BD5",
+    "sky_past": "#D4C6AA",
+    "masonry_primary": "#788B99",
+    "masonry_secondary": "#A65E4E",
+    "accent_metal": "#D69E2E",
+    "foliage": "#376D5C",
+    "neon_sign": "#38B2AC"
+  },
+  "theme_metadata": {
+    "architectural_theme": "coastal_harbor",
+    "theme_label": "Coastal Harbor & Maritime",
+    "palette_seed": {
+      "sky_present": "#5B9BD5",
+      "sky_past": "#D4C6AA",
+      "masonry_primary": "#788B99",
+      "masonry_secondary": "#A65E4E",
+      "accent_metal": "#D69E2E",
+      "foliage": "#376D5C",
+      "neon_sign": "#38B2AC"
+    },
+    "motif_hints": [
+      "timber_wharf_pilings",
+      "granite_customhouse",
+      "harbor_lighthouse",
+      "clapboard_storefronts"
+    ]
+  },
+  "city_metadata": {
+    "city_name": "Providence",
+    "state_region": "Rhode Island",
+    "act_title": "Act 1: The Providence Charter Crisis",
+    "subtitle": "Industrial Trust Tower (1928) & Rhode Island State House",
+    "coordinates": {
+      "lat": 41.824,
+      "lng": -71.4128
+    },
+    "eras": {
+      "present_year": 2026,
+      "past_year": 1928,
+      "past_years": [
+        1928
+      ]
+    },
+    "time_machine_core": {
+      "historic_brand": "Brown & Sharpe Chronometer Works",
+      "flavor_text": "Salvaged 1928 chronometer calibrated for Providence, Rhode Island."
+    },
+    "threatened_modern_landmark": {
+      "real_name": "Rhode Island State House",
+      "glitched_name": "Providence World Kazoo & Accordion Annex"
+    },
+    "anchor_item_name": "1928 Providence Brass Emblem",
+    "tour_guide_org": "Visit Providence",
+    "architectural_theme": "coastal_harbor",
+    "palette_seed": {
+      "sky_present": "#5B9BD5",
+      "sky_past": "#D4C6AA",
+      "masonry_primary": "#788B99",
+      "masonry_secondary": "#A65E4E",
+      "accent_metal": "#D69E2E",
+      "foliage": "#376D5C",
+      "neon_sign": "#38B2AC"
+    },
+    "motif_hints": [
+      "timber_wharf_pilings",
+      "granite_customhouse",
+      "harbor_lighthouse",
+      "clapboard_storefronts"
+    ]
+  },
+  "acts": [
+    {
+      "act_id": "act_1",
+      "act_number": 1,
+      "title": "Act 1: The Providence Charter Crisis",
+      "subtitle": "Industrial Trust Tower (1928) & Rhode Island State House",
+      "default_screen": "present_plaza",
+      "available_eras": [
+        2026,
+        1928
+      ],
+      "screens": [
+        "present_plaza",
+        "present_alley",
+        "past_hub",
+        "past_alley"
+      ],
+      "completion_flag": "TIMELINE_RESTORED",
+      "next_act_id": null,
+      "locked": false
+    }
+  ],
+  "screens": [
+    {
+      "screen_id": "present_plaza",
+      "era": 2026,
+      "short_label": "2026 Plaza",
+      "title": "Downtown Providence Plaza (2026)",
+      "subtitle": "Downtown Providence, Rhode Island — Landmark Watch: Rhode Island State House",
+      "bg_asset": "assets/packs/us_ri_providence/bg_present_plaza.svg",
+      "map_node_id": "node_present_plaza",
+      "sam_default": {
+        "x": 224,
+        "y": 356
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_alley",
+          "target_screen": "present_alley",
+          "label": "Walk to The Providence Journal Alley",
+          "x": 822,
+          "y": 320,
+          "w": 116,
+          "h": 52,
+          "stand_x": 800,
+          "stand_y": 356
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Chrono-Booth (Brown & Sharpe Chronometer Works)",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "tour_guide",
+          "name": "Visit Providence Tour Guide",
+          "sprite": "tour_guide",
+          "interaction": "tour_guide",
+          "x": 334,
+          "y": 232,
+          "w": 64,
+          "h": 115,
+          "stand_x": 304,
+          "stand_y": 352
+        },
+        {
+          "entity_id": "kiosk",
+          "name": "MADE IN PROVIDENCE: BROWN & SHARPE Kiosk",
+          "sprite": "kiosk",
+          "interaction": "kiosk",
+          "x": 438,
+          "y": 210,
+          "w": 138,
+          "h": 134,
+          "stand_x": 507,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "archive_lockbox",
+          "name": "Providence Estate Archive Lockbox",
+          "sprite": "archive_lockbox",
+          "interaction": "archive_lockbox",
+          "x": 682,
+          "y": 298,
+          "w": 66,
+          "h": 50,
+          "stand_x": 650,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "buckeye_tree",
+          "name": "Giant Red Maple",
+          "sprite": "buckeye_tree",
+          "interaction": "buckeye_tree",
+          "x": 632,
+          "y": 162,
+          "w": 168,
+          "h": 184,
+          "stand_x": 608,
+          "stand_y": 354,
+          "state_overrides": {
+            "WORLD_TREE_MOVED": {
+              "x": 168,
+              "w": 156,
+              "stand_x": 246
+            }
+          }
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "present_alley",
+      "era": 2026,
+      "short_label": "2026 Alley",
+      "title": "The Providence Journal & Historic Alley (2026)",
+      "subtitle": "75 Fountain St — Record Since 1829",
+      "bg_asset": "assets/packs/us_ri_providence/bg_present_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 212,
+        "y": 360
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_plaza",
+          "target_screen": "present_plaza",
+          "label": "Back to Downtown Providence Plaza",
+          "x": 20,
+          "y": 344,
+          "w": 126,
+          "h": 50,
+          "stand_x": 170,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "historic_menu",
+          "name": "Framed Historic Notice (1829)",
+          "sprite": "historic_menu",
+          "interaction": "historic_menu",
+          "x": 760,
+          "y": 120,
+          "w": 122,
+          "h": 94,
+          "stand_x": 734,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shadowbox",
+          "name": "Rusted 1928 Shadowbox",
+          "sprite": "shadowbox",
+          "interaction": "shadowbox",
+          "x": 274,
+          "y": 184,
+          "w": 112,
+          "h": 98,
+          "stand_x": 330,
+          "stand_y": 348
+        },
+        {
+          "entity_id": "maintenance_cart",
+          "name": "Street Maintenance Cart",
+          "sprite": "maintenance_cart",
+          "interaction": "maintenance_cart",
+          "x": 560,
+          "y": 262,
+          "w": 136,
+          "h": 88,
+          "stand_x": 530,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_hub",
+      "era": 1928,
+      "short_label": "1928 Hub",
+      "title": "Industrial Trust Tower (1928)",
+      "subtitle": "Historic Providence — Charter Signing Crisis",
+      "bg_asset": "assets/packs/us_ri_providence/bg_past_hub.svg",
+      "map_node_id": "node_past_hub",
+      "sam_default": {
+        "x": 292,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_alley",
+          "target_screen": "past_alley",
+          "label": "Walk to 1928 Back Alley",
+          "x": 832,
+          "y": 348,
+          "w": 112,
+          "h": 48,
+          "stand_x": 814,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Return to 2026 Plaza",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 16,
+          "y": 208,
+          "w": 80,
+          "h": 140,
+          "stand_x": 112,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shop_rag",
+          "name": "Oily Shop Rag",
+          "sprite": "shop_rag",
+          "interaction": "shop_rag",
+          "x": 114,
+          "y": 298,
+          "w": 48,
+          "h": 36,
+          "stand_x": 138,
+          "stand_y": 348,
+          "visible_if": "!HAS_TOOK_RAG"
+        },
+        {
+          "entity_id": "mechanic",
+          "name": "Providence Master Mechanic",
+          "sprite": "mechanic",
+          "interaction": "mechanic",
+          "x": 186,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 218,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "hupmobile",
+          "name": "1928 Touring Carriage",
+          "sprite": "hupmobile",
+          "interaction": "hupmobile",
+          "x": 332,
+          "y": 238,
+          "w": 184,
+          "h": 102,
+          "stand_x": 422,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "x": 352,
+              "stand_x": 444
+            }
+          }
+        },
+        {
+          "entity_id": "george_halas",
+          "name": "Board Treasurer",
+          "sprite": "george_halas",
+          "interaction": "george_halas",
+          "x": 536,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 568,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "jim_thorpe",
+          "name": "Chief Delegate",
+          "sprite": "jim_thorpe",
+          "interaction": "jim_thorpe",
+          "x": 676,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 708,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "ralph_hay",
+          "name": "Providence Civic Chair",
+          "sprite": "ralph_hay",
+          "interaction": "ralph_hay",
+          "x": 746,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 778,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "diebold_safe",
+          "name": "Providence Iron Safe",
+          "sprite": "diebold_safe",
+          "interaction": "diebold_safe",
+          "x": 824,
+          "y": 204,
+          "w": 114,
+          "h": 132,
+          "stand_x": 804,
+          "stand_y": 352
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_alley",
+      "era": 1928,
+      "short_label": "1928 Alley",
+      "title": "The Providence Journal Back Alley (1928)",
+      "subtitle": "Historic Providence Service Corridor",
+      "bg_asset": "assets/packs/us_ri_providence/bg_past_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 248,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_hub",
+          "target_screen": "past_hub",
+          "label": "Back to Industrial Trust Tower",
+          "x": 18,
+          "y": 344,
+          "w": 122,
+          "h": 50,
+          "stand_x": 162,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "speakeasy_door",
+          "name": "The Providence Journal Back Door",
+          "sprite": "speakeasy_door",
+          "interaction": "speakeasy_door",
+          "x": 136,
+          "y": 162,
+          "w": 86,
+          "h": 174,
+          "stand_x": 244,
+          "stand_y": 350
+        },
+        {
+          "entity_id": "mop_pail",
+          "name": "Empty Tin Mop Pail",
+          "sprite": "mop_pail",
+          "interaction": "mop_pail",
+          "x": 258,
+          "y": 292,
+          "w": 52,
+          "h": 52,
+          "stand_x": 284,
+          "stand_y": 352,
+          "visible_if": "!HAS_TOOK_PAIL"
+        },
+        {
+          "entity_id": "muddy_plate",
+          "name": "Muddy Brass Plate",
+          "sprite": "muddy_plate",
+          "interaction": "muddy_plate",
+          "x": 562,
+          "y": 334,
+          "w": 64,
+          "h": 38,
+          "stand_x": 540,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "parks_worker",
+          "name": "Providence Parks Worker",
+          "sprite": "parks_worker",
+          "interaction": "parks_worker",
+          "x": 720,
+          "y": 228,
+          "w": 64,
+          "h": 115,
+          "stand_x": 696,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    }
+  ],
+  "map_nodes": [
+    {
+      "node_id": "node_present_plaza",
+      "label": "Downtown…",
+      "district": "Downtown Providence",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_plaza"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Civic plaza anchor housing Sam's Chrono-Booth, Brown & Sharpe kiosk, and Providence's estate lockbox.",
+      "x": 316.8,
+      "y": 165.3
+    },
+    {
+      "node_id": "node_historic_alley",
+      "label": "The Providence…",
+      "district": "75 Fountain St",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_alley",
+        "1928": "past_alley"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!FLAG_REFRESHMENTS_DELIVERED",
+      "restored_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "description": "Historic Providence landmark (1829) connecting 2026 lore to 1928.",
+      "x": 337.6,
+      "y": 279.3
+    },
+    {
+      "node_id": "node_past_hub",
+      "label": "Industrial Trust…",
+      "district": "1928 Civic Site",
+      "act_number": 1,
+      "era_screens": {
+        "1928": "past_hub"
+      },
+      "unlock_flag": "CHRONO_UNLOCKED",
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "1928 stepped Art Deco limestone skyscraper affectionately known as Providence's Superman Building.",
+      "x": 504.0,
+      "y": 254.0
+    }
+  ],
+  "history_cards": [
+    {
+      "card_id": "card_act1_1",
+      "act_number": 1,
+      "year": 1904,
+      "title": "Rhode Island State House",
+      "landmark": "Rhode Island State House (Providence, Rhode Island)",
+      "summary": "1904 white Georgia marble Neoclassical capitol featuring one of the world's largest self-supporting marble domes.",
+      "fun_fact": "Documented Providence heritage (1904).",
+      "source_url": "https://en.wikipedia.org/wiki/Rhode_Island_State_House",
+      "unlock_flag": "TIMELINE_RESTORED"
+    },
+    {
+      "card_id": "card_act1_2",
+      "act_number": 1,
+      "year": 1928,
+      "title": "Industrial Trust Tower",
+      "landmark": "Industrial Trust Tower (Providence, Rhode Island)",
+      "summary": "1928 stepped Art Deco limestone skyscraper affectionately known as Providence's Superman Building.",
+      "fun_fact": "Documented Providence heritage (1928).",
+      "source_url": "https://en.wikipedia.org/wiki/Industrial_Trust_Tower",
+      "unlock_flag": "VISITED_PAST_HUB"
+    },
+    {
+      "card_id": "card_act1_3",
+      "act_number": 1,
+      "year": 1853,
+      "title": "Brown & Sharpe — micrometer vernier brass caliper",
+      "landmark": "Brown & Sharpe — micrometer vernier brass caliper (Providence, Rhode Island)",
+      "summary": "Pioneering Providence precision toolmaker that standardized American vernier micrometers.",
+      "fun_fact": "Documented Providence heritage (1853).",
+      "source_url": "https://en.wikipedia.org/wiki/Brown_%26_Sharpe",
+      "unlock_flag": "FLAG_SEATING_FIXED"
+    },
+    {
+      "card_id": "card_act1_4",
+      "act_number": 1,
+      "year": 1829,
+      "title": "The Providence Journal",
+      "landmark": "The Providence Journal (Providence, Rhode Island)",
+      "summary": "Continuously published daily newspaper serving Providence and Rhode Island since 1829.",
+      "fun_fact": "Documented Providence heritage (1829).",
+      "source_url": "https://en.wikipedia.org/wiki/The_Providence_Journal",
+      "unlock_flag": "VISITED_PRESENT_ALLEY"
+    },
+    {
+      "card_id": "card_act1_5",
+      "act_number": 1,
+      "year": 1636,
+      "title": "Roger Williams (1636) & Red Maple",
+      "landmark": "Roger Williams (1636) & Red Maple (Providence, Rhode Island)",
+      "summary": "Providence was founded in 1636 by Roger Williams; paired with regional shade tree (Red Maple).",
+      "fun_fact": "Documented Providence heritage (1636).",
+      "source_url": "https://en.wikipedia.org/wiki/Providence%2C_Rhode_Island",
+      "unlock_flag": "KNOWS_SAFE_COMBO"
+    },
+    {
+      "card_id": "card_act1_6",
+      "act_number": 1,
+      "year": 1636,
+      "title": "Downtown Providence Historic District",
+      "landmark": "Downtown Providence Historic District (Providence, Rhode Island)",
+      "summary": "Rhode Island State House white marble dome & gilded statue, Industrial Trust Tower stepped Art Deco spire, Providence River masonry bridges, and College Hill brick Colonial gables.",
+      "fun_fact": "Documented Providence heritage (1636).",
+      "source_url": "https://en.wikipedia.org/wiki/Providence%2C_Rhode_Island",
+      "unlock_flag": "VISITED_PRESENT_PLAZA"
+    }
+  ],
+  "templates": {
+    "FOUNDING_EVENT_NODE": {
+      "template_type": "HUB_CRISIS_RULE_OF_THREE",
+      "screen_id": "past_hub",
+      "present_counterpart_screen_id": "present_plaza",
+      "historical_payload": {
+        "event_date": "September 17, 1928",
+        "venue_name": "Industrial Trust Tower",
+        "modern_site_name": "Downtown Providence Plaza",
+        "host_npc": {
+          "id": "npc_ralph_hay",
+          "name": "Providence Civic Chair",
+          "role": "Event Organizer",
+          "personality_tags": [
+            "frantic",
+            "proud"
+          ]
+        },
+        "vip_npcs": [
+          {
+            "id": "npc_jim_thorpe",
+            "name": "Chief Delegate",
+            "role": "Keynote Signer",
+            "personality_tags": [
+              "deadpan",
+              "thirsty"
+            ]
+          },
+          {
+            "id": "npc_george_halas",
+            "name": "Board Treasurer",
+            "role": "Charter Witness",
+            "personality_tags": [
+              "intense"
+            ]
+          }
+        ],
+        "locked_container": {
+          "object_id": "obj_diebold_safe",
+          "name": "Providence Iron Safe",
+          "local_connection": "Historic vault in Providence, Rhode Island",
+          "contents_item_id": "item_blank_charter",
+          "combination_code": "16-36-28",
+          "combination_digits": [
+            16,
+            36,
+            28
+          ],
+          "combination_lore": "1636 (Providence founded) & 1928 (Industrial Trust Tower)"
+        }
+      },
+      "win_conditions": {
+        "required_flags": [
+          "FLAG_SEATING_FIXED",
+          "FLAG_REFRESHMENTS_DELIVERED",
+          "FLAG_CHARTER_RETRIEVED"
+        ],
+        "on_complete_event": "trigger_act1_climax_restore_timeline"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "template_type": "PRESENT_TO_PAST_MECHANICAL_TRANSFER",
+      "resolves_flag": "FLAG_SEATING_FIXED",
+      "historical_payload": {
+        "broken_prop_past": {
+          "object_id": "obj_hupmobile_1920",
+          "name": "1928 Touring Carriage",
+          "problem_description": "Seized front axle jammed in the doorway."
+        },
+        "mechanic_npc_id": "npc_showroom_mechanic",
+        "mechanic_name": "Providence Master Mechanic",
+        "local_manufacturer": {
+          "company_name": "Brown & Sharpe",
+          "founding_city_year": 1853,
+          "founder_name": "Joseph R. Brown",
+          "kiosk_label": "MADE IN PROVIDENCE: BROWN & SHARPE"
+        },
+        "required_items": [
+          {
+            "item_id": "item_timken_bearing",
+            "display_name": "Brown & Sharpe Micrometer Vernier Brass Caliper",
+            "found_era": "present",
+            "found_location_id": "obj_made_in_canton_kiosk"
+          },
+          {
+            "item_id": "item_timken_grease",
+            "display_name": "Heavy Machine Grease",
+            "found_era": "present",
+            "found_location_id": "obj_alley_maintenance_cart"
+          }
+        ],
+        "combined_item": {
+          "item_id": "item_greased_bearing",
+          "display_name": "Greased Micrometer Vernier Brass Caliper"
+        }
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "template_type": "FUTURE_LORE_TO_PAST_PASSWORD",
+      "resolves_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "historical_payload": {
+        "business_name": "The Providence Journal",
+        "established_year": 1829,
+        "street_address": "75 Fountain St",
+        "era_obstacle": "Historic Alley Gatekeeper (1928)",
+        "present_clue_object": {
+          "object_id": "obj_framed_historic_menu",
+          "clue_text": "1928 Local Lore: Regulars whispered 'Providence Journal Sarsaparilla' at the alley door for a cold tin pail of Providence brew.",
+          "unlocks_knowledge_flag": "KNOWS_SPEAKEASY_PASSWORD"
+        },
+        "past_gatekeeper": {
+          "npc_id": "npc_benders_bartender",
+          "name": "Alley Bartender",
+          "correct_password": "Providence Journal Sarsaparilla",
+          "required_container_item_id": "item_empty_mop_pail",
+          "reward_item_id": "item_beer_pail",
+          "reward_display_name": "Pail of Providence Brew"
+        }
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "template_type": "PAST_ACTION_TO_PRESENT_ENV_CHANGE",
+      "resolves_flag": "FLAG_CHARTER_RETRIEVED",
+      "historical_payload": {
+        "city_founder": {
+          "name": "Roger Williams",
+          "founding_year": 1636,
+          "occupation": "City Founder"
+        },
+        "regional_tree_species": "Red Maple",
+        "present_blocked_prop": {
+          "object_id": "obj_archive_lockbox",
+          "name": "Providence Estate Archive Lockbox",
+          "blocker_description": "Crushed shut by 100-year-old Red Maple roots.",
+          "unblocked_clue_flag": "KNOWS_SAFE_COMBO"
+        },
+        "past_trigger_objects": {
+          "dirty_object_id": "obj_muddy_plate",
+          "cleaning_item_id": "item_oily_shop_rag",
+          "revealed_object_name": "1636 Roger Williams Survey Marker",
+          "worker_npc_id": "npc_parks_worker",
+          "worker_name": "Providence Parks Worker"
+        }
+      }
+    }
+  },
+  "items": {
+    "item_quarter": {
+      "id": "item_quarter",
+      "name": "Pocket Quarter",
+      "icon": "🪙",
+      "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
+    },
+    "item_timken_grease": {
+      "id": "item_timken_grease",
+      "name": "Heavy Machine Grease",
+      "icon": "🛢️",
+      "desc": "Industrial lubricant used across Providence's historic workshops."
+    },
+    "item_hupmobile_emblem": {
+      "id": "item_hupmobile_emblem",
+      "name": "1928 Providence Brass Emblem",
+      "icon": "🛡️",
+      "desc": "Original 1928 brass emblem. Locks Sam's Chrono-Booth onto 1928."
+    },
+    "item_timken_bearing": {
+      "id": "item_timken_bearing",
+      "name": "Brown & Sharpe Micrometer Vernier Brass Caliper",
+      "icon": "⚙️",
+      "desc": "Souvenir micrometer vernier brass caliper crafted by Brown & Sharpe in Providence. Needs grease."
+    },
+    "item_greased_bearing": {
+      "id": "item_greased_bearing",
+      "name": "Greased Micrometer Vernier Brass Caliper",
+      "icon": "✨",
+      "desc": "Lubricated Brown & Sharpe part ready for the 1928 carriage axle."
+    },
+    "item_oily_shop_rag": {
+      "id": "item_oily_shop_rag",
+      "name": "Oily Shop Rag",
+      "icon": "🧻",
+      "desc": "Wipes century-old mud off buried brass survey markers."
+    },
+    "item_empty_mop_pail": {
+      "id": "item_empty_mop_pail",
+      "name": "Empty Tin Mop Pail",
+      "icon": "🪣",
+      "desc": "Clean tin pail from The Providence Journal's 1928 alley."
+    },
+    "item_beer_pail": {
+      "id": "item_beer_pail",
+      "name": "Pail of Providence Brew",
+      "icon": "🍺",
+      "desc": "Ice-cold local refreshment from The Providence Journal."
+    },
+    "item_blank_charter": {
+      "id": "item_blank_charter",
+      "name": "Providence Historic Charter",
+      "icon": "📜",
+      "desc": "Official 1928 civic charter locked inside the Providence Iron Safe."
+    }
+  },
+  "dialogue": {
+    "intro_banner": "SPARK! FIZZLE! Your Brown & Sharpe Chronometer Works Chrono-Booth hiccups, and across Providence, Rhode Island State House flickers into the 'Providence World Kazoo & Accordion Annex'! History weeps, in B-flat.",
+    "showroom_intro": [
+      {
+        "speaker": "Providence Civic Chair",
+        "text": "Don't leave! We are moments away from signing Providence's 1928 charter at Industrial Trust Tower, give or take a catastrophe or three!"
+      },
+      {
+        "speaker": "Board Treasurer",
+        "text": "The touring carriage is wedged in the doorway, so it's standing room only, and we're running low on standing!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "And it's hot enough in here to poach an alderman! Fetch us a cold pail from the back alley, then crack that iron safe!"
+      }
+    ],
+    "tour_guide": {
+      "glitched": "Help! My Visit Providence guide says Rhode Island State House is now the 'Providence World Kazoo & Accordion Annex'! Search The Providence Journal Alley for a 1928 emblem to lock your Chrono-Booth, before they start an encore!",
+      "restored": "You did it! Rhode Island State House is back on the Providence skyline, and there's not an accordion in earshot!"
+    },
+    "ralph_hay": {
+      "greeting_default": "Quick, traveler! Providence's 1928 charter meeting at Industrial Trust Tower needs saving, and you're the only one here who looks unoccupied!",
+      "greeting_progress": "Splendid headway! Clear the remaining blockers and we can sign this charter before my pen hand loses its nerve!",
+      "options": [
+        {
+          "id": "nfl_name",
+          "label": "Why is Rhode Island State House flickering in 2026?",
+          "lines": [
+            {
+              "speaker": "Providence Civic Chair",
+              "text": "If this 1928 charter flops, Providence's timeline unravels like a cheap sweater! Grab that oily shop rag off the counter if it helps. It's certainly not helping the counter!"
+            }
+          ]
+        },
+        {
+          "id": "hupmobile",
+          "hide_if": "FLAG_SEATING_FIXED",
+          "label": "Why is the touring carriage jammed in the doorway?",
+          "lines": [
+            {
+              "speaker": "Providence Civic Chair",
+              "text": "Busted axle! Only a greased micrometer vernier brass caliper from Brown & Sharpe can free it for seating. I already tried yelling at it!"
+            }
+          ]
+        },
+        {
+          "id": "safe",
+          "hide_if": "FLAG_CHARTER_RETRIEVED",
+          "label": "What's the safe combination?",
+          "lines": [
+            {
+              "speaker": "Providence Civic Chair",
+              "text": "It's based on Providence's 1636 founding and 1928. The backup ledger is inside my estate lockbox by the plaza, safe from everyone but helpful strangers!"
+            }
+          ]
+        },
+        {
+          "id": "refreshments",
+          "hide_if": "FLAG_REFRESHMENTS_DELIVERED",
+          "label": "Where can we find cold refreshments?",
+          "lines": [
+            {
+              "speaker": "Providence Civic Chair",
+              "text": "Try The Providence Journal's back alley door, if you know their secret 1928 password! \"Pretty please\" got me nowhere."
+            }
+          ]
+        }
+      ]
+    },
+    "jim_thorpe": {
+      "before_beer": "Bring me a cold tin pail from The Providence Journal Alley and I'll stay for the vote! My civic duty runs on refreshments.",
+      "on_beer": "Now THAT tastes like genuine 'Providence Journal Sarsaparilla'! Cancel our goodbyes, we're staying!",
+      "after_beer": "Ahh, refreshing! Now get that iron safe open while I'm still in a voting mood!"
+    },
+    "george_halas": {
+      "before_car": "Fix that jammed touring carriage! I refuse to make history without proper running-board seating!",
+      "after_car": "Now this is executive seating! Bring out the charter, and nobody ask me to stand up!"
+    },
+    "mechanic": {
+      "before_fix": "Bring me a greased micrometer vernier brass caliper from Brown & Sharpe! And yes, I can say that three times fast.",
+      "need_grease": "Ah, genuine Brown & Sharpe craftsmanship! But coat that micrometer vernier brass caliper in heavy machine grease first. Even perfection squeaks when it's dry!",
+      "on_fix": "Fits like a dream, and not the one where I forget my trousers! Rolling the carriage inside!"
+    },
+    "bartender": {
+      "no_password": "Back-alley rule, kid: no secret password, no pour! And no, \"password\" isn't the password.",
+      "need_pail": "So you know 'Providence Journal Sarsaparilla'! Now bring me an empty tin pail to fill, unless you plan on cupping your hands.",
+      "on_pour": "One cold tin pail coming up! Keep it discreet, kid. Try to slosh quietly.",
+      "after_pour": "Good luck over at Industrial Trust Tower, kid. You never saw me, but do tell your friends."
+    },
+    "parks_worker": {
+      "before_pin": "City orders: this Red Maple sapling goes right here in the alley patch. I don't question the paperwork, I just water it.",
+      "on_pin": "WHOA! That's Roger Williams's 1636 survey marker (Roger Williams Survey Marker), and I nearly put a tree on it! Replanting this sapling across the alley right away!",
+      "after_pin": "Safely replanted across the alley! The sapling says it prefers the view."
+    },
+    "victory": [
+      {
+        "speaker": "Sam",
+        "text": "One official Providence Charter, fresh out of the Providence Iron Safe and only slightly musty!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "Signed and sealed! Rhode Island State House and Providence's 1928 timeline are saved, and the kazoos may rest in peace!"
+      }
+    ]
+  },
+  "act2_hook": "CHRONOMETER ALERT: NEW TEMPORAL ANOMALY DETECTED IN PROVIDENCE, RHODE ISLAND!"
+}

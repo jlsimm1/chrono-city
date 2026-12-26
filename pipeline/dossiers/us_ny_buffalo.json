@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_ny_buffalo",
+  "generated_at": "2026-12-26T22:43:20.036105+00:00",
+  "city_profile": {
+    "city_name": "Buffalo",
+    "state_abbr": "NY",
+    "state_name": "New York",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1801,
+    "founder": "Joseph Ellicott",
+    "regional_tree": "Sugar Maple",
+    "coordinates": {
+      "lat": 42.8864,
+      "lng": -78.8784
+    },
+    "downtown_bbox": {
+      "south": 42.8744,
+      "north": 42.8984,
+      "west": -78.8934,
+      "east": -78.8634
+    },
+    "wikipedia_summary": "Buffalo, New York (founded 1801 by Joseph Ellicott) — Buffalo City Hall stepped Art Deco sandstone tower on Niagara Square, Buffalo River concrete grain elevators & steel lift bridge, Guaranty terracotta facade, and Shea's vertical marquee..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Buffalo%2C_New_York",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "rust_belt_brick",
+  "theme_metadata": {
+    "architectural_theme": "rust_belt_brick",
+    "theme_label": "Rust Belt Brick & Steel",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Buffalo City Hall",
+      "year": 1931,
+      "summary": "1931 32-story Art Deco limestone and terracotta skyscraper dominating Niagara Square.",
+      "lat": 42.8904,
+      "lng": -78.8824,
+      "source_url": "https://en.wikipedia.org/wiki/Buffalo_City_Hall",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Buffalo Central Terminal",
+      "year": 1929,
+      "summary": "1929 Art Deco 17-story New York Central passenger terminal in Broadway-Fillmore, Buffalo.",
+      "lat": 42.8834,
+      "lng": -78.8734,
+      "source_url": "https://en.wikipedia.org/wiki/Buffalo_Central_Terminal",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Pierce-Arrow Motor Car Co. — brass radiator archer gear",
+      "year": 1901,
+      "summary": "Prestigious Buffalo luxury automobile and bicycle maker founded in 1901 on Elmwood Avenue.",
+      "lat": 42.8874,
+      "lng": -78.8774,
+      "source_url": "https://en.wikipedia.org/wiki/Pierce-Arrow_Motor_Car_Company",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Pierce-Arrow Motor Car Co.",
+        "product": "brass radiator archer gear",
+        "founder": "George N. Pierce"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Shea's Performing Arts Center",
+      "year": 1926,
+      "summary": "1926 Main Street movie palace famous for its soaring vertical marquee and Tiffany interior.",
+      "lat": 42.8814,
+      "lng": -78.8814,
+      "source_url": "https://en.wikipedia.org/wiki/Shea%27s_Performing_Arts_Center",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "646 Main St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Joseph Ellicott (1801) & Sugar Maple",
+      "year": 1801,
+      "summary": "Buffalo was founded in 1801 by Joseph Ellicott; paired with regional shade tree (Sugar Maple).",
+      "lat": 42.8884,
+      "lng": -78.8744,
+      "source_url": "https://en.wikipedia.org/wiki/Buffalo%2C_New_York",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Joseph Ellicott",
+        "founding_year": 1801,
+        "regional_tree": "Sugar Maple",
+        "monument": "Joseph Ellicott Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Buffalo City Hall",
+      "year": 1931,
+      "summary": "1931 32-story Art Deco limestone and terracotta skyscraper dominating Niagara Square.",
+      "lat": 42.8904,
+      "lng": -78.8824,
+      "source_url": "https://en.wikipedia.org/wiki/Buffalo_City_Hall",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Buffalo Central Terminal",
+      "year": 1929,
+      "summary": "1929 Art Deco 17-story New York Central passenger terminal in Broadway-Fillmore, Buffalo.",
+      "lat": 42.8834,
+      "lng": -78.8734,
+      "source_url": "https://en.wikipedia.org/wiki/Buffalo_Central_Terminal",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Pierce-Arrow Motor Car Co. — brass radiator archer gear",
+      "year": 1901,
+      "summary": "Prestigious Buffalo luxury automobile and bicycle maker founded in 1901 on Elmwood Avenue.",
+      "lat": 42.8874,
+      "lng": -78.8774,
+      "source_url": "https://en.wikipedia.org/wiki/Pierce-Arrow_Motor_Car_Company",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Shea's Performing Arts Center",
+      "year": 1926,
+      "summary": "1926 Main Street movie palace famous for its soaring vertical marquee and Tiffany interior.",
+      "lat": 42.8814,
+      "lng": -78.8814,
+      "source_url": "https://en.wikipedia.org/wiki/Shea%27s_Performing_Arts_Center",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Joseph Ellicott (1801) & Sugar Maple",
+      "year": 1801,
+      "summary": "Buffalo was founded in 1801 by Joseph Ellicott; paired with regional shade tree (Sugar Maple).",
+      "lat": 42.8884,
+      "lng": -78.8744,
+      "source_url": "https://en.wikipedia.org/wiki/Buffalo%2C_New_York",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Buffalo Historic District",
+      "year": 1801,
+      "summary": "Buffalo City Hall stepped Art Deco sandstone tower on Niagara Square, Buffalo River concrete grain elevators & steel lift bridge, Guaranty terracotta facade, and Shea's vertical marquee.",
+      "lat": 42.8864,
+      "lng": -78.8784,
+      "source_url": "https://en.wikipedia.org/wiki/Buffalo%2C_New_York",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

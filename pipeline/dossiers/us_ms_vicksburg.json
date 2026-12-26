@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_ms_vicksburg",
+  "generated_at": "2026-12-26T22:43:20.014302+00:00",
+  "city_profile": {
+    "city_name": "Vicksburg",
+    "state_abbr": "MS",
+    "state_name": "Mississippi",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1811,
+    "founder": "Newitt Vick",
+    "regional_tree": "Southern Magnolia",
+    "coordinates": {
+      "lat": 32.3526,
+      "lng": -90.8779
+    },
+    "downtown_bbox": {
+      "south": 32.3406,
+      "north": 32.3646,
+      "west": -90.8929,
+      "east": -90.8629
+    },
+    "wikipedia_summary": "Vicksburg, Mississippi (founded 1811 by Newitt Vick) — Old Warren County Courthouse hilltop Ionic portico & cupola overlooking the Mississippi River bluffs, Biedenharn red-brick Victorian corner storefront, and riverfront sternwheel steamboat..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Vicksburg%2C_Mississippi",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "riverfront",
+  "theme_metadata": {
+    "architectural_theme": "riverfront",
+    "theme_label": "Riverfront & Canal Landing",
+    "palette_seed": {
+      "sky_present": "#6CA6CD",
+      "sky_past": "#D6C49E",
+      "masonry_primary": "#9C6B4F",
+      "masonry_secondary": "#4A6475",
+      "accent_metal": "#C49A45",
+      "foliage": "#2F6F4E",
+      "neon_sign": "#45B8AC"
+    },
+    "motif_hints": [
+      "stone_canal_locks",
+      "arched_river_bridge",
+      "steamboat_wharf",
+      "brick_mercantile_row"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Old Warren County Courthouse",
+      "year": 1858,
+      "summary": "1858 hilltop Greek Revival courthouse and cupola commanding the bluffs above the Mississippi River.",
+      "lat": 32.3566,
+      "lng": -90.8819,
+      "source_url": "https://en.wikipedia.org/wiki/Old_Court_House_Museum",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Biedenharn Bottling Works",
+      "year": 1894,
+      "summary": "1894 red-brick Washington Street confectionery where Coca-Cola was first bottled.",
+      "lat": 32.3496,
+      "lng": -90.8729,
+      "source_url": "https://en.wikipedia.org/wiki/Biedenharn_Coca-Cola_Museum",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Biedenharn Bottling Works — brass crown-cap bottling lever",
+      "year": 1894,
+      "summary": "Historic Vicksburg bottling shop that pioneered glass-bottle soda distribution in 1894.",
+      "lat": 32.3536,
+      "lng": -90.8769,
+      "source_url": "https://en.wikipedia.org/wiki/Biedenharn_Coca-Cola_Museum",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Biedenharn Bottling Works",
+        "product": "brass crown-cap bottling lever",
+        "founder": "Joseph A. Biedenharn"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "The Vicksburg Post",
+      "year": 1883,
+      "summary": "Historic Mississippi River town newspaper published continuously in Vicksburg since 1883.",
+      "lat": 32.3476,
+      "lng": -90.8809,
+      "source_url": "https://en.wikipedia.org/wiki/The_Vicksburg_Post",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "1601 N Frontage Rd",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Newitt Vick (1811) & Southern Magnolia",
+      "year": 1811,
+      "summary": "Vicksburg was founded in 1811 by Newitt Vick; paired with regional shade tree (Southern Magnolia).",
+      "lat": 32.3546,
+      "lng": -90.8739,
+      "source_url": "https://en.wikipedia.org/wiki/Vicksburg%2C_Mississippi",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Newitt Vick",
+        "founding_year": 1811,
+        "regional_tree": "Southern Magnolia",
+        "monument": "Newitt Vick Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Old Warren County Courthouse",
+      "year": 1858,
+      "summary": "1858 hilltop Greek Revival courthouse and cupola commanding the bluffs above the Mississippi River.",
+      "lat": 32.3566,
+      "lng": -90.8819,
+      "source_url": "https://en.wikipedia.org/wiki/Old_Court_House_Museum",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Biedenharn Bottling Works",
+      "year": 1894,
+      "summary": "1894 red-brick Washington Street confectionery where Coca-Cola was first bottled.",
+      "lat": 32.3496,
+      "lng": -90.8729,
+      "source_url": "https://en.wikipedia.org/wiki/Biedenharn_Coca-Cola_Museum",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Biedenharn Bottling Works — brass crown-cap bottling lever",
+      "year": 1894,
+      "summary": "Historic Vicksburg bottling shop that pioneered glass-bottle soda distribution in 1894.",
+      "lat": 32.3536,
+      "lng": -90.8769,
+      "source_url": "https://en.wikipedia.org/wiki/Biedenharn_Coca-Cola_Museum",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "The Vicksburg Post",
+      "year": 1883,
+      "summary": "Historic Mississippi River town newspaper published continuously in Vicksburg since 1883.",
+      "lat": 32.3476,
+      "lng": -90.8809,
+      "source_url": "https://en.wikipedia.org/wiki/The_Vicksburg_Post",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Newitt Vick (1811) & Southern Magnolia",
+      "year": 1811,
+      "summary": "Vicksburg was founded in 1811 by Newitt Vick; paired with regional shade tree (Southern Magnolia).",
+      "lat": 32.3546,
+      "lng": -90.8739,
+      "source_url": "https://en.wikipedia.org/wiki/Vicksburg%2C_Mississippi",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Vicksburg Historic District",
+      "year": 1811,
+      "summary": "Old Warren County Courthouse hilltop Ionic portico & cupola overlooking the Mississippi River bluffs, Biedenharn red-brick Victorian corner storefront, and riverfront sternwheel steamboat.",
+      "lat": 32.3526,
+      "lng": -90.8779,
+      "source_url": "https://en.wikipedia.org/wiki/Vicksburg%2C_Mississippi",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

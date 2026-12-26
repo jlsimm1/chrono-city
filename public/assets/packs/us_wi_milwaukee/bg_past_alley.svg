@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#B9956E" />
+<stop offset="0.6" stop-color="#C9B08B" />
+<stop offset="1" stop-color="#EBD9B0" />
+</linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#6B5A55" />
+<stop offset="1" stop-color="#8A766B" />
+</linearGradient>
+<pattern id="brick" width="28" height="14" patternUnits="userSpaceOnUse">
+<path d="M0 0H28M0 7H28M7 0V7M21 7V14" stroke="#5E3A32" stroke-width="1.2" fill="none" />
+</pattern>
+</defs>
+<rect width="960" height="430" fill="url(#sky)" />
+<circle cx="610" cy="70" r="30" fill="#F3E3B8" opacity="0.7" />
+
+<g fill="#A88C6E" stroke="#1A1625" stroke-width="2" stroke-linejoin="round">
+<polygon points="300,315 300,230 340,215 380,230 380,200 430,200 430,315" />
+<rect x="395" y="120" width="14" height="82" />
+<rect x="560" y="210" width="130" height="105" />
+<rect x="640" y="130" width="13" height="82" />
+<path d="M575 210 Q600 170 625 210Z" fill="#6FA08A" />
+<rect x="597" y="172" width="6" height="14" fill="#B8860B" />
+</g>
+<g fill="#E6D6B8" opacity="0.75">
+<ellipse cx="412" cy="105" rx="20" ry="11" />
+<ellipse cx="436" cy="88" rx="26" ry="13" />
+<ellipse cx="660" cy="114" rx="20" ry="10" />
+<ellipse cx="688" cy="98" rx="28" ry="13" />
+</g>
+
+<g stroke="#1A1625" stroke-width="2.5" stroke-linejoin="round">
+<rect x="462" y="150" width="76" height="165" fill="#E3CE94" />
+<rect x="518" y="150" width="20" height="165" fill="#BFA46C" />
+<rect x="466" y="150" width="8" height="165" fill="#F4E6B8" stroke="none" />
+<polygon points="456,150 544,150 536,136 464,136" fill="#D4BC80" />
+<polygon points="464,136 472,112 480,136" fill="#E3CE94" />
+<polygon points="520,136 528,112 536,136" fill="#BFA46C" />
+<polygon points="478,136 500,22 522,136" fill="#5E8C78" />
+<polygon points="500,22 522,136 508,136" fill="#3F6B5A" />
+<line x1="500" y1="22" x2="500" y2="6" />
+<circle cx="500" cy="100" r="5" fill="#B8860B" stroke-width="1.5" />
+<circle cx="500" cy="180" r="15" fill="#F6EED2" />
+<path d="M500 180V170M500 180L507 184" fill="none" stroke-width="2" />
+<path d="M476 250V222Q484 210 492 222V250ZM508 250V222Q516 210 524 222V250Z" fill="#4A3A3A" />
+<path d="M462 205H538M462 265H538" fill="none" stroke-width="2" />
+</g>
+
+<rect x="285" y="262" width="420" height="53" fill="#5E3A32" stroke="#1A1625" stroke-width="2.5" />
+<rect x="285" y="262" width="420" height="53" fill="url(#brick)" opacity="0.5" />
+<rect x="285" y="256" width="420" height="8" fill="#8B4535" stroke="#1A1625" stroke-width="2" />
+<path d="M450 315V284Q495 262 540 284V315Z" fill="#2B2030" stroke="#1A1625" stroke-width="2.5" />
+
+<polygon points="0,0 250,0 300,70 300,315 0,315" fill="#8B4535" stroke="#1A1625" stroke-width="3" />
+<polygon points="0,0 250,0 300,70 300,315 0,315" fill="url(#brick)" />
+<polygon points="250,0 300,70 300,315 270,315 270,60 228,0" fill="#5E3A32" opacity="0.75" />
+<polygon points="0,0 40,0 40,315 0,315" fill="#A85A44" opacity="0.5" />
+<polygon points="0,52 262,52 300,96 300,108 258,66 0,66" fill="#5E3A32" stroke="#1A1625" stroke-width="2.5" />
+
+<path d="M-4 315V205Q22 165 50 205V315Z" fill="#2B2030" stroke="#1A1625" stroke-width="3" />
+<path d="M-4 205Q22 165 50 205" fill="none" stroke="#D9A066" stroke-width="5" />
+<path d="M-4 205Q22 165 50 205" fill="none" stroke="#1A1625" stroke-width="1.5" />
+
+<g stroke="#1A1625" stroke-width="2.5">
+<path d="M80 170V112Q102 90 124 112V170Z" fill="#3A3040" />
+<path d="M165 172V118Q185 98 205 118V172Z" fill="#3A3040" />
+<path d="M84 140H120M102 96V170M168 144H202M185 104V172" fill="none" stroke-width="1.5" />
+<path d="M86 126L98 108" stroke="#C9B08B" stroke-width="3" fill="none" />
+<rect x="74" y="170" width="56" height="8" fill="#C9B08B" />
+<rect x="159" y="172" width="52" height="8" fill="#C9B08B" />
+</g>
+
+<g stroke="#1A1625" stroke-width="2.5">
+<rect x="95" y="215" width="100" height="100" fill="#6B4A2A" />
+<rect x="145" y="215" width="50" height="100" fill="#55381F" />
+<path d="M95 215L145 315M195 215L145 315M145 215V315" fill="none" stroke-width="2" />
+<rect x="88" y="205" width="114" height="12" fill="#B8860B" />
+<path d="M236 210H262V200" fill="none" stroke-width="3" />
+<polygon points="254,200 270,200 267,224 257,224" fill="#F6D67A" />
+<polygon points="251,200 273,200 262,188" fill="#3A3040" />
+</g>
+
+<polygon points="960,0 720,0 668,78 668,315 960,315" fill="#8B4535" stroke="#1A1625" stroke-width="3" />
+<polygon points="960,150 668,150 668,315 960,315" fill="url(#brick)" />
+<polygon points="960,0 720,0 668,78 668,150 960,150" fill="#E8D9B0" stroke="#1A1625" stroke-width="3" />
+<polygon points="720,0 668,78 668,315 698,315 698,70 745,0" fill="#5E3A32" opacity="0.6" />
+<g stroke="#1A1625" stroke-width="2" fill="#5A3A22">
+<polygon points="668,140 960,140 960,154 668,154" />
+<rect x="760" y="0" width="12" height="140" />
+<rect x="860" y="0" width="12" height="140" />
+<polygon points="772,130 850,10 860,10 860,24 786,140 772,140" />
+<polygon points="872,10 882,10 960,120 960,138 872,24" />
+<polygon points="700,60 760,60 760,72 700,72" />
+</g>
+<g stroke="#1A1625" stroke-width="2.5">
+<rect x="792" y="40" width="50" height="62" fill="#3A3040" />
+<path d="M817 40V102M792 70H842" fill="none" stroke-width="1.5" />
+<rect x="786" y="102" width="62" height="12" fill="#3B6E4C" />
+<circle cx="800" cy="100" r="5" fill="#E85D3F" />
+<circle cx="818" cy="99" r="5" fill="#E85D3F" />
+<circle cx="835" cy="100" r="5" fill="#E85D3F" />
+
+<rect x="790" y="200" width="74" height="115" fill="#3B6E4C" />
+<rect x="832" y="200" width="32" height="115" fill="#2B5238" />
+<rect x="800" y="212" width="54" height="36" fill="#F6D67A" />
+<path d="M827 212V248" fill="none" stroke-width="1.5" />
+<circle cx="854" cy="266" r="4" fill="#B8860B" />
+
+<path d="M700 176H770" fill="none" stroke-width="4" />
+<path d="M712 176V190M758 176V190" fill="none" stroke-width="2" />
+<rect x="702" y="190" width="68" height="34" rx="4" fill="#E85D3F" />
+<rect x="702" y="216" width="68" height="8" rx="3" fill="#B8432B" stroke="none" />
+<text x="736" y="212" font-family="Georgia,serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#F6EED2" stroke="none">MADER'S</text>
+
+<ellipse cx="910" cy="266" rx="24" ry="7" fill="#B98A4E" />
+<path d="M886 266Q880 290 888 312H932Q940 290 934 266Z" fill="#8F6332" />
+<path d="M885 280H935M886 300H934" fill="none" stroke="#B8860B" stroke-width="4" />
+</g>
+
+<g stroke="#1A1625" stroke-width="2.5" stroke-linejoin="round">
+<rect x="262" y="78" width="436" height="12" fill="#6F6258" />
+<rect x="262" y="118" width="436" height="10" fill="#4E443F" />
+<path d="M270 118L320 90L370 118L420 90L470 118L520 90L570 118L620 90L670 118" fill="none" stroke="#4E443F" stroke-width="7" />
+<path d="M270 118L320 90L370 118L420 90L470 118L520 90L570 118L620 90L670 118" fill="none" stroke-width="1.5" />
+<path d="M264 81H696" stroke="#A09080" stroke-width="2" />
+</g>
+<g fill="#B8860B" stroke="#1A1625" stroke-width="1">
+<circle cx="320" cy="84" r="3" /><circle cx="420" cy="84" r="3" /><circle cx="520" cy="84" r="3" /><circle cx="620" cy="84" r="3" />
+<circle cx="270" cy="123" r="3" /><circle cx="370" cy="123" r="3" /><circle cx="470" cy="123" r="3" /><circle cx="570" cy="123" r="3" /><circle cx="670" cy="123" r="3" />
+</g>
+
+<rect x="0" y="315" width="960" height="115" fill="url(#floor)" />
+<rect x="0" y="315" width="960" height="12" fill="#4E413F" opacity="0.6" />
+<path d="M0 315H960" stroke="#1A1625" stroke-width="3" />
+<g stroke="#4A3D3C" stroke-width="1.5" fill="none">
+<path d="M0 340H960M0 368H960M0 400H960" />
+<path d="M60 315L10 430M160 315L130 430M250 315L240 430M340 315L345 430M620 315L625 430M710 315L735 430M800 315L850 430M890 315L955 430" />
+</g>
+
+<g stroke="#1A1625" stroke-width="6" fill="none">
+<path d="M440 315L380 430M545 315L590 430" />
+</g>
+<g stroke="#B9B0A6" stroke-width="2.5" fill="none">
+<path d="M440 315L380 430M545 315L590 430" />
+</g>
+<g fill="#A3907F" stroke="#4A3D3C" stroke-width="1.2">
+<ellipse cx="100" cy="354" rx="14" ry="4" />
+<ellipse cx="290" cy="384" rx="16" ry="5" />
+<ellipse cx="480" cy="352" rx="12" ry="4" />
+<ellipse cx="690" cy="385" rx="16" ry="5" />
+<ellipse cx="860" cy="354" rx="14" ry="4" />
+<ellipse cx="190" cy="416" rx="18" ry="5" />
+<ellipse cx="780" cy="416" rx="18" ry="5" />
+</g>
+</svg>

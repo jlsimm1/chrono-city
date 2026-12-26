@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_ca_san_francisco",
+  "generated_at": "2026-12-26T22:43:19.966069+00:00",
+  "city_profile": {
+    "city_name": "San Francisco",
+    "state_abbr": "CA",
+    "state_name": "California",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1776,
+    "founder": "José Joaquín Moraga",
+    "regional_tree": "California Redwood",
+    "coordinates": {
+      "lat": 37.7749,
+      "lng": -122.4194
+    },
+    "downtown_bbox": {
+      "south": 37.7629,
+      "north": 37.7869,
+      "west": -122.4344,
+      "east": -122.4044
+    },
+    "wikipedia_summary": "San Francisco, California (founded 1776 by José Joaquín Moraga) — Golden Gate Bridge International Orange Art Deco towers, Ferry Building Beaux-Arts clocktower on the Embarcadero, Painted Ladies Victorian bay windows, and steep cable car tracks..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/San_Francisco%2C_California",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "coastal_harbor",
+  "theme_metadata": {
+    "architectural_theme": "coastal_harbor",
+    "theme_label": "Coastal Harbor & Maritime",
+    "palette_seed": {
+      "sky_present": "#5B9BD5",
+      "sky_past": "#D4C6AA",
+      "masonry_primary": "#788B99",
+      "masonry_secondary": "#A65E4E",
+      "accent_metal": "#D69E2E",
+      "foliage": "#376D5C",
+      "neon_sign": "#38B2AC"
+    },
+    "motif_hints": [
+      "timber_wharf_pilings",
+      "granite_customhouse",
+      "harbor_lighthouse",
+      "clapboard_storefronts"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Golden Gate Bridge",
+      "year": 1937,
+      "summary": "Iconic Art Deco suspension bridge spanning the Golden Gate strait since 1937.",
+      "lat": 37.7789,
+      "lng": -122.4234,
+      "source_url": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "San Francisco Ferry Building",
+      "year": 1898,
+      "summary": "1898 Beaux-Arts transit terminal and 245-foot clocktower along the Embarcadero.",
+      "lat": 37.7719,
+      "lng": -122.4144,
+      "source_url": "https://en.wikipedia.org/wiki/San_Francisco_Ferry_Building",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Hallidie Cable Railway — cable car grip assembly",
+      "year": 1873,
+      "summary": "World's first permanently successful cable car system launched on Clay Street Hill in 1873.",
+      "lat": 37.7759,
+      "lng": -122.4184,
+      "source_url": "https://en.wikipedia.org/wiki/San_Francisco_cable_car_system",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Hallidie Cable Railway",
+        "product": "cable car grip assembly",
+        "founder": "Andrew Smith Hallidie"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Tadich Grill",
+      "year": 1849,
+      "summary": "California's oldest continuously operating restaurant, founded during the 1849 Gold Rush.",
+      "lat": 37.7699,
+      "lng": -122.4224,
+      "source_url": "https://en.wikipedia.org/wiki/Tadich_Grill",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "240 California St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "José Joaquín Moraga (1776) & California Redwood",
+      "year": 1776,
+      "summary": "San Francisco was founded in 1776 by José Joaquín Moraga; paired with regional shade tree (California Redwood).",
+      "lat": 37.7769,
+      "lng": -122.4154,
+      "source_url": "https://en.wikipedia.org/wiki/San_Francisco%2C_California",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "José Joaquín Moraga",
+        "founding_year": 1776,
+        "regional_tree": "California Redwood",
+        "monument": "José Joaquín Moraga Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Golden Gate Bridge",
+      "year": 1937,
+      "summary": "Iconic Art Deco suspension bridge spanning the Golden Gate strait since 1937.",
+      "lat": 37.7789,
+      "lng": -122.4234,
+      "source_url": "https://en.wikipedia.org/wiki/Golden_Gate_Bridge",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "San Francisco Ferry Building",
+      "year": 1898,
+      "summary": "1898 Beaux-Arts transit terminal and 245-foot clocktower along the Embarcadero.",
+      "lat": 37.7719,
+      "lng": -122.4144,
+      "source_url": "https://en.wikipedia.org/wiki/San_Francisco_Ferry_Building",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Hallidie Cable Railway — cable car grip assembly",
+      "year": 1873,
+      "summary": "World's first permanently successful cable car system launched on Clay Street Hill in 1873.",
+      "lat": 37.7759,
+      "lng": -122.4184,
+      "source_url": "https://en.wikipedia.org/wiki/San_Francisco_cable_car_system",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Tadich Grill",
+      "year": 1849,
+      "summary": "California's oldest continuously operating restaurant, founded during the 1849 Gold Rush.",
+      "lat": 37.7699,
+      "lng": -122.4224,
+      "source_url": "https://en.wikipedia.org/wiki/Tadich_Grill",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "José Joaquín Moraga (1776) & California Redwood",
+      "year": 1776,
+      "summary": "San Francisco was founded in 1776 by José Joaquín Moraga; paired with regional shade tree (California Redwood).",
+      "lat": 37.7769,
+      "lng": -122.4154,
+      "source_url": "https://en.wikipedia.org/wiki/San_Francisco%2C_California",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown San Francisco Historic District",
+      "year": 1776,
+      "summary": "Golden Gate Bridge International Orange Art Deco towers, Ferry Building Beaux-Arts clocktower on the Embarcadero, Painted Ladies Victorian bay windows, and steep cable car tracks.",
+      "lat": 37.7749,
+      "lng": -122.4194,
+      "source_url": "https://en.wikipedia.org/wiki/San_Francisco%2C_California",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

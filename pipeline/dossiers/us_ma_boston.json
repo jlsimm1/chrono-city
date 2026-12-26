@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_ma_boston",
+  "generated_at": "2026-12-26T22:43:20.006161+00:00",
+  "city_profile": {
+    "city_name": "Boston",
+    "state_abbr": "MA",
+    "state_name": "Massachusetts",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1630,
+    "founder": "John Winthrop",
+    "regional_tree": "American Elm",
+    "coordinates": {
+      "lat": 42.3601,
+      "lng": -71.0589
+    },
+    "downtown_bbox": {
+      "south": 42.3481,
+      "north": 42.3721,
+      "west": -71.0739,
+      "east": -71.0439
+    },
+    "wikipedia_summary": "Boston, Massachusetts (founded 1630 by John Winthrop) — Custom House Tower granite clocktower rising behind Faneuil Hall Georgian red brick & gilded grasshopper spire, Beacon Hill golden State House dome, and Boston Harbor brick wharves..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Boston%2C_Massachusetts",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "coastal_harbor",
+  "theme_metadata": {
+    "architectural_theme": "coastal_harbor",
+    "theme_label": "Coastal Harbor & Maritime",
+    "palette_seed": {
+      "sky_present": "#5B9BD5",
+      "sky_past": "#D4C6AA",
+      "masonry_primary": "#788B99",
+      "masonry_secondary": "#A65E4E",
+      "accent_metal": "#D69E2E",
+      "foliage": "#376D5C",
+      "neon_sign": "#38B2AC"
+    },
+    "motif_hints": [
+      "timber_wharf_pilings",
+      "granite_customhouse",
+      "harbor_lighthouse",
+      "clapboard_storefronts"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Faneuil Hall",
+      "year": 1742,
+      "summary": "1742 Georgian red-brick marketplace and meeting hall topped by a gilded grasshopper weathervane.",
+      "lat": 42.3641,
+      "lng": -71.0629,
+      "source_url": "https://en.wikipedia.org/wiki/Faneuil_Hall",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Custom House Tower",
+      "year": 1915,
+      "summary": "1915 granite skyscraper clocktower added atop Boston's Greek Revival Custom House.",
+      "lat": 42.3571,
+      "lng": -71.0539,
+      "source_url": "https://en.wikipedia.org/wiki/Custom_House_Tower",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Boston Clock Company — brass escapement pendulum",
+      "year": 1884,
+      "summary": "Historic New England precision clockmaking workshop near Boston Harbor.",
+      "lat": 42.3611,
+      "lng": -71.0579,
+      "source_url": "https://en.wikipedia.org/wiki/Boston,_Massachusetts",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Boston Clock Company",
+        "product": "brass escapement pendulum",
+        "founder": "Joseph Eastman"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Union Oyster House",
+      "year": 1826,
+      "summary": "America's oldest continuously operating restaurant, serving downtown Boston since 1826.",
+      "lat": 42.3551,
+      "lng": -71.0619,
+      "source_url": "https://en.wikipedia.org/wiki/Union_Oyster_House",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "41 Union St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "John Winthrop (1630) & American Elm",
+      "year": 1630,
+      "summary": "Boston was founded in 1630 by John Winthrop; paired with regional shade tree (American Elm).",
+      "lat": 42.3621,
+      "lng": -71.0549,
+      "source_url": "https://en.wikipedia.org/wiki/Boston%2C_Massachusetts",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "John Winthrop",
+        "founding_year": 1630,
+        "regional_tree": "American Elm",
+        "monument": "John Winthrop Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Faneuil Hall",
+      "year": 1742,
+      "summary": "1742 Georgian red-brick marketplace and meeting hall topped by a gilded grasshopper weathervane.",
+      "lat": 42.3641,
+      "lng": -71.0629,
+      "source_url": "https://en.wikipedia.org/wiki/Faneuil_Hall",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Custom House Tower",
+      "year": 1915,
+      "summary": "1915 granite skyscraper clocktower added atop Boston's Greek Revival Custom House.",
+      "lat": 42.3571,
+      "lng": -71.0539,
+      "source_url": "https://en.wikipedia.org/wiki/Custom_House_Tower",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Boston Clock Company — brass escapement pendulum",
+      "year": 1884,
+      "summary": "Historic New England precision clockmaking workshop near Boston Harbor.",
+      "lat": 42.3611,
+      "lng": -71.0579,
+      "source_url": "https://en.wikipedia.org/wiki/Boston,_Massachusetts",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Union Oyster House",
+      "year": 1826,
+      "summary": "America's oldest continuously operating restaurant, serving downtown Boston since 1826.",
+      "lat": 42.3551,
+      "lng": -71.0619,
+      "source_url": "https://en.wikipedia.org/wiki/Union_Oyster_House",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "John Winthrop (1630) & American Elm",
+      "year": 1630,
+      "summary": "Boston was founded in 1630 by John Winthrop; paired with regional shade tree (American Elm).",
+      "lat": 42.3621,
+      "lng": -71.0549,
+      "source_url": "https://en.wikipedia.org/wiki/Boston%2C_Massachusetts",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Boston Historic District",
+      "year": 1630,
+      "summary": "Custom House Tower granite clocktower rising behind Faneuil Hall Georgian red brick & gilded grasshopper spire, Beacon Hill golden State House dome, and Boston Harbor brick wharves.",
+      "lat": 42.3601,
+      "lng": -71.0589,
+      "source_url": "https://en.wikipedia.org/wiki/Boston%2C_Massachusetts",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

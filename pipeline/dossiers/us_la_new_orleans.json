@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_la_new_orleans",
+  "generated_at": "2026-12-26T22:43:19.998631+00:00",
+  "city_profile": {
+    "city_name": "New Orleans",
+    "state_abbr": "LA",
+    "state_name": "Louisiana",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1718,
+    "founder": "Jean-Baptiste Le Moyne de Bienville",
+    "regional_tree": "Bald Cypress",
+    "coordinates": {
+      "lat": 29.9511,
+      "lng": -90.0715
+    },
+    "downtown_bbox": {
+      "south": 29.9391,
+      "north": 29.9631,
+      "west": -90.0865,
+      "east": -90.0565
+    },
+    "wikipedia_summary": "New Orleans, Louisiana (founded 1718 by Jean-Baptiste Le Moyne de Bienville) — French Quarter lacy wrought-iron balconies & pastel stucco townhouses, St. Louis Cathedral triple slate spires, Mississippi River sternwheel steamboat, and green St. Charles streetcar..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/New_Orleans%2C_Louisiana",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "riverfront",
+  "theme_metadata": {
+    "architectural_theme": "riverfront",
+    "theme_label": "Riverfront & Canal Landing",
+    "palette_seed": {
+      "sky_present": "#6CA6CD",
+      "sky_past": "#D6C49E",
+      "masonry_primary": "#9C6B4F",
+      "masonry_secondary": "#4A6475",
+      "accent_metal": "#C49A45",
+      "foliage": "#2F6F4E",
+      "neon_sign": "#45B8AC"
+    },
+    "motif_hints": [
+      "stone_canal_locks",
+      "arched_river_bridge",
+      "steamboat_wharf",
+      "brick_mercantile_row"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "St. Louis Cathedral",
+      "year": 1794,
+      "summary": "Triple-spired Spanish Colonial cathedral overlooking Jackson Square in the French Quarter.",
+      "lat": 29.9551,
+      "lng": -90.0755,
+      "source_url": "https://en.wikipedia.org/wiki/St._Louis_Cathedral_(New_Orleans)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Saenger Theatre",
+      "year": 1927,
+      "summary": "1927 Italian Renaissance atmospheric theater on Canal Street in downtown New Orleans.",
+      "lat": 29.9481,
+      "lng": -90.0665,
+      "source_url": "https://en.wikipedia.org/wiki/Saenger_Theatre_(New_Orleans)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Higgins Industries — marine brass propeller hub",
+      "year": 1926,
+      "summary": "New Orleans boatbuilder famous for shallow-draft swamp and landing craft.",
+      "lat": 29.9521,
+      "lng": -90.0705,
+      "source_url": "https://en.wikipedia.org/wiki/Higgins_Industries",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Higgins Industries",
+        "product": "marine brass propeller hub",
+        "founder": "Andrew Higgins"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Café du Monde",
+      "year": 1862,
+      "summary": "Historic French Market open-air coffee stand serving chicory coffee and beignets since 1862.",
+      "lat": 29.9461,
+      "lng": -90.0745,
+      "source_url": "https://en.wikipedia.org/wiki/Caf%C3%A9_du_Monde",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "800 Decatur St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Jean-Baptiste Le Moyne de Bienville (1718) & Bald Cypress",
+      "year": 1718,
+      "summary": "New Orleans was founded in 1718 by Jean-Baptiste Le Moyne de Bienville; paired with regional shade tree (Bald Cypress).",
+      "lat": 29.9531,
+      "lng": -90.0675,
+      "source_url": "https://en.wikipedia.org/wiki/New_Orleans%2C_Louisiana",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Jean-Baptiste Le Moyne de Bienville",
+        "founding_year": 1718,
+        "regional_tree": "Bald Cypress",
+        "monument": "Jean-Baptiste Le Moyne de Bienville Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "St. Louis Cathedral",
+      "year": 1794,
+      "summary": "Triple-spired Spanish Colonial cathedral overlooking Jackson Square in the French Quarter.",
+      "lat": 29.9551,
+      "lng": -90.0755,
+      "source_url": "https://en.wikipedia.org/wiki/St._Louis_Cathedral_(New_Orleans)",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Saenger Theatre",
+      "year": 1927,
+      "summary": "1927 Italian Renaissance atmospheric theater on Canal Street in downtown New Orleans.",
+      "lat": 29.9481,
+      "lng": -90.0665,
+      "source_url": "https://en.wikipedia.org/wiki/Saenger_Theatre_(New_Orleans)",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Higgins Industries — marine brass propeller hub",
+      "year": 1926,
+      "summary": "New Orleans boatbuilder famous for shallow-draft swamp and landing craft.",
+      "lat": 29.9521,
+      "lng": -90.0705,
+      "source_url": "https://en.wikipedia.org/wiki/Higgins_Industries",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Café du Monde",
+      "year": 1862,
+      "summary": "Historic French Market open-air coffee stand serving chicory coffee and beignets since 1862.",
+      "lat": 29.9461,
+      "lng": -90.0745,
+      "source_url": "https://en.wikipedia.org/wiki/Caf%C3%A9_du_Monde",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Jean-Baptiste Le Moyne de Bienville (1718) & Bald Cypress",
+      "year": 1718,
+      "summary": "New Orleans was founded in 1718 by Jean-Baptiste Le Moyne de Bienville; paired with regional shade tree (Bald Cypress).",
+      "lat": 29.9531,
+      "lng": -90.0675,
+      "source_url": "https://en.wikipedia.org/wiki/New_Orleans%2C_Louisiana",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown New Orleans Historic District",
+      "year": 1718,
+      "summary": "French Quarter lacy wrought-iron balconies & pastel stucco townhouses, St. Louis Cathedral triple slate spires, Mississippi River sternwheel steamboat, and green St. Charles streetcar.",
+      "lat": 29.9511,
+      "lng": -90.0715,
+      "source_url": "https://en.wikipedia.org/wiki/New_Orleans%2C_Louisiana",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

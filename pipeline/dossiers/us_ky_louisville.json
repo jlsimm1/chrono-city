@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_ky_louisville",
+  "generated_at": "2026-12-26T22:43:19.996193+00:00",
+  "city_profile": {
+    "city_name": "Louisville",
+    "state_abbr": "KY",
+    "state_name": "Kentucky",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1778,
+    "founder": "George Rogers Clark",
+    "regional_tree": "Tulip Poplar",
+    "coordinates": {
+      "lat": 38.2527,
+      "lng": -85.7585
+    },
+    "downtown_bbox": {
+      "south": 38.2407,
+      "north": 38.2647,
+      "west": -85.7735,
+      "east": -85.7435
+    },
+    "wikipedia_summary": "Louisville, Kentucky (founded 1778 by George Rogers Clark) — Churchill Downs iconic Twin Spires, West Main Street cast-iron Victorian facades, Ohio River Big Four steel truss bridge & sternwheel steamboat, and Seelbach brick facade..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Louisville%2C_Kentucky",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "riverfront",
+  "theme_metadata": {
+    "architectural_theme": "riverfront",
+    "theme_label": "Riverfront & Canal Landing",
+    "palette_seed": {
+      "sky_present": "#6CA6CD",
+      "sky_past": "#D6C49E",
+      "masonry_primary": "#9C6B4F",
+      "masonry_secondary": "#4A6475",
+      "accent_metal": "#C49A45",
+      "foliage": "#2F6F4E",
+      "neon_sign": "#45B8AC"
+    },
+    "motif_hints": [
+      "stone_canal_locks",
+      "arched_river_bridge",
+      "steamboat_wharf",
+      "brick_mercantile_row"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Churchill Downs",
+      "year": 1875,
+      "summary": "Historic 1875 thoroughbred racetrack famous for its Twin Spires and the Kentucky Derby.",
+      "lat": 38.2567,
+      "lng": -85.7625,
+      "source_url": "https://en.wikipedia.org/wiki/Churchill_Downs",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Seelbach Hotel",
+      "year": 1905,
+      "summary": "1905 Beaux-Arts limestone and brick landmark hotel in downtown Louisville.",
+      "lat": 38.2497,
+      "lng": -85.7535,
+      "source_url": "https://en.wikipedia.org/wiki/Seelbach_Hotel",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Hillerich & Bradsby — ashwood lathe brass chuck",
+      "year": 1884,
+      "summary": "Maker of the iconic Louisville Slugger baseball bat since 1884 on West Main Street.",
+      "lat": 38.2537,
+      "lng": -85.7575,
+      "source_url": "https://en.wikipedia.org/wiki/Louisville_Slugger",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Hillerich & Bradsby",
+        "product": "ashwood lathe brass chuck",
+        "founder": "J. F. Hillerich"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Brown Hotel",
+      "year": 1923,
+      "summary": "1923 Georgian Revival brick hotel on Broadway, birthplace of the Hot Brown.",
+      "lat": 38.2477,
+      "lng": -85.7615,
+      "source_url": "https://en.wikipedia.org/wiki/Brown_Hotel_(Louisville,_Kentucky)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "335 W Broadway",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "George Rogers Clark (1778) & Tulip Poplar",
+      "year": 1778,
+      "summary": "Louisville was founded in 1778 by George Rogers Clark; paired with regional shade tree (Tulip Poplar).",
+      "lat": 38.2547,
+      "lng": -85.7545,
+      "source_url": "https://en.wikipedia.org/wiki/Louisville%2C_Kentucky",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "George Rogers Clark",
+        "founding_year": 1778,
+        "regional_tree": "Tulip Poplar",
+        "monument": "George Rogers Clark Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Churchill Downs",
+      "year": 1875,
+      "summary": "Historic 1875 thoroughbred racetrack famous for its Twin Spires and the Kentucky Derby.",
+      "lat": 38.2567,
+      "lng": -85.7625,
+      "source_url": "https://en.wikipedia.org/wiki/Churchill_Downs",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Seelbach Hotel",
+      "year": 1905,
+      "summary": "1905 Beaux-Arts limestone and brick landmark hotel in downtown Louisville.",
+      "lat": 38.2497,
+      "lng": -85.7535,
+      "source_url": "https://en.wikipedia.org/wiki/Seelbach_Hotel",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Hillerich & Bradsby — ashwood lathe brass chuck",
+      "year": 1884,
+      "summary": "Maker of the iconic Louisville Slugger baseball bat since 1884 on West Main Street.",
+      "lat": 38.2537,
+      "lng": -85.7575,
+      "source_url": "https://en.wikipedia.org/wiki/Louisville_Slugger",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Brown Hotel",
+      "year": 1923,
+      "summary": "1923 Georgian Revival brick hotel on Broadway, birthplace of the Hot Brown.",
+      "lat": 38.2477,
+      "lng": -85.7615,
+      "source_url": "https://en.wikipedia.org/wiki/Brown_Hotel_(Louisville,_Kentucky)",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "George Rogers Clark (1778) & Tulip Poplar",
+      "year": 1778,
+      "summary": "Louisville was founded in 1778 by George Rogers Clark; paired with regional shade tree (Tulip Poplar).",
+      "lat": 38.2547,
+      "lng": -85.7545,
+      "source_url": "https://en.wikipedia.org/wiki/Louisville%2C_Kentucky",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Louisville Historic District",
+      "year": 1778,
+      "summary": "Churchill Downs iconic Twin Spires, West Main Street cast-iron Victorian facades, Ohio River Big Four steel truss bridge & sternwheel steamboat, and Seelbach brick facade.",
+      "lat": 38.2527,
+      "lng": -85.7585,
+      "source_url": "https://en.wikipedia.org/wiki/Louisville%2C_Kentucky",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

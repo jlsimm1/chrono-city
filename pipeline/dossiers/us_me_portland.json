@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_me_portland",
+  "generated_at": "2026-12-26T22:43:20.001305+00:00",
+  "city_profile": {
+    "city_name": "Portland",
+    "state_abbr": "ME",
+    "state_name": "Maine",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1632,
+    "founder": "George Cleeve",
+    "regional_tree": "Eastern White Pine",
+    "coordinates": {
+      "lat": 43.6591,
+      "lng": -70.2568
+    },
+    "downtown_bbox": {
+      "south": 43.6471,
+      "north": 43.6711,
+      "west": -70.2718,
+      "east": -70.2418
+    },
+    "wikipedia_summary": "Portland, Maine (founded 1632 by George Cleeve) — Portland Head Light white conical lighthouse & keeper's red-roofed cottage on Casco Bay rocks, Old Port Victorian red-brick wharf warehouses, and Portland City Hall clocktower..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Portland%2C_Maine",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "coastal_harbor",
+  "theme_metadata": {
+    "architectural_theme": "coastal_harbor",
+    "theme_label": "Coastal Harbor & Maritime",
+    "palette_seed": {
+      "sky_present": "#5B9BD5",
+      "sky_past": "#D4C6AA",
+      "masonry_primary": "#788B99",
+      "masonry_secondary": "#A65E4E",
+      "accent_metal": "#D69E2E",
+      "foliage": "#376D5C",
+      "neon_sign": "#38B2AC"
+    },
+    "motif_hints": [
+      "timber_wharf_pilings",
+      "granite_customhouse",
+      "harbor_lighthouse",
+      "clapboard_storefronts"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Portland Head Light",
+      "year": 1791,
+      "summary": "Historic 1791 white stone lighthouse guarding Casco Bay on Cape Elizabeth.",
+      "lat": 43.6631,
+      "lng": -70.2608,
+      "source_url": "https://en.wikipedia.org/wiki/Portland_Head_Light",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Portland City Hall",
+      "year": 1912,
+      "summary": "1912 Carrère and Hastings Renaissance Revival granite clocktower on Congress Street.",
+      "lat": 43.6561,
+      "lng": -70.2518,
+      "source_url": "https://en.wikipedia.org/wiki/Portland_City_Hall_(Maine)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Portland Company — locomotive brass steam whistle",
+      "year": 1846,
+      "summary": "1846 waterfront foundry building steam locomotives and marine engines on Commercial Street.",
+      "lat": 43.6601,
+      "lng": -70.2558,
+      "source_url": "https://en.wikipedia.org/wiki/Portland_Company",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Portland Company",
+        "product": "locomotive brass steam whistle",
+        "founder": "John A. Poor"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Portland Press Herald",
+      "year": 1862,
+      "summary": "Maine's flagship daily newspaper rooted in Portland's 1862 press tradition.",
+      "lat": 43.6541,
+      "lng": -70.2598,
+      "source_url": "https://en.wikipedia.org/wiki/Portland_Press_Herald",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "295 Gannett Dr",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "George Cleeve (1632) & Eastern White Pine",
+      "year": 1632,
+      "summary": "Portland was founded in 1632 by George Cleeve; paired with regional shade tree (Eastern White Pine).",
+      "lat": 43.6611,
+      "lng": -70.2528,
+      "source_url": "https://en.wikipedia.org/wiki/Portland%2C_Maine",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "George Cleeve",
+        "founding_year": 1632,
+        "regional_tree": "Eastern White Pine",
+        "monument": "George Cleeve Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Portland Head Light",
+      "year": 1791,
+      "summary": "Historic 1791 white stone lighthouse guarding Casco Bay on Cape Elizabeth.",
+      "lat": 43.6631,
+      "lng": -70.2608,
+      "source_url": "https://en.wikipedia.org/wiki/Portland_Head_Light",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Portland City Hall",
+      "year": 1912,
+      "summary": "1912 Carrère and Hastings Renaissance Revival granite clocktower on Congress Street.",
+      "lat": 43.6561,
+      "lng": -70.2518,
+      "source_url": "https://en.wikipedia.org/wiki/Portland_City_Hall_(Maine)",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Portland Company — locomotive brass steam whistle",
+      "year": 1846,
+      "summary": "1846 waterfront foundry building steam locomotives and marine engines on Commercial Street.",
+      "lat": 43.6601,
+      "lng": -70.2558,
+      "source_url": "https://en.wikipedia.org/wiki/Portland_Company",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Portland Press Herald",
+      "year": 1862,
+      "summary": "Maine's flagship daily newspaper rooted in Portland's 1862 press tradition.",
+      "lat": 43.6541,
+      "lng": -70.2598,
+      "source_url": "https://en.wikipedia.org/wiki/Portland_Press_Herald",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "George Cleeve (1632) & Eastern White Pine",
+      "year": 1632,
+      "summary": "Portland was founded in 1632 by George Cleeve; paired with regional shade tree (Eastern White Pine).",
+      "lat": 43.6611,
+      "lng": -70.2528,
+      "source_url": "https://en.wikipedia.org/wiki/Portland%2C_Maine",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Portland Historic District",
+      "year": 1632,
+      "summary": "Portland Head Light white conical lighthouse & keeper's red-roofed cottage on Casco Bay rocks, Old Port Victorian red-brick wharf warehouses, and Portland City Hall clocktower.",
+      "lat": 43.6591,
+      "lng": -70.2568,
+      "source_url": "https://en.wikipedia.org/wiki/Portland%2C_Maine",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

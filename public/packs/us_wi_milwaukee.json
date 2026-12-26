@@ -1,0 +1,926 @@
+{
+  "$schema": "./schema-v2.json",
+  "schema_version": 2,
+  "pack_id": "us_wi_milwaukee",
+  "architectural_theme": "rust_belt_brick",
+  "palette_seed": {
+    "sky_present": "#6D8BA6",
+    "sky_past": "#C9B08B",
+    "masonry_primary": "#8B4535",
+    "masonry_secondary": "#5E3A32",
+    "accent_metal": "#B8860B",
+    "foliage": "#3B6E4C",
+    "neon_sign": "#E85D3F"
+  },
+  "theme_metadata": {
+    "architectural_theme": "rust_belt_brick",
+    "theme_label": "Rust Belt Brick & Steel",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "city_metadata": {
+    "city_name": "Milwaukee",
+    "state_region": "Wisconsin",
+    "act_title": "Act 1: The Milwaukee Charter Crisis",
+    "subtitle": "Pabst Theater (1895) & Milwaukee City Hall",
+    "coordinates": {
+      "lat": 43.0389,
+      "lng": -87.9065
+    },
+    "eras": {
+      "present_year": 2026,
+      "past_year": 1895,
+      "past_years": [
+        1895
+      ]
+    },
+    "time_machine_core": {
+      "historic_brand": "Harley-Davidson Motor Co. Chronometer Works",
+      "flavor_text": "Salvaged 1895 chronometer calibrated for Milwaukee, Wisconsin."
+    },
+    "threatened_modern_landmark": {
+      "real_name": "Milwaukee City Hall",
+      "glitched_name": "Milwaukee Competitive Croquet Pavilion"
+    },
+    "anchor_item_name": "1895 Milwaukee Brass Emblem",
+    "tour_guide_org": "Visit Milwaukee",
+    "architectural_theme": "rust_belt_brick",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "acts": [
+    {
+      "act_id": "act_1",
+      "act_number": 1,
+      "title": "Act 1: The Milwaukee Charter Crisis",
+      "subtitle": "Pabst Theater (1895) & Milwaukee City Hall",
+      "default_screen": "present_plaza",
+      "available_eras": [
+        2026,
+        1895
+      ],
+      "screens": [
+        "present_plaza",
+        "present_alley",
+        "past_hub",
+        "past_alley"
+      ],
+      "completion_flag": "TIMELINE_RESTORED",
+      "next_act_id": null,
+      "locked": false
+    }
+  ],
+  "screens": [
+    {
+      "screen_id": "present_plaza",
+      "era": 2026,
+      "short_label": "2026 Plaza",
+      "title": "Downtown Milwaukee Plaza (2026)",
+      "subtitle": "Downtown Milwaukee, Wisconsin — Landmark Watch: Milwaukee City Hall",
+      "bg_asset": "assets/packs/us_wi_milwaukee/bg_present_plaza.svg",
+      "map_node_id": "node_present_plaza",
+      "sam_default": {
+        "x": 224,
+        "y": 356
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_alley",
+          "target_screen": "present_alley",
+          "label": "Walk to Mader's Restaurant Alley",
+          "x": 822,
+          "y": 320,
+          "w": 116,
+          "h": 52,
+          "stand_x": 800,
+          "stand_y": 356
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Chrono-Booth (Harley-Davidson Motor Co. Chronometer Works)",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "tour_guide",
+          "name": "Visit Milwaukee Tour Guide",
+          "sprite": "tour_guide",
+          "interaction": "tour_guide",
+          "x": 334,
+          "y": 232,
+          "w": 64,
+          "h": 115,
+          "stand_x": 304,
+          "stand_y": 352
+        },
+        {
+          "entity_id": "kiosk",
+          "name": "MADE IN MILWAUKEE: HARLEY-DAVIDSON MOTOR CO. Kiosk",
+          "sprite": "kiosk",
+          "interaction": "kiosk",
+          "x": 438,
+          "y": 210,
+          "w": 138,
+          "h": 134,
+          "stand_x": 507,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "archive_lockbox",
+          "name": "Milwaukee Estate Archive Lockbox",
+          "sprite": "archive_lockbox",
+          "interaction": "archive_lockbox",
+          "x": 682,
+          "y": 298,
+          "w": 66,
+          "h": 50,
+          "stand_x": 650,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "buckeye_tree",
+          "name": "Giant Sugar Maple",
+          "sprite": "buckeye_tree",
+          "interaction": "buckeye_tree",
+          "x": 632,
+          "y": 162,
+          "w": 168,
+          "h": 184,
+          "stand_x": 608,
+          "stand_y": 354,
+          "state_overrides": {
+            "WORLD_TREE_MOVED": {
+              "x": 168,
+              "w": 156,
+              "stand_x": 246
+            }
+          }
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "present_alley",
+      "era": 2026,
+      "short_label": "2026 Alley",
+      "title": "Mader's Restaurant & Historic Alley (2026)",
+      "subtitle": "1041 N Old World 3rd St — Record Since 1902",
+      "bg_asset": "assets/packs/us_wi_milwaukee/bg_present_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 212,
+        "y": 360
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_plaza",
+          "target_screen": "present_plaza",
+          "label": "Back to Downtown Milwaukee Plaza",
+          "x": 20,
+          "y": 344,
+          "w": 126,
+          "h": 50,
+          "stand_x": 170,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "historic_menu",
+          "name": "Framed Historic Notice (1902)",
+          "sprite": "historic_menu",
+          "interaction": "historic_menu",
+          "x": 760,
+          "y": 120,
+          "w": 122,
+          "h": 94,
+          "stand_x": 734,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shadowbox",
+          "name": "Rusted 1895 Shadowbox",
+          "sprite": "shadowbox",
+          "interaction": "shadowbox",
+          "x": 274,
+          "y": 184,
+          "w": 112,
+          "h": 98,
+          "stand_x": 330,
+          "stand_y": 348
+        },
+        {
+          "entity_id": "maintenance_cart",
+          "name": "Street Maintenance Cart",
+          "sprite": "maintenance_cart",
+          "interaction": "maintenance_cart",
+          "x": 560,
+          "y": 262,
+          "w": 136,
+          "h": 88,
+          "stand_x": 530,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_hub",
+      "era": 1895,
+      "short_label": "1895 Hub",
+      "title": "Pabst Theater (1895)",
+      "subtitle": "Historic Milwaukee — Charter Signing Crisis",
+      "bg_asset": "assets/packs/us_wi_milwaukee/bg_past_hub.svg",
+      "map_node_id": "node_past_hub",
+      "sam_default": {
+        "x": 292,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_alley",
+          "target_screen": "past_alley",
+          "label": "Walk to 1895 Back Alley",
+          "x": 832,
+          "y": 348,
+          "w": 112,
+          "h": 48,
+          "stand_x": 814,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Return to 2026 Plaza",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 16,
+          "y": 208,
+          "w": 80,
+          "h": 140,
+          "stand_x": 112,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shop_rag",
+          "name": "Oily Shop Rag",
+          "sprite": "shop_rag",
+          "interaction": "shop_rag",
+          "x": 114,
+          "y": 298,
+          "w": 48,
+          "h": 36,
+          "stand_x": 138,
+          "stand_y": 348,
+          "visible_if": "!HAS_TOOK_RAG"
+        },
+        {
+          "entity_id": "mechanic",
+          "name": "Milwaukee Master Mechanic",
+          "sprite": "mechanic",
+          "interaction": "mechanic",
+          "x": 186,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 218,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "hupmobile",
+          "name": "1895 Touring Carriage",
+          "sprite": "hupmobile",
+          "interaction": "hupmobile",
+          "x": 332,
+          "y": 238,
+          "w": 184,
+          "h": 102,
+          "stand_x": 422,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "x": 352,
+              "stand_x": 444
+            }
+          }
+        },
+        {
+          "entity_id": "george_halas",
+          "name": "Board Treasurer",
+          "sprite": "george_halas",
+          "interaction": "george_halas",
+          "x": 536,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 568,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "jim_thorpe",
+          "name": "Chief Delegate",
+          "sprite": "jim_thorpe",
+          "interaction": "jim_thorpe",
+          "x": 676,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 708,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "ralph_hay",
+          "name": "Milwaukee Civic Chair",
+          "sprite": "ralph_hay",
+          "interaction": "ralph_hay",
+          "x": 746,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 778,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "diebold_safe",
+          "name": "Milwaukee Iron Safe",
+          "sprite": "diebold_safe",
+          "interaction": "diebold_safe",
+          "x": 824,
+          "y": 204,
+          "w": 114,
+          "h": 132,
+          "stand_x": 804,
+          "stand_y": 352
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_alley",
+      "era": 1895,
+      "short_label": "1895 Alley",
+      "title": "Mader's Restaurant Back Alley (1895)",
+      "subtitle": "Historic Milwaukee Service Corridor",
+      "bg_asset": "assets/packs/us_wi_milwaukee/bg_past_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 248,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_hub",
+          "target_screen": "past_hub",
+          "label": "Back to Pabst Theater",
+          "x": 18,
+          "y": 344,
+          "w": 122,
+          "h": 50,
+          "stand_x": 162,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "speakeasy_door",
+          "name": "Mader's Restaurant Back Door",
+          "sprite": "speakeasy_door",
+          "interaction": "speakeasy_door",
+          "x": 136,
+          "y": 162,
+          "w": 86,
+          "h": 174,
+          "stand_x": 244,
+          "stand_y": 350
+        },
+        {
+          "entity_id": "mop_pail",
+          "name": "Empty Tin Mop Pail",
+          "sprite": "mop_pail",
+          "interaction": "mop_pail",
+          "x": 258,
+          "y": 292,
+          "w": 52,
+          "h": 52,
+          "stand_x": 284,
+          "stand_y": 352,
+          "visible_if": "!HAS_TOOK_PAIL"
+        },
+        {
+          "entity_id": "muddy_plate",
+          "name": "Muddy Brass Plate",
+          "sprite": "muddy_plate",
+          "interaction": "muddy_plate",
+          "x": 562,
+          "y": 334,
+          "w": 64,
+          "h": 38,
+          "stand_x": 540,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "parks_worker",
+          "name": "Milwaukee Parks Worker",
+          "sprite": "parks_worker",
+          "interaction": "parks_worker",
+          "x": 720,
+          "y": 228,
+          "w": 64,
+          "h": 115,
+          "stand_x": 696,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    }
+  ],
+  "map_nodes": [
+    {
+      "node_id": "node_present_plaza",
+      "label": "Downtown Milwaukee…",
+      "district": "Downtown Milwaukee",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_plaza"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Civic plaza anchor housing Sam's Chrono-Booth, Harley-Davidson Motor Co. kiosk, and Milwaukee's estate lockbox.",
+      "x": 316.8,
+      "y": 165.3
+    },
+    {
+      "node_id": "node_historic_alley",
+      "label": "Mader's Restaurant",
+      "district": "1041 N Old World 3rd St",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_alley",
+        "1895": "past_alley"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!FLAG_REFRESHMENTS_DELIVERED",
+      "restored_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "description": "Historic Milwaukee landmark (1902) connecting 2026 lore to 1895.",
+      "x": 337.6,
+      "y": 279.3
+    },
+    {
+      "node_id": "node_past_hub",
+      "label": "Pabst Theater",
+      "district": "1895 Civic Site",
+      "act_number": 1,
+      "era_screens": {
+        "1895": "past_hub"
+      },
+      "unlock_flag": "CHRONO_UNLOCKED",
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "1895 German Renaissance Revival theater palace built in downtown Milwaukee by Captain Frederick Pabst.",
+      "x": 504.0,
+      "y": 254.0
+    }
+  ],
+  "history_cards": [
+    {
+      "card_id": "card_act1_1",
+      "act_number": 1,
+      "year": 1895,
+      "title": "Milwaukee City Hall",
+      "landmark": "Milwaukee City Hall (Milwaukee, Wisconsin)",
+      "summary": "1895 Flemish Renaissance Revival Cream City brick civic tower with its soaring 353-foot bell spire.",
+      "fun_fact": "Documented Milwaukee heritage (1895).",
+      "source_url": "https://en.wikipedia.org/wiki/Milwaukee_City_Hall",
+      "unlock_flag": "TIMELINE_RESTORED"
+    },
+    {
+      "card_id": "card_act1_2",
+      "act_number": 1,
+      "year": 1895,
+      "title": "Pabst Theater",
+      "landmark": "Pabst Theater (Milwaukee, Wisconsin)",
+      "summary": "1895 German Renaissance Revival theater palace built in downtown Milwaukee by Captain Frederick Pabst.",
+      "fun_fact": "Documented Milwaukee heritage (1895).",
+      "source_url": "https://en.wikipedia.org/wiki/Pabst_Theater",
+      "unlock_flag": "VISITED_PAST_HUB"
+    },
+    {
+      "card_id": "card_act1_3",
+      "act_number": 1,
+      "year": 1903,
+      "title": "Harley-Davidson Motor Co. — v-twin brass carburetor jet",
+      "landmark": "Harley-Davidson Motor Co. — v-twin brass carburetor jet (Milwaukee, Wisconsin)",
+      "summary": "Founded in a Milwaukee backyard shed in 1903, becoming an American motorcycle icon.",
+      "fun_fact": "Documented Milwaukee heritage (1903).",
+      "source_url": "https://en.wikipedia.org/wiki/Harley-Davidson",
+      "unlock_flag": "FLAG_SEATING_FIXED"
+    },
+    {
+      "card_id": "card_act1_4",
+      "act_number": 1,
+      "year": 1902,
+      "title": "Mader's Restaurant",
+      "landmark": "Mader's Restaurant (Milwaukee, Wisconsin)",
+      "summary": "Historic 1902 Bavarian-timbered Milwaukee dining institution on Old World Third Street.",
+      "fun_fact": "Documented Milwaukee heritage (1902).",
+      "source_url": "https://en.wikipedia.org/wiki/Mader%27s",
+      "unlock_flag": "VISITED_PRESENT_ALLEY"
+    },
+    {
+      "card_id": "card_act1_5",
+      "act_number": 1,
+      "year": 1846,
+      "title": "Solomon Juneau (1846) & Sugar Maple",
+      "landmark": "Solomon Juneau (1846) & Sugar Maple (Milwaukee, Wisconsin)",
+      "summary": "Milwaukee was founded in 1846 by Solomon Juneau; paired with regional shade tree (Sugar Maple).",
+      "fun_fact": "Documented Milwaukee heritage (1846).",
+      "source_url": "https://en.wikipedia.org/wiki/Milwaukee%2C_Wisconsin",
+      "unlock_flag": "KNOWS_SAFE_COMBO"
+    },
+    {
+      "card_id": "card_act1_6",
+      "act_number": 1,
+      "year": 1846,
+      "title": "Downtown Milwaukee Historic District",
+      "landmark": "Downtown Milwaukee Historic District (Milwaukee, Wisconsin)",
+      "summary": "Milwaukee City Hall soaring Flemish Renaissance Cream City brick bell tower, Milwaukee River bascule bridges & brick Third Ward warehouses, Pabst Theater facade, and brewery copper domes.",
+      "fun_fact": "Documented Milwaukee heritage (1846).",
+      "source_url": "https://en.wikipedia.org/wiki/Milwaukee%2C_Wisconsin",
+      "unlock_flag": "VISITED_PRESENT_PLAZA"
+    }
+  ],
+  "templates": {
+    "FOUNDING_EVENT_NODE": {
+      "template_type": "HUB_CRISIS_RULE_OF_THREE",
+      "screen_id": "past_hub",
+      "present_counterpart_screen_id": "present_plaza",
+      "historical_payload": {
+        "event_date": "September 17, 1895",
+        "venue_name": "Pabst Theater",
+        "modern_site_name": "Downtown Milwaukee Plaza",
+        "host_npc": {
+          "id": "npc_ralph_hay",
+          "name": "Milwaukee Civic Chair",
+          "role": "Event Organizer",
+          "personality_tags": [
+            "frantic",
+            "proud"
+          ]
+        },
+        "vip_npcs": [
+          {
+            "id": "npc_jim_thorpe",
+            "name": "Chief Delegate",
+            "role": "Keynote Signer",
+            "personality_tags": [
+              "deadpan",
+              "thirsty"
+            ]
+          },
+          {
+            "id": "npc_george_halas",
+            "name": "Board Treasurer",
+            "role": "Charter Witness",
+            "personality_tags": [
+              "intense"
+            ]
+          }
+        ],
+        "locked_container": {
+          "object_id": "obj_diebold_safe",
+          "name": "Milwaukee Iron Safe",
+          "local_connection": "Historic vault in Milwaukee, Wisconsin",
+          "contents_item_id": "item_blank_charter",
+          "combination_code": "18-46-95",
+          "combination_digits": [
+            18,
+            46,
+            95
+          ],
+          "combination_lore": "1846 (Milwaukee founded) & 1895 (Pabst Theater)"
+        }
+      },
+      "win_conditions": {
+        "required_flags": [
+          "FLAG_SEATING_FIXED",
+          "FLAG_REFRESHMENTS_DELIVERED",
+          "FLAG_CHARTER_RETRIEVED"
+        ],
+        "on_complete_event": "trigger_act1_climax_restore_timeline"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "template_type": "PRESENT_TO_PAST_MECHANICAL_TRANSFER",
+      "resolves_flag": "FLAG_SEATING_FIXED",
+      "historical_payload": {
+        "broken_prop_past": {
+          "object_id": "obj_hupmobile_1920",
+          "name": "1895 Touring Carriage",
+          "problem_description": "Seized front axle jammed in the doorway."
+        },
+        "mechanic_npc_id": "npc_showroom_mechanic",
+        "mechanic_name": "Milwaukee Master Mechanic",
+        "local_manufacturer": {
+          "company_name": "Harley-Davidson Motor Co.",
+          "founding_city_year": 1903,
+          "founder_name": "William S. Harley",
+          "kiosk_label": "MADE IN MILWAUKEE: HARLEY-DAVIDSON MOTOR CO."
+        },
+        "required_items": [
+          {
+            "item_id": "item_timken_bearing",
+            "display_name": "Harley-Davidson Motor Co. V-Twin Brass Carburetor Jet",
+            "found_era": "present",
+            "found_location_id": "obj_made_in_canton_kiosk"
+          },
+          {
+            "item_id": "item_timken_grease",
+            "display_name": "Heavy Machine Grease",
+            "found_era": "present",
+            "found_location_id": "obj_alley_maintenance_cart"
+          }
+        ],
+        "combined_item": {
+          "item_id": "item_greased_bearing",
+          "display_name": "Greased V-Twin Brass Carburetor Jet"
+        }
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "template_type": "FUTURE_LORE_TO_PAST_PASSWORD",
+      "resolves_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "historical_payload": {
+        "business_name": "Mader's Restaurant",
+        "established_year": 1902,
+        "street_address": "1041 N Old World 3rd St",
+        "era_obstacle": "Historic Alley Gatekeeper (1895)",
+        "present_clue_object": {
+          "object_id": "obj_framed_historic_menu",
+          "clue_text": "1895 Local Lore: Regulars whispered 'Milwaukee Mader Sarsaparilla' at the alley door for a cold tin pail of Milwaukee brew.",
+          "unlocks_knowledge_flag": "KNOWS_SPEAKEASY_PASSWORD"
+        },
+        "past_gatekeeper": {
+          "npc_id": "npc_benders_bartender",
+          "name": "Alley Bartender",
+          "correct_password": "Milwaukee Mader Sarsaparilla",
+          "required_container_item_id": "item_empty_mop_pail",
+          "reward_item_id": "item_beer_pail",
+          "reward_display_name": "Pail of Milwaukee Brew"
+        }
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "template_type": "PAST_ACTION_TO_PRESENT_ENV_CHANGE",
+      "resolves_flag": "FLAG_CHARTER_RETRIEVED",
+      "historical_payload": {
+        "city_founder": {
+          "name": "Solomon Juneau",
+          "founding_year": 1846,
+          "occupation": "City Founder"
+        },
+        "regional_tree_species": "Sugar Maple",
+        "present_blocked_prop": {
+          "object_id": "obj_archive_lockbox",
+          "name": "Milwaukee Estate Archive Lockbox",
+          "blocker_description": "Crushed shut by 100-year-old Sugar Maple roots.",
+          "unblocked_clue_flag": "KNOWS_SAFE_COMBO"
+        },
+        "past_trigger_objects": {
+          "dirty_object_id": "obj_muddy_plate",
+          "cleaning_item_id": "item_oily_shop_rag",
+          "revealed_object_name": "1846 Solomon Juneau Survey Marker",
+          "worker_npc_id": "npc_parks_worker",
+          "worker_name": "Milwaukee Parks Worker"
+        }
+      }
+    }
+  },
+  "items": {
+    "item_quarter": {
+      "id": "item_quarter",
+      "name": "Pocket Quarter",
+      "icon": "🪙",
+      "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
+    },
+    "item_timken_grease": {
+      "id": "item_timken_grease",
+      "name": "Heavy Machine Grease",
+      "icon": "🛢️",
+      "desc": "Industrial lubricant used across Milwaukee's historic workshops."
+    },
+    "item_hupmobile_emblem": {
+      "id": "item_hupmobile_emblem",
+      "name": "1895 Milwaukee Brass Emblem",
+      "icon": "🛡️",
+      "desc": "Original 1895 brass emblem. Locks Sam's Chrono-Booth onto 1895."
+    },
+    "item_timken_bearing": {
+      "id": "item_timken_bearing",
+      "name": "Harley-Davidson Motor Co. V-Twin Brass Carburetor Jet",
+      "icon": "⚙️",
+      "desc": "Souvenir v-twin brass carburetor jet crafted by Harley-Davidson Motor Co. in Milwaukee. Needs grease."
+    },
+    "item_greased_bearing": {
+      "id": "item_greased_bearing",
+      "name": "Greased V-Twin Brass Carburetor Jet",
+      "icon": "✨",
+      "desc": "Lubricated Harley-Davidson Motor Co. part ready for the 1895 carriage axle."
+    },
+    "item_oily_shop_rag": {
+      "id": "item_oily_shop_rag",
+      "name": "Oily Shop Rag",
+      "icon": "🧻",
+      "desc": "Wipes century-old mud off buried brass survey markers."
+    },
+    "item_empty_mop_pail": {
+      "id": "item_empty_mop_pail",
+      "name": "Empty Tin Mop Pail",
+      "icon": "🪣",
+      "desc": "Clean tin pail from Mader's Restaurant's 1895 alley."
+    },
+    "item_beer_pail": {
+      "id": "item_beer_pail",
+      "name": "Pail of Milwaukee Brew",
+      "icon": "🍺",
+      "desc": "Ice-cold local refreshment from Mader's Restaurant."
+    },
+    "item_blank_charter": {
+      "id": "item_blank_charter",
+      "name": "Milwaukee Historic Charter",
+      "icon": "📜",
+      "desc": "Official 1895 civic charter locked inside the Milwaukee Iron Safe."
+    }
+  },
+  "dialogue": {
+    "intro_banner": "KZZT-SPARK! Your Harley-Davidson Motor Co. Chronometer Works Chrono-Booth backfires! Across Milwaukee, Milwaukee City Hall flickers into 'Milwaukee Competitive Croquet Pavilion'! History just hit a sticky wicket!",
+    "showroom_intro": [
+      {
+        "speaker": "Milwaukee Civic Chair",
+        "text": "Don't leave! We are moments away from signing Milwaukee's 1895 charter at Pabst Theater, and I've already practiced my fancy signature!"
+      },
+      {
+        "speaker": "Board Treasurer",
+        "text": "The touring carriage is wedged in the doorway, so it's standing room only, and my bunions have filed a formal objection!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "And it's hot enough in here to poach a bratwurst! Bring us a cold pail from the back alley, then crack that iron safe!"
+      }
+    ],
+    "tour_guide": {
+      "glitched": "Help! My Visit Milwaukee guide says Milwaukee City Hall is now 'Milwaukee Competitive Croquet Pavilion', and I don't own the right trousers! Check Mader's Restaurant Alley for a 1895 emblem to lock your Chrono-Booth!",
+      "restored": "You did it! Milwaukee City Hall is back on the Milwaukee skyline, and there's not a mallet in sight!"
+    },
+    "ralph_hay": {
+      "greeting_default": "Quick, traveler! Help save Milwaukee's 1895 charter meeting at Pabst Theater before everyone remembers they have hobbies!",
+      "greeting_progress": "Splendid headway! Clear the last few blockers and we can sign this charter before my pen dries out!",
+      "options": [
+        {
+          "id": "nfl_name",
+          "label": "Why is Milwaukee City Hall flickering in 2026?",
+          "lines": [
+            {
+              "speaker": "Milwaukee Civic Chair",
+              "text": "If this 1895 charter fails, Milwaukee's timeline unravels like a cheap sweater! Grab that oily shop rag off the counter if it helps. It's certainly not helping the counter!"
+            }
+          ]
+        },
+        {
+          "id": "hupmobile",
+          "hide_if": "FLAG_SEATING_FIXED",
+          "label": "Why is the touring carriage jammed in the doorway?",
+          "lines": [
+            {
+              "speaker": "Milwaukee Civic Chair",
+              "text": "Busted axle! Only a greased v-twin brass carburetor jet from Harley-Davidson Motor Co. can free it for seating. I tried asking it nicely!"
+            }
+          ]
+        },
+        {
+          "id": "safe",
+          "hide_if": "FLAG_CHARTER_RETRIEVED",
+          "label": "What's the safe combination?",
+          "lines": [
+            {
+              "speaker": "Milwaukee Civic Chair",
+              "text": "It's based on Milwaukee's 1846 founding and 1895. If your memory's as leaky as mine, the backup ledger is inside my estate lockbox by the plaza!"
+            }
+          ]
+        },
+        {
+          "id": "refreshments",
+          "hide_if": "FLAG_REFRESHMENTS_DELIVERED",
+          "label": "Where can we find cold refreshments?",
+          "lines": [
+            {
+              "speaker": "Milwaukee Civic Chair",
+              "text": "Try Mader's Restaurant's back alley door, if you know their secret 1895 password! And no, \"please\" isn't it. I checked."
+            }
+          ]
+        }
+      ]
+    },
+    "jim_thorpe": {
+      "before_beer": "Bring me a cold tin pail from Mader's Restaurant Alley and I'll stay for the vote! Democracy is thirsty work!",
+      "on_beer": "Now THAT tastes like genuine 'Milwaukee Mader Sarsaparilla'! We're staying, and I may even read the fine print!",
+      "after_beer": "Ahh, refreshing! Now get that iron safe open while I'm still in a voting mood!"
+    },
+    "george_halas": {
+      "before_car": "Fix that jammed touring carriage so we have proper running-board seating! I refuse to make history standing up!",
+      "after_car": "Now this is executive seating! Bring out the charter before I get comfortable enough to nap!"
+    },
+    "mechanic": {
+      "before_fix": "Bring me a greased v-twin brass carburetor jet from Harley-Davidson Motor Co.! I'd use chewing gum, but I have standards. And no gum.",
+      "need_grease": "Ooh, genuine Harley-Davidson Motor Co. craftsmanship! But coat that v-twin brass carburetor jet in heavy machine grease first. It's going in dry over my dead warranty!",
+      "on_fix": "Fits like a dream, and I dream exclusively about carburetors! Rolling the carriage inside!"
+    },
+    "bartender": {
+      "no_password": "Back-alley rule, kid: no secret password, no pour! And quit wiggling your eyebrows, that's not it either.",
+      "need_pail": "So you know 'Milwaukee Mader Sarsaparilla'! Bring me an empty tin pail to fill, unless you plan on cupping your hands.",
+      "on_pour": "One cold tin pail coming up! Keep it discreet, and try not to slosh suspiciously.",
+      "after_pour": "Good luck over at Pabst Theater, kid. Break a leg, but bring back the pail."
+    },
+    "parks_worker": {
+      "before_pin": "City orders: plant this Sugar Maple sapling right here in the alley patch. I don't ask questions, I just dig holes.",
+      "on_pin": "WHOA! That's Solomon Juneau's 1846 survey marker (Solomon Juneau Survey Marker)! I nearly put a tree on history! Replanting this sapling across the alley right away!",
+      "after_pin": "Safely replanted across the alley! The sapling likes the new view, and my shovel likes the break."
+    },
+    "victory": [
+      {
+        "speaker": "Sam",
+        "text": "One official Milwaukee Charter, fresh out of the Milwaukee Iron Safe and only slightly musty!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "Signed and sealed! Milwaukee City Hall and Milwaukee's 1895 timeline are saved, and the croquet lobby is absolutely crushed!"
+      }
+    ]
+  },
+  "act2_hook": "CHRONOMETER ALERT: NEW TEMPORAL ANOMALY DETECTED IN MILWAUKEE, WISCONSIN!"
+}

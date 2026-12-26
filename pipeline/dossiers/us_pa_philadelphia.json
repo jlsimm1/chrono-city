@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_pa_philadelphia",
+  "generated_at": "2026-12-26T22:43:20.051692+00:00",
+  "city_profile": {
+    "city_name": "Philadelphia",
+    "state_abbr": "PA",
+    "state_name": "Pennsylvania",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1682,
+    "founder": "William Penn",
+    "regional_tree": "Eastern Hemlock",
+    "coordinates": {
+      "lat": 39.9526,
+      "lng": -75.1652
+    },
+    "downtown_bbox": {
+      "south": 39.9406,
+      "north": 39.9646,
+      "west": -75.1802,
+      "east": -75.1502
+    },
+    "wikipedia_summary": "Philadelphia, Pennsylvania (founded 1682 by William Penn) — Independence Hall white bell steeple & Georgian red brick, Philadelphia City Hall Second Empire clocktower, Reading Terminal arched train shed, and Center City cobblestone alleys..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Philadelphia%2C_Pennsylvania",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "rust_belt_brick",
+  "theme_metadata": {
+    "architectural_theme": "rust_belt_brick",
+    "theme_label": "Rust Belt Brick & Steel",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Independence Hall",
+      "year": 1753,
+      "summary": "1753 Georgian red-brick statehouse where the Declaration of Independence and U.S. Constitution were debated.",
+      "lat": 39.9566,
+      "lng": -75.1692,
+      "source_url": "https://en.wikipedia.org/wiki/Independence_Hall",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Reading Terminal Market",
+      "year": 1893,
+      "summary": "1893 grand Victorian iron train-shed and indoor public market in Center City Philadelphia.",
+      "lat": 39.9496,
+      "lng": -75.1602,
+      "source_url": "https://en.wikipedia.org/wiki/Reading_Terminal_Market",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Baldwin Locomotive Works — brass locomotive governor valve",
+      "year": 1831,
+      "summary": "World-famous Philadelphia steam locomotive builder founded on Broad Street in 1831.",
+      "lat": 39.9536,
+      "lng": -75.1642,
+      "source_url": "https://en.wikipedia.org/wiki/Baldwin_Locomotive_Works",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Baldwin Locomotive Works",
+        "product": "brass locomotive governor valve",
+        "founder": "Matthias W. Baldwin"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "McGillin's Olde Ale House",
+      "year": 1860,
+      "summary": "Philadelphia's oldest continuously operating tavern, tucked into Drury Street since 1860.",
+      "lat": 39.9476,
+      "lng": -75.1682,
+      "source_url": "https://en.wikipedia.org/wiki/McGillin%27s_Olde_Ale_House",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "1310 Drury St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "William Penn (1682) & Eastern Hemlock",
+      "year": 1682,
+      "summary": "Philadelphia was founded in 1682 by William Penn; paired with regional shade tree (Eastern Hemlock).",
+      "lat": 39.9546,
+      "lng": -75.1612,
+      "source_url": "https://en.wikipedia.org/wiki/Philadelphia%2C_Pennsylvania",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "William Penn",
+        "founding_year": 1682,
+        "regional_tree": "Eastern Hemlock",
+        "monument": "William Penn Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Independence Hall",
+      "year": 1753,
+      "summary": "1753 Georgian red-brick statehouse where the Declaration of Independence and U.S. Constitution were debated.",
+      "lat": 39.9566,
+      "lng": -75.1692,
+      "source_url": "https://en.wikipedia.org/wiki/Independence_Hall",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Reading Terminal Market",
+      "year": 1893,
+      "summary": "1893 grand Victorian iron train-shed and indoor public market in Center City Philadelphia.",
+      "lat": 39.9496,
+      "lng": -75.1602,
+      "source_url": "https://en.wikipedia.org/wiki/Reading_Terminal_Market",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Baldwin Locomotive Works — brass locomotive governor valve",
+      "year": 1831,
+      "summary": "World-famous Philadelphia steam locomotive builder founded on Broad Street in 1831.",
+      "lat": 39.9536,
+      "lng": -75.1642,
+      "source_url": "https://en.wikipedia.org/wiki/Baldwin_Locomotive_Works",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "McGillin's Olde Ale House",
+      "year": 1860,
+      "summary": "Philadelphia's oldest continuously operating tavern, tucked into Drury Street since 1860.",
+      "lat": 39.9476,
+      "lng": -75.1682,
+      "source_url": "https://en.wikipedia.org/wiki/McGillin%27s_Olde_Ale_House",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "William Penn (1682) & Eastern Hemlock",
+      "year": 1682,
+      "summary": "Philadelphia was founded in 1682 by William Penn; paired with regional shade tree (Eastern Hemlock).",
+      "lat": 39.9546,
+      "lng": -75.1612,
+      "source_url": "https://en.wikipedia.org/wiki/Philadelphia%2C_Pennsylvania",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Philadelphia Historic District",
+      "year": 1682,
+      "summary": "Independence Hall white bell steeple & Georgian red brick, Philadelphia City Hall Second Empire clocktower, Reading Terminal arched train shed, and Center City cobblestone alleys.",
+      "lat": 39.9526,
+      "lng": -75.1652,
+      "source_url": "https://en.wikipedia.org/wiki/Philadelphia%2C_Pennsylvania",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

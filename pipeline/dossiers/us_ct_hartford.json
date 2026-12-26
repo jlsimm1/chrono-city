@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_ct_hartford",
+  "generated_at": "2026-12-26T22:43:19.970654+00:00",
+  "city_profile": {
+    "city_name": "Hartford",
+    "state_abbr": "CT",
+    "state_name": "Connecticut",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1636,
+    "founder": "Thomas Hooker",
+    "regional_tree": "Charter Oak",
+    "coordinates": {
+      "lat": 41.7658,
+      "lng": -72.6734
+    },
+    "downtown_bbox": {
+      "south": 41.7538,
+      "north": 41.7778,
+      "west": -72.6884,
+      "east": -72.6584
+    },
+    "wikipedia_summary": "Hartford, Connecticut (founded 1636 by Thomas Hooker) — Colt Armory red-brick factory & signature blue onion dome, Connecticut State Capitol Gothic marble spires, Travelers Tower granite spire, and Charter Oak bronze memorial..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Hartford%2C_Connecticut",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "rust_belt_brick",
+  "theme_metadata": {
+    "architectural_theme": "rust_belt_brick",
+    "theme_label": "Rust Belt Brick & Steel",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Connecticut State Capitol",
+      "year": 1878,
+      "summary": "High Victorian Gothic marble and granite capitol overlooking Bushnell Park since 1878.",
+      "lat": 41.7698,
+      "lng": -72.6774,
+      "source_url": "https://en.wikipedia.org/wiki/Connecticut_State_Capitol",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Travelers Tower",
+      "year": 1919,
+      "summary": "1919 Beaux-Arts granite skyscraper that stood as New England's tallest tower for decades.",
+      "lat": 41.7628,
+      "lng": -72.6684,
+      "source_url": "https://en.wikipedia.org/wiki/Travelers_Tower",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Pratt & Whitney — precision micrometer gauge",
+      "year": 1860,
+      "summary": "Founded in Hartford in 1860 to pioneer interchangeable precision machine-tool gauging.",
+      "lat": 41.7668,
+      "lng": -72.6724,
+      "source_url": "https://en.wikipedia.org/wiki/Pratt_%26_Whitney_Measurement_Systems",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Pratt & Whitney",
+        "product": "precision micrometer gauge",
+        "founder": "Francis A. Pratt"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Hartford Courant",
+      "year": 1764,
+      "summary": "Founded in 1764, the oldest continuously published newspaper in the United States.",
+      "lat": 41.7608,
+      "lng": -72.6764,
+      "source_url": "https://en.wikipedia.org/wiki/Hartford_Courant",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "285 Broad St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Thomas Hooker (1636) & Charter Oak",
+      "year": 1636,
+      "summary": "Hartford was founded in 1636 by Thomas Hooker; paired with regional shade tree (Charter Oak).",
+      "lat": 41.7678,
+      "lng": -72.6694,
+      "source_url": "https://en.wikipedia.org/wiki/Hartford%2C_Connecticut",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Thomas Hooker",
+        "founding_year": 1636,
+        "regional_tree": "Charter Oak",
+        "monument": "Thomas Hooker Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Connecticut State Capitol",
+      "year": 1878,
+      "summary": "High Victorian Gothic marble and granite capitol overlooking Bushnell Park since 1878.",
+      "lat": 41.7698,
+      "lng": -72.6774,
+      "source_url": "https://en.wikipedia.org/wiki/Connecticut_State_Capitol",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Travelers Tower",
+      "year": 1919,
+      "summary": "1919 Beaux-Arts granite skyscraper that stood as New England's tallest tower for decades.",
+      "lat": 41.7628,
+      "lng": -72.6684,
+      "source_url": "https://en.wikipedia.org/wiki/Travelers_Tower",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Pratt & Whitney — precision micrometer gauge",
+      "year": 1860,
+      "summary": "Founded in Hartford in 1860 to pioneer interchangeable precision machine-tool gauging.",
+      "lat": 41.7668,
+      "lng": -72.6724,
+      "source_url": "https://en.wikipedia.org/wiki/Pratt_%26_Whitney_Measurement_Systems",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Hartford Courant",
+      "year": 1764,
+      "summary": "Founded in 1764, the oldest continuously published newspaper in the United States.",
+      "lat": 41.7608,
+      "lng": -72.6764,
+      "source_url": "https://en.wikipedia.org/wiki/Hartford_Courant",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Thomas Hooker (1636) & Charter Oak",
+      "year": 1636,
+      "summary": "Hartford was founded in 1636 by Thomas Hooker; paired with regional shade tree (Charter Oak).",
+      "lat": 41.7678,
+      "lng": -72.6694,
+      "source_url": "https://en.wikipedia.org/wiki/Hartford%2C_Connecticut",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Hartford Historic District",
+      "year": 1636,
+      "summary": "Colt Armory red-brick factory & signature blue onion dome, Connecticut State Capitol Gothic marble spires, Travelers Tower granite spire, and Charter Oak bronze memorial.",
+      "lat": 41.7658,
+      "lng": -72.6734,
+      "source_url": "https://en.wikipedia.org/wiki/Hartford%2C_Connecticut",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

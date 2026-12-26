@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_ks_wichita",
+  "generated_at": "2026-12-26T22:43:19.993721+00:00",
+  "city_profile": {
+    "city_name": "Wichita",
+    "state_abbr": "KS",
+    "state_name": "Kansas",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1868,
+    "founder": "Jesse Chisholm",
+    "regional_tree": "Eastern Cottonwood",
+    "coordinates": {
+      "lat": 37.6872,
+      "lng": -97.3301
+    },
+    "downtown_bbox": {
+      "south": 37.6752,
+      "north": 37.6992,
+      "west": -97.3451,
+      "east": -97.3151
+    },
+    "wikipedia_summary": "Wichita, Kansas (founded 1868 by Jesse Chisholm) — Wichita Union Station Beaux-Arts brick arches, Orpheum Theatre vintage marquee, Arkansas River confluence, and classic 1920s prairie biplane silhouette..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Wichita%2C_Kansas",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "prairie_courthouse",
+  "theme_metadata": {
+    "architectural_theme": "prairie_courthouse",
+    "theme_label": "Prairie Courthouse Square",
+    "palette_seed": {
+      "sky_present": "#72A8D8",
+      "sky_past": "#DFC89B",
+      "masonry_primary": "#C2A67D",
+      "masonry_secondary": "#7A5C43",
+      "accent_metal": "#D4A74A",
+      "foliage": "#4E7A44",
+      "neon_sign": "#E07A38"
+    },
+    "motif_hints": [
+      "limestone_clocktower",
+      "gazebo_town_square",
+      "grain_elevator_horizon",
+      "cast_iron_streetlamps"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Orpheum Theatre",
+      "year": 1922,
+      "summary": "1922 atmospheric Spanish Colonial Revival performing arts theatre in downtown Wichita.",
+      "lat": 37.6912,
+      "lng": -97.3341,
+      "source_url": "https://en.wikipedia.org/wiki/Orpheum_Theatre_(Wichita,_Kansas)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Wichita Union Station",
+      "year": 1914,
+      "summary": "1914 Beaux-Arts brick and limestone railroad station serving the Air Capital of the World.",
+      "lat": 37.6842,
+      "lng": -97.3251,
+      "source_url": "https://en.wikipedia.org/wiki/Union_Station_(Wichita,_Kansas)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Coleman Company — brass lantern pressure valve",
+      "year": 1900,
+      "summary": "Founded in Wichita in 1900, pioneering portable pressurized gasoline lamps and camp stoves.",
+      "lat": 37.6882,
+      "lng": -97.3291,
+      "source_url": "https://en.wikipedia.org/wiki/Coleman_(brand)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Coleman Company",
+        "product": "brass lantern pressure valve",
+        "founder": "W. C. Coleman"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "The Wichita Eagle",
+      "year": 1872,
+      "summary": "Historic Kansas newspaper founded in 1872 by Marshall Murdock along the Chisholm Trail.",
+      "lat": 37.6822,
+      "lng": -97.3331,
+      "source_url": "https://en.wikipedia.org/wiki/The_Wichita_Eagle",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "330 N Mead St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Jesse Chisholm (1868) & Eastern Cottonwood",
+      "year": 1868,
+      "summary": "Wichita was founded in 1868 by Jesse Chisholm; paired with regional shade tree (Eastern Cottonwood).",
+      "lat": 37.6892,
+      "lng": -97.3261,
+      "source_url": "https://en.wikipedia.org/wiki/Wichita%2C_Kansas",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Jesse Chisholm",
+        "founding_year": 1868,
+        "regional_tree": "Eastern Cottonwood",
+        "monument": "Jesse Chisholm Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Orpheum Theatre",
+      "year": 1922,
+      "summary": "1922 atmospheric Spanish Colonial Revival performing arts theatre in downtown Wichita.",
+      "lat": 37.6912,
+      "lng": -97.3341,
+      "source_url": "https://en.wikipedia.org/wiki/Orpheum_Theatre_(Wichita,_Kansas)",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Wichita Union Station",
+      "year": 1914,
+      "summary": "1914 Beaux-Arts brick and limestone railroad station serving the Air Capital of the World.",
+      "lat": 37.6842,
+      "lng": -97.3251,
+      "source_url": "https://en.wikipedia.org/wiki/Union_Station_(Wichita,_Kansas)",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Coleman Company — brass lantern pressure valve",
+      "year": 1900,
+      "summary": "Founded in Wichita in 1900, pioneering portable pressurized gasoline lamps and camp stoves.",
+      "lat": 37.6882,
+      "lng": -97.3291,
+      "source_url": "https://en.wikipedia.org/wiki/Coleman_(brand)",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "The Wichita Eagle",
+      "year": 1872,
+      "summary": "Historic Kansas newspaper founded in 1872 by Marshall Murdock along the Chisholm Trail.",
+      "lat": 37.6822,
+      "lng": -97.3331,
+      "source_url": "https://en.wikipedia.org/wiki/The_Wichita_Eagle",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Jesse Chisholm (1868) & Eastern Cottonwood",
+      "year": 1868,
+      "summary": "Wichita was founded in 1868 by Jesse Chisholm; paired with regional shade tree (Eastern Cottonwood).",
+      "lat": 37.6892,
+      "lng": -97.3261,
+      "source_url": "https://en.wikipedia.org/wiki/Wichita%2C_Kansas",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Wichita Historic District",
+      "year": 1868,
+      "summary": "Wichita Union Station Beaux-Arts brick arches, Orpheum Theatre vintage marquee, Arkansas River confluence, and classic 1920s prairie biplane silhouette.",
+      "lat": 37.6872,
+      "lng": -97.3301,
+      "source_url": "https://en.wikipedia.org/wiki/Wichita%2C_Kansas",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

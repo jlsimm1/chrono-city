@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_hi_honolulu",
+  "generated_at": "2026-12-26T22:43:19.981188+00:00",
+  "city_profile": {
+    "city_name": "Honolulu",
+    "state_abbr": "HI",
+    "state_name": "Hawaii",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1804,
+    "founder": "Kamehameha I",
+    "regional_tree": "Kukui Candlenut Tree",
+    "coordinates": {
+      "lat": 21.3069,
+      "lng": -157.8583
+    },
+    "downtown_bbox": {
+      "south": 21.2949,
+      "north": 21.3189,
+      "west": -157.8733,
+      "east": -157.8433
+    },
+    "wikipedia_summary": "Honolulu, Hawaii (founded 1804 by Kamehameha I) — Aloha Tower Art Deco cream clocktower on Honolulu Harbor pier, Iolani Palace royal verandas & cupola, Diamond Head volcanic crater silhouette, and tropical palms..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Honolulu%2C_Hawaii",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "coastal_harbor",
+  "theme_metadata": {
+    "architectural_theme": "coastal_harbor",
+    "theme_label": "Coastal Harbor & Maritime",
+    "palette_seed": {
+      "sky_present": "#5B9BD5",
+      "sky_past": "#D4C6AA",
+      "masonry_primary": "#788B99",
+      "masonry_secondary": "#A65E4E",
+      "accent_metal": "#D69E2E",
+      "foliage": "#376D5C",
+      "neon_sign": "#38B2AC"
+    },
+    "motif_hints": [
+      "timber_wharf_pilings",
+      "granite_customhouse",
+      "harbor_lighthouse",
+      "clapboard_storefronts"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Aloha Tower",
+      "year": 1926,
+      "summary": "1926 Art Deco harbor clocktower greeting ocean liners arriving at Pier 9 in Honolulu Harbor.",
+      "lat": 21.3109,
+      "lng": -157.8623,
+      "source_url": "https://en.wikipedia.org/wiki/Aloha_Tower",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Iolani Palace",
+      "year": 1882,
+      "summary": "1882 American Florentine royal residence of Hawaii's monarchs in downtown Honolulu.",
+      "lat": 21.3039,
+      "lng": -157.8533,
+      "source_url": "https://en.wikipedia.org/wiki/%CA%BBIolani_Palace",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Honolulu Iron Works — sugar-mill brass governor",
+      "year": 1852,
+      "summary": "Historic 1852 Honolulu foundry engineering industrial cane-sugar milling equipment.",
+      "lat": 21.3079,
+      "lng": -157.8573,
+      "source_url": "https://en.wikipedia.org/wiki/Honolulu_Iron_Works",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Honolulu Iron Works",
+        "product": "sugar-mill brass governor",
+        "founder": "David Weston"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Royal Hawaiian Hotel",
+      "year": 1927,
+      "summary": "1927 pink Spanish-Moorish oceanfront hotel known as the Pink Palace of the Pacific.",
+      "lat": 21.3019,
+      "lng": -157.8613,
+      "source_url": "https://en.wikipedia.org/wiki/Royal_Hawaiian_Hotel",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "2259 Kalakaua Ave",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Kamehameha I (1804) & Kukui Candlenut Tree",
+      "year": 1804,
+      "summary": "Honolulu was founded in 1804 by Kamehameha I; paired with regional shade tree (Kukui Candlenut Tree).",
+      "lat": 21.3089,
+      "lng": -157.8543,
+      "source_url": "https://en.wikipedia.org/wiki/Honolulu%2C_Hawaii",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Kamehameha I",
+        "founding_year": 1804,
+        "regional_tree": "Kukui Candlenut Tree",
+        "monument": "Kamehameha I Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Aloha Tower",
+      "year": 1926,
+      "summary": "1926 Art Deco harbor clocktower greeting ocean liners arriving at Pier 9 in Honolulu Harbor.",
+      "lat": 21.3109,
+      "lng": -157.8623,
+      "source_url": "https://en.wikipedia.org/wiki/Aloha_Tower",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Iolani Palace",
+      "year": 1882,
+      "summary": "1882 American Florentine royal residence of Hawaii's monarchs in downtown Honolulu.",
+      "lat": 21.3039,
+      "lng": -157.8533,
+      "source_url": "https://en.wikipedia.org/wiki/%CA%BBIolani_Palace",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Honolulu Iron Works — sugar-mill brass governor",
+      "year": 1852,
+      "summary": "Historic 1852 Honolulu foundry engineering industrial cane-sugar milling equipment.",
+      "lat": 21.3079,
+      "lng": -157.8573,
+      "source_url": "https://en.wikipedia.org/wiki/Honolulu_Iron_Works",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Royal Hawaiian Hotel",
+      "year": 1927,
+      "summary": "1927 pink Spanish-Moorish oceanfront hotel known as the Pink Palace of the Pacific.",
+      "lat": 21.3019,
+      "lng": -157.8613,
+      "source_url": "https://en.wikipedia.org/wiki/Royal_Hawaiian_Hotel",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Kamehameha I (1804) & Kukui Candlenut Tree",
+      "year": 1804,
+      "summary": "Honolulu was founded in 1804 by Kamehameha I; paired with regional shade tree (Kukui Candlenut Tree).",
+      "lat": 21.3089,
+      "lng": -157.8543,
+      "source_url": "https://en.wikipedia.org/wiki/Honolulu%2C_Hawaii",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Honolulu Historic District",
+      "year": 1804,
+      "summary": "Aloha Tower Art Deco cream clocktower on Honolulu Harbor pier, Iolani Palace royal verandas & cupola, Diamond Head volcanic crater silhouette, and tropical palms.",
+      "lat": 21.3069,
+      "lng": -157.8583,
+      "source_url": "https://en.wikipedia.org/wiki/Honolulu%2C_Hawaii",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

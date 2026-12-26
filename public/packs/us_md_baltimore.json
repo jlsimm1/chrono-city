@@ -1,0 +1,926 @@
+{
+  "$schema": "./schema-v2.json",
+  "schema_version": 2,
+  "pack_id": "us_md_baltimore",
+  "architectural_theme": "coastal_harbor",
+  "palette_seed": {
+    "sky_present": "#5B9BD5",
+    "sky_past": "#D4C6AA",
+    "masonry_primary": "#788B99",
+    "masonry_secondary": "#A65E4E",
+    "accent_metal": "#D69E2E",
+    "foliage": "#376D5C",
+    "neon_sign": "#38B2AC"
+  },
+  "theme_metadata": {
+    "architectural_theme": "coastal_harbor",
+    "theme_label": "Coastal Harbor & Maritime",
+    "palette_seed": {
+      "sky_present": "#5B9BD5",
+      "sky_past": "#D4C6AA",
+      "masonry_primary": "#788B99",
+      "masonry_secondary": "#A65E4E",
+      "accent_metal": "#D69E2E",
+      "foliage": "#376D5C",
+      "neon_sign": "#38B2AC"
+    },
+    "motif_hints": [
+      "timber_wharf_pilings",
+      "granite_customhouse",
+      "harbor_lighthouse",
+      "clapboard_storefronts"
+    ]
+  },
+  "city_metadata": {
+    "city_name": "Baltimore",
+    "state_region": "Maryland",
+    "act_title": "Act 1: The Baltimore Charter Crisis",
+    "subtitle": "Bromo Seltzer Arts Tower (1911) & Washington Monument",
+    "coordinates": {
+      "lat": 39.2904,
+      "lng": -76.6122
+    },
+    "eras": {
+      "present_year": 2026,
+      "past_year": 1911,
+      "past_years": [
+        1911
+      ]
+    },
+    "time_machine_core": {
+      "historic_brand": "Crown Cork & Seal Company Chronometer Works",
+      "flavor_text": "Salvaged 1911 chronometer calibrated for Baltimore, Maryland."
+    },
+    "threatened_modern_landmark": {
+      "real_name": "Washington Monument",
+      "glitched_name": "Baltimore World Kazoo & Accordion Annex"
+    },
+    "anchor_item_name": "1911 Baltimore Brass Emblem",
+    "tour_guide_org": "Visit Baltimore",
+    "architectural_theme": "coastal_harbor",
+    "palette_seed": {
+      "sky_present": "#5B9BD5",
+      "sky_past": "#D4C6AA",
+      "masonry_primary": "#788B99",
+      "masonry_secondary": "#A65E4E",
+      "accent_metal": "#D69E2E",
+      "foliage": "#376D5C",
+      "neon_sign": "#38B2AC"
+    },
+    "motif_hints": [
+      "timber_wharf_pilings",
+      "granite_customhouse",
+      "harbor_lighthouse",
+      "clapboard_storefronts"
+    ]
+  },
+  "acts": [
+    {
+      "act_id": "act_1",
+      "act_number": 1,
+      "title": "Act 1: The Baltimore Charter Crisis",
+      "subtitle": "Bromo Seltzer Arts Tower (1911) & Washington Monument",
+      "default_screen": "present_plaza",
+      "available_eras": [
+        2026,
+        1911
+      ],
+      "screens": [
+        "present_plaza",
+        "present_alley",
+        "past_hub",
+        "past_alley"
+      ],
+      "completion_flag": "TIMELINE_RESTORED",
+      "next_act_id": null,
+      "locked": false
+    }
+  ],
+  "screens": [
+    {
+      "screen_id": "present_plaza",
+      "era": 2026,
+      "short_label": "2026 Plaza",
+      "title": "Downtown Baltimore Plaza (2026)",
+      "subtitle": "Downtown Baltimore, Maryland — Landmark Watch: Washington Monument",
+      "bg_asset": "assets/packs/us_md_baltimore/bg_present_plaza.svg",
+      "map_node_id": "node_present_plaza",
+      "sam_default": {
+        "x": 224,
+        "y": 356
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_alley",
+          "target_screen": "present_alley",
+          "label": "Walk to Lexington Market Alley",
+          "x": 822,
+          "y": 320,
+          "w": 116,
+          "h": 52,
+          "stand_x": 800,
+          "stand_y": 356
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Chrono-Booth (Crown Cork & Seal Company Chronometer Works)",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "tour_guide",
+          "name": "Visit Baltimore Tour Guide",
+          "sprite": "tour_guide",
+          "interaction": "tour_guide",
+          "x": 334,
+          "y": 232,
+          "w": 64,
+          "h": 115,
+          "stand_x": 304,
+          "stand_y": 352
+        },
+        {
+          "entity_id": "kiosk",
+          "name": "MADE IN BALTIMORE: CROWN CORK & SEAL COMPANY Kiosk",
+          "sprite": "kiosk",
+          "interaction": "kiosk",
+          "x": 438,
+          "y": 210,
+          "w": 138,
+          "h": 134,
+          "stand_x": 507,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "archive_lockbox",
+          "name": "Baltimore Estate Archive Lockbox",
+          "sprite": "archive_lockbox",
+          "interaction": "archive_lockbox",
+          "x": 682,
+          "y": 298,
+          "w": 66,
+          "h": 50,
+          "stand_x": 650,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "buckeye_tree",
+          "name": "Giant White Oak",
+          "sprite": "buckeye_tree",
+          "interaction": "buckeye_tree",
+          "x": 632,
+          "y": 162,
+          "w": 168,
+          "h": 184,
+          "stand_x": 608,
+          "stand_y": 354,
+          "state_overrides": {
+            "WORLD_TREE_MOVED": {
+              "x": 168,
+              "w": 156,
+              "stand_x": 246
+            }
+          }
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "present_alley",
+      "era": 2026,
+      "short_label": "2026 Alley",
+      "title": "Lexington Market & Historic Alley (2026)",
+      "subtitle": "400 W Lexington St — Record Since 1782",
+      "bg_asset": "assets/packs/us_md_baltimore/bg_present_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 212,
+        "y": 360
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_plaza",
+          "target_screen": "present_plaza",
+          "label": "Back to Downtown Baltimore Plaza",
+          "x": 20,
+          "y": 344,
+          "w": 126,
+          "h": 50,
+          "stand_x": 170,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "historic_menu",
+          "name": "Framed Historic Notice (1782)",
+          "sprite": "historic_menu",
+          "interaction": "historic_menu",
+          "x": 760,
+          "y": 120,
+          "w": 122,
+          "h": 94,
+          "stand_x": 734,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shadowbox",
+          "name": "Rusted 1911 Shadowbox",
+          "sprite": "shadowbox",
+          "interaction": "shadowbox",
+          "x": 274,
+          "y": 184,
+          "w": 112,
+          "h": 98,
+          "stand_x": 330,
+          "stand_y": 348
+        },
+        {
+          "entity_id": "maintenance_cart",
+          "name": "Street Maintenance Cart",
+          "sprite": "maintenance_cart",
+          "interaction": "maintenance_cart",
+          "x": 560,
+          "y": 262,
+          "w": 136,
+          "h": 88,
+          "stand_x": 530,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_hub",
+      "era": 1911,
+      "short_label": "1911 Hub",
+      "title": "Bromo Seltzer Arts Tower (1911)",
+      "subtitle": "Historic Baltimore — Charter Signing Crisis",
+      "bg_asset": "assets/packs/us_md_baltimore/bg_past_hub.svg",
+      "map_node_id": "node_past_hub",
+      "sam_default": {
+        "x": 292,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_alley",
+          "target_screen": "past_alley",
+          "label": "Walk to 1911 Back Alley",
+          "x": 832,
+          "y": 348,
+          "w": 112,
+          "h": 48,
+          "stand_x": 814,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Return to 2026 Plaza",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 16,
+          "y": 208,
+          "w": 80,
+          "h": 140,
+          "stand_x": 112,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shop_rag",
+          "name": "Oily Shop Rag",
+          "sprite": "shop_rag",
+          "interaction": "shop_rag",
+          "x": 114,
+          "y": 298,
+          "w": 48,
+          "h": 36,
+          "stand_x": 138,
+          "stand_y": 348,
+          "visible_if": "!HAS_TOOK_RAG"
+        },
+        {
+          "entity_id": "mechanic",
+          "name": "Baltimore Master Mechanic",
+          "sprite": "mechanic",
+          "interaction": "mechanic",
+          "x": 186,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 218,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "hupmobile",
+          "name": "1911 Touring Carriage",
+          "sprite": "hupmobile",
+          "interaction": "hupmobile",
+          "x": 332,
+          "y": 238,
+          "w": 184,
+          "h": 102,
+          "stand_x": 422,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "x": 352,
+              "stand_x": 444
+            }
+          }
+        },
+        {
+          "entity_id": "george_halas",
+          "name": "Board Treasurer",
+          "sprite": "george_halas",
+          "interaction": "george_halas",
+          "x": 536,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 568,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "jim_thorpe",
+          "name": "Chief Delegate",
+          "sprite": "jim_thorpe",
+          "interaction": "jim_thorpe",
+          "x": 676,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 708,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "ralph_hay",
+          "name": "Baltimore Civic Chair",
+          "sprite": "ralph_hay",
+          "interaction": "ralph_hay",
+          "x": 746,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 778,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "diebold_safe",
+          "name": "Baltimore Iron Safe",
+          "sprite": "diebold_safe",
+          "interaction": "diebold_safe",
+          "x": 824,
+          "y": 204,
+          "w": 114,
+          "h": 132,
+          "stand_x": 804,
+          "stand_y": 352
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_alley",
+      "era": 1911,
+      "short_label": "1911 Alley",
+      "title": "Lexington Market Back Alley (1911)",
+      "subtitle": "Historic Baltimore Service Corridor",
+      "bg_asset": "assets/packs/us_md_baltimore/bg_past_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 248,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_hub",
+          "target_screen": "past_hub",
+          "label": "Back to Bromo Seltzer Arts Tower",
+          "x": 18,
+          "y": 344,
+          "w": 122,
+          "h": 50,
+          "stand_x": 162,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "speakeasy_door",
+          "name": "Lexington Market Back Door",
+          "sprite": "speakeasy_door",
+          "interaction": "speakeasy_door",
+          "x": 136,
+          "y": 162,
+          "w": 86,
+          "h": 174,
+          "stand_x": 244,
+          "stand_y": 350
+        },
+        {
+          "entity_id": "mop_pail",
+          "name": "Empty Tin Mop Pail",
+          "sprite": "mop_pail",
+          "interaction": "mop_pail",
+          "x": 258,
+          "y": 292,
+          "w": 52,
+          "h": 52,
+          "stand_x": 284,
+          "stand_y": 352,
+          "visible_if": "!HAS_TOOK_PAIL"
+        },
+        {
+          "entity_id": "muddy_plate",
+          "name": "Muddy Brass Plate",
+          "sprite": "muddy_plate",
+          "interaction": "muddy_plate",
+          "x": 562,
+          "y": 334,
+          "w": 64,
+          "h": 38,
+          "stand_x": 540,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "parks_worker",
+          "name": "Baltimore Parks Worker",
+          "sprite": "parks_worker",
+          "interaction": "parks_worker",
+          "x": 720,
+          "y": 228,
+          "w": 64,
+          "h": 115,
+          "stand_x": 696,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    }
+  ],
+  "map_nodes": [
+    {
+      "node_id": "node_present_plaza",
+      "label": "Downtown Baltimore…",
+      "district": "Downtown Baltimore",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_plaza"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Civic plaza anchor housing Sam's Chrono-Booth, Crown Cork & Seal Company kiosk, and Baltimore's estate lockbox.",
+      "x": 316.8,
+      "y": 165.3
+    },
+    {
+      "node_id": "node_historic_alley",
+      "label": "Lexington Market",
+      "district": "400 W Lexington St",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_alley",
+        "1911": "past_alley"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!FLAG_REFRESHMENTS_DELIVERED",
+      "restored_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "description": "Historic Baltimore landmark (1782) connecting 2026 lore to 1911.",
+      "x": 337.6,
+      "y": 279.3
+    },
+    {
+      "node_id": "node_past_hub",
+      "label": "Bromo Seltzer Arts…",
+      "district": "1911 Civic Site",
+      "act_number": 1,
+      "era_screens": {
+        "1911": "past_hub"
+      },
+      "unlock_flag": "CHRONO_UNLOCKED",
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "1911 Palazzo Vecchio-inspired brick clocktower on Eutaw Street in downtown Baltimore.",
+      "x": 504.0,
+      "y": 254.0
+    }
+  ],
+  "history_cards": [
+    {
+      "card_id": "card_act1_1",
+      "act_number": 1,
+      "year": 1829,
+      "title": "Washington Monument",
+      "landmark": "Washington Monument (Baltimore, Maryland)",
+      "summary": "178-foot white marble Doric column completed in 1829 in Mount Vernon Place, Baltimore.",
+      "fun_fact": "Documented Baltimore heritage (1829).",
+      "source_url": "https://en.wikipedia.org/wiki/Washington_Monument_(Baltimore)",
+      "unlock_flag": "TIMELINE_RESTORED"
+    },
+    {
+      "card_id": "card_act1_2",
+      "act_number": 1,
+      "year": 1911,
+      "title": "Bromo Seltzer Arts Tower",
+      "landmark": "Bromo Seltzer Arts Tower (Baltimore, Maryland)",
+      "summary": "1911 Palazzo Vecchio-inspired brick clocktower on Eutaw Street in downtown Baltimore.",
+      "fun_fact": "Documented Baltimore heritage (1911).",
+      "source_url": "https://en.wikipedia.org/wiki/Bromo_Seltzer_Arts_Tower",
+      "unlock_flag": "VISITED_PAST_HUB"
+    },
+    {
+      "card_id": "card_act1_3",
+      "act_number": 1,
+      "year": 1892,
+      "title": "Crown Cork & Seal Company — bottle-cap crimping die",
+      "landmark": "Crown Cork & Seal Company — bottle-cap crimping die (Baltimore, Maryland)",
+      "summary": "Founded in Baltimore in 1892 after William Painter invented the crown cork bottle cap.",
+      "fun_fact": "Documented Baltimore heritage (1892).",
+      "source_url": "https://en.wikipedia.org/wiki/Crown_Holdings",
+      "unlock_flag": "FLAG_SEATING_FIXED"
+    },
+    {
+      "card_id": "card_act1_4",
+      "act_number": 1,
+      "year": 1782,
+      "title": "Lexington Market",
+      "landmark": "Lexington Market (Baltimore, Maryland)",
+      "summary": "One of the oldest continuously operating public markets in the world, founded in 1782.",
+      "fun_fact": "Documented Baltimore heritage (1782).",
+      "source_url": "https://en.wikipedia.org/wiki/Lexington_Market",
+      "unlock_flag": "VISITED_PRESENT_ALLEY"
+    },
+    {
+      "card_id": "card_act1_5",
+      "act_number": 1,
+      "year": 1729,
+      "title": "Charles Calvert (1729) & White Oak",
+      "landmark": "Charles Calvert (1729) & White Oak (Baltimore, Maryland)",
+      "summary": "Baltimore was founded in 1729 by Charles Calvert; paired with regional shade tree (White Oak).",
+      "fun_fact": "Documented Baltimore heritage (1729).",
+      "source_url": "https://en.wikipedia.org/wiki/Baltimore%2C_Maryland",
+      "unlock_flag": "KNOWS_SAFE_COMBO"
+    },
+    {
+      "card_id": "card_act1_6",
+      "act_number": 1,
+      "year": 1729,
+      "title": "Downtown Baltimore Historic District",
+      "landmark": "Downtown Baltimore Historic District (Baltimore, Maryland)",
+      "summary": "Bromo Seltzer Arts Tower Florentine brick clocktower, Inner Harbor tall-ship masts & brick warehouses, Federal Hill rowhouses with white marble stoops, and Washington Monument column.",
+      "fun_fact": "Documented Baltimore heritage (1729).",
+      "source_url": "https://en.wikipedia.org/wiki/Baltimore%2C_Maryland",
+      "unlock_flag": "VISITED_PRESENT_PLAZA"
+    }
+  ],
+  "templates": {
+    "FOUNDING_EVENT_NODE": {
+      "template_type": "HUB_CRISIS_RULE_OF_THREE",
+      "screen_id": "past_hub",
+      "present_counterpart_screen_id": "present_plaza",
+      "historical_payload": {
+        "event_date": "September 17, 1911",
+        "venue_name": "Bromo Seltzer Arts Tower",
+        "modern_site_name": "Downtown Baltimore Plaza",
+        "host_npc": {
+          "id": "npc_ralph_hay",
+          "name": "Baltimore Civic Chair",
+          "role": "Event Organizer",
+          "personality_tags": [
+            "frantic",
+            "proud"
+          ]
+        },
+        "vip_npcs": [
+          {
+            "id": "npc_jim_thorpe",
+            "name": "Chief Delegate",
+            "role": "Keynote Signer",
+            "personality_tags": [
+              "deadpan",
+              "thirsty"
+            ]
+          },
+          {
+            "id": "npc_george_halas",
+            "name": "Board Treasurer",
+            "role": "Charter Witness",
+            "personality_tags": [
+              "intense"
+            ]
+          }
+        ],
+        "locked_container": {
+          "object_id": "obj_diebold_safe",
+          "name": "Baltimore Iron Safe",
+          "local_connection": "Historic vault in Baltimore, Maryland",
+          "contents_item_id": "item_blank_charter",
+          "combination_code": "17-29-11",
+          "combination_digits": [
+            17,
+            29,
+            11
+          ],
+          "combination_lore": "1729 (Baltimore founded) & 1911 (Bromo Seltzer Arts Tower)"
+        }
+      },
+      "win_conditions": {
+        "required_flags": [
+          "FLAG_SEATING_FIXED",
+          "FLAG_REFRESHMENTS_DELIVERED",
+          "FLAG_CHARTER_RETRIEVED"
+        ],
+        "on_complete_event": "trigger_act1_climax_restore_timeline"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "template_type": "PRESENT_TO_PAST_MECHANICAL_TRANSFER",
+      "resolves_flag": "FLAG_SEATING_FIXED",
+      "historical_payload": {
+        "broken_prop_past": {
+          "object_id": "obj_hupmobile_1920",
+          "name": "1911 Touring Carriage",
+          "problem_description": "Seized front axle jammed in the doorway."
+        },
+        "mechanic_npc_id": "npc_showroom_mechanic",
+        "mechanic_name": "Baltimore Master Mechanic",
+        "local_manufacturer": {
+          "company_name": "Crown Cork & Seal Company",
+          "founding_city_year": 1892,
+          "founder_name": "William Painter",
+          "kiosk_label": "MADE IN BALTIMORE: CROWN CORK & SEAL COMPANY"
+        },
+        "required_items": [
+          {
+            "item_id": "item_timken_bearing",
+            "display_name": "Crown Cork & Seal Company Bottle-Cap Crimping Die",
+            "found_era": "present",
+            "found_location_id": "obj_made_in_canton_kiosk"
+          },
+          {
+            "item_id": "item_timken_grease",
+            "display_name": "Heavy Machine Grease",
+            "found_era": "present",
+            "found_location_id": "obj_alley_maintenance_cart"
+          }
+        ],
+        "combined_item": {
+          "item_id": "item_greased_bearing",
+          "display_name": "Greased Bottle-Cap Crimping Die"
+        }
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "template_type": "FUTURE_LORE_TO_PAST_PASSWORD",
+      "resolves_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "historical_payload": {
+        "business_name": "Lexington Market",
+        "established_year": 1782,
+        "street_address": "400 W Lexington St",
+        "era_obstacle": "Historic Alley Gatekeeper (1911)",
+        "present_clue_object": {
+          "object_id": "obj_framed_historic_menu",
+          "clue_text": "1911 Local Lore: Regulars whispered 'Baltimore Lexington Sarsaparilla' at the alley door for a cold tin pail of Baltimore brew.",
+          "unlocks_knowledge_flag": "KNOWS_SPEAKEASY_PASSWORD"
+        },
+        "past_gatekeeper": {
+          "npc_id": "npc_benders_bartender",
+          "name": "Alley Bartender",
+          "correct_password": "Baltimore Lexington Sarsaparilla",
+          "required_container_item_id": "item_empty_mop_pail",
+          "reward_item_id": "item_beer_pail",
+          "reward_display_name": "Pail of Baltimore Brew"
+        }
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "template_type": "PAST_ACTION_TO_PRESENT_ENV_CHANGE",
+      "resolves_flag": "FLAG_CHARTER_RETRIEVED",
+      "historical_payload": {
+        "city_founder": {
+          "name": "Charles Calvert",
+          "founding_year": 1729,
+          "occupation": "City Founder"
+        },
+        "regional_tree_species": "White Oak",
+        "present_blocked_prop": {
+          "object_id": "obj_archive_lockbox",
+          "name": "Baltimore Estate Archive Lockbox",
+          "blocker_description": "Crushed shut by 100-year-old White Oak roots.",
+          "unblocked_clue_flag": "KNOWS_SAFE_COMBO"
+        },
+        "past_trigger_objects": {
+          "dirty_object_id": "obj_muddy_plate",
+          "cleaning_item_id": "item_oily_shop_rag",
+          "revealed_object_name": "1729 Charles Calvert Survey Marker",
+          "worker_npc_id": "npc_parks_worker",
+          "worker_name": "Baltimore Parks Worker"
+        }
+      }
+    }
+  },
+  "items": {
+    "item_quarter": {
+      "id": "item_quarter",
+      "name": "Pocket Quarter",
+      "icon": "🪙",
+      "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
+    },
+    "item_timken_grease": {
+      "id": "item_timken_grease",
+      "name": "Heavy Machine Grease",
+      "icon": "🛢️",
+      "desc": "Industrial lubricant used across Baltimore's historic workshops."
+    },
+    "item_hupmobile_emblem": {
+      "id": "item_hupmobile_emblem",
+      "name": "1911 Baltimore Brass Emblem",
+      "icon": "🛡️",
+      "desc": "Original 1911 brass emblem. Locks Sam's Chrono-Booth onto 1911."
+    },
+    "item_timken_bearing": {
+      "id": "item_timken_bearing",
+      "name": "Crown Cork & Seal Company Bottle-Cap Crimping Die",
+      "icon": "⚙️",
+      "desc": "Souvenir bottle-cap crimping die crafted by Crown Cork & Seal Company in Baltimore. Needs grease."
+    },
+    "item_greased_bearing": {
+      "id": "item_greased_bearing",
+      "name": "Greased Bottle-Cap Crimping Die",
+      "icon": "✨",
+      "desc": "Lubricated Crown Cork & Seal Company part ready for the 1911 carriage axle."
+    },
+    "item_oily_shop_rag": {
+      "id": "item_oily_shop_rag",
+      "name": "Oily Shop Rag",
+      "icon": "🧻",
+      "desc": "Wipes century-old mud off buried brass survey markers."
+    },
+    "item_empty_mop_pail": {
+      "id": "item_empty_mop_pail",
+      "name": "Empty Tin Mop Pail",
+      "icon": "🪣",
+      "desc": "Clean tin pail from Lexington Market's 1911 alley."
+    },
+    "item_beer_pail": {
+      "id": "item_beer_pail",
+      "name": "Pail of Baltimore Brew",
+      "icon": "🍺",
+      "desc": "Ice-cold local refreshment from Lexington Market."
+    },
+    "item_blank_charter": {
+      "id": "item_blank_charter",
+      "name": "Baltimore Historic Charter",
+      "icon": "📜",
+      "desc": "Official 1911 civic charter locked inside the Baltimore Iron Safe."
+    }
+  },
+  "dialogue": {
+    "intro_banner": "SPARK! FIZZLE! Your Crown Cork & Seal Company Chronometer Works Chrono-Booth blows its top! Across Baltimore, Washington Monument flickers into the 'Baltimore World Kazoo & Accordion Annex'!",
+    "showroom_intro": [
+      {
+        "speaker": "Baltimore Civic Chair",
+        "text": "Don't leave! We are moments away from signing Baltimore's 1911 charter at Bromo Seltzer Arts Tower! Moments, I tell you! Possibly hours!"
+      },
+      {
+        "speaker": "Board Treasurer",
+        "text": "The touring carriage is wedged in the doorway like a cork in a bottle, and there's nowhere to sit!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "And it's so hot in here my mustache is wilting! Fetch us a cold pail from the back alley and crack that iron safe!"
+      }
+    ],
+    "tour_guide": {
+      "glitched": "Help! My Visit Baltimore guide says Washington Monument is now the 'Baltimore World Kazoo & Accordion Annex', and there's a gift shop! Check Lexington Market Alley for a 1911 emblem to lock your Chrono-Booth!",
+      "restored": "Amazing! Washington Monument is back on the Baltimore skyline, and not a kazoo within earshot!"
+    },
+    "ralph_hay": {
+      "greeting_default": "Quick, traveler! Help save Baltimore's 1911 charter meeting at Bromo Seltzer Arts Tower! I'd do it myself, but I'm busy panicking!",
+      "greeting_progress": "Great headway! Clear the remaining blockers and we can sign this charter before my pen dries out!",
+      "options": [
+        {
+          "id": "nfl_name",
+          "label": "Why is Washington Monument flickering in 2026?",
+          "lines": [
+            {
+              "speaker": "Baltimore Civic Chair",
+              "text": "If this 1911 charter fails, Baltimore's timeline unravels like a cheap sweater! Grab that oily shop rag off the counter if it helps. It's certainly not helping the counter!"
+            }
+          ]
+        },
+        {
+          "id": "hupmobile",
+          "hide_if": "FLAG_SEATING_FIXED",
+          "label": "Why is the touring carriage jammed in the doorway?",
+          "lines": [
+            {
+              "speaker": "Baltimore Civic Chair",
+              "text": "Busted axle! Only a greased bottle-cap crimping die from Crown Cork & Seal Company can free it for seating. Believe me, we tried yelling!"
+            }
+          ]
+        },
+        {
+          "id": "safe",
+          "hide_if": "FLAG_CHARTER_RETRIEVED",
+          "label": "What's the safe combination?",
+          "lines": [
+            {
+              "speaker": "Baltimore Civic Chair",
+              "text": "It's based on Baltimore's 1729 founding and 1911. Forgetful? The backup ledger is inside my estate lockbox by the plaza!"
+            }
+          ]
+        },
+        {
+          "id": "refreshments",
+          "hide_if": "FLAG_REFRESHMENTS_DELIVERED",
+          "label": "Where can we find cold refreshments?",
+          "lines": [
+            {
+              "speaker": "Baltimore Civic Chair",
+              "text": "Try Lexington Market's back alley door, if you know their secret 1911 password! Knocking politely gets you nothing but splinters."
+            }
+          ]
+        }
+      ]
+    },
+    "jim_thorpe": {
+      "before_beer": "Bring me a cold tin pail from Lexington Market Alley and I'll stay for the vote! My civic duty runs on refreshments.",
+      "on_beer": "Now THAT tastes like genuine 'Baltimore Lexington Sarsaparilla'! We're staying, and I may even read the charter!",
+      "after_beer": "Ahh, refreshing! Now get that iron safe open while I'm still in a voting mood!"
+    },
+    "george_halas": {
+      "before_car": "Fix that jammed touring carriage so we have proper running-board seating! I don't make history standing up!",
+      "after_car": "Now this is executive seating! Bring out the charter before I get comfortable enough to nap!"
+    },
+    "mechanic": {
+      "before_fix": "Bring me a greased bottle-cap crimping die from Crown Cork & Seal Company! And yes, I'll know if it's not greased.",
+      "need_grease": "Ooh, genuine Crown Cork & Seal Company craftsmanship! But it's dry as a tax lecture, so coat that bottle-cap crimping die in heavy machine grease first!",
+      "on_fix": "Fits like a dream, and squeaks like one too! Rolling the carriage inside!"
+    },
+    "bartender": {
+      "no_password": "Back-alley rule, kid: no secret password, no pour! And \"please\" ain't it.",
+      "need_pail": "Well, well, you know 'Baltimore Lexington Sarsaparilla'! Now bring me an empty tin pail to fill, unless you plan on cupping your hands.",
+      "on_pour": "One cold tin pail coming up! Keep it discreet, or at least try not to slosh.",
+      "after_pour": "Good luck over at Bromo Seltzer Arts Tower, kid. If anyone asks, I'm a very talkative door."
+    },
+    "parks_worker": {
+      "before_pin": "City orders: plant this White Oak sapling right here in the alley patch. I don't ask questions, I just dig holes.",
+      "on_pin": "WHOA! That's Charles Calvert's 1729 survey marker (Charles Calvert Survey Marker), and I nearly put a shovel through it! Replanting this sapling across the alley right away!",
+      "after_pin": "Safely replanted across the alley! The sapling says the view's better, too."
+    },
+    "victory": [
+      {
+        "speaker": "Sam",
+        "text": "One official Baltimore Charter, fresh out of the Baltimore Iron Safe and only slightly musty!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "Signed and sealed! Washington Monument and Baltimore's 1911 timeline are saved, and the accordions have been asked to leave!"
+      }
+    ]
+  },
+  "act2_hook": "CHRONOMETER ALERT: NEW TEMPORAL ANOMALY DETECTED IN BALTIMORE, MARYLAND!"
+}

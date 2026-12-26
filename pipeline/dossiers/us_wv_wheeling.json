@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_wv_wheeling",
+  "generated_at": "2026-12-26T22:43:20.084729+00:00",
+  "city_profile": {
+    "city_name": "Wheeling",
+    "state_abbr": "WV",
+    "state_name": "West Virginia",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1769,
+    "founder": "Ebenezer Zane",
+    "regional_tree": "Sugar Maple",
+    "coordinates": {
+      "lat": 40.064,
+      "lng": -80.7209
+    },
+    "downtown_bbox": {
+      "south": 40.052,
+      "north": 40.076,
+      "west": -80.7359,
+      "east": -80.7059
+    },
+    "wikipedia_summary": "Wheeling, West Virginia (founded 1769 by Ebenezer Zane) — Wheeling Suspension Bridge stone Gothic towers & twin suspension cables spanning the Ohio River, Centre Market cast-iron & brick market house, Capitol Theatre marquee, and Appalachian hills..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Wheeling%2C_West_Virginia",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "rust_belt_brick",
+  "theme_metadata": {
+    "architectural_theme": "rust_belt_brick",
+    "theme_label": "Rust Belt Brick & Steel",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Wheeling Suspension Bridge",
+      "year": 1849,
+      "summary": "1849 wire-cable suspension bridge spanning the Ohio River along the historic National Road.",
+      "lat": 40.068,
+      "lng": -80.7249,
+      "source_url": "https://en.wikipedia.org/wiki/Wheeling_Suspension_Bridge",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Capitol Theatre",
+      "year": 1928,
+      "summary": "1928 Beaux-Arts brick theater palace anchoring downtown Main Street in Wheeling.",
+      "lat": 40.061,
+      "lng": -80.7159,
+      "source_url": "https://en.wikipedia.org/wiki/Capitol_Theatre_(Wheeling,_West_Virginia)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Wheeling Nail Works — cut-nail steel stamping die",
+      "year": 1852,
+      "summary": "Historic Upper Ohio Valley ironworks that earned Wheeling the title Nail City.",
+      "lat": 40.065,
+      "lng": -80.7199,
+      "source_url": "https://en.wikipedia.org/wiki/Wheeling,_West_Virginia",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Wheeling Nail Works",
+        "product": "cut-nail steel stamping die",
+        "founder": "La Belle Iron Founders"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Centre Market",
+      "year": 1853,
+      "summary": "1853 cast-iron and red-brick public market house operating continuously on Market Street.",
+      "lat": 40.059,
+      "lng": -80.7239,
+      "source_url": "https://en.wikipedia.org/wiki/Centre_Market,_Wheeling",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "2200 Market St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Ebenezer Zane (1769) & Sugar Maple",
+      "year": 1769,
+      "summary": "Wheeling was founded in 1769 by Ebenezer Zane; paired with regional shade tree (Sugar Maple).",
+      "lat": 40.066,
+      "lng": -80.7169,
+      "source_url": "https://en.wikipedia.org/wiki/Wheeling%2C_West_Virginia",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Ebenezer Zane",
+        "founding_year": 1769,
+        "regional_tree": "Sugar Maple",
+        "monument": "Ebenezer Zane Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Wheeling Suspension Bridge",
+      "year": 1849,
+      "summary": "1849 wire-cable suspension bridge spanning the Ohio River along the historic National Road.",
+      "lat": 40.068,
+      "lng": -80.7249,
+      "source_url": "https://en.wikipedia.org/wiki/Wheeling_Suspension_Bridge",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Capitol Theatre",
+      "year": 1928,
+      "summary": "1928 Beaux-Arts brick theater palace anchoring downtown Main Street in Wheeling.",
+      "lat": 40.061,
+      "lng": -80.7159,
+      "source_url": "https://en.wikipedia.org/wiki/Capitol_Theatre_(Wheeling,_West_Virginia)",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Wheeling Nail Works — cut-nail steel stamping die",
+      "year": 1852,
+      "summary": "Historic Upper Ohio Valley ironworks that earned Wheeling the title Nail City.",
+      "lat": 40.065,
+      "lng": -80.7199,
+      "source_url": "https://en.wikipedia.org/wiki/Wheeling,_West_Virginia",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Centre Market",
+      "year": 1853,
+      "summary": "1853 cast-iron and red-brick public market house operating continuously on Market Street.",
+      "lat": 40.059,
+      "lng": -80.7239,
+      "source_url": "https://en.wikipedia.org/wiki/Centre_Market,_Wheeling",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Ebenezer Zane (1769) & Sugar Maple",
+      "year": 1769,
+      "summary": "Wheeling was founded in 1769 by Ebenezer Zane; paired with regional shade tree (Sugar Maple).",
+      "lat": 40.066,
+      "lng": -80.7169,
+      "source_url": "https://en.wikipedia.org/wiki/Wheeling%2C_West_Virginia",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Wheeling Historic District",
+      "year": 1769,
+      "summary": "Wheeling Suspension Bridge stone Gothic towers & twin suspension cables spanning the Ohio River, Centre Market cast-iron & brick market house, Capitol Theatre marquee, and Appalachian hills.",
+      "lat": 40.064,
+      "lng": -80.7209,
+      "source_url": "https://en.wikipedia.org/wiki/Wheeling%2C_West_Virginia",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

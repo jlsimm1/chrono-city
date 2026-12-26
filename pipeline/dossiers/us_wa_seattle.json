@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_wa_seattle",
+  "generated_at": "2026-12-26T22:43:20.081589+00:00",
+  "city_profile": {
+    "city_name": "Seattle",
+    "state_abbr": "WA",
+    "state_name": "Washington",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1851,
+    "founder": "Arthur A. Denny",
+    "regional_tree": "Western Hemlock",
+    "coordinates": {
+      "lat": 47.6062,
+      "lng": -122.3321
+    },
+    "downtown_bbox": {
+      "south": 47.5942,
+      "north": 47.6182,
+      "west": -122.3471,
+      "east": -122.3171
+    },
+    "wikipedia_summary": "Seattle, Washington (founded 1851 by Arthur A. Denny) — Pike Place Market glowing red neon 'PUBLIC MARKET' clock sign above Elliott Bay ferry docks, Pioneer Square Romanesque red-brick arches & Pergola iron canopy, Smith Tower spire, and Mount Rainier..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Seattle%2C_Washington",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "coastal_harbor",
+  "theme_metadata": {
+    "architectural_theme": "coastal_harbor",
+    "theme_label": "Coastal Harbor & Maritime",
+    "palette_seed": {
+      "sky_present": "#5B9BD5",
+      "sky_past": "#D4C6AA",
+      "masonry_primary": "#788B99",
+      "masonry_secondary": "#A65E4E",
+      "accent_metal": "#D69E2E",
+      "foliage": "#376D5C",
+      "neon_sign": "#38B2AC"
+    },
+    "motif_hints": [
+      "timber_wharf_pilings",
+      "granite_customhouse",
+      "harbor_lighthouse",
+      "clapboard_storefronts"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Pike Place Market",
+      "year": 1907,
+      "summary": "1907 Elliott Bay public market famous for its glowing red neon 'PUBLIC MARKET' clock sign.",
+      "lat": 47.6102,
+      "lng": -122.3361,
+      "source_url": "https://en.wikipedia.org/wiki/Pike_Place_Market",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Smith Tower",
+      "year": 1914,
+      "summary": "1914 white terracotta 38-story skyscraper and pyramid spire overlooking Pioneer Square.",
+      "lat": 47.6032,
+      "lng": -122.3271,
+      "source_url": "https://en.wikipedia.org/wiki/Smith_Tower",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Boeing Red Barn — spruce-and-brass wing rib clamp",
+      "year": 1916,
+      "summary": "Original 1909 wooden boatyard converted into Boeing's first airplane factory in 1916.",
+      "lat": 47.6072,
+      "lng": -122.3311,
+      "source_url": "https://en.wikipedia.org/wiki/Red_Barn_(Boeing)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Boeing Red Barn",
+        "product": "spruce-and-brass wing rib clamp",
+        "founder": "William E. Boeing"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Merchant's Cafe",
+      "year": 1890,
+      "summary": "Seattle's oldest surviving restaurant, opened in Pioneer Square in 1890.",
+      "lat": 47.6012,
+      "lng": -122.3351,
+      "source_url": "https://en.wikipedia.org/wiki/Pioneer_Square,_Seattle",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "109 Yesler Way",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Arthur A. Denny (1851) & Western Hemlock",
+      "year": 1851,
+      "summary": "Seattle was founded in 1851 by Arthur A. Denny; paired with regional shade tree (Western Hemlock).",
+      "lat": 47.6082,
+      "lng": -122.3281,
+      "source_url": "https://en.wikipedia.org/wiki/Seattle%2C_Washington",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Arthur A. Denny",
+        "founding_year": 1851,
+        "regional_tree": "Western Hemlock",
+        "monument": "Arthur A. Denny Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Pike Place Market",
+      "year": 1907,
+      "summary": "1907 Elliott Bay public market famous for its glowing red neon 'PUBLIC MARKET' clock sign.",
+      "lat": 47.6102,
+      "lng": -122.3361,
+      "source_url": "https://en.wikipedia.org/wiki/Pike_Place_Market",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Smith Tower",
+      "year": 1914,
+      "summary": "1914 white terracotta 38-story skyscraper and pyramid spire overlooking Pioneer Square.",
+      "lat": 47.6032,
+      "lng": -122.3271,
+      "source_url": "https://en.wikipedia.org/wiki/Smith_Tower",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Boeing Red Barn — spruce-and-brass wing rib clamp",
+      "year": 1916,
+      "summary": "Original 1909 wooden boatyard converted into Boeing's first airplane factory in 1916.",
+      "lat": 47.6072,
+      "lng": -122.3311,
+      "source_url": "https://en.wikipedia.org/wiki/Red_Barn_(Boeing)",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Merchant's Cafe",
+      "year": 1890,
+      "summary": "Seattle's oldest surviving restaurant, opened in Pioneer Square in 1890.",
+      "lat": 47.6012,
+      "lng": -122.3351,
+      "source_url": "https://en.wikipedia.org/wiki/Pioneer_Square,_Seattle",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Arthur A. Denny (1851) & Western Hemlock",
+      "year": 1851,
+      "summary": "Seattle was founded in 1851 by Arthur A. Denny; paired with regional shade tree (Western Hemlock).",
+      "lat": 47.6082,
+      "lng": -122.3281,
+      "source_url": "https://en.wikipedia.org/wiki/Seattle%2C_Washington",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Seattle Historic District",
+      "year": 1851,
+      "summary": "Pike Place Market glowing red neon 'PUBLIC MARKET' clock sign above Elliott Bay ferry docks, Pioneer Square Romanesque red-brick arches & Pergola iron canopy, Smith Tower spire, and Mount Rainier.",
+      "lat": 47.6062,
+      "lng": -122.3321,
+      "source_url": "https://en.wikipedia.org/wiki/Seattle%2C_Washington",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

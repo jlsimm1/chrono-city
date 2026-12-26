@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_nj_paterson",
+  "generated_at": "2026-12-26T22:43:20.031082+00:00",
+  "city_profile": {
+    "city_name": "Paterson",
+    "state_abbr": "NJ",
+    "state_name": "New Jersey",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1791,
+    "founder": "Alexander Hamilton",
+    "regional_tree": "Northern Red Oak",
+    "coordinates": {
+      "lat": 40.9168,
+      "lng": -74.1718
+    },
+    "downtown_bbox": {
+      "south": 40.9048,
+      "north": 40.9288,
+      "west": -74.1868,
+      "east": -74.1568
+    },
+    "wikipedia_summary": "Paterson, New Jersey (founded 1791 by Alexander Hamilton) — Paterson Great Falls misty basalt gorge & steel footbridge, red-brick Rogers Locomotive & Silk Mill factory rows with clerestory monitors & smokestacks, and Beaux-Arts City Hall clocktower..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Paterson%2C_New_Jersey",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "rust_belt_brick",
+  "theme_metadata": {
+    "architectural_theme": "rust_belt_brick",
+    "theme_label": "Rust Belt Brick & Steel",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Paterson Great Falls",
+      "year": 1792,
+      "summary": "77-foot waterfall on the Passaic River harnessed by Alexander Hamilton's 1792 industrial raceway.",
+      "lat": 40.9208,
+      "lng": -74.1758,
+      "source_url": "https://en.wikipedia.org/wiki/Paterson_Great_Falls_National_Historical_Park",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Rogers Locomotive and Machine Works",
+      "year": 1871,
+      "summary": "Historic 19th-century Paterson brick erecting shop that built thousands of American steam locomotives.",
+      "lat": 40.9138,
+      "lng": -74.1668,
+      "source_url": "https://en.wikipedia.org/wiki/Rogers_Locomotive_and_Machine_Works",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Paterson Silk Mills — Jacquard loom brass shuttle",
+      "year": 1875,
+      "summary": "Water-powered brick textile mills earning Paterson the nickname Silk City.",
+      "lat": 40.9178,
+      "lng": -74.1708,
+      "source_url": "https://en.wikipedia.org/wiki/Paterson,_New_Jersey",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Paterson Silk Mills",
+        "product": "Jacquard loom brass shuttle",
+        "founder": "Paterson Silk Weavers"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Paterson City Hall",
+      "year": 1896,
+      "summary": "1896 Carrère and Hastings Beaux-Arts limestone city hall inspired by Lyon, France.",
+      "lat": 40.9118,
+      "lng": -74.1748,
+      "source_url": "https://en.wikipedia.org/wiki/Paterson_City_Hall",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "155 Market St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Alexander Hamilton (1791) & Northern Red Oak",
+      "year": 1791,
+      "summary": "Paterson was founded in 1791 by Alexander Hamilton; paired with regional shade tree (Northern Red Oak).",
+      "lat": 40.9188,
+      "lng": -74.1678,
+      "source_url": "https://en.wikipedia.org/wiki/Paterson%2C_New_Jersey",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Alexander Hamilton",
+        "founding_year": 1791,
+        "regional_tree": "Northern Red Oak",
+        "monument": "Alexander Hamilton Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Paterson Great Falls",
+      "year": 1792,
+      "summary": "77-foot waterfall on the Passaic River harnessed by Alexander Hamilton's 1792 industrial raceway.",
+      "lat": 40.9208,
+      "lng": -74.1758,
+      "source_url": "https://en.wikipedia.org/wiki/Paterson_Great_Falls_National_Historical_Park",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Rogers Locomotive and Machine Works",
+      "year": 1871,
+      "summary": "Historic 19th-century Paterson brick erecting shop that built thousands of American steam locomotives.",
+      "lat": 40.9138,
+      "lng": -74.1668,
+      "source_url": "https://en.wikipedia.org/wiki/Rogers_Locomotive_and_Machine_Works",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Paterson Silk Mills — Jacquard loom brass shuttle",
+      "year": 1875,
+      "summary": "Water-powered brick textile mills earning Paterson the nickname Silk City.",
+      "lat": 40.9178,
+      "lng": -74.1708,
+      "source_url": "https://en.wikipedia.org/wiki/Paterson,_New_Jersey",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Paterson City Hall",
+      "year": 1896,
+      "summary": "1896 Carrère and Hastings Beaux-Arts limestone city hall inspired by Lyon, France.",
+      "lat": 40.9118,
+      "lng": -74.1748,
+      "source_url": "https://en.wikipedia.org/wiki/Paterson_City_Hall",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Alexander Hamilton (1791) & Northern Red Oak",
+      "year": 1791,
+      "summary": "Paterson was founded in 1791 by Alexander Hamilton; paired with regional shade tree (Northern Red Oak).",
+      "lat": 40.9188,
+      "lng": -74.1678,
+      "source_url": "https://en.wikipedia.org/wiki/Paterson%2C_New_Jersey",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Paterson Historic District",
+      "year": 1791,
+      "summary": "Paterson Great Falls misty basalt gorge & steel footbridge, red-brick Rogers Locomotive & Silk Mill factory rows with clerestory monitors & smokestacks, and Beaux-Arts City Hall clocktower.",
+      "lat": 40.9168,
+      "lng": -74.1718,
+      "source_url": "https://en.wikipedia.org/wiki/Paterson%2C_New_Jersey",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

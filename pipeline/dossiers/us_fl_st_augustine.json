@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_fl_st_augustine",
+  "generated_at": "2026-12-26T22:43:19.976729+00:00",
+  "city_profile": {
+    "city_name": "St. Augustine",
+    "state_abbr": "FL",
+    "state_name": "Florida",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1565,
+    "founder": "Pedro Menéndez de Avilés",
+    "regional_tree": "Sabal Palm",
+    "coordinates": {
+      "lat": 29.9012,
+      "lng": -81.3124
+    },
+    "downtown_bbox": {
+      "south": 29.8892,
+      "north": 29.9132,
+      "west": -81.3274,
+      "east": -81.2974
+    },
+    "wikipedia_summary": "St. Augustine, Florida (founded 1565 by Pedro Menéndez de Avilés) — Castillo de San Marcos coquina-stone star fortress & sentry towers on Matanzas Bay, Flagler College Spanish terracotta bell towers, spiral-striped St. Augustine Lighthouse, and Sabal palms..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/St._Augustine%2C_Florida",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "coastal_harbor",
+  "theme_metadata": {
+    "architectural_theme": "coastal_harbor",
+    "theme_label": "Coastal Harbor & Maritime",
+    "palette_seed": {
+      "sky_present": "#5B9BD5",
+      "sky_past": "#D4C6AA",
+      "masonry_primary": "#788B99",
+      "masonry_secondary": "#A65E4E",
+      "accent_metal": "#D69E2E",
+      "foliage": "#376D5C",
+      "neon_sign": "#38B2AC"
+    },
+    "motif_hints": [
+      "timber_wharf_pilings",
+      "granite_customhouse",
+      "harbor_lighthouse",
+      "clapboard_storefronts"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Castillo de San Marcos",
+      "year": 1695,
+      "summary": "Oldest masonry star fort in the continental United States, built of coquina stone in 1672–1695.",
+      "lat": 29.9052,
+      "lng": -81.3164,
+      "source_url": "https://en.wikipedia.org/wiki/Castillo_de_San_Marcos",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Hotel Ponce de León",
+      "year": 1888,
+      "summary": "1888 Spanish Renaissance Revival coquina-concrete resort built by Henry Flagler.",
+      "lat": 29.8982,
+      "lng": -81.3074,
+      "source_url": "https://en.wikipedia.org/wiki/Flagler_College",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "St. Augustine Lighthouse — Fresnel lens clockwork gear",
+      "year": 1874,
+      "summary": "1874 Anastasia Island brick beacon featuring a revolving first-order Fresnel lens.",
+      "lat": 29.9022,
+      "lng": -81.3114,
+      "source_url": "https://en.wikipedia.org/wiki/St._Augustine_Light",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "St. Augustine Lighthouse",
+        "product": "Fresnel lens clockwork gear",
+        "founder": "U.S. Lighthouse Board"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "St. Augustine Record",
+      "year": 1894,
+      "summary": "Historic daily newspaper chronicling the Nation's Oldest City since 1894.",
+      "lat": 29.8962,
+      "lng": -81.3154,
+      "source_url": "https://en.wikipedia.org/wiki/The_St._Augustine_Record",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "1 News Place",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Pedro Menéndez de Avilés (1565) & Sabal Palm",
+      "year": 1565,
+      "summary": "St. Augustine was founded in 1565 by Pedro Menéndez de Avilés; paired with regional shade tree (Sabal Palm).",
+      "lat": 29.9032,
+      "lng": -81.3084,
+      "source_url": "https://en.wikipedia.org/wiki/St._Augustine%2C_Florida",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Pedro Menéndez de Avilés",
+        "founding_year": 1565,
+        "regional_tree": "Sabal Palm",
+        "monument": "Pedro Menéndez de Avilés Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Castillo de San Marcos",
+      "year": 1695,
+      "summary": "Oldest masonry star fort in the continental United States, built of coquina stone in 1672–1695.",
+      "lat": 29.9052,
+      "lng": -81.3164,
+      "source_url": "https://en.wikipedia.org/wiki/Castillo_de_San_Marcos",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Hotel Ponce de León",
+      "year": 1888,
+      "summary": "1888 Spanish Renaissance Revival coquina-concrete resort built by Henry Flagler.",
+      "lat": 29.8982,
+      "lng": -81.3074,
+      "source_url": "https://en.wikipedia.org/wiki/Flagler_College",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "St. Augustine Lighthouse — Fresnel lens clockwork gear",
+      "year": 1874,
+      "summary": "1874 Anastasia Island brick beacon featuring a revolving first-order Fresnel lens.",
+      "lat": 29.9022,
+      "lng": -81.3114,
+      "source_url": "https://en.wikipedia.org/wiki/St._Augustine_Light",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "St. Augustine Record",
+      "year": 1894,
+      "summary": "Historic daily newspaper chronicling the Nation's Oldest City since 1894.",
+      "lat": 29.8962,
+      "lng": -81.3154,
+      "source_url": "https://en.wikipedia.org/wiki/The_St._Augustine_Record",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Pedro Menéndez de Avilés (1565) & Sabal Palm",
+      "year": 1565,
+      "summary": "St. Augustine was founded in 1565 by Pedro Menéndez de Avilés; paired with regional shade tree (Sabal Palm).",
+      "lat": 29.9032,
+      "lng": -81.3084,
+      "source_url": "https://en.wikipedia.org/wiki/St._Augustine%2C_Florida",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown St. Augustine Historic District",
+      "year": 1565,
+      "summary": "Castillo de San Marcos coquina-stone star fortress & sentry towers on Matanzas Bay, Flagler College Spanish terracotta bell towers, spiral-striped St. Augustine Lighthouse, and Sabal palms.",
+      "lat": 29.9012,
+      "lng": -81.3124,
+      "source_url": "https://en.wikipedia.org/wiki/St._Augustine%2C_Florida",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

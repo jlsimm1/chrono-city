@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_va_richmond",
+  "generated_at": "2026-12-26T22:43:20.078166+00:00",
+  "city_profile": {
+    "city_name": "Richmond",
+    "state_abbr": "VA",
+    "state_name": "Virginia",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1737,
+    "founder": "William Byrd II",
+    "regional_tree": "Flowering Dogwood",
+    "coordinates": {
+      "lat": 37.5407,
+      "lng": -77.436
+    },
+    "downtown_bbox": {
+      "south": 37.5287,
+      "north": 37.5527,
+      "west": -77.451,
+      "east": -77.421
+    },
+    "wikipedia_summary": "Richmond, Virginia (founded 1737 by William Byrd II) — Main Street Station ornate French Renaissance red-brick clocktower & mansard roof beside James River stone viaducts, Virginia State Capitol white Ionic portico, and Tredegar brick foundry..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Richmond%2C_Virginia",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "riverfront",
+  "theme_metadata": {
+    "architectural_theme": "riverfront",
+    "theme_label": "Riverfront & Canal Landing",
+    "palette_seed": {
+      "sky_present": "#6CA6CD",
+      "sky_past": "#D6C49E",
+      "masonry_primary": "#9C6B4F",
+      "masonry_secondary": "#4A6475",
+      "accent_metal": "#C49A45",
+      "foliage": "#2F6F4E",
+      "neon_sign": "#45B8AC"
+    },
+    "motif_hints": [
+      "stone_canal_locks",
+      "arched_river_bridge",
+      "steamboat_wharf",
+      "brick_mercantile_row"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Virginia State Capitol",
+      "year": 1788,
+      "summary": "Neoclassical Ionic temple on Shockoe Hill designed by Thomas Jefferson and completed in 1788.",
+      "lat": 37.5447,
+      "lng": -77.44,
+      "source_url": "https://en.wikipedia.org/wiki/Virginia_State_Capitol",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Main Street Station",
+      "year": 1901,
+      "summary": "1901 Second Renaissance Revival red-brick railroad terminal and clocktower beside James River viaducts.",
+      "lat": 37.5377,
+      "lng": -77.431,
+      "source_url": "https://en.wikipedia.org/wiki/Main_Street_Station_(Richmond,_Virginia)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Tredegar Iron Works — rolled iron rail-spike press",
+      "year": 1837,
+      "summary": "Historic 1837 James River brick foundry and canal-powered rolling mill.",
+      "lat": 37.5417,
+      "lng": -77.435,
+      "source_url": "https://en.wikipedia.org/wiki/Tredegar_Iron_Works",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Tredegar Iron Works",
+        "product": "rolled iron rail-spike press",
+        "founder": "Joseph Reid Anderson"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Jefferson Hotel",
+      "year": 1895,
+      "summary": "1895 Beaux-Arts brick and terracotta grand hotel anchoring Franklin Street.",
+      "lat": 37.5357,
+      "lng": -77.439,
+      "source_url": "https://en.wikipedia.org/wiki/Jefferson_Hotel_(Richmond,_Virginia)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "101 W Franklin St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "William Byrd II (1737) & Flowering Dogwood",
+      "year": 1737,
+      "summary": "Richmond was founded in 1737 by William Byrd II; paired with regional shade tree (Flowering Dogwood).",
+      "lat": 37.5427,
+      "lng": -77.432,
+      "source_url": "https://en.wikipedia.org/wiki/Richmond%2C_Virginia",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "William Byrd II",
+        "founding_year": 1737,
+        "regional_tree": "Flowering Dogwood",
+        "monument": "William Byrd II Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Virginia State Capitol",
+      "year": 1788,
+      "summary": "Neoclassical Ionic temple on Shockoe Hill designed by Thomas Jefferson and completed in 1788.",
+      "lat": 37.5447,
+      "lng": -77.44,
+      "source_url": "https://en.wikipedia.org/wiki/Virginia_State_Capitol",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Main Street Station",
+      "year": 1901,
+      "summary": "1901 Second Renaissance Revival red-brick railroad terminal and clocktower beside James River viaducts.",
+      "lat": 37.5377,
+      "lng": -77.431,
+      "source_url": "https://en.wikipedia.org/wiki/Main_Street_Station_(Richmond,_Virginia)",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Tredegar Iron Works — rolled iron rail-spike press",
+      "year": 1837,
+      "summary": "Historic 1837 James River brick foundry and canal-powered rolling mill.",
+      "lat": 37.5417,
+      "lng": -77.435,
+      "source_url": "https://en.wikipedia.org/wiki/Tredegar_Iron_Works",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Jefferson Hotel",
+      "year": 1895,
+      "summary": "1895 Beaux-Arts brick and terracotta grand hotel anchoring Franklin Street.",
+      "lat": 37.5357,
+      "lng": -77.439,
+      "source_url": "https://en.wikipedia.org/wiki/Jefferson_Hotel_(Richmond,_Virginia)",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "William Byrd II (1737) & Flowering Dogwood",
+      "year": 1737,
+      "summary": "Richmond was founded in 1737 by William Byrd II; paired with regional shade tree (Flowering Dogwood).",
+      "lat": 37.5427,
+      "lng": -77.432,
+      "source_url": "https://en.wikipedia.org/wiki/Richmond%2C_Virginia",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Richmond Historic District",
+      "year": 1737,
+      "summary": "Main Street Station ornate French Renaissance red-brick clocktower & mansard roof beside James River stone viaducts, Virginia State Capitol white Ionic portico, and Tredegar brick foundry.",
+      "lat": 37.5407,
+      "lng": -77.436,
+      "source_url": "https://en.wikipedia.org/wiki/Richmond%2C_Virginia",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

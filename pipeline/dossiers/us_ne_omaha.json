@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_ne_omaha",
+  "generated_at": "2026-12-26T22:43:20.021553+00:00",
+  "city_profile": {
+    "city_name": "Omaha",
+    "state_abbr": "NE",
+    "state_name": "Nebraska",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1854,
+    "founder": "William D. Brown",
+    "regional_tree": "Eastern Cottonwood",
+    "coordinates": {
+      "lat": 41.2565,
+      "lng": -95.9345
+    },
+    "downtown_bbox": {
+      "south": 41.2445,
+      "north": 41.2685,
+      "west": -95.9495,
+      "east": -95.9195
+    },
+    "wikipedia_summary": "Omaha, Nebraska (founded 1854 by William D. Brown) — Omaha Union Station stepped Art Deco limestone facade, Old Market red-brick cobblestone warehouses & cast-iron arcades, Orpheum Theater terracotta arches, and Missouri River rail bridge..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Omaha%2C_Nebraska",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "prairie_courthouse",
+  "theme_metadata": {
+    "architectural_theme": "prairie_courthouse",
+    "theme_label": "Prairie Courthouse Square",
+    "palette_seed": {
+      "sky_present": "#72A8D8",
+      "sky_past": "#DFC89B",
+      "masonry_primary": "#C2A67D",
+      "masonry_secondary": "#7A5C43",
+      "accent_metal": "#D4A74A",
+      "foliage": "#4E7A44",
+      "neon_sign": "#E07A38"
+    },
+    "motif_hints": [
+      "limestone_clocktower",
+      "gazebo_town_square",
+      "grain_elevator_horizon",
+      "cast_iron_streetlamps"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Omaha Union Station",
+      "year": 1931,
+      "summary": "1931 Art Deco cream limestone passenger terminal, today home to The Durham Museum.",
+      "lat": 41.2605,
+      "lng": -95.9385,
+      "source_url": "https://en.wikipedia.org/wiki/Union_Station_(Omaha)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Orpheum Theater",
+      "year": 1927,
+      "summary": "1927 French Renaissance Revival theater palace in downtown Omaha.",
+      "lat": 41.2535,
+      "lng": -95.9295,
+      "source_url": "https://en.wikipedia.org/wiki/Orpheum_Theater_(Omaha,_Nebraska)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Union Pacific Omaha Shops — brass locomotive injector valve",
+      "year": 1865,
+      "summary": "Historic eastern terminus workshops of the First Transcontinental Railroad.",
+      "lat": 41.2575,
+      "lng": -95.9335,
+      "source_url": "https://en.wikipedia.org/wiki/Union_Pacific_Railroad",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Union Pacific Omaha Shops",
+        "product": "brass locomotive injector valve",
+        "founder": "Union Pacific Engineers"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Omaha World-Herald",
+      "year": 1885,
+      "summary": "Nebraska's historic daily newspaper founded in Omaha in 1885.",
+      "lat": 41.2515,
+      "lng": -95.9375,
+      "source_url": "https://en.wikipedia.org/wiki/Omaha_World-Herald",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "1314 Douglas St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "William D. Brown (1854) & Eastern Cottonwood",
+      "year": 1854,
+      "summary": "Omaha was founded in 1854 by William D. Brown; paired with regional shade tree (Eastern Cottonwood).",
+      "lat": 41.2585,
+      "lng": -95.9305,
+      "source_url": "https://en.wikipedia.org/wiki/Omaha%2C_Nebraska",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "William D. Brown",
+        "founding_year": 1854,
+        "regional_tree": "Eastern Cottonwood",
+        "monument": "William D. Brown Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Omaha Union Station",
+      "year": 1931,
+      "summary": "1931 Art Deco cream limestone passenger terminal, today home to The Durham Museum.",
+      "lat": 41.2605,
+      "lng": -95.9385,
+      "source_url": "https://en.wikipedia.org/wiki/Union_Station_(Omaha)",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Orpheum Theater",
+      "year": 1927,
+      "summary": "1927 French Renaissance Revival theater palace in downtown Omaha.",
+      "lat": 41.2535,
+      "lng": -95.9295,
+      "source_url": "https://en.wikipedia.org/wiki/Orpheum_Theater_(Omaha,_Nebraska)",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Union Pacific Omaha Shops — brass locomotive injector valve",
+      "year": 1865,
+      "summary": "Historic eastern terminus workshops of the First Transcontinental Railroad.",
+      "lat": 41.2575,
+      "lng": -95.9335,
+      "source_url": "https://en.wikipedia.org/wiki/Union_Pacific_Railroad",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Omaha World-Herald",
+      "year": 1885,
+      "summary": "Nebraska's historic daily newspaper founded in Omaha in 1885.",
+      "lat": 41.2515,
+      "lng": -95.9375,
+      "source_url": "https://en.wikipedia.org/wiki/Omaha_World-Herald",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "William D. Brown (1854) & Eastern Cottonwood",
+      "year": 1854,
+      "summary": "Omaha was founded in 1854 by William D. Brown; paired with regional shade tree (Eastern Cottonwood).",
+      "lat": 41.2585,
+      "lng": -95.9305,
+      "source_url": "https://en.wikipedia.org/wiki/Omaha%2C_Nebraska",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Omaha Historic District",
+      "year": 1854,
+      "summary": "Omaha Union Station stepped Art Deco limestone facade, Old Market red-brick cobblestone warehouses & cast-iron arcades, Orpheum Theater terracotta arches, and Missouri River rail bridge.",
+      "lat": 41.2565,
+      "lng": -95.9345,
+      "source_url": "https://en.wikipedia.org/wiki/Omaha%2C_Nebraska",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

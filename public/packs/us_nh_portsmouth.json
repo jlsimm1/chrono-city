@@ -1,0 +1,926 @@
+{
+  "$schema": "./schema-v2.json",
+  "schema_version": 2,
+  "pack_id": "us_nh_portsmouth",
+  "architectural_theme": "coastal_harbor",
+  "palette_seed": {
+    "sky_present": "#5B9BD5",
+    "sky_past": "#D4C6AA",
+    "masonry_primary": "#788B99",
+    "masonry_secondary": "#A65E4E",
+    "accent_metal": "#D69E2E",
+    "foliage": "#376D5C",
+    "neon_sign": "#38B2AC"
+  },
+  "theme_metadata": {
+    "architectural_theme": "coastal_harbor",
+    "theme_label": "Coastal Harbor & Maritime",
+    "palette_seed": {
+      "sky_present": "#5B9BD5",
+      "sky_past": "#D4C6AA",
+      "masonry_primary": "#788B99",
+      "masonry_secondary": "#A65E4E",
+      "accent_metal": "#D69E2E",
+      "foliage": "#376D5C",
+      "neon_sign": "#38B2AC"
+    },
+    "motif_hints": [
+      "timber_wharf_pilings",
+      "granite_customhouse",
+      "harbor_lighthouse",
+      "clapboard_storefronts"
+    ]
+  },
+  "city_metadata": {
+    "city_name": "Portsmouth",
+    "state_region": "New Hampshire",
+    "act_title": "Act 1: The Portsmouth Charter Crisis",
+    "subtitle": "The Music Hall (1878) & Portsmouth Harbor Light",
+    "coordinates": {
+      "lat": 43.0718,
+      "lng": -70.7626
+    },
+    "eras": {
+      "present_year": 2026,
+      "past_year": 1878,
+      "past_years": [
+        1878
+      ]
+    },
+    "time_machine_core": {
+      "historic_brand": "Portsmouth Naval Shipyard Chronometer Works",
+      "flavor_text": "Salvaged 1878 chronometer calibrated for Portsmouth, New Hampshire."
+    },
+    "threatened_modern_landmark": {
+      "real_name": "Portsmouth Harbor Light",
+      "glitched_name": "Portsmouth Inflatable Flamingo Conservatory"
+    },
+    "anchor_item_name": "1878 Portsmouth Brass Emblem",
+    "tour_guide_org": "Visit Portsmouth",
+    "architectural_theme": "coastal_harbor",
+    "palette_seed": {
+      "sky_present": "#5B9BD5",
+      "sky_past": "#D4C6AA",
+      "masonry_primary": "#788B99",
+      "masonry_secondary": "#A65E4E",
+      "accent_metal": "#D69E2E",
+      "foliage": "#376D5C",
+      "neon_sign": "#38B2AC"
+    },
+    "motif_hints": [
+      "timber_wharf_pilings",
+      "granite_customhouse",
+      "harbor_lighthouse",
+      "clapboard_storefronts"
+    ]
+  },
+  "acts": [
+    {
+      "act_id": "act_1",
+      "act_number": 1,
+      "title": "Act 1: The Portsmouth Charter Crisis",
+      "subtitle": "The Music Hall (1878) & Portsmouth Harbor Light",
+      "default_screen": "present_plaza",
+      "available_eras": [
+        2026,
+        1878
+      ],
+      "screens": [
+        "present_plaza",
+        "present_alley",
+        "past_hub",
+        "past_alley"
+      ],
+      "completion_flag": "TIMELINE_RESTORED",
+      "next_act_id": null,
+      "locked": false
+    }
+  ],
+  "screens": [
+    {
+      "screen_id": "present_plaza",
+      "era": 2026,
+      "short_label": "2026 Plaza",
+      "title": "Downtown Portsmouth Plaza (2026)",
+      "subtitle": "Downtown Portsmouth, New Hampshire — Landmark Watch: Portsmouth Harbor Light",
+      "bg_asset": "assets/packs/us_nh_portsmouth/bg_present_plaza.svg",
+      "map_node_id": "node_present_plaza",
+      "sam_default": {
+        "x": 224,
+        "y": 356
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_alley",
+          "target_screen": "present_alley",
+          "label": "Walk to New Hampshire Gazette Alley",
+          "x": 822,
+          "y": 320,
+          "w": 116,
+          "h": 52,
+          "stand_x": 800,
+          "stand_y": 356
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Chrono-Booth (Portsmouth Naval Shipyard Chronometer Works)",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "tour_guide",
+          "name": "Visit Portsmouth Tour Guide",
+          "sprite": "tour_guide",
+          "interaction": "tour_guide",
+          "x": 334,
+          "y": 232,
+          "w": 64,
+          "h": 115,
+          "stand_x": 304,
+          "stand_y": 352
+        },
+        {
+          "entity_id": "kiosk",
+          "name": "MADE IN PORTSMOUTH: PORTSMOUTH NAVAL SHIPYARD Kiosk",
+          "sprite": "kiosk",
+          "interaction": "kiosk",
+          "x": 438,
+          "y": 210,
+          "w": 138,
+          "h": 134,
+          "stand_x": 507,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "archive_lockbox",
+          "name": "Portsmouth Estate Archive Lockbox",
+          "sprite": "archive_lockbox",
+          "interaction": "archive_lockbox",
+          "x": 682,
+          "y": 298,
+          "w": 66,
+          "h": 50,
+          "stand_x": 650,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "buckeye_tree",
+          "name": "Giant Paper Birch",
+          "sprite": "buckeye_tree",
+          "interaction": "buckeye_tree",
+          "x": 632,
+          "y": 162,
+          "w": 168,
+          "h": 184,
+          "stand_x": 608,
+          "stand_y": 354,
+          "state_overrides": {
+            "WORLD_TREE_MOVED": {
+              "x": 168,
+              "w": 156,
+              "stand_x": 246
+            }
+          }
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "present_alley",
+      "era": 2026,
+      "short_label": "2026 Alley",
+      "title": "New Hampshire Gazette & Historic Alley (2026)",
+      "subtitle": "111 Maplewood Ave — Record Since 1756",
+      "bg_asset": "assets/packs/us_nh_portsmouth/bg_present_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 212,
+        "y": 360
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_plaza",
+          "target_screen": "present_plaza",
+          "label": "Back to Downtown Portsmouth Plaza",
+          "x": 20,
+          "y": 344,
+          "w": 126,
+          "h": 50,
+          "stand_x": 170,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "historic_menu",
+          "name": "Framed Historic Notice (1756)",
+          "sprite": "historic_menu",
+          "interaction": "historic_menu",
+          "x": 760,
+          "y": 120,
+          "w": 122,
+          "h": 94,
+          "stand_x": 734,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shadowbox",
+          "name": "Rusted 1878 Shadowbox",
+          "sprite": "shadowbox",
+          "interaction": "shadowbox",
+          "x": 274,
+          "y": 184,
+          "w": 112,
+          "h": 98,
+          "stand_x": 330,
+          "stand_y": 348
+        },
+        {
+          "entity_id": "maintenance_cart",
+          "name": "Street Maintenance Cart",
+          "sprite": "maintenance_cart",
+          "interaction": "maintenance_cart",
+          "x": 560,
+          "y": 262,
+          "w": 136,
+          "h": 88,
+          "stand_x": 530,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_hub",
+      "era": 1878,
+      "short_label": "1878 Hub",
+      "title": "The Music Hall (1878)",
+      "subtitle": "Historic Portsmouth — Charter Signing Crisis",
+      "bg_asset": "assets/packs/us_nh_portsmouth/bg_past_hub.svg",
+      "map_node_id": "node_past_hub",
+      "sam_default": {
+        "x": 292,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_alley",
+          "target_screen": "past_alley",
+          "label": "Walk to 1878 Back Alley",
+          "x": 832,
+          "y": 348,
+          "w": 112,
+          "h": 48,
+          "stand_x": 814,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Return to 2026 Plaza",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 16,
+          "y": 208,
+          "w": 80,
+          "h": 140,
+          "stand_x": 112,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shop_rag",
+          "name": "Oily Shop Rag",
+          "sprite": "shop_rag",
+          "interaction": "shop_rag",
+          "x": 114,
+          "y": 298,
+          "w": 48,
+          "h": 36,
+          "stand_x": 138,
+          "stand_y": 348,
+          "visible_if": "!HAS_TOOK_RAG"
+        },
+        {
+          "entity_id": "mechanic",
+          "name": "Portsmouth Master Mechanic",
+          "sprite": "mechanic",
+          "interaction": "mechanic",
+          "x": 186,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 218,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "hupmobile",
+          "name": "1878 Touring Carriage",
+          "sprite": "hupmobile",
+          "interaction": "hupmobile",
+          "x": 332,
+          "y": 238,
+          "w": 184,
+          "h": 102,
+          "stand_x": 422,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "x": 352,
+              "stand_x": 444
+            }
+          }
+        },
+        {
+          "entity_id": "george_halas",
+          "name": "Board Treasurer",
+          "sprite": "george_halas",
+          "interaction": "george_halas",
+          "x": 536,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 568,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "jim_thorpe",
+          "name": "Chief Delegate",
+          "sprite": "jim_thorpe",
+          "interaction": "jim_thorpe",
+          "x": 676,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 708,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "ralph_hay",
+          "name": "Portsmouth Civic Chair",
+          "sprite": "ralph_hay",
+          "interaction": "ralph_hay",
+          "x": 746,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 778,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "diebold_safe",
+          "name": "Portsmouth Iron Safe",
+          "sprite": "diebold_safe",
+          "interaction": "diebold_safe",
+          "x": 824,
+          "y": 204,
+          "w": 114,
+          "h": 132,
+          "stand_x": 804,
+          "stand_y": 352
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_alley",
+      "era": 1878,
+      "short_label": "1878 Alley",
+      "title": "New Hampshire Gazette Back Alley (1878)",
+      "subtitle": "Historic Portsmouth Service Corridor",
+      "bg_asset": "assets/packs/us_nh_portsmouth/bg_past_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 248,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_hub",
+          "target_screen": "past_hub",
+          "label": "Back to The Music Hall",
+          "x": 18,
+          "y": 344,
+          "w": 122,
+          "h": 50,
+          "stand_x": 162,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "speakeasy_door",
+          "name": "New Hampshire Gazette Back Door",
+          "sprite": "speakeasy_door",
+          "interaction": "speakeasy_door",
+          "x": 136,
+          "y": 162,
+          "w": 86,
+          "h": 174,
+          "stand_x": 244,
+          "stand_y": 350
+        },
+        {
+          "entity_id": "mop_pail",
+          "name": "Empty Tin Mop Pail",
+          "sprite": "mop_pail",
+          "interaction": "mop_pail",
+          "x": 258,
+          "y": 292,
+          "w": 52,
+          "h": 52,
+          "stand_x": 284,
+          "stand_y": 352,
+          "visible_if": "!HAS_TOOK_PAIL"
+        },
+        {
+          "entity_id": "muddy_plate",
+          "name": "Muddy Brass Plate",
+          "sprite": "muddy_plate",
+          "interaction": "muddy_plate",
+          "x": 562,
+          "y": 334,
+          "w": 64,
+          "h": 38,
+          "stand_x": 540,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "parks_worker",
+          "name": "Portsmouth Parks Worker",
+          "sprite": "parks_worker",
+          "interaction": "parks_worker",
+          "x": 720,
+          "y": 228,
+          "w": 64,
+          "h": 115,
+          "stand_x": 696,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    }
+  ],
+  "map_nodes": [
+    {
+      "node_id": "node_present_plaza",
+      "label": "Downtown…",
+      "district": "Downtown Portsmouth",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_plaza"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Civic plaza anchor housing Sam's Chrono-Booth, Portsmouth Naval Shipyard kiosk, and Portsmouth's estate lockbox.",
+      "x": 316.8,
+      "y": 165.3
+    },
+    {
+      "node_id": "node_historic_alley",
+      "label": "New Hampshire…",
+      "district": "111 Maplewood Ave",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_alley",
+        "1878": "past_alley"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!FLAG_REFRESHMENTS_DELIVERED",
+      "restored_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "description": "Historic Portsmouth landmark (1756) connecting 2026 lore to 1878.",
+      "x": 337.6,
+      "y": 279.3
+    },
+    {
+      "node_id": "node_past_hub",
+      "label": "The Music Hall",
+      "district": "1878 Civic Site",
+      "act_number": 1,
+      "era_screens": {
+        "1878": "past_hub"
+      },
+      "unlock_flag": "CHRONO_UNLOCKED",
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "1878 Victorian red-brick vaudeville theater on Chestnut Street in downtown Portsmouth.",
+      "x": 504.0,
+      "y": 254.0
+    }
+  ],
+  "history_cards": [
+    {
+      "card_id": "card_act1_1",
+      "act_number": 1,
+      "year": 1771,
+      "title": "Portsmouth Harbor Light",
+      "landmark": "Portsmouth Harbor Light (Portsmouth, New Hampshire)",
+      "summary": "1771 colonial-founded harbor lighthouse guiding ships into the Piscataqua River.",
+      "fun_fact": "Documented Portsmouth heritage (1771).",
+      "source_url": "https://en.wikipedia.org/wiki/Portsmouth_Harbor_Light",
+      "unlock_flag": "TIMELINE_RESTORED"
+    },
+    {
+      "card_id": "card_act1_2",
+      "act_number": 1,
+      "year": 1878,
+      "title": "The Music Hall",
+      "landmark": "The Music Hall (Portsmouth, New Hampshire)",
+      "summary": "1878 Victorian red-brick vaudeville theater on Chestnut Street in downtown Portsmouth.",
+      "fun_fact": "Documented Portsmouth heritage (1878).",
+      "source_url": "https://en.wikipedia.org/wiki/The_Music_Hall_(Portsmouth,_New_Hampshire)",
+      "unlock_flag": "VISITED_PAST_HUB"
+    },
+    {
+      "card_id": "card_act1_3",
+      "act_number": 1,
+      "year": 1800,
+      "title": "Portsmouth Naval Shipyard — brass marine barometer gear",
+      "landmark": "Portsmouth Naval Shipyard — brass marine barometer gear (Portsmouth, New Hampshire)",
+      "summary": "Established in 1800 on Piscataqua River islands as the nation's oldest naval shipyard.",
+      "fun_fact": "Documented Portsmouth heritage (1800).",
+      "source_url": "https://en.wikipedia.org/wiki/Portsmouth_Naval_Shipyard",
+      "unlock_flag": "FLAG_SEATING_FIXED"
+    },
+    {
+      "card_id": "card_act1_4",
+      "act_number": 1,
+      "year": 1756,
+      "title": "New Hampshire Gazette",
+      "landmark": "New Hampshire Gazette (Portsmouth, New Hampshire)",
+      "summary": "Founded in Portsmouth in 1756 by Daniel Fowle, America's oldest newspaper title.",
+      "fun_fact": "Documented Portsmouth heritage (1756).",
+      "source_url": "https://en.wikipedia.org/wiki/The_New_Hampshire_Gazette",
+      "unlock_flag": "VISITED_PRESENT_ALLEY"
+    },
+    {
+      "card_id": "card_act1_5",
+      "act_number": 1,
+      "year": 1623,
+      "title": "David Thomson (1623) & Paper Birch",
+      "landmark": "David Thomson (1623) & Paper Birch (Portsmouth, New Hampshire)",
+      "summary": "Portsmouth was founded in 1623 by David Thomson; paired with regional shade tree (Paper Birch).",
+      "fun_fact": "Documented Portsmouth heritage (1623).",
+      "source_url": "https://en.wikipedia.org/wiki/Portsmouth%2C_New_Hampshire",
+      "unlock_flag": "KNOWS_SAFE_COMBO"
+    },
+    {
+      "card_id": "card_act1_6",
+      "act_number": 1,
+      "year": 1623,
+      "title": "Downtown Portsmouth Historic District",
+      "landmark": "Downtown Portsmouth Historic District (Portsmouth, New Hampshire)",
+      "summary": "Market Square Federal red-brick rowhouses & white North Church steeple, Portsmouth Harbor white cast-iron lighthouse on Piscataqua River, and vertical-lift steel harbor bridge.",
+      "fun_fact": "Documented Portsmouth heritage (1623).",
+      "source_url": "https://en.wikipedia.org/wiki/Portsmouth%2C_New_Hampshire",
+      "unlock_flag": "VISITED_PRESENT_PLAZA"
+    }
+  ],
+  "templates": {
+    "FOUNDING_EVENT_NODE": {
+      "template_type": "HUB_CRISIS_RULE_OF_THREE",
+      "screen_id": "past_hub",
+      "present_counterpart_screen_id": "present_plaza",
+      "historical_payload": {
+        "event_date": "September 17, 1878",
+        "venue_name": "The Music Hall",
+        "modern_site_name": "Downtown Portsmouth Plaza",
+        "host_npc": {
+          "id": "npc_ralph_hay",
+          "name": "Portsmouth Civic Chair",
+          "role": "Event Organizer",
+          "personality_tags": [
+            "frantic",
+            "proud"
+          ]
+        },
+        "vip_npcs": [
+          {
+            "id": "npc_jim_thorpe",
+            "name": "Chief Delegate",
+            "role": "Keynote Signer",
+            "personality_tags": [
+              "deadpan",
+              "thirsty"
+            ]
+          },
+          {
+            "id": "npc_george_halas",
+            "name": "Board Treasurer",
+            "role": "Charter Witness",
+            "personality_tags": [
+              "intense"
+            ]
+          }
+        ],
+        "locked_container": {
+          "object_id": "obj_diebold_safe",
+          "name": "Portsmouth Iron Safe",
+          "local_connection": "Historic vault in Portsmouth, New Hampshire",
+          "contents_item_id": "item_blank_charter",
+          "combination_code": "16-23-78",
+          "combination_digits": [
+            16,
+            23,
+            78
+          ],
+          "combination_lore": "1623 (Portsmouth founded) & 1878 (The Music Hall)"
+        }
+      },
+      "win_conditions": {
+        "required_flags": [
+          "FLAG_SEATING_FIXED",
+          "FLAG_REFRESHMENTS_DELIVERED",
+          "FLAG_CHARTER_RETRIEVED"
+        ],
+        "on_complete_event": "trigger_act1_climax_restore_timeline"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "template_type": "PRESENT_TO_PAST_MECHANICAL_TRANSFER",
+      "resolves_flag": "FLAG_SEATING_FIXED",
+      "historical_payload": {
+        "broken_prop_past": {
+          "object_id": "obj_hupmobile_1920",
+          "name": "1878 Touring Carriage",
+          "problem_description": "Seized front axle jammed in the doorway."
+        },
+        "mechanic_npc_id": "npc_showroom_mechanic",
+        "mechanic_name": "Portsmouth Master Mechanic",
+        "local_manufacturer": {
+          "company_name": "Portsmouth Naval Shipyard",
+          "founding_city_year": 1800,
+          "founder_name": "U.S. Navy Yard Engineers",
+          "kiosk_label": "MADE IN PORTSMOUTH: PORTSMOUTH NAVAL SHIPYARD"
+        },
+        "required_items": [
+          {
+            "item_id": "item_timken_bearing",
+            "display_name": "Portsmouth Naval Shipyard Brass Marine Barometer Gear",
+            "found_era": "present",
+            "found_location_id": "obj_made_in_canton_kiosk"
+          },
+          {
+            "item_id": "item_timken_grease",
+            "display_name": "Heavy Machine Grease",
+            "found_era": "present",
+            "found_location_id": "obj_alley_maintenance_cart"
+          }
+        ],
+        "combined_item": {
+          "item_id": "item_greased_bearing",
+          "display_name": "Greased Brass Marine Barometer Gear"
+        }
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "template_type": "FUTURE_LORE_TO_PAST_PASSWORD",
+      "resolves_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "historical_payload": {
+        "business_name": "New Hampshire Gazette",
+        "established_year": 1756,
+        "street_address": "111 Maplewood Ave",
+        "era_obstacle": "Historic Alley Gatekeeper (1878)",
+        "present_clue_object": {
+          "object_id": "obj_framed_historic_menu",
+          "clue_text": "1878 Local Lore: Regulars whispered 'Portsmouth New Sarsaparilla' at the alley door for a cold tin pail of Portsmouth brew.",
+          "unlocks_knowledge_flag": "KNOWS_SPEAKEASY_PASSWORD"
+        },
+        "past_gatekeeper": {
+          "npc_id": "npc_benders_bartender",
+          "name": "Alley Bartender",
+          "correct_password": "Portsmouth New Sarsaparilla",
+          "required_container_item_id": "item_empty_mop_pail",
+          "reward_item_id": "item_beer_pail",
+          "reward_display_name": "Pail of Portsmouth Brew"
+        }
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "template_type": "PAST_ACTION_TO_PRESENT_ENV_CHANGE",
+      "resolves_flag": "FLAG_CHARTER_RETRIEVED",
+      "historical_payload": {
+        "city_founder": {
+          "name": "David Thomson",
+          "founding_year": 1623,
+          "occupation": "City Founder"
+        },
+        "regional_tree_species": "Paper Birch",
+        "present_blocked_prop": {
+          "object_id": "obj_archive_lockbox",
+          "name": "Portsmouth Estate Archive Lockbox",
+          "blocker_description": "Crushed shut by 100-year-old Paper Birch roots.",
+          "unblocked_clue_flag": "KNOWS_SAFE_COMBO"
+        },
+        "past_trigger_objects": {
+          "dirty_object_id": "obj_muddy_plate",
+          "cleaning_item_id": "item_oily_shop_rag",
+          "revealed_object_name": "1623 David Thomson Survey Marker",
+          "worker_npc_id": "npc_parks_worker",
+          "worker_name": "Portsmouth Parks Worker"
+        }
+      }
+    }
+  },
+  "items": {
+    "item_quarter": {
+      "id": "item_quarter",
+      "name": "Pocket Quarter",
+      "icon": "🪙",
+      "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
+    },
+    "item_timken_grease": {
+      "id": "item_timken_grease",
+      "name": "Heavy Machine Grease",
+      "icon": "🛢️",
+      "desc": "Industrial lubricant used across Portsmouth's historic workshops."
+    },
+    "item_hupmobile_emblem": {
+      "id": "item_hupmobile_emblem",
+      "name": "1878 Portsmouth Brass Emblem",
+      "icon": "🛡️",
+      "desc": "Original 1878 brass emblem. Locks Sam's Chrono-Booth onto 1878."
+    },
+    "item_timken_bearing": {
+      "id": "item_timken_bearing",
+      "name": "Portsmouth Naval Shipyard Brass Marine Barometer Gear",
+      "icon": "⚙️",
+      "desc": "Souvenir brass marine barometer gear crafted by Portsmouth Naval Shipyard in Portsmouth. Needs grease."
+    },
+    "item_greased_bearing": {
+      "id": "item_greased_bearing",
+      "name": "Greased Brass Marine Barometer Gear",
+      "icon": "✨",
+      "desc": "Lubricated Portsmouth Naval Shipyard part ready for the 1878 carriage axle."
+    },
+    "item_oily_shop_rag": {
+      "id": "item_oily_shop_rag",
+      "name": "Oily Shop Rag",
+      "icon": "🧻",
+      "desc": "Wipes century-old mud off buried brass survey markers."
+    },
+    "item_empty_mop_pail": {
+      "id": "item_empty_mop_pail",
+      "name": "Empty Tin Mop Pail",
+      "icon": "🪣",
+      "desc": "Clean tin pail from New Hampshire Gazette's 1878 alley."
+    },
+    "item_beer_pail": {
+      "id": "item_beer_pail",
+      "name": "Pail of Portsmouth Brew",
+      "icon": "🍺",
+      "desc": "Ice-cold local refreshment from New Hampshire Gazette."
+    },
+    "item_blank_charter": {
+      "id": "item_blank_charter",
+      "name": "Portsmouth Historic Charter",
+      "icon": "📜",
+      "desc": "Official 1878 civic charter locked inside the Portsmouth Iron Safe."
+    }
+  },
+  "dialogue": {
+    "intro_banner": "SPARK! FIZZ! Your Portsmouth Naval Shipyard Chronometer Works Chrono-Booth hiccups, and across Portsmouth, Portsmouth Harbor Light flickers into the 'Portsmouth Inflatable Flamingo Conservatory'!",
+    "showroom_intro": [
+      {
+        "speaker": "Portsmouth Civic Chair",
+        "text": "Don't leave! We are moments away from signing Portsmouth's 1878 charter at The Music Hall, and I already practiced my fancy signature!"
+      },
+      {
+        "speaker": "Board Treasurer",
+        "text": "The touring carriage is wedged in the doorway, so the only seating left is our dignity, and that's going fast!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "And it's hot enough in here to poach a delegate! Fetch us a cold pail from the back alley, then crack that iron safe!"
+      }
+    ],
+    "tour_guide": {
+      "glitched": "Help! My Visit Portsmouth guide says Portsmouth Harbor Light is now the 'Portsmouth Inflatable Flamingo Conservatory', and I don't do flamingos! Check New Hampshire Gazette Alley for a 1878 emblem to lock your Chrono-Booth!",
+      "restored": "Amazing! Portsmouth Harbor Light is back on the Portsmouth skyline, and it's one hundred percent flamingo-free!"
+    },
+    "ralph_hay": {
+      "greeting_default": "Quick, traveler! Help save Portsmouth's 1878 charter meeting at The Music Hall before everyone remembers they have hobbies!",
+      "greeting_progress": "Splendid headway! Clear the last few blockers and we can sign this charter before my pen dries out!",
+      "options": [
+        {
+          "id": "nfl_name",
+          "label": "Why is Portsmouth Harbor Light flickering in 2026?",
+          "lines": [
+            {
+              "speaker": "Portsmouth Civic Chair",
+              "text": "If this 1878 charter fails, Portsmouth's timeline unravels like a cheap sweater! Grab that oily shop rag off the counter if it helps. It's certainly not helping the counter!"
+            }
+          ]
+        },
+        {
+          "id": "hupmobile",
+          "hide_if": "FLAG_SEATING_FIXED",
+          "label": "Why is the touring carriage jammed in the doorway?",
+          "lines": [
+            {
+              "speaker": "Portsmouth Civic Chair",
+              "text": "Busted axle! Only a greased brass marine barometer gear from Portsmouth Naval Shipyard can free it for seating. I tried asking it nicely!"
+            }
+          ]
+        },
+        {
+          "id": "safe",
+          "hide_if": "FLAG_CHARTER_RETRIEVED",
+          "label": "What's the safe combination?",
+          "lines": [
+            {
+              "speaker": "Portsmouth Civic Chair",
+              "text": "It's based on Portsmouth's 1623 founding and 1878. If your memory's as leaky as mine, the backup ledger is inside my estate lockbox by the plaza!"
+            }
+          ]
+        },
+        {
+          "id": "refreshments",
+          "hide_if": "FLAG_REFRESHMENTS_DELIVERED",
+          "label": "Where can we find cold refreshments?",
+          "lines": [
+            {
+              "speaker": "Portsmouth Civic Chair",
+              "text": "Try New Hampshire Gazette's back alley door, if you know their secret 1878 password! Sadly, 'please' isn't it."
+            }
+          ]
+        }
+      ]
+    },
+    "jim_thorpe": {
+      "before_beer": "Bring me a cold tin pail from New Hampshire Gazette Alley and I'll stay for the vote! Democracy is thirsty work.",
+      "on_beer": "Now THAT tastes like genuine 'Portsmouth New Sarsaparilla'! We're staying, and so is my foam mustache!",
+      "after_beer": "Ahh, refreshing! Now get that iron safe open while I'm still feeling civic-minded!"
+    },
+    "george_halas": {
+      "before_car": "Fix that jammed touring carriage so we have proper running-board seating! I refuse to make history standing up.",
+      "after_car": "Now this is executive seating! Bring out the charter before I get comfortable enough to nap!"
+    },
+    "mechanic": {
+      "before_fix": "Bring me a greased brass marine barometer gear from Portsmouth Naval Shipyard! I've already tried kicking it, professionally.",
+      "need_grease": "Ah, genuine Portsmouth Naval Shipyard craftsmanship! But coat that brass marine barometer gear in heavy machine grease first, because dry gears hold grudges.",
+      "on_fix": "Fits like a dream! Rolling the carriage inside, so mind your toes and any toes you're fond of!"
+    },
+    "bartender": {
+      "no_password": "Back-alley rule, kid. No secret password, no pour, and no, puppy-dog eyes don't count!",
+      "need_pail": "So you know 'Portsmouth New Sarsaparilla'! Now bring me an empty tin pail to fill, unless you plan on using your hat.",
+      "on_pour": "One cold tin pail coming up! Keep it discreet, or at least try not to slosh in Morse code.",
+      "after_pour": "Good luck over at The Music Hall, kid. If anyone asks, I'm a very talkative brick wall."
+    },
+    "parks_worker": {
+      "before_pin": "City orders: plant this Paper Birch sapling right here in the alley patch. The paperwork alone cost us its cousin.",
+      "on_pin": "WHOA! That's David Thomson's 1623 survey marker (David Thomson Survey Marker), and I nearly put a shovel through it! Replanting this sapling across the alley right away!",
+      "after_pin": "Safely replanted across the alley! The sapling's already bragging about its new view."
+    },
+    "victory": [
+      {
+        "speaker": "Sam",
+        "text": "One official Portsmouth Charter, fresh out of the Portsmouth Iron Safe and only slightly musty!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "Signed and sealed! Portsmouth Harbor Light and Portsmouth's 1878 timeline are saved, and the flamingos have been politely deflated!"
+      }
+    ]
+  },
+  "act2_hook": "CHRONOMETER ALERT: NEW TEMPORAL ANOMALY DETECTED IN PORTSMOUTH, NEW HAMPSHIRE!"
+}

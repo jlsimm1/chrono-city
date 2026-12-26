@@ -1,0 +1,926 @@
+{
+  "$schema": "./schema-v2.json",
+  "schema_version": 2,
+  "pack_id": "us_hi_honolulu",
+  "architectural_theme": "coastal_harbor",
+  "palette_seed": {
+    "sky_present": "#5B9BD5",
+    "sky_past": "#D4C6AA",
+    "masonry_primary": "#788B99",
+    "masonry_secondary": "#A65E4E",
+    "accent_metal": "#D69E2E",
+    "foliage": "#376D5C",
+    "neon_sign": "#38B2AC"
+  },
+  "theme_metadata": {
+    "architectural_theme": "coastal_harbor",
+    "theme_label": "Coastal Harbor & Maritime",
+    "palette_seed": {
+      "sky_present": "#5B9BD5",
+      "sky_past": "#D4C6AA",
+      "masonry_primary": "#788B99",
+      "masonry_secondary": "#A65E4E",
+      "accent_metal": "#D69E2E",
+      "foliage": "#376D5C",
+      "neon_sign": "#38B2AC"
+    },
+    "motif_hints": [
+      "timber_wharf_pilings",
+      "granite_customhouse",
+      "harbor_lighthouse",
+      "clapboard_storefronts"
+    ]
+  },
+  "city_metadata": {
+    "city_name": "Honolulu",
+    "state_region": "Hawaii",
+    "act_title": "Act 1: The Honolulu Charter Crisis",
+    "subtitle": "Iolani Palace (1882) & Aloha Tower",
+    "coordinates": {
+      "lat": 21.3069,
+      "lng": -157.8583
+    },
+    "eras": {
+      "present_year": 2026,
+      "past_year": 1882,
+      "past_years": [
+        1882
+      ]
+    },
+    "time_machine_core": {
+      "historic_brand": "Honolulu Iron Works Chronometer Works",
+      "flavor_text": "Salvaged 1882 chronometer calibrated for Honolulu, Hawaii."
+    },
+    "threatened_modern_landmark": {
+      "real_name": "Aloha Tower",
+      "glitched_name": "Honolulu Miniature Turnip Wax Museum"
+    },
+    "anchor_item_name": "1882 Honolulu Brass Emblem",
+    "tour_guide_org": "Visit Honolulu",
+    "architectural_theme": "coastal_harbor",
+    "palette_seed": {
+      "sky_present": "#5B9BD5",
+      "sky_past": "#D4C6AA",
+      "masonry_primary": "#788B99",
+      "masonry_secondary": "#A65E4E",
+      "accent_metal": "#D69E2E",
+      "foliage": "#376D5C",
+      "neon_sign": "#38B2AC"
+    },
+    "motif_hints": [
+      "timber_wharf_pilings",
+      "granite_customhouse",
+      "harbor_lighthouse",
+      "clapboard_storefronts"
+    ]
+  },
+  "acts": [
+    {
+      "act_id": "act_1",
+      "act_number": 1,
+      "title": "Act 1: The Honolulu Charter Crisis",
+      "subtitle": "Iolani Palace (1882) & Aloha Tower",
+      "default_screen": "present_plaza",
+      "available_eras": [
+        2026,
+        1882
+      ],
+      "screens": [
+        "present_plaza",
+        "present_alley",
+        "past_hub",
+        "past_alley"
+      ],
+      "completion_flag": "TIMELINE_RESTORED",
+      "next_act_id": null,
+      "locked": false
+    }
+  ],
+  "screens": [
+    {
+      "screen_id": "present_plaza",
+      "era": 2026,
+      "short_label": "2026 Plaza",
+      "title": "Downtown Honolulu Plaza (2026)",
+      "subtitle": "Downtown Honolulu, Hawaii — Landmark Watch: Aloha Tower",
+      "bg_asset": "assets/packs/us_hi_honolulu/bg_present_plaza.svg",
+      "map_node_id": "node_present_plaza",
+      "sam_default": {
+        "x": 224,
+        "y": 356
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_alley",
+          "target_screen": "present_alley",
+          "label": "Walk to Royal Hawaiian Hotel Alley",
+          "x": 822,
+          "y": 320,
+          "w": 116,
+          "h": 52,
+          "stand_x": 800,
+          "stand_y": 356
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Chrono-Booth (Honolulu Iron Works Chronometer Works)",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "tour_guide",
+          "name": "Visit Honolulu Tour Guide",
+          "sprite": "tour_guide",
+          "interaction": "tour_guide",
+          "x": 334,
+          "y": 232,
+          "w": 64,
+          "h": 115,
+          "stand_x": 304,
+          "stand_y": 352
+        },
+        {
+          "entity_id": "kiosk",
+          "name": "MADE IN HONOLULU: HONOLULU IRON WORKS Kiosk",
+          "sprite": "kiosk",
+          "interaction": "kiosk",
+          "x": 438,
+          "y": 210,
+          "w": 138,
+          "h": 134,
+          "stand_x": 507,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "archive_lockbox",
+          "name": "Honolulu Estate Archive Lockbox",
+          "sprite": "archive_lockbox",
+          "interaction": "archive_lockbox",
+          "x": 682,
+          "y": 298,
+          "w": 66,
+          "h": 50,
+          "stand_x": 650,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "buckeye_tree",
+          "name": "Giant Kukui Candlenut Tree",
+          "sprite": "buckeye_tree",
+          "interaction": "buckeye_tree",
+          "x": 632,
+          "y": 162,
+          "w": 168,
+          "h": 184,
+          "stand_x": 608,
+          "stand_y": 354,
+          "state_overrides": {
+            "WORLD_TREE_MOVED": {
+              "x": 168,
+              "w": 156,
+              "stand_x": 246
+            }
+          }
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "present_alley",
+      "era": 2026,
+      "short_label": "2026 Alley",
+      "title": "Royal Hawaiian Hotel & Historic Alley (2026)",
+      "subtitle": "2259 Kalakaua Ave — Record Since 1927",
+      "bg_asset": "assets/packs/us_hi_honolulu/bg_present_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 212,
+        "y": 360
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_plaza",
+          "target_screen": "present_plaza",
+          "label": "Back to Downtown Honolulu Plaza",
+          "x": 20,
+          "y": 344,
+          "w": 126,
+          "h": 50,
+          "stand_x": 170,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "historic_menu",
+          "name": "Framed Historic Notice (1927)",
+          "sprite": "historic_menu",
+          "interaction": "historic_menu",
+          "x": 760,
+          "y": 120,
+          "w": 122,
+          "h": 94,
+          "stand_x": 734,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shadowbox",
+          "name": "Rusted 1882 Shadowbox",
+          "sprite": "shadowbox",
+          "interaction": "shadowbox",
+          "x": 274,
+          "y": 184,
+          "w": 112,
+          "h": 98,
+          "stand_x": 330,
+          "stand_y": 348
+        },
+        {
+          "entity_id": "maintenance_cart",
+          "name": "Street Maintenance Cart",
+          "sprite": "maintenance_cart",
+          "interaction": "maintenance_cart",
+          "x": 560,
+          "y": 262,
+          "w": 136,
+          "h": 88,
+          "stand_x": 530,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_hub",
+      "era": 1882,
+      "short_label": "1882 Hub",
+      "title": "Iolani Palace (1882)",
+      "subtitle": "Historic Honolulu — Charter Signing Crisis",
+      "bg_asset": "assets/packs/us_hi_honolulu/bg_past_hub.svg",
+      "map_node_id": "node_past_hub",
+      "sam_default": {
+        "x": 292,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_alley",
+          "target_screen": "past_alley",
+          "label": "Walk to 1882 Back Alley",
+          "x": 832,
+          "y": 348,
+          "w": 112,
+          "h": 48,
+          "stand_x": 814,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Return to 2026 Plaza",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 16,
+          "y": 208,
+          "w": 80,
+          "h": 140,
+          "stand_x": 112,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shop_rag",
+          "name": "Oily Shop Rag",
+          "sprite": "shop_rag",
+          "interaction": "shop_rag",
+          "x": 114,
+          "y": 298,
+          "w": 48,
+          "h": 36,
+          "stand_x": 138,
+          "stand_y": 348,
+          "visible_if": "!HAS_TOOK_RAG"
+        },
+        {
+          "entity_id": "mechanic",
+          "name": "Honolulu Master Mechanic",
+          "sprite": "mechanic",
+          "interaction": "mechanic",
+          "x": 186,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 218,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "hupmobile",
+          "name": "1882 Touring Carriage",
+          "sprite": "hupmobile",
+          "interaction": "hupmobile",
+          "x": 332,
+          "y": 238,
+          "w": 184,
+          "h": 102,
+          "stand_x": 422,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "x": 352,
+              "stand_x": 444
+            }
+          }
+        },
+        {
+          "entity_id": "george_halas",
+          "name": "Board Treasurer",
+          "sprite": "george_halas",
+          "interaction": "george_halas",
+          "x": 536,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 568,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "jim_thorpe",
+          "name": "Chief Delegate",
+          "sprite": "jim_thorpe",
+          "interaction": "jim_thorpe",
+          "x": 676,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 708,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "ralph_hay",
+          "name": "Honolulu Civic Chair",
+          "sprite": "ralph_hay",
+          "interaction": "ralph_hay",
+          "x": 746,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 778,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "diebold_safe",
+          "name": "Honolulu Iron Safe",
+          "sprite": "diebold_safe",
+          "interaction": "diebold_safe",
+          "x": 824,
+          "y": 204,
+          "w": 114,
+          "h": 132,
+          "stand_x": 804,
+          "stand_y": 352
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_alley",
+      "era": 1882,
+      "short_label": "1882 Alley",
+      "title": "Royal Hawaiian Hotel Back Alley (1882)",
+      "subtitle": "Historic Honolulu Service Corridor",
+      "bg_asset": "assets/packs/us_hi_honolulu/bg_past_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 248,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_hub",
+          "target_screen": "past_hub",
+          "label": "Back to Iolani Palace",
+          "x": 18,
+          "y": 344,
+          "w": 122,
+          "h": 50,
+          "stand_x": 162,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "speakeasy_door",
+          "name": "Royal Hawaiian Hotel Back Door",
+          "sprite": "speakeasy_door",
+          "interaction": "speakeasy_door",
+          "x": 136,
+          "y": 162,
+          "w": 86,
+          "h": 174,
+          "stand_x": 244,
+          "stand_y": 350
+        },
+        {
+          "entity_id": "mop_pail",
+          "name": "Empty Tin Mop Pail",
+          "sprite": "mop_pail",
+          "interaction": "mop_pail",
+          "x": 258,
+          "y": 292,
+          "w": 52,
+          "h": 52,
+          "stand_x": 284,
+          "stand_y": 352,
+          "visible_if": "!HAS_TOOK_PAIL"
+        },
+        {
+          "entity_id": "muddy_plate",
+          "name": "Muddy Brass Plate",
+          "sprite": "muddy_plate",
+          "interaction": "muddy_plate",
+          "x": 562,
+          "y": 334,
+          "w": 64,
+          "h": 38,
+          "stand_x": 540,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "parks_worker",
+          "name": "Honolulu Parks Worker",
+          "sprite": "parks_worker",
+          "interaction": "parks_worker",
+          "x": 720,
+          "y": 228,
+          "w": 64,
+          "h": 115,
+          "stand_x": 696,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    }
+  ],
+  "map_nodes": [
+    {
+      "node_id": "node_present_plaza",
+      "label": "Downtown Honolulu…",
+      "district": "Downtown Honolulu",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_plaza"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Civic plaza anchor housing Sam's Chrono-Booth, Honolulu Iron Works kiosk, and Honolulu's estate lockbox.",
+      "x": 316.8,
+      "y": 165.3
+    },
+    {
+      "node_id": "node_historic_alley",
+      "label": "Royal Hawaiian Hotel",
+      "district": "2259 Kalakaua Ave",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_alley",
+        "1882": "past_alley"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!FLAG_REFRESHMENTS_DELIVERED",
+      "restored_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "description": "Historic Honolulu landmark (1927) connecting 2026 lore to 1882.",
+      "x": 337.6,
+      "y": 279.3
+    },
+    {
+      "node_id": "node_past_hub",
+      "label": "Iolani Palace",
+      "district": "1882 Civic Site",
+      "act_number": 1,
+      "era_screens": {
+        "1882": "past_hub"
+      },
+      "unlock_flag": "CHRONO_UNLOCKED",
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "1882 American Florentine royal residence of Hawaii's monarchs in downtown Honolulu.",
+      "x": 504.0,
+      "y": 254.0
+    }
+  ],
+  "history_cards": [
+    {
+      "card_id": "card_act1_1",
+      "act_number": 1,
+      "year": 1926,
+      "title": "Aloha Tower",
+      "landmark": "Aloha Tower (Honolulu, Hawaii)",
+      "summary": "1926 Art Deco harbor clocktower greeting ocean liners arriving at Pier 9 in Honolulu Harbor.",
+      "fun_fact": "Documented Honolulu heritage (1926).",
+      "source_url": "https://en.wikipedia.org/wiki/Aloha_Tower",
+      "unlock_flag": "TIMELINE_RESTORED"
+    },
+    {
+      "card_id": "card_act1_2",
+      "act_number": 1,
+      "year": 1882,
+      "title": "Iolani Palace",
+      "landmark": "Iolani Palace (Honolulu, Hawaii)",
+      "summary": "1882 American Florentine royal residence of Hawaii's monarchs in downtown Honolulu.",
+      "fun_fact": "Documented Honolulu heritage (1882).",
+      "source_url": "https://en.wikipedia.org/wiki/%CA%BBIolani_Palace",
+      "unlock_flag": "VISITED_PAST_HUB"
+    },
+    {
+      "card_id": "card_act1_3",
+      "act_number": 1,
+      "year": 1852,
+      "title": "Honolulu Iron Works — sugar-mill brass governor",
+      "landmark": "Honolulu Iron Works — sugar-mill brass governor (Honolulu, Hawaii)",
+      "summary": "Historic 1852 Honolulu foundry engineering industrial cane-sugar milling equipment.",
+      "fun_fact": "Documented Honolulu heritage (1852).",
+      "source_url": "https://en.wikipedia.org/wiki/Honolulu_Iron_Works",
+      "unlock_flag": "FLAG_SEATING_FIXED"
+    },
+    {
+      "card_id": "card_act1_4",
+      "act_number": 1,
+      "year": 1927,
+      "title": "Royal Hawaiian Hotel",
+      "landmark": "Royal Hawaiian Hotel (Honolulu, Hawaii)",
+      "summary": "1927 pink Spanish-Moorish oceanfront hotel known as the Pink Palace of the Pacific.",
+      "fun_fact": "Documented Honolulu heritage (1927).",
+      "source_url": "https://en.wikipedia.org/wiki/Royal_Hawaiian_Hotel",
+      "unlock_flag": "VISITED_PRESENT_ALLEY"
+    },
+    {
+      "card_id": "card_act1_5",
+      "act_number": 1,
+      "year": 1804,
+      "title": "Kamehameha I (1804) & Kukui Candlenut Tree",
+      "landmark": "Kamehameha I (1804) & Kukui Candlenut Tree (Honolulu, Hawaii)",
+      "summary": "Honolulu was founded in 1804 by Kamehameha I; paired with regional shade tree (Kukui Candlenut Tree).",
+      "fun_fact": "Documented Honolulu heritage (1804).",
+      "source_url": "https://en.wikipedia.org/wiki/Honolulu%2C_Hawaii",
+      "unlock_flag": "KNOWS_SAFE_COMBO"
+    },
+    {
+      "card_id": "card_act1_6",
+      "act_number": 1,
+      "year": 1804,
+      "title": "Downtown Honolulu Historic District",
+      "landmark": "Downtown Honolulu Historic District (Honolulu, Hawaii)",
+      "summary": "Aloha Tower Art Deco cream clocktower on Honolulu Harbor pier, Iolani Palace royal verandas & cupola, Diamond Head volcanic crater silhouette, and tropical palms.",
+      "fun_fact": "Documented Honolulu heritage (1804).",
+      "source_url": "https://en.wikipedia.org/wiki/Honolulu%2C_Hawaii",
+      "unlock_flag": "VISITED_PRESENT_PLAZA"
+    }
+  ],
+  "templates": {
+    "FOUNDING_EVENT_NODE": {
+      "template_type": "HUB_CRISIS_RULE_OF_THREE",
+      "screen_id": "past_hub",
+      "present_counterpart_screen_id": "present_plaza",
+      "historical_payload": {
+        "event_date": "September 17, 1882",
+        "venue_name": "Iolani Palace",
+        "modern_site_name": "Downtown Honolulu Plaza",
+        "host_npc": {
+          "id": "npc_ralph_hay",
+          "name": "Honolulu Civic Chair",
+          "role": "Event Organizer",
+          "personality_tags": [
+            "frantic",
+            "proud"
+          ]
+        },
+        "vip_npcs": [
+          {
+            "id": "npc_jim_thorpe",
+            "name": "Chief Delegate",
+            "role": "Keynote Signer",
+            "personality_tags": [
+              "deadpan",
+              "thirsty"
+            ]
+          },
+          {
+            "id": "npc_george_halas",
+            "name": "Board Treasurer",
+            "role": "Charter Witness",
+            "personality_tags": [
+              "intense"
+            ]
+          }
+        ],
+        "locked_container": {
+          "object_id": "obj_diebold_safe",
+          "name": "Honolulu Iron Safe",
+          "local_connection": "Historic vault in Honolulu, Hawaii",
+          "contents_item_id": "item_blank_charter",
+          "combination_code": "18-04-82",
+          "combination_digits": [
+            18,
+            4,
+            82
+          ],
+          "combination_lore": "1804 (Honolulu founded) & 1882 (Iolani Palace)"
+        }
+      },
+      "win_conditions": {
+        "required_flags": [
+          "FLAG_SEATING_FIXED",
+          "FLAG_REFRESHMENTS_DELIVERED",
+          "FLAG_CHARTER_RETRIEVED"
+        ],
+        "on_complete_event": "trigger_act1_climax_restore_timeline"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "template_type": "PRESENT_TO_PAST_MECHANICAL_TRANSFER",
+      "resolves_flag": "FLAG_SEATING_FIXED",
+      "historical_payload": {
+        "broken_prop_past": {
+          "object_id": "obj_hupmobile_1920",
+          "name": "1882 Touring Carriage",
+          "problem_description": "Seized front axle jammed in the doorway."
+        },
+        "mechanic_npc_id": "npc_showroom_mechanic",
+        "mechanic_name": "Honolulu Master Mechanic",
+        "local_manufacturer": {
+          "company_name": "Honolulu Iron Works",
+          "founding_city_year": 1852,
+          "founder_name": "David Weston",
+          "kiosk_label": "MADE IN HONOLULU: HONOLULU IRON WORKS"
+        },
+        "required_items": [
+          {
+            "item_id": "item_timken_bearing",
+            "display_name": "Honolulu Iron Works Sugar-Mill Brass Governor",
+            "found_era": "present",
+            "found_location_id": "obj_made_in_canton_kiosk"
+          },
+          {
+            "item_id": "item_timken_grease",
+            "display_name": "Heavy Machine Grease",
+            "found_era": "present",
+            "found_location_id": "obj_alley_maintenance_cart"
+          }
+        ],
+        "combined_item": {
+          "item_id": "item_greased_bearing",
+          "display_name": "Greased Sugar-Mill Brass Governor"
+        }
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "template_type": "FUTURE_LORE_TO_PAST_PASSWORD",
+      "resolves_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "historical_payload": {
+        "business_name": "Royal Hawaiian Hotel",
+        "established_year": 1927,
+        "street_address": "2259 Kalakaua Ave",
+        "era_obstacle": "Historic Alley Gatekeeper (1882)",
+        "present_clue_object": {
+          "object_id": "obj_framed_historic_menu",
+          "clue_text": "1882 Local Lore: Regulars whispered 'Honolulu Royal Sarsaparilla' at the alley door for a cold tin pail of Honolulu brew.",
+          "unlocks_knowledge_flag": "KNOWS_SPEAKEASY_PASSWORD"
+        },
+        "past_gatekeeper": {
+          "npc_id": "npc_benders_bartender",
+          "name": "Alley Bartender",
+          "correct_password": "Honolulu Royal Sarsaparilla",
+          "required_container_item_id": "item_empty_mop_pail",
+          "reward_item_id": "item_beer_pail",
+          "reward_display_name": "Pail of Honolulu Brew"
+        }
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "template_type": "PAST_ACTION_TO_PRESENT_ENV_CHANGE",
+      "resolves_flag": "FLAG_CHARTER_RETRIEVED",
+      "historical_payload": {
+        "city_founder": {
+          "name": "Kamehameha I",
+          "founding_year": 1804,
+          "occupation": "City Founder"
+        },
+        "regional_tree_species": "Kukui Candlenut Tree",
+        "present_blocked_prop": {
+          "object_id": "obj_archive_lockbox",
+          "name": "Honolulu Estate Archive Lockbox",
+          "blocker_description": "Crushed shut by 100-year-old Kukui Candlenut Tree roots.",
+          "unblocked_clue_flag": "KNOWS_SAFE_COMBO"
+        },
+        "past_trigger_objects": {
+          "dirty_object_id": "obj_muddy_plate",
+          "cleaning_item_id": "item_oily_shop_rag",
+          "revealed_object_name": "1804 Kamehameha I Survey Marker",
+          "worker_npc_id": "npc_parks_worker",
+          "worker_name": "Honolulu Parks Worker"
+        }
+      }
+    }
+  },
+  "items": {
+    "item_quarter": {
+      "id": "item_quarter",
+      "name": "Pocket Quarter",
+      "icon": "🪙",
+      "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
+    },
+    "item_timken_grease": {
+      "id": "item_timken_grease",
+      "name": "Heavy Machine Grease",
+      "icon": "🛢️",
+      "desc": "Industrial lubricant used across Honolulu's historic workshops."
+    },
+    "item_hupmobile_emblem": {
+      "id": "item_hupmobile_emblem",
+      "name": "1882 Honolulu Brass Emblem",
+      "icon": "🛡️",
+      "desc": "Original 1882 brass emblem. Locks Sam's Chrono-Booth onto 1882."
+    },
+    "item_timken_bearing": {
+      "id": "item_timken_bearing",
+      "name": "Honolulu Iron Works Sugar-Mill Brass Governor",
+      "icon": "⚙️",
+      "desc": "Souvenir sugar-mill brass governor crafted by Honolulu Iron Works in Honolulu. Needs grease."
+    },
+    "item_greased_bearing": {
+      "id": "item_greased_bearing",
+      "name": "Greased Sugar-Mill Brass Governor",
+      "icon": "✨",
+      "desc": "Lubricated Honolulu Iron Works part ready for the 1882 carriage axle."
+    },
+    "item_oily_shop_rag": {
+      "id": "item_oily_shop_rag",
+      "name": "Oily Shop Rag",
+      "icon": "🧻",
+      "desc": "Wipes century-old mud off buried brass survey markers."
+    },
+    "item_empty_mop_pail": {
+      "id": "item_empty_mop_pail",
+      "name": "Empty Tin Mop Pail",
+      "icon": "🪣",
+      "desc": "Clean tin pail from Royal Hawaiian Hotel's 1882 alley."
+    },
+    "item_beer_pail": {
+      "id": "item_beer_pail",
+      "name": "Pail of Honolulu Brew",
+      "icon": "🍺",
+      "desc": "Ice-cold local refreshment from Royal Hawaiian Hotel."
+    },
+    "item_blank_charter": {
+      "id": "item_blank_charter",
+      "name": "Honolulu Historic Charter",
+      "icon": "📜",
+      "desc": "Official 1882 civic charter locked inside the Honolulu Iron Safe."
+    }
+  },
+  "dialogue": {
+    "intro_banner": "SPARK! FIZZLE! Your Honolulu Iron Works Chronometer Works Chrono-Booth hiccups, and across Honolulu, Aloha Tower flickers into the 'Honolulu Miniature Turnip Wax Museum'!",
+    "showroom_intro": [
+      {
+        "speaker": "Honolulu Civic Chair",
+        "text": "Don't leave! We are moments away from signing Honolulu's 1882 charter at Iolani Palace, and I already practiced my fancy signature!"
+      },
+      {
+        "speaker": "Board Treasurer",
+        "text": "The touring carriage is wedged in the doorway like a cork in a bottle, so there's nowhere to sit!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "And it's so sweltering in here my mustache is wilting! Bring us a cold pail from the back alley and crack that iron safe!"
+      }
+    ],
+    "tour_guide": {
+      "glitched": "Help! My Visit Honolulu guide swears Aloha Tower is now the 'Honolulu Miniature Turnip Wax Museum'! Check Royal Hawaiian Hotel Alley for an 1882 emblem to lock your Chrono-Booth, before I have to sell turnip postcards!",
+      "restored": "Amazing! Aloha Tower is back on the Honolulu skyline, and not a waxy turnip in sight!"
+    },
+    "ralph_hay": {
+      "greeting_default": "Quick, traveler! Help save Honolulu's 1882 charter meeting at Iolani Palace before everyone remembers they have hobbies!",
+      "greeting_progress": "Great headway! Clear the remaining blockers and we can sign this charter before my pen dries out!",
+      "options": [
+        {
+          "id": "nfl_name",
+          "label": "Why is Aloha Tower flickering in 2026?",
+          "lines": [
+            {
+              "speaker": "Honolulu Civic Chair",
+              "text": "If this 1882 charter fails, Honolulu's timeline unravels like a cheap sweater! Grab that oily shop rag off the counter if it helps; it's certainly not helping the counter!"
+            }
+          ]
+        },
+        {
+          "id": "hupmobile",
+          "hide_if": "FLAG_SEATING_FIXED",
+          "label": "Why is the touring carriage jammed in the doorway?",
+          "lines": [
+            {
+              "speaker": "Honolulu Civic Chair",
+              "text": "Busted axle! Only a greased sugar-mill brass governor from Honolulu Iron Works can free it for seating, and believe me, I've tried begging!"
+            }
+          ]
+        },
+        {
+          "id": "safe",
+          "hide_if": "FLAG_CHARTER_RETRIEVED",
+          "label": "What's the safe combination?",
+          "lines": [
+            {
+              "speaker": "Honolulu Civic Chair",
+              "text": "It's based on Honolulu's 1804 founding and 1882. I'd forget my own hat, so the backup ledger is inside my estate lockbox by the plaza!"
+            }
+          ]
+        },
+        {
+          "id": "refreshments",
+          "hide_if": "FLAG_REFRESHMENTS_DELIVERED",
+          "label": "Where can we find cold refreshments?",
+          "lines": [
+            {
+              "speaker": "Honolulu Civic Chair",
+              "text": "Try Royal Hawaiian Hotel's back alley door, if you know their secret 1882 password! Sadly, \"pretty please\" isn't it."
+            }
+          ]
+        }
+      ]
+    },
+    "jim_thorpe": {
+      "before_beer": "Bring me a cold tin pail from Royal Hawaiian Hotel Alley and I'll stay for the vote! My civic duty runs on refreshments.",
+      "on_beer": "Now THAT tastes like genuine 'Honolulu Royal Sarsaparilla'! We're staying, and I may even read the fine print!",
+      "after_beer": "Ahh, refreshing! Now get that iron safe open while I'm still in a voting mood!"
+    },
+    "george_halas": {
+      "before_car": "Fix that jammed touring carriage so we have proper running-board seating! I refuse to make history standing up!",
+      "after_car": "Now this is executive seating! Bring out the charter, and possibly a cushion!"
+    },
+    "mechanic": {
+      "before_fix": "Bring me a greased sugar-mill brass governor from Honolulu Iron Works! I've tried kicking it, and that's my whole backup plan.",
+      "need_grease": "Ah, genuine Honolulu Iron Works craftsmanship! But coat that sugar-mill brass governor in heavy machine grease first; it squeaks louder than my knees!",
+      "on_fix": "Fits like a dream! Rolling the carriage inside, so mind your toes!"
+    },
+    "bartender": {
+      "no_password": "Back-alley rule, kid. No secret password, no pour, and no, puppy-dog eyes don't count!",
+      "need_pail": "So you know 'Honolulu Royal Sarsaparilla'! Bring me an empty tin pail to fill, unless you plan on using your hat.",
+      "on_pour": "One cold tin pail coming up! Keep it discreet, and try not to slosh suspiciously.",
+      "after_pour": "Good luck over at Iolani Palace, kid. If anyone asks, I'm a potted plant."
+    },
+    "parks_worker": {
+      "before_pin": "City orders: plant this Kukui Candlenut Tree sapling right here in the alley patch. I don't question the paperwork, I just water it.",
+      "on_pin": "WHOA! That's Kamehameha I's 1804 survey marker (Kamehameha I Survey Marker)! I'm replanting this sapling across the alley before history files a complaint!",
+      "after_pin": "Safely replanted across the alley! The sapling says it prefers the view."
+    },
+    "victory": [
+      {
+        "speaker": "Sam",
+        "text": "One official Honolulu Charter, fresh out of the Honolulu Iron Safe and only slightly musty!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "Signed and sealed! Aloha Tower and Honolulu's 1882 timeline are saved, and the turnips have been asked to leave quietly!"
+      }
+    ]
+  },
+  "act2_hook": "CHRONOMETER ALERT: NEW TEMPORAL ANOMALY DETECTED IN HONOLULU, HAWAII!"
+}

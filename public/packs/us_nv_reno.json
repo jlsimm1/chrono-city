@@ -1,0 +1,926 @@
+{
+  "$schema": "./schema-v2.json",
+  "schema_version": 2,
+  "pack_id": "us_nv_reno",
+  "architectural_theme": "mountain_rail",
+  "palette_seed": {
+    "sky_present": "#5E86B5",
+    "sky_past": "#CEB492",
+    "masonry_primary": "#6E5A4F",
+    "masonry_secondary": "#4E6151",
+    "accent_metal": "#C27D38",
+    "foliage": "#2A543B",
+    "neon_sign": "#E69F00"
+  },
+  "theme_metadata": {
+    "architectural_theme": "mountain_rail",
+    "theme_label": "Mountain Rail & Timber Depot",
+    "palette_seed": {
+      "sky_present": "#5E86B5",
+      "sky_past": "#CEB492",
+      "masonry_primary": "#6E5A4F",
+      "masonry_secondary": "#4E6151",
+      "accent_metal": "#C27D38",
+      "foliage": "#2A543B",
+      "neon_sign": "#E69F00"
+    },
+    "motif_hints": [
+      "stone_rail_depot",
+      "ridge_silhouette",
+      "timber_water_tower",
+      "iron_trestle_bridge"
+    ]
+  },
+  "city_metadata": {
+    "city_name": "Reno",
+    "state_region": "Nevada",
+    "act_title": "Act 1: The Reno Charter Crisis",
+    "subtitle": "Washoe County Courthouse (1910) & Reno Arch",
+    "coordinates": {
+      "lat": 39.5296,
+      "lng": -119.8138
+    },
+    "eras": {
+      "present_year": 2026,
+      "past_year": 1910,
+      "past_years": [
+        1910
+      ]
+    },
+    "time_machine_core": {
+      "historic_brand": "Central Pacific Reno Roundhouse Chronometer Works",
+      "flavor_text": "Salvaged 1910 chronometer calibrated for Reno, Nevada."
+    },
+    "threatened_modern_landmark": {
+      "real_name": "Reno Arch",
+      "glitched_name": "Reno Competitive Origami Dome"
+    },
+    "anchor_item_name": "1910 Reno Brass Emblem",
+    "tour_guide_org": "Visit Reno",
+    "architectural_theme": "mountain_rail",
+    "palette_seed": {
+      "sky_present": "#5E86B5",
+      "sky_past": "#CEB492",
+      "masonry_primary": "#6E5A4F",
+      "masonry_secondary": "#4E6151",
+      "accent_metal": "#C27D38",
+      "foliage": "#2A543B",
+      "neon_sign": "#E69F00"
+    },
+    "motif_hints": [
+      "stone_rail_depot",
+      "ridge_silhouette",
+      "timber_water_tower",
+      "iron_trestle_bridge"
+    ]
+  },
+  "acts": [
+    {
+      "act_id": "act_1",
+      "act_number": 1,
+      "title": "Act 1: The Reno Charter Crisis",
+      "subtitle": "Washoe County Courthouse (1910) & Reno Arch",
+      "default_screen": "present_plaza",
+      "available_eras": [
+        2026,
+        1910
+      ],
+      "screens": [
+        "present_plaza",
+        "present_alley",
+        "past_hub",
+        "past_alley"
+      ],
+      "completion_flag": "TIMELINE_RESTORED",
+      "next_act_id": null,
+      "locked": false
+    }
+  ],
+  "screens": [
+    {
+      "screen_id": "present_plaza",
+      "era": 2026,
+      "short_label": "2026 Plaza",
+      "title": "Downtown Reno Plaza (2026)",
+      "subtitle": "Downtown Reno, Nevada — Landmark Watch: Reno Arch",
+      "bg_asset": null,
+      "map_node_id": "node_present_plaza",
+      "sam_default": {
+        "x": 224,
+        "y": 356
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_alley",
+          "target_screen": "present_alley",
+          "label": "Walk to Riverside Hotel Alley",
+          "x": 822,
+          "y": 320,
+          "w": 116,
+          "h": 52,
+          "stand_x": 800,
+          "stand_y": 356
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Chrono-Booth (Central Pacific Reno Roundhouse Chronometer Works)",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "tour_guide",
+          "name": "Visit Reno Tour Guide",
+          "sprite": "tour_guide",
+          "interaction": "tour_guide",
+          "x": 334,
+          "y": 232,
+          "w": 64,
+          "h": 115,
+          "stand_x": 304,
+          "stand_y": 352
+        },
+        {
+          "entity_id": "kiosk",
+          "name": "MADE IN RENO: CENTRAL PACIFIC RENO ROUNDHOUSE Kiosk",
+          "sprite": "kiosk",
+          "interaction": "kiosk",
+          "x": 438,
+          "y": 210,
+          "w": 138,
+          "h": 134,
+          "stand_x": 507,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "archive_lockbox",
+          "name": "Reno Estate Archive Lockbox",
+          "sprite": "archive_lockbox",
+          "interaction": "archive_lockbox",
+          "x": 682,
+          "y": 298,
+          "w": 66,
+          "h": 50,
+          "stand_x": 650,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "buckeye_tree",
+          "name": "Giant Single-leaf Pinyon",
+          "sprite": "buckeye_tree",
+          "interaction": "buckeye_tree",
+          "x": 632,
+          "y": 162,
+          "w": 168,
+          "h": 184,
+          "stand_x": 608,
+          "stand_y": 354,
+          "state_overrides": {
+            "WORLD_TREE_MOVED": {
+              "x": 168,
+              "w": 156,
+              "stand_x": 246
+            }
+          }
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "present_alley",
+      "era": 2026,
+      "short_label": "2026 Alley",
+      "title": "Riverside Hotel & Historic Alley (2026)",
+      "subtitle": "17 S Virginia St — Record Since 1927",
+      "bg_asset": "assets/packs/us_nv_reno/bg_present_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 212,
+        "y": 360
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_plaza",
+          "target_screen": "present_plaza",
+          "label": "Back to Downtown Reno Plaza",
+          "x": 20,
+          "y": 344,
+          "w": 126,
+          "h": 50,
+          "stand_x": 170,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "historic_menu",
+          "name": "Framed Historic Notice (1927)",
+          "sprite": "historic_menu",
+          "interaction": "historic_menu",
+          "x": 760,
+          "y": 120,
+          "w": 122,
+          "h": 94,
+          "stand_x": 734,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shadowbox",
+          "name": "Rusted 1910 Shadowbox",
+          "sprite": "shadowbox",
+          "interaction": "shadowbox",
+          "x": 274,
+          "y": 184,
+          "w": 112,
+          "h": 98,
+          "stand_x": 330,
+          "stand_y": 348
+        },
+        {
+          "entity_id": "maintenance_cart",
+          "name": "Street Maintenance Cart",
+          "sprite": "maintenance_cart",
+          "interaction": "maintenance_cart",
+          "x": 560,
+          "y": 262,
+          "w": 136,
+          "h": 88,
+          "stand_x": 530,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_hub",
+      "era": 1910,
+      "short_label": "1910 Hub",
+      "title": "Washoe County Courthouse (1910)",
+      "subtitle": "Historic Reno — Charter Signing Crisis",
+      "bg_asset": "assets/packs/us_nv_reno/bg_past_hub.svg",
+      "map_node_id": "node_past_hub",
+      "sam_default": {
+        "x": 292,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_alley",
+          "target_screen": "past_alley",
+          "label": "Walk to 1910 Back Alley",
+          "x": 832,
+          "y": 348,
+          "w": 112,
+          "h": 48,
+          "stand_x": 814,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Return to 2026 Plaza",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 16,
+          "y": 208,
+          "w": 80,
+          "h": 140,
+          "stand_x": 112,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shop_rag",
+          "name": "Oily Shop Rag",
+          "sprite": "shop_rag",
+          "interaction": "shop_rag",
+          "x": 114,
+          "y": 298,
+          "w": 48,
+          "h": 36,
+          "stand_x": 138,
+          "stand_y": 348,
+          "visible_if": "!HAS_TOOK_RAG"
+        },
+        {
+          "entity_id": "mechanic",
+          "name": "Reno Master Mechanic",
+          "sprite": "mechanic",
+          "interaction": "mechanic",
+          "x": 186,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 218,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "hupmobile",
+          "name": "1910 Touring Carriage",
+          "sprite": "hupmobile",
+          "interaction": "hupmobile",
+          "x": 332,
+          "y": 238,
+          "w": 184,
+          "h": 102,
+          "stand_x": 422,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "x": 352,
+              "stand_x": 444
+            }
+          }
+        },
+        {
+          "entity_id": "george_halas",
+          "name": "Board Treasurer",
+          "sprite": "george_halas",
+          "interaction": "george_halas",
+          "x": 536,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 568,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "jim_thorpe",
+          "name": "Chief Delegate",
+          "sprite": "jim_thorpe",
+          "interaction": "jim_thorpe",
+          "x": 676,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 708,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "ralph_hay",
+          "name": "Reno Civic Chair",
+          "sprite": "ralph_hay",
+          "interaction": "ralph_hay",
+          "x": 746,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 778,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "diebold_safe",
+          "name": "Reno Iron Safe",
+          "sprite": "diebold_safe",
+          "interaction": "diebold_safe",
+          "x": 824,
+          "y": 204,
+          "w": 114,
+          "h": 132,
+          "stand_x": 804,
+          "stand_y": 352
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_alley",
+      "era": 1910,
+      "short_label": "1910 Alley",
+      "title": "Riverside Hotel Back Alley (1910)",
+      "subtitle": "Historic Reno Service Corridor",
+      "bg_asset": "assets/packs/us_nv_reno/bg_past_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 248,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_hub",
+          "target_screen": "past_hub",
+          "label": "Back to Washoe County Courthouse",
+          "x": 18,
+          "y": 344,
+          "w": 122,
+          "h": 50,
+          "stand_x": 162,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "speakeasy_door",
+          "name": "Riverside Hotel Back Door",
+          "sprite": "speakeasy_door",
+          "interaction": "speakeasy_door",
+          "x": 136,
+          "y": 162,
+          "w": 86,
+          "h": 174,
+          "stand_x": 244,
+          "stand_y": 350
+        },
+        {
+          "entity_id": "mop_pail",
+          "name": "Empty Tin Mop Pail",
+          "sprite": "mop_pail",
+          "interaction": "mop_pail",
+          "x": 258,
+          "y": 292,
+          "w": 52,
+          "h": 52,
+          "stand_x": 284,
+          "stand_y": 352,
+          "visible_if": "!HAS_TOOK_PAIL"
+        },
+        {
+          "entity_id": "muddy_plate",
+          "name": "Muddy Brass Plate",
+          "sprite": "muddy_plate",
+          "interaction": "muddy_plate",
+          "x": 562,
+          "y": 334,
+          "w": 64,
+          "h": 38,
+          "stand_x": 540,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "parks_worker",
+          "name": "Reno Parks Worker",
+          "sprite": "parks_worker",
+          "interaction": "parks_worker",
+          "x": 720,
+          "y": 228,
+          "w": 64,
+          "h": 115,
+          "stand_x": 696,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    }
+  ],
+  "map_nodes": [
+    {
+      "node_id": "node_present_plaza",
+      "label": "Downtown Reno Plaza",
+      "district": "Downtown Reno",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_plaza"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Civic plaza anchor housing Sam's Chrono-Booth, Central Pacific Reno Roundhouse kiosk, and Reno's estate lockbox.",
+      "x": 316.8,
+      "y": 165.3
+    },
+    {
+      "node_id": "node_historic_alley",
+      "label": "Riverside Hotel",
+      "district": "17 S Virginia St",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_alley",
+        "1910": "past_alley"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!FLAG_REFRESHMENTS_DELIVERED",
+      "restored_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "description": "Historic Reno landmark (1927) connecting 2026 lore to 1910.",
+      "x": 337.6,
+      "y": 279.3
+    },
+    {
+      "node_id": "node_past_hub",
+      "label": "Washoe County…",
+      "district": "1910 Civic Site",
+      "act_number": 1,
+      "era_screens": {
+        "1910": "past_hub"
+      },
+      "unlock_flag": "CHRONO_UNLOCKED",
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "1910 Classical Revival sandstone and copper-domed courthouse on South Virginia Street.",
+      "x": 504.0,
+      "y": 254.0
+    }
+  ],
+  "history_cards": [
+    {
+      "card_id": "card_act1_1",
+      "act_number": 1,
+      "year": 1926,
+      "title": "Reno Arch",
+      "landmark": "Reno Arch (Reno, Nevada)",
+      "summary": "1926 illuminated Virginia Street welcome arch reading 'The Biggest Little City in the World'.",
+      "fun_fact": "Documented Reno heritage (1926).",
+      "source_url": "https://en.wikipedia.org/wiki/Reno_Arch",
+      "unlock_flag": "TIMELINE_RESTORED"
+    },
+    {
+      "card_id": "card_act1_2",
+      "act_number": 1,
+      "year": 1910,
+      "title": "Washoe County Courthouse",
+      "landmark": "Washoe County Courthouse (Reno, Nevada)",
+      "summary": "1910 Classical Revival sandstone and copper-domed courthouse on South Virginia Street.",
+      "fun_fact": "Documented Reno heritage (1910).",
+      "source_url": "https://en.wikipedia.org/wiki/Washoe_County_Courthouse",
+      "unlock_flag": "VISITED_PAST_HUB"
+    },
+    {
+      "card_id": "card_act1_3",
+      "act_number": 1,
+      "year": 1868,
+      "title": "Central Pacific Reno Roundhouse — rotary plow brass coupling",
+      "landmark": "Central Pacific Reno Roundhouse — rotary plow brass coupling (Reno, Nevada)",
+      "summary": "1868 Truckee Meadows rail division workshops serving Sierra Nevada mountain grades.",
+      "fun_fact": "Documented Reno heritage (1868).",
+      "source_url": "https://en.wikipedia.org/wiki/Reno,_Nevada",
+      "unlock_flag": "FLAG_SEATING_FIXED"
+    },
+    {
+      "card_id": "card_act1_4",
+      "act_number": 1,
+      "year": 1927,
+      "title": "Riverside Hotel",
+      "landmark": "Riverside Hotel (Reno, Nevada)",
+      "summary": "1927 red-brick Gothic Revival landmark hotel beside the Truckee River.",
+      "fun_fact": "Documented Reno heritage (1927).",
+      "source_url": "https://en.wikipedia.org/wiki/Riverside_Hotel_(Reno,_Nevada)",
+      "unlock_flag": "VISITED_PRESENT_ALLEY"
+    },
+    {
+      "card_id": "card_act1_5",
+      "act_number": 1,
+      "year": 1868,
+      "title": "Myron Lake (1868) & Single-leaf Pinyon",
+      "landmark": "Myron Lake (1868) & Single-leaf Pinyon (Reno, Nevada)",
+      "summary": "Reno was founded in 1868 by Myron Lake; paired with regional shade tree (Single-leaf Pinyon).",
+      "fun_fact": "Documented Reno heritage (1868).",
+      "source_url": "https://en.wikipedia.org/wiki/Reno%2C_Nevada",
+      "unlock_flag": "KNOWS_SAFE_COMBO"
+    },
+    {
+      "card_id": "card_act1_6",
+      "act_number": 1,
+      "year": 1868,
+      "title": "Downtown Reno Historic District",
+      "landmark": "Downtown Reno Historic District (Reno, Nevada)",
+      "summary": "Sierra Nevada snow-dusted peaks, Virginia Street glowing neon Reno Arch, Truckee River stone-arch bridge beside red-brick Riverside Hotel, and Washoe County Courthouse copper dome.",
+      "fun_fact": "Documented Reno heritage (1868).",
+      "source_url": "https://en.wikipedia.org/wiki/Reno%2C_Nevada",
+      "unlock_flag": "VISITED_PRESENT_PLAZA"
+    }
+  ],
+  "templates": {
+    "FOUNDING_EVENT_NODE": {
+      "template_type": "HUB_CRISIS_RULE_OF_THREE",
+      "screen_id": "past_hub",
+      "present_counterpart_screen_id": "present_plaza",
+      "historical_payload": {
+        "event_date": "September 17, 1910",
+        "venue_name": "Washoe County Courthouse",
+        "modern_site_name": "Downtown Reno Plaza",
+        "host_npc": {
+          "id": "npc_ralph_hay",
+          "name": "Reno Civic Chair",
+          "role": "Event Organizer",
+          "personality_tags": [
+            "frantic",
+            "proud"
+          ]
+        },
+        "vip_npcs": [
+          {
+            "id": "npc_jim_thorpe",
+            "name": "Chief Delegate",
+            "role": "Keynote Signer",
+            "personality_tags": [
+              "deadpan",
+              "thirsty"
+            ]
+          },
+          {
+            "id": "npc_george_halas",
+            "name": "Board Treasurer",
+            "role": "Charter Witness",
+            "personality_tags": [
+              "intense"
+            ]
+          }
+        ],
+        "locked_container": {
+          "object_id": "obj_diebold_safe",
+          "name": "Reno Iron Safe",
+          "local_connection": "Historic vault in Reno, Nevada",
+          "contents_item_id": "item_blank_charter",
+          "combination_code": "18-68-10",
+          "combination_digits": [
+            18,
+            68,
+            10
+          ],
+          "combination_lore": "1868 (Reno founded) & 1910 (Washoe County Courthouse)"
+        }
+      },
+      "win_conditions": {
+        "required_flags": [
+          "FLAG_SEATING_FIXED",
+          "FLAG_REFRESHMENTS_DELIVERED",
+          "FLAG_CHARTER_RETRIEVED"
+        ],
+        "on_complete_event": "trigger_act1_climax_restore_timeline"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "template_type": "PRESENT_TO_PAST_MECHANICAL_TRANSFER",
+      "resolves_flag": "FLAG_SEATING_FIXED",
+      "historical_payload": {
+        "broken_prop_past": {
+          "object_id": "obj_hupmobile_1920",
+          "name": "1910 Touring Carriage",
+          "problem_description": "Seized front axle jammed in the doorway."
+        },
+        "mechanic_npc_id": "npc_showroom_mechanic",
+        "mechanic_name": "Reno Master Mechanic",
+        "local_manufacturer": {
+          "company_name": "Central Pacific Reno Roundhouse",
+          "founding_city_year": 1868,
+          "founder_name": "Central Pacific Rail Mechanics",
+          "kiosk_label": "MADE IN RENO: CENTRAL PACIFIC RENO ROUNDHOUSE"
+        },
+        "required_items": [
+          {
+            "item_id": "item_timken_bearing",
+            "display_name": "Central Pacific Reno Roundhouse Rotary Plow Brass Coupling",
+            "found_era": "present",
+            "found_location_id": "obj_made_in_canton_kiosk"
+          },
+          {
+            "item_id": "item_timken_grease",
+            "display_name": "Heavy Machine Grease",
+            "found_era": "present",
+            "found_location_id": "obj_alley_maintenance_cart"
+          }
+        ],
+        "combined_item": {
+          "item_id": "item_greased_bearing",
+          "display_name": "Greased Rotary Plow Brass Coupling"
+        }
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "template_type": "FUTURE_LORE_TO_PAST_PASSWORD",
+      "resolves_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "historical_payload": {
+        "business_name": "Riverside Hotel",
+        "established_year": 1927,
+        "street_address": "17 S Virginia St",
+        "era_obstacle": "Historic Alley Gatekeeper (1910)",
+        "present_clue_object": {
+          "object_id": "obj_framed_historic_menu",
+          "clue_text": "1910 Local Lore: Regulars whispered 'Reno Riverside Sarsaparilla' at the alley door for a cold tin pail of Reno brew.",
+          "unlocks_knowledge_flag": "KNOWS_SPEAKEASY_PASSWORD"
+        },
+        "past_gatekeeper": {
+          "npc_id": "npc_benders_bartender",
+          "name": "Alley Bartender",
+          "correct_password": "Reno Riverside Sarsaparilla",
+          "required_container_item_id": "item_empty_mop_pail",
+          "reward_item_id": "item_beer_pail",
+          "reward_display_name": "Pail of Reno Brew"
+        }
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "template_type": "PAST_ACTION_TO_PRESENT_ENV_CHANGE",
+      "resolves_flag": "FLAG_CHARTER_RETRIEVED",
+      "historical_payload": {
+        "city_founder": {
+          "name": "Myron Lake",
+          "founding_year": 1868,
+          "occupation": "City Founder"
+        },
+        "regional_tree_species": "Single-leaf Pinyon",
+        "present_blocked_prop": {
+          "object_id": "obj_archive_lockbox",
+          "name": "Reno Estate Archive Lockbox",
+          "blocker_description": "Crushed shut by 100-year-old Single-leaf Pinyon roots.",
+          "unblocked_clue_flag": "KNOWS_SAFE_COMBO"
+        },
+        "past_trigger_objects": {
+          "dirty_object_id": "obj_muddy_plate",
+          "cleaning_item_id": "item_oily_shop_rag",
+          "revealed_object_name": "1868 Myron Lake Survey Marker",
+          "worker_npc_id": "npc_parks_worker",
+          "worker_name": "Reno Parks Worker"
+        }
+      }
+    }
+  },
+  "items": {
+    "item_quarter": {
+      "id": "item_quarter",
+      "name": "Pocket Quarter",
+      "icon": "🪙",
+      "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
+    },
+    "item_timken_grease": {
+      "id": "item_timken_grease",
+      "name": "Heavy Machine Grease",
+      "icon": "🛢️",
+      "desc": "Industrial lubricant used across Reno's historic workshops."
+    },
+    "item_hupmobile_emblem": {
+      "id": "item_hupmobile_emblem",
+      "name": "1910 Reno Brass Emblem",
+      "icon": "🛡️",
+      "desc": "Original 1910 brass emblem. Locks Sam's Chrono-Booth onto 1910."
+    },
+    "item_timken_bearing": {
+      "id": "item_timken_bearing",
+      "name": "Central Pacific Reno Roundhouse Rotary Plow Brass Coupling",
+      "icon": "⚙️",
+      "desc": "Souvenir rotary plow brass coupling crafted by Central Pacific Reno Roundhouse in Reno. Needs grease."
+    },
+    "item_greased_bearing": {
+      "id": "item_greased_bearing",
+      "name": "Greased Rotary Plow Brass Coupling",
+      "icon": "✨",
+      "desc": "Lubricated Central Pacific Reno Roundhouse part ready for the 1910 carriage axle."
+    },
+    "item_oily_shop_rag": {
+      "id": "item_oily_shop_rag",
+      "name": "Oily Shop Rag",
+      "icon": "🧻",
+      "desc": "Wipes century-old mud off buried brass survey markers."
+    },
+    "item_empty_mop_pail": {
+      "id": "item_empty_mop_pail",
+      "name": "Empty Tin Mop Pail",
+      "icon": "🪣",
+      "desc": "Clean tin pail from Riverside Hotel's 1910 alley."
+    },
+    "item_beer_pail": {
+      "id": "item_beer_pail",
+      "name": "Pail of Reno Brew",
+      "icon": "🍺",
+      "desc": "Ice-cold local refreshment from Riverside Hotel."
+    },
+    "item_blank_charter": {
+      "id": "item_blank_charter",
+      "name": "Reno Historic Charter",
+      "icon": "📜",
+      "desc": "Official 1910 civic charter locked inside the Reno Iron Safe."
+    }
+  },
+  "dialogue": {
+    "intro_banner": "SPARK! FIZZ! Your Central Pacific Reno Roundhouse Chronometer Works Chrono-Booth hiccups, and across Reno, the Reno Arch folds neatly into the 'Reno Competitive Origami Dome'!",
+    "showroom_intro": [
+      {
+        "speaker": "Reno Civic Chair",
+        "text": "Don't leave! We are moments away from signing Reno's 1910 charter at Washoe County Courthouse, and I already licked the envelope!"
+      },
+      {
+        "speaker": "Board Treasurer",
+        "text": "The touring carriage is wedged in the doorway, so it's standing room only, and we're running low on room!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "And it's so hot in here the candles are asking for a break! Bring us a cold pail from the back alley and crack that iron safe!"
+      }
+    ],
+    "tour_guide": {
+      "glitched": "Help! My Visit Reno guide says the Reno Arch is now the 'Reno Competitive Origami Dome', and the map won't refold either! Check Riverside Hotel Alley for a 1910 emblem to lock your Chrono-Booth!",
+      "restored": "Amazing! The Reno Arch is back on the Reno skyline, and there's not a paper crane in sight!"
+    },
+    "ralph_hay": {
+      "greeting_default": "Quick, traveler! Help save Reno's 1910 charter meeting at Washoe County Courthouse before my optimism adjourns!",
+      "greeting_progress": "Great headway! Clear the remaining blockers and we can sign the charter before my pen dries out!",
+      "options": [
+        {
+          "id": "nfl_name",
+          "label": "Why is Reno Arch flickering in 2026?",
+          "lines": [
+            {
+              "speaker": "Reno Civic Chair",
+              "text": "If this 1910 charter fails, Reno's timeline unravels like a cheap sweater! Grab that oily shop rag off the counter if it helps. It's certainly not helping the counter!"
+            }
+          ]
+        },
+        {
+          "id": "hupmobile",
+          "hide_if": "FLAG_SEATING_FIXED",
+          "label": "Why is the touring carriage jammed in the doorway?",
+          "lines": [
+            {
+              "speaker": "Reno Civic Chair",
+              "text": "Busted axle! Only a greased rotary plow brass coupling from Central Pacific Reno Roundhouse can free it for seating. I tried asking it nicely!"
+            }
+          ]
+        },
+        {
+          "id": "safe",
+          "hide_if": "FLAG_CHARTER_RETRIEVED",
+          "label": "What's the safe combination?",
+          "lines": [
+            {
+              "speaker": "Reno Civic Chair",
+              "text": "It's based on Reno's 1868 founding and 1910. The backup ledger is in my estate lockbox by the plaza, safely out of reach of my memory!"
+            }
+          ]
+        },
+        {
+          "id": "refreshments",
+          "hide_if": "FLAG_REFRESHMENTS_DELIVERED",
+          "label": "Where can we find cold refreshments?",
+          "lines": [
+            {
+              "speaker": "Reno Civic Chair",
+              "text": "Try the Riverside Hotel's back alley door, if you know their secret 1910 password! 'Please' didn't work for me."
+            }
+          ]
+        }
+      ]
+    },
+    "jim_thorpe": {
+      "before_beer": "Bring me a cold tin pail from Riverside Hotel Alley and I'll stay for the vote! My civic duty runs on refreshments.",
+      "on_beer": "Now THAT tastes like genuine 'Reno Riverside Sarsaparilla'! We're staying, and I'm voting twice as cheerfully!",
+      "after_beer": "Refreshing! Now get that iron safe open while I guard this pail with my life!"
+    },
+    "george_halas": {
+      "before_car": "Fix that jammed touring carriage so we have proper running-board seating! History shouldn't be made with sore feet.",
+      "after_car": "Now this is executive seating! Bring out the charter before I get too comfortable to sign it!"
+    },
+    "mechanic": {
+      "before_fix": "Bring me a greased rotary plow brass coupling from Central Pacific Reno Roundhouse! I'd use chewing gum, but I have standards.",
+      "need_grease": "Genuine Central Pacific Reno Roundhouse craftsmanship! But coat that rotary plow brass coupling in heavy machine grease first, because it's shinier than it is slippery!",
+      "on_fix": "Fits like a dream, and squeaks like one too! Rolling the carriage inside!"
+    },
+    "bartender": {
+      "no_password": "Back-alley rule, kid. No secret password, no pour, and no, 'password' isn't the password!",
+      "need_pail": "So you know 'Reno Riverside Sarsaparilla'! Bring me an empty tin pail to fill, unless you plan on cupping your hands.",
+      "on_pour": "One cold tin pail coming up! Keep it discreet, or at least try not to slosh.",
+      "after_pour": "Good luck over at Washoe County Courthouse, kid. If anyone asks, I'm a very talkative door."
+    },
+    "parks_worker": {
+      "before_pin": "City orders: plant this Single-leaf Pinyon sapling right here in the alley patch. I just dig the holes, I don't question them.",
+      "on_pin": "WHOA! That's Myron Lake's 1868 survey marker (Myron Lake Survey Marker)! I'm replanting this sapling across the alley before history files a complaint!",
+      "after_pin": "Safely replanted across the alley! The sapling says it prefers the view."
+    },
+    "victory": [
+      {
+        "speaker": "Sam",
+        "text": "One official Reno Charter, fresh out of the Reno Iron Safe and only slightly musty!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "Signed, sealed, and barely smudged! The Reno Arch and Reno's 1910 timeline are saved!"
+      }
+    ]
+  },
+  "act2_hook": "CHRONOMETER ALERT: NEW TEMPORAL ANOMALY DETECTED IN RENO, NEVADA!"
+}

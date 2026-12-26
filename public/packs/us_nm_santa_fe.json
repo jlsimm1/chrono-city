@@ -1,0 +1,926 @@
+{
+  "$schema": "./schema-v2.json",
+  "schema_version": 2,
+  "pack_id": "us_nm_santa_fe",
+  "architectural_theme": "mountain_rail",
+  "palette_seed": {
+    "sky_present": "#5E86B5",
+    "sky_past": "#CEB492",
+    "masonry_primary": "#6E5A4F",
+    "masonry_secondary": "#4E6151",
+    "accent_metal": "#C27D38",
+    "foliage": "#2A543B",
+    "neon_sign": "#E69F00"
+  },
+  "theme_metadata": {
+    "architectural_theme": "mountain_rail",
+    "theme_label": "Mountain Rail & Timber Depot",
+    "palette_seed": {
+      "sky_present": "#5E86B5",
+      "sky_past": "#CEB492",
+      "masonry_primary": "#6E5A4F",
+      "masonry_secondary": "#4E6151",
+      "accent_metal": "#C27D38",
+      "foliage": "#2A543B",
+      "neon_sign": "#E69F00"
+    },
+    "motif_hints": [
+      "stone_rail_depot",
+      "ridge_silhouette",
+      "timber_water_tower",
+      "iron_trestle_bridge"
+    ]
+  },
+  "city_metadata": {
+    "city_name": "Santa Fe",
+    "state_region": "New Mexico",
+    "act_title": "Act 1: The Santa Fe Charter Crisis",
+    "subtitle": "La Fonda on the Plaza (1922) & Palace of the Governors",
+    "coordinates": {
+      "lat": 35.687,
+      "lng": -105.9378
+    },
+    "eras": {
+      "present_year": 2026,
+      "past_year": 1922,
+      "past_years": [
+        1922
+      ]
+    },
+    "time_machine_core": {
+      "historic_brand": "Santa Fe Trail Mercantile Chronometer Works",
+      "flavor_text": "Salvaged 1922 chronometer calibrated for Santa Fe, New Mexico."
+    },
+    "threatened_modern_landmark": {
+      "real_name": "Palace of the Governors",
+      "glitched_name": "Santa Fe Competitive Croquet Pavilion"
+    },
+    "anchor_item_name": "1922 Santa Fe Brass Emblem",
+    "tour_guide_org": "Visit Santa Fe",
+    "architectural_theme": "mountain_rail",
+    "palette_seed": {
+      "sky_present": "#5E86B5",
+      "sky_past": "#CEB492",
+      "masonry_primary": "#6E5A4F",
+      "masonry_secondary": "#4E6151",
+      "accent_metal": "#C27D38",
+      "foliage": "#2A543B",
+      "neon_sign": "#E69F00"
+    },
+    "motif_hints": [
+      "stone_rail_depot",
+      "ridge_silhouette",
+      "timber_water_tower",
+      "iron_trestle_bridge"
+    ]
+  },
+  "acts": [
+    {
+      "act_id": "act_1",
+      "act_number": 1,
+      "title": "Act 1: The Santa Fe Charter Crisis",
+      "subtitle": "La Fonda on the Plaza (1922) & Palace of the Governors",
+      "default_screen": "present_plaza",
+      "available_eras": [
+        2026,
+        1922
+      ],
+      "screens": [
+        "present_plaza",
+        "present_alley",
+        "past_hub",
+        "past_alley"
+      ],
+      "completion_flag": "TIMELINE_RESTORED",
+      "next_act_id": null,
+      "locked": false
+    }
+  ],
+  "screens": [
+    {
+      "screen_id": "present_plaza",
+      "era": 2026,
+      "short_label": "2026 Plaza",
+      "title": "Downtown Santa Fe Plaza (2026)",
+      "subtitle": "Downtown Santa Fe, New Mexico — Landmark Watch: Palace of the Governors",
+      "bg_asset": "assets/packs/us_nm_santa_fe/bg_present_plaza.svg",
+      "map_node_id": "node_present_plaza",
+      "sam_default": {
+        "x": 224,
+        "y": 356
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_alley",
+          "target_screen": "present_alley",
+          "label": "Walk to The Santa Fe New Mexican Alley",
+          "x": 822,
+          "y": 320,
+          "w": 116,
+          "h": 52,
+          "stand_x": 800,
+          "stand_y": 356
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Chrono-Booth (Santa Fe Trail Mercantile Chronometer Works)",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "tour_guide",
+          "name": "Visit Santa Fe Tour Guide",
+          "sprite": "tour_guide",
+          "interaction": "tour_guide",
+          "x": 334,
+          "y": 232,
+          "w": 64,
+          "h": 115,
+          "stand_x": 304,
+          "stand_y": 352
+        },
+        {
+          "entity_id": "kiosk",
+          "name": "MADE IN SANTA FE: SANTA FE TRAIL MERCANTILE Kiosk",
+          "sprite": "kiosk",
+          "interaction": "kiosk",
+          "x": 438,
+          "y": 210,
+          "w": 138,
+          "h": 134,
+          "stand_x": 507,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "archive_lockbox",
+          "name": "Santa Fe Estate Archive Lockbox",
+          "sprite": "archive_lockbox",
+          "interaction": "archive_lockbox",
+          "x": 682,
+          "y": 298,
+          "w": 66,
+          "h": 50,
+          "stand_x": 650,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "buckeye_tree",
+          "name": "Giant Pinon Pine",
+          "sprite": "buckeye_tree",
+          "interaction": "buckeye_tree",
+          "x": 632,
+          "y": 162,
+          "w": 168,
+          "h": 184,
+          "stand_x": 608,
+          "stand_y": 354,
+          "state_overrides": {
+            "WORLD_TREE_MOVED": {
+              "x": 168,
+              "w": 156,
+              "stand_x": 246
+            }
+          }
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "present_alley",
+      "era": 2026,
+      "short_label": "2026 Alley",
+      "title": "The Santa Fe New Mexican & Historic Alley (2026)",
+      "subtitle": "202 E Marcy St — Record Since 1849",
+      "bg_asset": "assets/packs/us_nm_santa_fe/bg_present_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 212,
+        "y": 360
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_plaza",
+          "target_screen": "present_plaza",
+          "label": "Back to Downtown Santa Fe Plaza",
+          "x": 20,
+          "y": 344,
+          "w": 126,
+          "h": 50,
+          "stand_x": 170,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "historic_menu",
+          "name": "Framed Historic Notice (1849)",
+          "sprite": "historic_menu",
+          "interaction": "historic_menu",
+          "x": 760,
+          "y": 120,
+          "w": 122,
+          "h": 94,
+          "stand_x": 734,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shadowbox",
+          "name": "Rusted 1922 Shadowbox",
+          "sprite": "shadowbox",
+          "interaction": "shadowbox",
+          "x": 274,
+          "y": 184,
+          "w": 112,
+          "h": 98,
+          "stand_x": 330,
+          "stand_y": 348
+        },
+        {
+          "entity_id": "maintenance_cart",
+          "name": "Street Maintenance Cart",
+          "sprite": "maintenance_cart",
+          "interaction": "maintenance_cart",
+          "x": 560,
+          "y": 262,
+          "w": 136,
+          "h": 88,
+          "stand_x": 530,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_hub",
+      "era": 1922,
+      "short_label": "1922 Hub",
+      "title": "La Fonda on the Plaza (1922)",
+      "subtitle": "Historic Santa Fe — Charter Signing Crisis",
+      "bg_asset": "assets/packs/us_nm_santa_fe/bg_past_hub.svg",
+      "map_node_id": "node_past_hub",
+      "sam_default": {
+        "x": 292,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_alley",
+          "target_screen": "past_alley",
+          "label": "Walk to 1922 Back Alley",
+          "x": 832,
+          "y": 348,
+          "w": 112,
+          "h": 48,
+          "stand_x": 814,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Return to 2026 Plaza",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 16,
+          "y": 208,
+          "w": 80,
+          "h": 140,
+          "stand_x": 112,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shop_rag",
+          "name": "Oily Shop Rag",
+          "sprite": "shop_rag",
+          "interaction": "shop_rag",
+          "x": 114,
+          "y": 298,
+          "w": 48,
+          "h": 36,
+          "stand_x": 138,
+          "stand_y": 348,
+          "visible_if": "!HAS_TOOK_RAG"
+        },
+        {
+          "entity_id": "mechanic",
+          "name": "Santa Fe Master Mechanic",
+          "sprite": "mechanic",
+          "interaction": "mechanic",
+          "x": 186,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 218,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "hupmobile",
+          "name": "1922 Touring Carriage",
+          "sprite": "hupmobile",
+          "interaction": "hupmobile",
+          "x": 332,
+          "y": 238,
+          "w": 184,
+          "h": 102,
+          "stand_x": 422,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "x": 352,
+              "stand_x": 444
+            }
+          }
+        },
+        {
+          "entity_id": "george_halas",
+          "name": "Board Treasurer",
+          "sprite": "george_halas",
+          "interaction": "george_halas",
+          "x": 536,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 568,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "jim_thorpe",
+          "name": "Chief Delegate",
+          "sprite": "jim_thorpe",
+          "interaction": "jim_thorpe",
+          "x": 676,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 708,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "ralph_hay",
+          "name": "Santa Fe Civic Chair",
+          "sprite": "ralph_hay",
+          "interaction": "ralph_hay",
+          "x": 746,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 778,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "diebold_safe",
+          "name": "Santa Fe Iron Safe",
+          "sprite": "diebold_safe",
+          "interaction": "diebold_safe",
+          "x": 824,
+          "y": 204,
+          "w": 114,
+          "h": 132,
+          "stand_x": 804,
+          "stand_y": 352
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_alley",
+      "era": 1922,
+      "short_label": "1922 Alley",
+      "title": "The Santa Fe New Mexican Back Alley (1922)",
+      "subtitle": "Historic Santa Fe Service Corridor",
+      "bg_asset": "assets/packs/us_nm_santa_fe/bg_past_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 248,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_hub",
+          "target_screen": "past_hub",
+          "label": "Back to La Fonda on the Plaza",
+          "x": 18,
+          "y": 344,
+          "w": 122,
+          "h": 50,
+          "stand_x": 162,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "speakeasy_door",
+          "name": "The Santa Fe New Mexican Back Door",
+          "sprite": "speakeasy_door",
+          "interaction": "speakeasy_door",
+          "x": 136,
+          "y": 162,
+          "w": 86,
+          "h": 174,
+          "stand_x": 244,
+          "stand_y": 350
+        },
+        {
+          "entity_id": "mop_pail",
+          "name": "Empty Tin Mop Pail",
+          "sprite": "mop_pail",
+          "interaction": "mop_pail",
+          "x": 258,
+          "y": 292,
+          "w": 52,
+          "h": 52,
+          "stand_x": 284,
+          "stand_y": 352,
+          "visible_if": "!HAS_TOOK_PAIL"
+        },
+        {
+          "entity_id": "muddy_plate",
+          "name": "Muddy Brass Plate",
+          "sprite": "muddy_plate",
+          "interaction": "muddy_plate",
+          "x": 562,
+          "y": 334,
+          "w": 64,
+          "h": 38,
+          "stand_x": 540,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "parks_worker",
+          "name": "Santa Fe Parks Worker",
+          "sprite": "parks_worker",
+          "interaction": "parks_worker",
+          "x": 720,
+          "y": 228,
+          "w": 64,
+          "h": 115,
+          "stand_x": 696,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    }
+  ],
+  "map_nodes": [
+    {
+      "node_id": "node_present_plaza",
+      "label": "Downtown Santa Fe…",
+      "district": "Downtown Santa Fe",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_plaza"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Civic plaza anchor housing Sam's Chrono-Booth, Santa Fe Trail Mercantile kiosk, and Santa Fe's estate lockbox.",
+      "x": 316.8,
+      "y": 165.3
+    },
+    {
+      "node_id": "node_historic_alley",
+      "label": "The Santa Fe New…",
+      "district": "202 E Marcy St",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_alley",
+        "1922": "past_alley"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!FLAG_REFRESHMENTS_DELIVERED",
+      "restored_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "description": "Historic Santa Fe landmark (1849) connecting 2026 lore to 1922.",
+      "x": 337.6,
+      "y": 279.3
+    },
+    {
+      "node_id": "node_past_hub",
+      "label": "La Fonda on the…",
+      "district": "1922 Civic Site",
+      "act_number": 1,
+      "era_screens": {
+        "1922": "past_hub"
+      },
+      "unlock_flag": "CHRONO_UNLOCKED",
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "1922 Pueblo Revival adobe hotel marking the western terminus of the historic Santa Fe Trail.",
+      "x": 504.0,
+      "y": 254.0
+    }
+  ],
+  "history_cards": [
+    {
+      "card_id": "card_act1_1",
+      "act_number": 1,
+      "year": 1610,
+      "title": "Palace of the Governors",
+      "landmark": "Palace of the Governors (Santa Fe, New Mexico)",
+      "summary": "1610 adobe civic structure on Santa Fe Plaza, the oldest continuously occupied public building in the U.S.",
+      "fun_fact": "Documented Santa Fe heritage (1610).",
+      "source_url": "https://en.wikipedia.org/wiki/Palace_of_the_Governors",
+      "unlock_flag": "TIMELINE_RESTORED"
+    },
+    {
+      "card_id": "card_act1_2",
+      "act_number": 1,
+      "year": 1922,
+      "title": "La Fonda on the Plaza",
+      "landmark": "La Fonda on the Plaza (Santa Fe, New Mexico)",
+      "summary": "1922 Pueblo Revival adobe hotel marking the western terminus of the historic Santa Fe Trail.",
+      "fun_fact": "Documented Santa Fe heritage (1922).",
+      "source_url": "https://en.wikipedia.org/wiki/La_Fonda_on_the_Plaza",
+      "unlock_flag": "VISITED_PAST_HUB"
+    },
+    {
+      "card_id": "card_act1_3",
+      "act_number": 1,
+      "year": 1850,
+      "title": "Santa Fe Trail Mercantile — brass wagon-axle bearing",
+      "landmark": "Santa Fe Trail Mercantile — brass wagon-axle bearing (Santa Fe, New Mexico)",
+      "summary": "Historic Santa Fe Plaza trade depot outfitting Conestoga wagons along the Santa Fe Trail.",
+      "fun_fact": "Documented Santa Fe heritage (1850).",
+      "source_url": "https://en.wikipedia.org/wiki/Santa_Fe_Plaza",
+      "unlock_flag": "FLAG_SEATING_FIXED"
+    },
+    {
+      "card_id": "card_act1_4",
+      "act_number": 1,
+      "year": 1849,
+      "title": "The Santa Fe New Mexican",
+      "landmark": "The Santa Fe New Mexican (Santa Fe, New Mexico)",
+      "summary": "New Mexico's oldest newspaper, publishing continuously in Santa Fe since 1849.",
+      "fun_fact": "Documented Santa Fe heritage (1849).",
+      "source_url": "https://en.wikipedia.org/wiki/The_Santa_Fe_New_Mexican",
+      "unlock_flag": "VISITED_PRESENT_ALLEY"
+    },
+    {
+      "card_id": "card_act1_5",
+      "act_number": 1,
+      "year": 1610,
+      "title": "Pedro de Peralta (1610) & Pinon Pine",
+      "landmark": "Pedro de Peralta (1610) & Pinon Pine (Santa Fe, New Mexico)",
+      "summary": "Santa Fe was founded in 1610 by Pedro de Peralta; paired with regional shade tree (Pinon Pine).",
+      "fun_fact": "Documented Santa Fe heritage (1610).",
+      "source_url": "https://en.wikipedia.org/wiki/Santa_Fe%2C_New_Mexico",
+      "unlock_flag": "KNOWS_SAFE_COMBO"
+    },
+    {
+      "card_id": "card_act1_6",
+      "act_number": 1,
+      "year": 1610,
+      "title": "Downtown Santa Fe Historic District",
+      "landmark": "Downtown Santa Fe Historic District (Santa Fe, New Mexico)",
+      "summary": "Sangre de Cristo Mountains backdrop, Santa Fe Plaza warm adobe Pueblo Revival portales & timber vigas, La Fonda stepped bell tower, and Cathedral stone arches.",
+      "fun_fact": "Documented Santa Fe heritage (1610).",
+      "source_url": "https://en.wikipedia.org/wiki/Santa_Fe%2C_New_Mexico",
+      "unlock_flag": "VISITED_PRESENT_PLAZA"
+    }
+  ],
+  "templates": {
+    "FOUNDING_EVENT_NODE": {
+      "template_type": "HUB_CRISIS_RULE_OF_THREE",
+      "screen_id": "past_hub",
+      "present_counterpart_screen_id": "present_plaza",
+      "historical_payload": {
+        "event_date": "September 17, 1922",
+        "venue_name": "La Fonda on the Plaza",
+        "modern_site_name": "Downtown Santa Fe Plaza",
+        "host_npc": {
+          "id": "npc_ralph_hay",
+          "name": "Santa Fe Civic Chair",
+          "role": "Event Organizer",
+          "personality_tags": [
+            "frantic",
+            "proud"
+          ]
+        },
+        "vip_npcs": [
+          {
+            "id": "npc_jim_thorpe",
+            "name": "Chief Delegate",
+            "role": "Keynote Signer",
+            "personality_tags": [
+              "deadpan",
+              "thirsty"
+            ]
+          },
+          {
+            "id": "npc_george_halas",
+            "name": "Board Treasurer",
+            "role": "Charter Witness",
+            "personality_tags": [
+              "intense"
+            ]
+          }
+        ],
+        "locked_container": {
+          "object_id": "obj_diebold_safe",
+          "name": "Santa Fe Iron Safe",
+          "local_connection": "Historic vault in Santa Fe, New Mexico",
+          "contents_item_id": "item_blank_charter",
+          "combination_code": "16-10-22",
+          "combination_digits": [
+            16,
+            10,
+            22
+          ],
+          "combination_lore": "1610 (Santa Fe founded) & 1922 (La Fonda on the Plaza)"
+        }
+      },
+      "win_conditions": {
+        "required_flags": [
+          "FLAG_SEATING_FIXED",
+          "FLAG_REFRESHMENTS_DELIVERED",
+          "FLAG_CHARTER_RETRIEVED"
+        ],
+        "on_complete_event": "trigger_act1_climax_restore_timeline"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "template_type": "PRESENT_TO_PAST_MECHANICAL_TRANSFER",
+      "resolves_flag": "FLAG_SEATING_FIXED",
+      "historical_payload": {
+        "broken_prop_past": {
+          "object_id": "obj_hupmobile_1920",
+          "name": "1922 Touring Carriage",
+          "problem_description": "Seized front axle jammed in the doorway."
+        },
+        "mechanic_npc_id": "npc_showroom_mechanic",
+        "mechanic_name": "Santa Fe Master Mechanic",
+        "local_manufacturer": {
+          "company_name": "Santa Fe Trail Mercantile",
+          "founding_city_year": 1850,
+          "founder_name": "Plaza Wagonwrights",
+          "kiosk_label": "MADE IN SANTA FE: SANTA FE TRAIL MERCANTILE"
+        },
+        "required_items": [
+          {
+            "item_id": "item_timken_bearing",
+            "display_name": "Santa Fe Trail Mercantile Brass Wagon-Axle Bearing",
+            "found_era": "present",
+            "found_location_id": "obj_made_in_canton_kiosk"
+          },
+          {
+            "item_id": "item_timken_grease",
+            "display_name": "Heavy Machine Grease",
+            "found_era": "present",
+            "found_location_id": "obj_alley_maintenance_cart"
+          }
+        ],
+        "combined_item": {
+          "item_id": "item_greased_bearing",
+          "display_name": "Greased Brass Wagon-Axle Bearing"
+        }
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "template_type": "FUTURE_LORE_TO_PAST_PASSWORD",
+      "resolves_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "historical_payload": {
+        "business_name": "The Santa Fe New Mexican",
+        "established_year": 1849,
+        "street_address": "202 E Marcy St",
+        "era_obstacle": "Historic Alley Gatekeeper (1922)",
+        "present_clue_object": {
+          "object_id": "obj_framed_historic_menu",
+          "clue_text": "1922 Local Lore: Regulars whispered 'Santa Fe New Sarsaparilla' at the alley door for a cold tin pail of Santa Fe brew.",
+          "unlocks_knowledge_flag": "KNOWS_SPEAKEASY_PASSWORD"
+        },
+        "past_gatekeeper": {
+          "npc_id": "npc_benders_bartender",
+          "name": "Alley Bartender",
+          "correct_password": "Santa Fe New Sarsaparilla",
+          "required_container_item_id": "item_empty_mop_pail",
+          "reward_item_id": "item_beer_pail",
+          "reward_display_name": "Pail of Santa Fe Brew"
+        }
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "template_type": "PAST_ACTION_TO_PRESENT_ENV_CHANGE",
+      "resolves_flag": "FLAG_CHARTER_RETRIEVED",
+      "historical_payload": {
+        "city_founder": {
+          "name": "Pedro de Peralta",
+          "founding_year": 1610,
+          "occupation": "City Founder"
+        },
+        "regional_tree_species": "Pinon Pine",
+        "present_blocked_prop": {
+          "object_id": "obj_archive_lockbox",
+          "name": "Santa Fe Estate Archive Lockbox",
+          "blocker_description": "Crushed shut by 100-year-old Pinon Pine roots.",
+          "unblocked_clue_flag": "KNOWS_SAFE_COMBO"
+        },
+        "past_trigger_objects": {
+          "dirty_object_id": "obj_muddy_plate",
+          "cleaning_item_id": "item_oily_shop_rag",
+          "revealed_object_name": "1610 Pedro de Peralta Survey Marker",
+          "worker_npc_id": "npc_parks_worker",
+          "worker_name": "Santa Fe Parks Worker"
+        }
+      }
+    }
+  },
+  "items": {
+    "item_quarter": {
+      "id": "item_quarter",
+      "name": "Pocket Quarter",
+      "icon": "🪙",
+      "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
+    },
+    "item_timken_grease": {
+      "id": "item_timken_grease",
+      "name": "Heavy Machine Grease",
+      "icon": "🛢️",
+      "desc": "Industrial lubricant used across Santa Fe's historic workshops."
+    },
+    "item_hupmobile_emblem": {
+      "id": "item_hupmobile_emblem",
+      "name": "1922 Santa Fe Brass Emblem",
+      "icon": "🛡️",
+      "desc": "Original 1922 brass emblem. Locks Sam's Chrono-Booth onto 1922."
+    },
+    "item_timken_bearing": {
+      "id": "item_timken_bearing",
+      "name": "Santa Fe Trail Mercantile Brass Wagon-Axle Bearing",
+      "icon": "⚙️",
+      "desc": "Souvenir brass wagon-axle bearing crafted by Santa Fe Trail Mercantile in Santa Fe. Needs grease."
+    },
+    "item_greased_bearing": {
+      "id": "item_greased_bearing",
+      "name": "Greased Brass Wagon-Axle Bearing",
+      "icon": "✨",
+      "desc": "Lubricated Santa Fe Trail Mercantile part ready for the 1922 carriage axle."
+    },
+    "item_oily_shop_rag": {
+      "id": "item_oily_shop_rag",
+      "name": "Oily Shop Rag",
+      "icon": "🧻",
+      "desc": "Wipes century-old mud off buried brass survey markers."
+    },
+    "item_empty_mop_pail": {
+      "id": "item_empty_mop_pail",
+      "name": "Empty Tin Mop Pail",
+      "icon": "🪣",
+      "desc": "Clean tin pail from The Santa Fe New Mexican's 1922 alley."
+    },
+    "item_beer_pail": {
+      "id": "item_beer_pail",
+      "name": "Pail of Santa Fe Brew",
+      "icon": "🍺",
+      "desc": "Ice-cold local refreshment from The Santa Fe New Mexican."
+    },
+    "item_blank_charter": {
+      "id": "item_blank_charter",
+      "name": "Santa Fe Historic Charter",
+      "icon": "📜",
+      "desc": "Official 1922 civic charter locked inside the Santa Fe Iron Safe."
+    }
+  },
+  "dialogue": {
+    "intro_banner": "SPARK! FIZZ! Your Santa Fe Trail Mercantile Chronometer Works Chrono-Booth hiccups, and across Santa Fe, Palace of the Governors flickers into 'Santa Fe Competitive Croquet Pavilion'! History just got wicketed!",
+    "showroom_intro": [
+      {
+        "speaker": "Santa Fe Civic Chair",
+        "text": "Don't leave! We are moments away from signing Santa Fe's 1922 charter at La Fonda on the Plaza, and I already licked the envelope!"
+      },
+      {
+        "speaker": "Board Treasurer",
+        "text": "The touring carriage is wedged in the doorway like a cork in a bottle, so there's nowhere to sit!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "And it's hot enough in here to roast a chile! Bring us a cold pail from the back alley and crack that iron safe!"
+      }
+    ],
+    "tour_guide": {
+      "glitched": "Help! My Visit Santa Fe guide says Palace of the Governors is now 'Santa Fe Competitive Croquet Pavilion', and I didn't pack a mallet! Check The Santa Fe New Mexican Alley for a 1922 emblem to lock your Chrono-Booth!",
+      "restored": "Amazing! Palace of the Governors is back on the Santa Fe skyline, and there's not a wicket in sight!"
+    },
+    "ralph_hay": {
+      "greeting_default": "Quick, traveler! Help save Santa Fe's 1922 charter meeting at La Fonda on the Plaza before my mustache wilts!",
+      "greeting_progress": "Great headway! Clear the remaining blockers and we can sign this charter before the ink retires!",
+      "options": [
+        {
+          "id": "nfl_name",
+          "label": "Why is Palace of the Governors flickering in 2026?",
+          "lines": [
+            {
+              "speaker": "Santa Fe Civic Chair",
+              "text": "If this 1922 charter fails, Santa Fe's timeline unravels like a cheap serape! Grab that oily shop rag off the counter if it helps!"
+            }
+          ]
+        },
+        {
+          "id": "hupmobile",
+          "hide_if": "FLAG_SEATING_FIXED",
+          "label": "Why is the touring carriage jammed in the doorway?",
+          "lines": [
+            {
+              "speaker": "Santa Fe Civic Chair",
+              "text": "Busted axle, and my pep talks aren't working! Only a greased brass wagon-axle bearing from Santa Fe Trail Mercantile can free it for seating!"
+            }
+          ]
+        },
+        {
+          "id": "safe",
+          "hide_if": "FLAG_CHARTER_RETRIEVED",
+          "label": "What's the safe combination?",
+          "lines": [
+            {
+              "speaker": "Santa Fe Civic Chair",
+              "text": "It's based on Santa Fe's 1610 founding and 1922. The backup ledger is inside my estate lockbox by the plaza, because I know me!"
+            }
+          ]
+        },
+        {
+          "id": "refreshments",
+          "hide_if": "FLAG_REFRESHMENTS_DELIVERED",
+          "label": "Where can we find cold refreshments?",
+          "lines": [
+            {
+              "speaker": "Santa Fe Civic Chair",
+              "text": "Try The Santa Fe New Mexican's back alley door, if you know their secret 1922 password! \"Please\" got me nowhere."
+            }
+          ]
+        }
+      ]
+    },
+    "jim_thorpe": {
+      "before_beer": "Bring me a cold tin pail from The Santa Fe New Mexican Alley and I'll stay for the vote! Democracy is thirsty work.",
+      "on_beer": "Now THAT tastes like genuine 'Santa Fe New Sarsaparilla'! We're staying, and so is my foam mustache!",
+      "after_beer": "Ahh, refreshing! Now get that iron safe open before I need a refill!"
+    },
+    "george_halas": {
+      "before_car": "Fix that jammed touring carriage so we have proper running-board seating! I refuse to make history standing up.",
+      "after_car": "Now this is executive seating! Bring out the charter before my legs fall asleep!"
+    },
+    "mechanic": {
+      "before_fix": "Bring me a greased brass wagon-axle bearing from Santa Fe Trail Mercantile! I've tried kicking it, and that's my whole other tool.",
+      "need_grease": "Ah, genuine Santa Fe Trail Mercantile craftsmanship! But coat that brass wagon-axle bearing in heavy machine grease first, or it'll squeal like my in-laws!",
+      "on_fix": "Fits like a dream, the good kind with wheels! Rolling the carriage inside!"
+    },
+    "bartender": {
+      "no_password": "Back-alley rule, kid. No secret password, no pour, and no, it's not \"password\"!",
+      "need_pail": "So you know 'Santa Fe New Sarsaparilla'! Now bring me an empty tin pail to fill, because I don't pour into pockets.",
+      "on_pour": "One cold tin pail coming up. Keep it discreet, or at least slosh quietly!",
+      "after_pour": "Good luck over at La Fonda on the Plaza, kid. You never saw me, and I never saw a tip."
+    },
+    "parks_worker": {
+      "before_pin": "City orders: plant this Pinon Pine sapling right here in the alley patch. The tree and I don't ask questions.",
+      "on_pin": "WHOA! That's Pedro de Peralta's 1610 survey marker (Pedro de Peralta Survey Marker)! I'm replanting this sapling across the alley before history files a complaint!",
+      "after_pin": "Safely replanted across the alley! The sapling says it prefers the view."
+    },
+    "victory": [
+      {
+        "speaker": "Sam",
+        "text": "One official Santa Fe Charter, fresh out of the Santa Fe Iron Safe and only slightly musty!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "Signed and sealed! Palace of the Governors and Santa Fe's 1922 timeline are saved, and croquet is back to being a hobby!"
+      }
+    ]
+  },
+  "act2_hook": "CHRONOMETER ALERT: NEW TEMPORAL ANOMALY DETECTED IN SANTA FE, NEW MEXICO!"
+}

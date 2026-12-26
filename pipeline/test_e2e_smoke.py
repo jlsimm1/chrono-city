@@ -45,6 +45,56 @@ EXPECTED_PACK_IDS = (
     "us_oh_youngstown",
     "us_oh_dayton",
     "us_oh_cincinnati",
+    "us_al_birmingham",
+    "us_ak_juneau",
+    "us_az_tucson",
+    "us_ar_little_rock",
+    "us_ca_san_francisco",
+    "us_co_denver",
+    "us_ct_hartford",
+    "us_de_wilmington",
+    "us_fl_st_augustine",
+    "us_ga_savannah",
+    "us_hi_honolulu",
+    "us_id_boise",
+    "us_il_chicago",
+    "us_in_indianapolis",
+    "us_ia_des_moines",
+    "us_ks_wichita",
+    "us_ky_louisville",
+    "us_la_new_orleans",
+    "us_me_portland",
+    "us_md_baltimore",
+    "us_ma_boston",
+    "us_mi_detroit",
+    "us_mn_minneapolis",
+    "us_ms_vicksburg",
+    "us_mo_st_louis",
+    "us_mt_butte",
+    "us_ne_omaha",
+    "us_nv_reno",
+    "us_nh_portsmouth",
+    "us_nj_paterson",
+    "us_nm_santa_fe",
+    "us_ny_buffalo",
+    "us_nc_asheville",
+    "us_nd_fargo",
+    "us_oh_toledo",
+    "us_ok_tulsa",
+    "us_or_portland",
+    "us_pa_philadelphia",
+    "us_ri_providence",
+    "us_sc_charleston",
+    "us_sd_deadwood",
+    "us_tn_memphis",
+    "us_tx_san_antonio",
+    "us_ut_salt_lake_city",
+    "us_vt_burlington",
+    "us_va_richmond",
+    "us_wa_seattle",
+    "us_wv_wheeling",
+    "us_wi_milwaukee",
+    "us_wy_cheyenne",
 )
 
 NON_CANTON_V2_ACTS = {
@@ -59,6 +109,56 @@ NON_CANTON_V2_ACTS = {
     "us_oh_youngstown": [1],
     "us_oh_dayton": [1],
     "us_oh_cincinnati": [1],
+    "us_al_birmingham": [1],
+    "us_ak_juneau": [1],
+    "us_az_tucson": [1],
+    "us_ar_little_rock": [1],
+    "us_ca_san_francisco": [1],
+    "us_co_denver": [1],
+    "us_ct_hartford": [1],
+    "us_de_wilmington": [1],
+    "us_fl_st_augustine": [1],
+    "us_ga_savannah": [1],
+    "us_hi_honolulu": [1],
+    "us_id_boise": [1],
+    "us_il_chicago": [1],
+    "us_in_indianapolis": [1],
+    "us_ia_des_moines": [1],
+    "us_ks_wichita": [1],
+    "us_ky_louisville": [1],
+    "us_la_new_orleans": [1],
+    "us_me_portland": [1],
+    "us_md_baltimore": [1],
+    "us_ma_boston": [1],
+    "us_mi_detroit": [1],
+    "us_mn_minneapolis": [1],
+    "us_ms_vicksburg": [1],
+    "us_mo_st_louis": [1],
+    "us_mt_butte": [1],
+    "us_ne_omaha": [1],
+    "us_nv_reno": [1],
+    "us_nh_portsmouth": [1],
+    "us_nj_paterson": [1],
+    "us_nm_santa_fe": [1],
+    "us_ny_buffalo": [1],
+    "us_nc_asheville": [1],
+    "us_nd_fargo": [1],
+    "us_oh_toledo": [1],
+    "us_ok_tulsa": [1],
+    "us_or_portland": [1],
+    "us_pa_philadelphia": [1],
+    "us_ri_providence": [1],
+    "us_sc_charleston": [1],
+    "us_sd_deadwood": [1],
+    "us_tn_memphis": [1],
+    "us_tx_san_antonio": [1],
+    "us_ut_salt_lake_city": [1],
+    "us_vt_burlington": [1],
+    "us_va_richmond": [1],
+    "us_wa_seattle": [1],
+    "us_wv_wheeling": [1],
+    "us_wi_milwaukee": [1],
+    "us_wy_cheyenne": [1],
 }
 
 SUPPORTED_DECLARATIVE_SPRITE_KINDS = frozenset(
@@ -199,6 +299,56 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
             "us_oh_youngstown",
             "us_oh_dayton",
             "us_oh_cincinnati",
+            "us_al_birmingham",
+            "us_ak_juneau",
+            "us_az_tucson",
+            "us_ar_little_rock",
+            "us_ca_san_francisco",
+            "us_co_denver",
+            "us_ct_hartford",
+            "us_de_wilmington",
+            "us_fl_st_augustine",
+            "us_ga_savannah",
+            "us_hi_honolulu",
+            "us_id_boise",
+            "us_il_chicago",
+            "us_in_indianapolis",
+            "us_ia_des_moines",
+            "us_ks_wichita",
+            "us_ky_louisville",
+            "us_la_new_orleans",
+            "us_me_portland",
+            "us_md_baltimore",
+            "us_ma_boston",
+            "us_mi_detroit",
+            "us_mn_minneapolis",
+            "us_ms_vicksburg",
+            "us_mo_st_louis",
+            "us_mt_butte",
+            "us_ne_omaha",
+            "us_nv_reno",
+            "us_nh_portsmouth",
+            "us_nj_paterson",
+            "us_nm_santa_fe",
+            "us_ny_buffalo",
+            "us_nc_asheville",
+            "us_nd_fargo",
+            "us_oh_toledo",
+            "us_ok_tulsa",
+            "us_or_portland",
+            "us_pa_philadelphia",
+            "us_ri_providence",
+            "us_sc_charleston",
+            "us_sd_deadwood",
+            "us_tn_memphis",
+            "us_tx_san_antonio",
+            "us_ut_salt_lake_city",
+            "us_vt_burlington",
+            "us_va_richmond",
+            "us_wa_seattle",
+            "us_wv_wheeling",
+            "us_wi_milwaukee",
+            "us_wy_cheyenne",
         ):
             self.assertIn(f"'{one_act_pid}'", self.engine_js)
         self.assertIn("Acts Restored: ${restoredCount}/${totalActs}", self.engine_js)
@@ -749,9 +899,16 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
 
             data = json.loads(raw_txt)
             screens = data.get("screens")
-            if not isinstance(screens, list):
-                continue
-            for scr in screens:
+            if isinstance(screens, list):
+                screens_iter = screens
+            elif isinstance(screens, dict):
+                screens_iter = [
+                    {"screen_id": k, **(v if isinstance(v, dict) else {})}
+                    for k, v in screens.items()
+                ]
+            else:
+                screens_iter = []
+            for scr in screens_iter:
                 bg_asset = scr.get("bg_asset")
                 if bg_asset:
                     bg_path = PUBLIC_DIR / bg_asset
@@ -766,6 +923,8 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
                         with Image.open(bg_path) as im:
                             self.assertEqual(im.format, "WEBP", msg=str(bg_path))
                             self.assertEqual(im.size, (960, 430), msg=f"{bg_path} expected 960x430")
+                if not isinstance(screens, list):
+                    continue
                 wb = scr.get("walk_box")
                 if data.get("pack_id") != "us_oh_canton":
                     self.assertIsInstance(wb, dict, msg=f"{pack_file.name}/{scr['screen_id']} missing walk_box")
@@ -806,11 +965,13 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
                 referenced_assets.add((PUBLIC_DIR / "assets" / "packs" / pid / f"{stem}.webp").resolve())
         for pack_data in self.packs_by_id.values():
             scrs = pack_data.get("screens")
-            if isinstance(scrs, list):
-                for scr in scrs:
-                    bg = scr.get("bg_asset")
-                    if bg:
-                        referenced_assets.add((PUBLIC_DIR / bg).resolve())
+            scrs_iter = scrs if isinstance(scrs, list) else (scrs.values() if isinstance(scrs, dict) else [])
+            for scr in scrs_iter:
+                if not isinstance(scr, dict):
+                    continue
+                bg = scr.get("bg_asset")
+                if bg:
+                    referenced_assets.add((PUBLIC_DIR / bg).resolve())
         disk_assets = {
             p.resolve()
             for p in (PUBLIC_DIR / "assets").rglob("*")

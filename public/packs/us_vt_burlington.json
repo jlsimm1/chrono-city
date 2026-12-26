@@ -1,0 +1,926 @@
+{
+  "$schema": "./schema-v2.json",
+  "schema_version": 2,
+  "pack_id": "us_vt_burlington",
+  "architectural_theme": "mountain_rail",
+  "palette_seed": {
+    "sky_present": "#5E86B5",
+    "sky_past": "#CEB492",
+    "masonry_primary": "#6E5A4F",
+    "masonry_secondary": "#4E6151",
+    "accent_metal": "#C27D38",
+    "foliage": "#2A543B",
+    "neon_sign": "#E69F00"
+  },
+  "theme_metadata": {
+    "architectural_theme": "mountain_rail",
+    "theme_label": "Mountain Rail & Timber Depot",
+    "palette_seed": {
+      "sky_present": "#5E86B5",
+      "sky_past": "#CEB492",
+      "masonry_primary": "#6E5A4F",
+      "masonry_secondary": "#4E6151",
+      "accent_metal": "#C27D38",
+      "foliage": "#2A543B",
+      "neon_sign": "#E69F00"
+    },
+    "motif_hints": [
+      "stone_rail_depot",
+      "ridge_silhouette",
+      "timber_water_tower",
+      "iron_trestle_bridge"
+    ]
+  },
+  "city_metadata": {
+    "city_name": "Burlington",
+    "state_region": "Vermont",
+    "act_title": "Act 1: The Burlington Charter Crisis",
+    "subtitle": "Flynn Center for the Performing Arts (1930) & Burlington City Hall",
+    "coordinates": {
+      "lat": 44.4759,
+      "lng": -73.2121
+    },
+    "eras": {
+      "present_year": 2026,
+      "past_year": 1930,
+      "past_years": [
+        1930
+      ]
+    },
+    "time_machine_core": {
+      "historic_brand": "Lake Champlain Steamboat Co. Chronometer Works",
+      "flavor_text": "Salvaged 1930 chronometer calibrated for Burlington, Vermont."
+    },
+    "threatened_modern_landmark": {
+      "real_name": "Burlington City Hall",
+      "glitched_name": "Burlington World Kazoo & Accordion Annex"
+    },
+    "anchor_item_name": "1930 Burlington Brass Emblem",
+    "tour_guide_org": "Visit Burlington",
+    "architectural_theme": "mountain_rail",
+    "palette_seed": {
+      "sky_present": "#5E86B5",
+      "sky_past": "#CEB492",
+      "masonry_primary": "#6E5A4F",
+      "masonry_secondary": "#4E6151",
+      "accent_metal": "#C27D38",
+      "foliage": "#2A543B",
+      "neon_sign": "#E69F00"
+    },
+    "motif_hints": [
+      "stone_rail_depot",
+      "ridge_silhouette",
+      "timber_water_tower",
+      "iron_trestle_bridge"
+    ]
+  },
+  "acts": [
+    {
+      "act_id": "act_1",
+      "act_number": 1,
+      "title": "Act 1: The Burlington Charter Crisis",
+      "subtitle": "Flynn Center for the Performing Arts (1930) & Burlington City Hall",
+      "default_screen": "present_plaza",
+      "available_eras": [
+        2026,
+        1930
+      ],
+      "screens": [
+        "present_plaza",
+        "present_alley",
+        "past_hub",
+        "past_alley"
+      ],
+      "completion_flag": "TIMELINE_RESTORED",
+      "next_act_id": null,
+      "locked": false
+    }
+  ],
+  "screens": [
+    {
+      "screen_id": "present_plaza",
+      "era": 2026,
+      "short_label": "2026 Plaza",
+      "title": "Downtown Burlington Plaza (2026)",
+      "subtitle": "Downtown Burlington, Vermont — Landmark Watch: Burlington City Hall",
+      "bg_asset": "assets/packs/us_vt_burlington/bg_present_plaza.svg",
+      "map_node_id": "node_present_plaza",
+      "sam_default": {
+        "x": 224,
+        "y": 356
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_alley",
+          "target_screen": "present_alley",
+          "label": "Walk to The Burlington Free Press Alley",
+          "x": 822,
+          "y": 320,
+          "w": 116,
+          "h": 52,
+          "stand_x": 800,
+          "stand_y": 356
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Chrono-Booth (Lake Champlain Steamboat Co. Chronometer Works)",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "tour_guide",
+          "name": "Visit Burlington Tour Guide",
+          "sprite": "tour_guide",
+          "interaction": "tour_guide",
+          "x": 334,
+          "y": 232,
+          "w": 64,
+          "h": 115,
+          "stand_x": 304,
+          "stand_y": 352
+        },
+        {
+          "entity_id": "kiosk",
+          "name": "MADE IN BURLINGTON: LAKE CHAMPLAIN STEAMBOAT CO. Kiosk",
+          "sprite": "kiosk",
+          "interaction": "kiosk",
+          "x": 438,
+          "y": 210,
+          "w": 138,
+          "h": 134,
+          "stand_x": 507,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "archive_lockbox",
+          "name": "Burlington Estate Archive Lockbox",
+          "sprite": "archive_lockbox",
+          "interaction": "archive_lockbox",
+          "x": 682,
+          "y": 298,
+          "w": 66,
+          "h": 50,
+          "stand_x": 650,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "buckeye_tree",
+          "name": "Giant Sugar Maple",
+          "sprite": "buckeye_tree",
+          "interaction": "buckeye_tree",
+          "x": 632,
+          "y": 162,
+          "w": 168,
+          "h": 184,
+          "stand_x": 608,
+          "stand_y": 354,
+          "state_overrides": {
+            "WORLD_TREE_MOVED": {
+              "x": 168,
+              "w": 156,
+              "stand_x": 246
+            }
+          }
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "present_alley",
+      "era": 2026,
+      "short_label": "2026 Alley",
+      "title": "The Burlington Free Press & Historic Alley (2026)",
+      "subtitle": "100 Bank St — Record Since 1827",
+      "bg_asset": "assets/packs/us_vt_burlington/bg_present_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 212,
+        "y": 360
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_plaza",
+          "target_screen": "present_plaza",
+          "label": "Back to Downtown Burlington Plaza",
+          "x": 20,
+          "y": 344,
+          "w": 126,
+          "h": 50,
+          "stand_x": 170,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "historic_menu",
+          "name": "Framed Historic Notice (1827)",
+          "sprite": "historic_menu",
+          "interaction": "historic_menu",
+          "x": 760,
+          "y": 120,
+          "w": 122,
+          "h": 94,
+          "stand_x": 734,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shadowbox",
+          "name": "Rusted 1930 Shadowbox",
+          "sprite": "shadowbox",
+          "interaction": "shadowbox",
+          "x": 274,
+          "y": 184,
+          "w": 112,
+          "h": 98,
+          "stand_x": 330,
+          "stand_y": 348
+        },
+        {
+          "entity_id": "maintenance_cart",
+          "name": "Street Maintenance Cart",
+          "sprite": "maintenance_cart",
+          "interaction": "maintenance_cart",
+          "x": 560,
+          "y": 262,
+          "w": 136,
+          "h": 88,
+          "stand_x": 530,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_hub",
+      "era": 1930,
+      "short_label": "1930 Hub",
+      "title": "Flynn Center for the Performing Arts (1930)",
+      "subtitle": "Historic Burlington — Charter Signing Crisis",
+      "bg_asset": "assets/packs/us_vt_burlington/bg_past_hub.svg",
+      "map_node_id": "node_past_hub",
+      "sam_default": {
+        "x": 292,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_alley",
+          "target_screen": "past_alley",
+          "label": "Walk to 1930 Back Alley",
+          "x": 832,
+          "y": 348,
+          "w": 112,
+          "h": 48,
+          "stand_x": 814,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Return to 2026 Plaza",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 16,
+          "y": 208,
+          "w": 80,
+          "h": 140,
+          "stand_x": 112,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shop_rag",
+          "name": "Oily Shop Rag",
+          "sprite": "shop_rag",
+          "interaction": "shop_rag",
+          "x": 114,
+          "y": 298,
+          "w": 48,
+          "h": 36,
+          "stand_x": 138,
+          "stand_y": 348,
+          "visible_if": "!HAS_TOOK_RAG"
+        },
+        {
+          "entity_id": "mechanic",
+          "name": "Burlington Master Mechanic",
+          "sprite": "mechanic",
+          "interaction": "mechanic",
+          "x": 186,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 218,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "hupmobile",
+          "name": "1930 Touring Carriage",
+          "sprite": "hupmobile",
+          "interaction": "hupmobile",
+          "x": 332,
+          "y": 238,
+          "w": 184,
+          "h": 102,
+          "stand_x": 422,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "x": 352,
+              "stand_x": 444
+            }
+          }
+        },
+        {
+          "entity_id": "george_halas",
+          "name": "Board Treasurer",
+          "sprite": "george_halas",
+          "interaction": "george_halas",
+          "x": 536,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 568,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "jim_thorpe",
+          "name": "Chief Delegate",
+          "sprite": "jim_thorpe",
+          "interaction": "jim_thorpe",
+          "x": 676,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 708,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "ralph_hay",
+          "name": "Burlington Civic Chair",
+          "sprite": "ralph_hay",
+          "interaction": "ralph_hay",
+          "x": 746,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 778,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "diebold_safe",
+          "name": "Burlington Iron Safe",
+          "sprite": "diebold_safe",
+          "interaction": "diebold_safe",
+          "x": 824,
+          "y": 204,
+          "w": 114,
+          "h": 132,
+          "stand_x": 804,
+          "stand_y": 352
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_alley",
+      "era": 1930,
+      "short_label": "1930 Alley",
+      "title": "The Burlington Free Press Back Alley (1930)",
+      "subtitle": "Historic Burlington Service Corridor",
+      "bg_asset": "assets/packs/us_vt_burlington/bg_past_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 248,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_hub",
+          "target_screen": "past_hub",
+          "label": "Back to Flynn Center for the Performing Arts",
+          "x": 18,
+          "y": 344,
+          "w": 122,
+          "h": 50,
+          "stand_x": 162,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "speakeasy_door",
+          "name": "The Burlington Free Press Back Door",
+          "sprite": "speakeasy_door",
+          "interaction": "speakeasy_door",
+          "x": 136,
+          "y": 162,
+          "w": 86,
+          "h": 174,
+          "stand_x": 244,
+          "stand_y": 350
+        },
+        {
+          "entity_id": "mop_pail",
+          "name": "Empty Tin Mop Pail",
+          "sprite": "mop_pail",
+          "interaction": "mop_pail",
+          "x": 258,
+          "y": 292,
+          "w": 52,
+          "h": 52,
+          "stand_x": 284,
+          "stand_y": 352,
+          "visible_if": "!HAS_TOOK_PAIL"
+        },
+        {
+          "entity_id": "muddy_plate",
+          "name": "Muddy Brass Plate",
+          "sprite": "muddy_plate",
+          "interaction": "muddy_plate",
+          "x": 562,
+          "y": 334,
+          "w": 64,
+          "h": 38,
+          "stand_x": 540,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "parks_worker",
+          "name": "Burlington Parks Worker",
+          "sprite": "parks_worker",
+          "interaction": "parks_worker",
+          "x": 720,
+          "y": 228,
+          "w": 64,
+          "h": 115,
+          "stand_x": 696,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    }
+  ],
+  "map_nodes": [
+    {
+      "node_id": "node_present_plaza",
+      "label": "Downtown…",
+      "district": "Downtown Burlington",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_plaza"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Civic plaza anchor housing Sam's Chrono-Booth, Lake Champlain Steamboat Co. kiosk, and Burlington's estate lockbox.",
+      "x": 316.8,
+      "y": 165.3
+    },
+    {
+      "node_id": "node_historic_alley",
+      "label": "The Burlington…",
+      "district": "100 Bank St",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_alley",
+        "1930": "past_alley"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!FLAG_REFRESHMENTS_DELIVERED",
+      "restored_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "description": "Historic Burlington landmark (1827) connecting 2026 lore to 1930.",
+      "x": 337.6,
+      "y": 279.3
+    },
+    {
+      "node_id": "node_past_hub",
+      "label": "Flynn Center for…",
+      "district": "1930 Civic Site",
+      "act_number": 1,
+      "era_screens": {
+        "1930": "past_hub"
+      },
+      "unlock_flag": "CHRONO_UNLOCKED",
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "1930 Art Deco movie palace and glowing Main Street marquee in downtown Burlington.",
+      "x": 504.0,
+      "y": 254.0
+    }
+  ],
+  "history_cards": [
+    {
+      "card_id": "card_act1_1",
+      "act_number": 1,
+      "year": 1928,
+      "title": "Burlington City Hall",
+      "landmark": "Burlington City Hall (Burlington, Vermont)",
+      "summary": "1928 Georgian Revival red-brick and marble cupola civic hall on Church Street Marketplace.",
+      "fun_fact": "Documented Burlington heritage (1928).",
+      "source_url": "https://en.wikipedia.org/wiki/Burlington,_Vermont",
+      "unlock_flag": "TIMELINE_RESTORED"
+    },
+    {
+      "card_id": "card_act1_2",
+      "act_number": 1,
+      "year": 1930,
+      "title": "Flynn Center for the Performing Arts",
+      "landmark": "Flynn Center for the Performing Arts (Burlington, Vermont)",
+      "summary": "1930 Art Deco movie palace and glowing Main Street marquee in downtown Burlington.",
+      "fun_fact": "Documented Burlington heritage (1930).",
+      "source_url": "https://en.wikipedia.org/wiki/Flynn_Center_for_the_Performing_Arts",
+      "unlock_flag": "VISITED_PAST_HUB"
+    },
+    {
+      "card_id": "card_act1_3",
+      "act_number": 1,
+      "year": 1809,
+      "title": "Lake Champlain Steamboat Co. — brass marine engine telegraph",
+      "landmark": "Lake Champlain Steamboat Co. — brass marine engine telegraph (Burlington, Vermont)",
+      "summary": "Early Lake Champlain steamboat shipyards launching the Vermont on Burlington Bay in 1809.",
+      "fun_fact": "Documented Burlington heritage (1809).",
+      "source_url": "https://en.wikipedia.org/wiki/Lake_Champlain",
+      "unlock_flag": "FLAG_SEATING_FIXED"
+    },
+    {
+      "card_id": "card_act1_4",
+      "act_number": 1,
+      "year": 1827,
+      "title": "The Burlington Free Press",
+      "landmark": "The Burlington Free Press (Burlington, Vermont)",
+      "summary": "Vermont's flagship daily newspaper continuously published in Burlington since 1827.",
+      "fun_fact": "Documented Burlington heritage (1827).",
+      "source_url": "https://en.wikipedia.org/wiki/The_Burlington_Free_Press",
+      "unlock_flag": "VISITED_PRESENT_ALLEY"
+    },
+    {
+      "card_id": "card_act1_5",
+      "act_number": 1,
+      "year": 1763,
+      "title": "Ira Allen (1763) & Sugar Maple",
+      "landmark": "Ira Allen (1763) & Sugar Maple (Burlington, Vermont)",
+      "summary": "Burlington was founded in 1763 by Ira Allen; paired with regional shade tree (Sugar Maple).",
+      "fun_fact": "Documented Burlington heritage (1763).",
+      "source_url": "https://en.wikipedia.org/wiki/Burlington%2C_Vermont",
+      "unlock_flag": "KNOWS_SAFE_COMBO"
+    },
+    {
+      "card_id": "card_act1_6",
+      "act_number": 1,
+      "year": 1763,
+      "title": "Downtown Burlington Historic District",
+      "landmark": "Downtown Burlington Historic District (Burlington, Vermont)",
+      "summary": "Lake Champlain waterfront breakwall lighthouse with Adirondack peaks across the water, Church Street Marketplace red-brick mansard storefronts, and Flynn Theatre Art Deco marquee.",
+      "fun_fact": "Documented Burlington heritage (1763).",
+      "source_url": "https://en.wikipedia.org/wiki/Burlington%2C_Vermont",
+      "unlock_flag": "VISITED_PRESENT_PLAZA"
+    }
+  ],
+  "templates": {
+    "FOUNDING_EVENT_NODE": {
+      "template_type": "HUB_CRISIS_RULE_OF_THREE",
+      "screen_id": "past_hub",
+      "present_counterpart_screen_id": "present_plaza",
+      "historical_payload": {
+        "event_date": "September 17, 1930",
+        "venue_name": "Flynn Center for the Performing Arts",
+        "modern_site_name": "Downtown Burlington Plaza",
+        "host_npc": {
+          "id": "npc_ralph_hay",
+          "name": "Burlington Civic Chair",
+          "role": "Event Organizer",
+          "personality_tags": [
+            "frantic",
+            "proud"
+          ]
+        },
+        "vip_npcs": [
+          {
+            "id": "npc_jim_thorpe",
+            "name": "Chief Delegate",
+            "role": "Keynote Signer",
+            "personality_tags": [
+              "deadpan",
+              "thirsty"
+            ]
+          },
+          {
+            "id": "npc_george_halas",
+            "name": "Board Treasurer",
+            "role": "Charter Witness",
+            "personality_tags": [
+              "intense"
+            ]
+          }
+        ],
+        "locked_container": {
+          "object_id": "obj_diebold_safe",
+          "name": "Burlington Iron Safe",
+          "local_connection": "Historic vault in Burlington, Vermont",
+          "contents_item_id": "item_blank_charter",
+          "combination_code": "17-63-30",
+          "combination_digits": [
+            17,
+            63,
+            30
+          ],
+          "combination_lore": "1763 (Burlington founded) & 1930 (Flynn Center for the Performing Arts)"
+        }
+      },
+      "win_conditions": {
+        "required_flags": [
+          "FLAG_SEATING_FIXED",
+          "FLAG_REFRESHMENTS_DELIVERED",
+          "FLAG_CHARTER_RETRIEVED"
+        ],
+        "on_complete_event": "trigger_act1_climax_restore_timeline"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "template_type": "PRESENT_TO_PAST_MECHANICAL_TRANSFER",
+      "resolves_flag": "FLAG_SEATING_FIXED",
+      "historical_payload": {
+        "broken_prop_past": {
+          "object_id": "obj_hupmobile_1920",
+          "name": "1930 Touring Carriage",
+          "problem_description": "Seized front axle jammed in the doorway."
+        },
+        "mechanic_npc_id": "npc_showroom_mechanic",
+        "mechanic_name": "Burlington Master Mechanic",
+        "local_manufacturer": {
+          "company_name": "Lake Champlain Steamboat Co.",
+          "founding_city_year": 1809,
+          "founder_name": "Winans Steamboat Engineers",
+          "kiosk_label": "MADE IN BURLINGTON: LAKE CHAMPLAIN STEAMBOAT CO."
+        },
+        "required_items": [
+          {
+            "item_id": "item_timken_bearing",
+            "display_name": "Lake Champlain Steamboat Co. Brass Marine Engine Telegraph",
+            "found_era": "present",
+            "found_location_id": "obj_made_in_canton_kiosk"
+          },
+          {
+            "item_id": "item_timken_grease",
+            "display_name": "Heavy Machine Grease",
+            "found_era": "present",
+            "found_location_id": "obj_alley_maintenance_cart"
+          }
+        ],
+        "combined_item": {
+          "item_id": "item_greased_bearing",
+          "display_name": "Greased Brass Marine Engine Telegraph"
+        }
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "template_type": "FUTURE_LORE_TO_PAST_PASSWORD",
+      "resolves_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "historical_payload": {
+        "business_name": "The Burlington Free Press",
+        "established_year": 1827,
+        "street_address": "100 Bank St",
+        "era_obstacle": "Historic Alley Gatekeeper (1930)",
+        "present_clue_object": {
+          "object_id": "obj_framed_historic_menu",
+          "clue_text": "1930 Local Lore: Regulars whispered 'Burlington Free Sarsaparilla' at the alley door for a cold tin pail of Burlington brew.",
+          "unlocks_knowledge_flag": "KNOWS_SPEAKEASY_PASSWORD"
+        },
+        "past_gatekeeper": {
+          "npc_id": "npc_benders_bartender",
+          "name": "Alley Bartender",
+          "correct_password": "Burlington Free Sarsaparilla",
+          "required_container_item_id": "item_empty_mop_pail",
+          "reward_item_id": "item_beer_pail",
+          "reward_display_name": "Pail of Burlington Brew"
+        }
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "template_type": "PAST_ACTION_TO_PRESENT_ENV_CHANGE",
+      "resolves_flag": "FLAG_CHARTER_RETRIEVED",
+      "historical_payload": {
+        "city_founder": {
+          "name": "Ira Allen",
+          "founding_year": 1763,
+          "occupation": "City Founder"
+        },
+        "regional_tree_species": "Sugar Maple",
+        "present_blocked_prop": {
+          "object_id": "obj_archive_lockbox",
+          "name": "Burlington Estate Archive Lockbox",
+          "blocker_description": "Crushed shut by 100-year-old Sugar Maple roots.",
+          "unblocked_clue_flag": "KNOWS_SAFE_COMBO"
+        },
+        "past_trigger_objects": {
+          "dirty_object_id": "obj_muddy_plate",
+          "cleaning_item_id": "item_oily_shop_rag",
+          "revealed_object_name": "1763 Ira Allen Survey Marker",
+          "worker_npc_id": "npc_parks_worker",
+          "worker_name": "Burlington Parks Worker"
+        }
+      }
+    }
+  },
+  "items": {
+    "item_quarter": {
+      "id": "item_quarter",
+      "name": "Pocket Quarter",
+      "icon": "🪙",
+      "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
+    },
+    "item_timken_grease": {
+      "id": "item_timken_grease",
+      "name": "Heavy Machine Grease",
+      "icon": "🛢️",
+      "desc": "Industrial lubricant used across Burlington's historic workshops."
+    },
+    "item_hupmobile_emblem": {
+      "id": "item_hupmobile_emblem",
+      "name": "1930 Burlington Brass Emblem",
+      "icon": "🛡️",
+      "desc": "Original 1930 brass emblem. Locks Sam's Chrono-Booth onto 1930."
+    },
+    "item_timken_bearing": {
+      "id": "item_timken_bearing",
+      "name": "Lake Champlain Steamboat Co. Brass Marine Engine Telegraph",
+      "icon": "⚙️",
+      "desc": "Souvenir brass marine engine telegraph crafted by Lake Champlain Steamboat Co. in Burlington. Needs grease."
+    },
+    "item_greased_bearing": {
+      "id": "item_greased_bearing",
+      "name": "Greased Brass Marine Engine Telegraph",
+      "icon": "✨",
+      "desc": "Lubricated Lake Champlain Steamboat Co. part ready for the 1930 carriage axle."
+    },
+    "item_oily_shop_rag": {
+      "id": "item_oily_shop_rag",
+      "name": "Oily Shop Rag",
+      "icon": "🧻",
+      "desc": "Wipes century-old mud off buried brass survey markers."
+    },
+    "item_empty_mop_pail": {
+      "id": "item_empty_mop_pail",
+      "name": "Empty Tin Mop Pail",
+      "icon": "🪣",
+      "desc": "Clean tin pail from The Burlington Free Press's 1930 alley."
+    },
+    "item_beer_pail": {
+      "id": "item_beer_pail",
+      "name": "Pail of Burlington Brew",
+      "icon": "🍺",
+      "desc": "Ice-cold local refreshment from The Burlington Free Press."
+    },
+    "item_blank_charter": {
+      "id": "item_blank_charter",
+      "name": "Burlington Historic Charter",
+      "icon": "📜",
+      "desc": "Official 1930 civic charter locked inside the Burlington Iron Safe."
+    }
+  },
+  "dialogue": {
+    "intro_banner": "SPARK! FZZT! Your Lake Champlain Steamboat Co. Chronometer Works Chrono-Booth hiccups, and across Burlington, Burlington City Hall flickers into the 'Burlington World Kazoo & Accordion Annex'! History weeps, in polka time!",
+    "showroom_intro": [
+      {
+        "speaker": "Burlington Civic Chair",
+        "text": "Don't leave! We are moments away from signing Burlington's 1930 charter at Flynn Center for the Performing Arts, and I've already uncapped the good pen!"
+      },
+      {
+        "speaker": "Board Treasurer",
+        "text": "The touring carriage is jammed in the doorway, so there's nowhere to sit! It's standing room only, and we're running low on standing!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "And it's sweltering in here! Bring us a cold pail from the back alley and crack that iron safe before my mustache wax melts!"
+      }
+    ],
+    "tour_guide": {
+      "glitched": "Help! My Visit Burlington guide says Burlington City Hall is now the 'Burlington World Kazoo & Accordion Annex', and the tours have an encore! Check The Burlington Free Press Alley for a 1930 emblem to lock your Chrono-Booth!",
+      "restored": "Amazing! Burlington City Hall is back on the Burlington skyline, and my ears have stopped wheezing in waltz time!"
+    },
+    "ralph_hay": {
+      "greeting_default": "Quick, traveler! Help save Burlington's 1930 charter meeting at Flynn Center for the Performing Arts! You have the look of someone who picks up everything that isn't nailed down!",
+      "greeting_progress": "Great headway! Clear the remaining blockers and we can sign the charter before anyone proposes a subcommittee!",
+      "options": [
+        {
+          "id": "nfl_name",
+          "label": "Why is Burlington City Hall flickering in 2026?",
+          "lines": [
+            {
+              "speaker": "Burlington Civic Chair",
+              "text": "If this 1930 charter fails, Burlington's timeline unravels like a cheap sweater! Grab that oily shop rag off the counter if it helps. In my experience, oily rags always do!"
+            }
+          ]
+        },
+        {
+          "id": "hupmobile",
+          "hide_if": "FLAG_SEATING_FIXED",
+          "label": "Why is the touring carriage jammed in the doorway?",
+          "lines": [
+            {
+              "speaker": "Burlington Civic Chair",
+              "text": "Busted axle! Only a greased brass marine engine telegraph from Lake Champlain Steamboat Co. can free it for seating. Don't ask me why, I only panic here!"
+            }
+          ]
+        },
+        {
+          "id": "safe",
+          "hide_if": "FLAG_CHARTER_RETRIEVED",
+          "label": "What's the safe combination?",
+          "lines": [
+            {
+              "speaker": "Burlington Civic Chair",
+              "text": "It's based on Burlington's 1763 founding and 1930. The backup ledger is inside my estate lockbox by the plaza, because my memory is strictly decorative!"
+            }
+          ]
+        },
+        {
+          "id": "refreshments",
+          "hide_if": "FLAG_REFRESHMENTS_DELIVERED",
+          "label": "Where can we find cold refreshments?",
+          "lines": [
+            {
+              "speaker": "Burlington Civic Chair",
+              "text": "Try The Burlington Free Press's back alley door, if you know their secret 1930 password! \"Pretty please\" only got me a door in the nose!"
+            }
+          ]
+        }
+      ]
+    },
+    "jim_thorpe": {
+      "before_beer": "Bring me a cold tin pail from The Burlington Free Press Alley and I'll stay for the vote! My civic duty runs on refreshments!",
+      "on_beer": "Now THAT tastes like genuine 'Burlington Free Sarsaparilla'! We're staying, and I may even read what I'm voting on!",
+      "after_beer": "Refreshing! Now get that iron safe open while I guard this pail with my life!"
+    },
+    "george_halas": {
+      "before_car": "Fix that jammed touring carriage so we have proper running-board seating! I refuse to make history on sore feet!",
+      "after_car": "Now this is executive seating! Bring out the charter, and nobody touch the horn!"
+    },
+    "mechanic": {
+      "before_fix": "Bring me a greased brass marine engine telegraph from Lake Champlain Steamboat Co.! Yes, for a carriage. Who's the professional here?",
+      "need_grease": "Genuine Lake Champlain Steamboat Co. craftsmanship! But coat that brass marine engine telegraph in heavy machine grease first, because dry brass squeals worse than my brother-in-law!",
+      "on_fix": "Fits like a dream, and not the one where I forget my trousers! Rolling the carriage inside!"
+    },
+    "bartender": {
+      "no_password": "Back-alley rule, kid. No secret password, no pour, and no, wiggling your eyebrows doesn't count!",
+      "need_pail": "You know 'Burlington Free Sarsaparilla'! Now bring me an empty tin pail to fill, unless you plan on using your hat.",
+      "on_pour": "One cold tin pail coming up! Keep it discreet, and try not to slosh suspiciously!",
+      "after_pour": "Good luck over at Flynn Center for the Performing Arts, kid. If anyone asks, I'm a very talkative brick wall."
+    },
+    "parks_worker": {
+      "before_pin": "City orders: plant this Sugar Maple sapling right here in the alley patch. Pancakes are a long-term investment, friend.",
+      "on_pin": "WHOA! That's Ira Allen's 1763 survey marker (Ira Allen Survey Marker), and I nearly put a tree on it! Replanting this sapling across the alley right away!",
+      "after_pin": "Safely replanted across the alley! The sapling's happy, history's happy, and my back has filed a complaint!"
+    },
+    "victory": [
+      {
+        "speaker": "Sam",
+        "text": "One official Burlington Charter, fresh out of the Burlington Iron Safe and only slightly musty!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "Signed and sealed! Burlington City Hall and Burlington's 1930 timeline are saved, and the accordions may rest at last!"
+      }
+    ]
+  },
+  "act2_hook": "CHRONOMETER ALERT: NEW TEMPORAL ANOMALY DETECTED IN BURLINGTON, VERMONT!"
+}

@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_ok_tulsa",
+  "generated_at": "2026-12-26T22:43:20.046912+00:00",
+  "city_profile": {
+    "city_name": "Tulsa",
+    "state_abbr": "OK",
+    "state_name": "Oklahoma",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1898,
+    "founder": "Lochapoka Creek Nation",
+    "regional_tree": "Eastern Redbud",
+    "coordinates": {
+      "lat": 36.154,
+      "lng": -95.9928
+    },
+    "downtown_bbox": {
+      "south": 36.142,
+      "north": 36.166,
+      "west": -96.0078,
+      "east": -95.9778
+    },
+    "wikipedia_summary": "Tulsa, Oklahoma (founded 1898 by Lochapoka Creek Nation) — Philtower green-and-gold tiled Gothic spire, Boston Avenue Methodist Church soaring Art Deco limestone tower, Cain's Ballroom Route 66 brick marquee, and historic oil derrick silhouettes..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Tulsa%2C_Oklahoma",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "prairie_courthouse",
+  "theme_metadata": {
+    "architectural_theme": "prairie_courthouse",
+    "theme_label": "Prairie Courthouse Square",
+    "palette_seed": {
+      "sky_present": "#72A8D8",
+      "sky_past": "#DFC89B",
+      "masonry_primary": "#C2A67D",
+      "masonry_secondary": "#7A5C43",
+      "accent_metal": "#D4A74A",
+      "foliage": "#4E7A44",
+      "neon_sign": "#E07A38"
+    },
+    "motif_hints": [
+      "limestone_clocktower",
+      "gazebo_town_square",
+      "grain_elevator_horizon",
+      "cast_iron_streetlamps"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Boston Avenue Methodist Church",
+      "year": 1929,
+      "summary": "1929 Zigzag Art Deco limestone church spire designed by Adah Robinson and Bruce Goff.",
+      "lat": 36.158,
+      "lng": -95.9968,
+      "source_url": "https://en.wikipedia.org/wiki/Boston_Avenue_Methodist_Church",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Philtower",
+      "year": 1927,
+      "summary": "1927 Neo-Gothic Art Deco skyscraper crowned with a steep green-and-gold tiled spire.",
+      "lat": 36.151,
+      "lng": -95.9878,
+      "source_url": "https://en.wikipedia.org/wiki/Philtower",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Mid-Continent Petroleum — brass oil-derrick pressure gauge",
+      "year": 1912,
+      "summary": "Early Tulsa refining giant driving the 1910s–1920s Oil Capital of the World boom.",
+      "lat": 36.155,
+      "lng": -95.9918,
+      "source_url": "https://en.wikipedia.org/wiki/Tulsa,_Oklahoma",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Mid-Continent Petroleum",
+        "product": "brass oil-derrick pressure gauge",
+        "founder": "Joshua Cosden"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Cain's Ballroom",
+      "year": 1924,
+      "summary": "1924 Route 66 red-brick dancehall and home of Bob Wills and Western Swing.",
+      "lat": 36.149,
+      "lng": -95.9958,
+      "source_url": "https://en.wikipedia.org/wiki/Cain%27s_Ballroom",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "423 N Main St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Lochapoka Creek Nation (1898) & Eastern Redbud",
+      "year": 1898,
+      "summary": "Tulsa was founded in 1898 by Lochapoka Creek Nation; paired with regional shade tree (Eastern Redbud).",
+      "lat": 36.156,
+      "lng": -95.9888,
+      "source_url": "https://en.wikipedia.org/wiki/Tulsa%2C_Oklahoma",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Lochapoka Creek Nation",
+        "founding_year": 1898,
+        "regional_tree": "Eastern Redbud",
+        "monument": "Lochapoka Creek Nation Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Boston Avenue Methodist Church",
+      "year": 1929,
+      "summary": "1929 Zigzag Art Deco limestone church spire designed by Adah Robinson and Bruce Goff.",
+      "lat": 36.158,
+      "lng": -95.9968,
+      "source_url": "https://en.wikipedia.org/wiki/Boston_Avenue_Methodist_Church",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Philtower",
+      "year": 1927,
+      "summary": "1927 Neo-Gothic Art Deco skyscraper crowned with a steep green-and-gold tiled spire.",
+      "lat": 36.151,
+      "lng": -95.9878,
+      "source_url": "https://en.wikipedia.org/wiki/Philtower",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Mid-Continent Petroleum — brass oil-derrick pressure gauge",
+      "year": 1912,
+      "summary": "Early Tulsa refining giant driving the 1910s–1920s Oil Capital of the World boom.",
+      "lat": 36.155,
+      "lng": -95.9918,
+      "source_url": "https://en.wikipedia.org/wiki/Tulsa,_Oklahoma",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Cain's Ballroom",
+      "year": 1924,
+      "summary": "1924 Route 66 red-brick dancehall and home of Bob Wills and Western Swing.",
+      "lat": 36.149,
+      "lng": -95.9958,
+      "source_url": "https://en.wikipedia.org/wiki/Cain%27s_Ballroom",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Lochapoka Creek Nation (1898) & Eastern Redbud",
+      "year": 1898,
+      "summary": "Tulsa was founded in 1898 by Lochapoka Creek Nation; paired with regional shade tree (Eastern Redbud).",
+      "lat": 36.156,
+      "lng": -95.9888,
+      "source_url": "https://en.wikipedia.org/wiki/Tulsa%2C_Oklahoma",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Tulsa Historic District",
+      "year": 1898,
+      "summary": "Philtower green-and-gold tiled Gothic spire, Boston Avenue Methodist Church soaring Art Deco limestone tower, Cain's Ballroom Route 66 brick marquee, and historic oil derrick silhouettes.",
+      "lat": 36.154,
+      "lng": -95.9928,
+      "source_url": "https://en.wikipedia.org/wiki/Tulsa%2C_Oklahoma",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

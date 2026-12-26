@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_nh_portsmouth",
+  "generated_at": "2026-12-26T22:43:20.028302+00:00",
+  "city_profile": {
+    "city_name": "Portsmouth",
+    "state_abbr": "NH",
+    "state_name": "New Hampshire",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1623,
+    "founder": "David Thomson",
+    "regional_tree": "Paper Birch",
+    "coordinates": {
+      "lat": 43.0718,
+      "lng": -70.7626
+    },
+    "downtown_bbox": {
+      "south": 43.0598,
+      "north": 43.0838,
+      "west": -70.7776,
+      "east": -70.7476
+    },
+    "wikipedia_summary": "Portsmouth, New Hampshire (founded 1623 by David Thomson) — Market Square Federal red-brick rowhouses & white North Church steeple, Portsmouth Harbor white cast-iron lighthouse on Piscataqua River, and vertical-lift steel harbor bridge..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Portsmouth%2C_New_Hampshire",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "coastal_harbor",
+  "theme_metadata": {
+    "architectural_theme": "coastal_harbor",
+    "theme_label": "Coastal Harbor & Maritime",
+    "palette_seed": {
+      "sky_present": "#5B9BD5",
+      "sky_past": "#D4C6AA",
+      "masonry_primary": "#788B99",
+      "masonry_secondary": "#A65E4E",
+      "accent_metal": "#D69E2E",
+      "foliage": "#376D5C",
+      "neon_sign": "#38B2AC"
+    },
+    "motif_hints": [
+      "timber_wharf_pilings",
+      "granite_customhouse",
+      "harbor_lighthouse",
+      "clapboard_storefronts"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Portsmouth Harbor Light",
+      "year": 1771,
+      "summary": "1771 colonial-founded harbor lighthouse guiding ships into the Piscataqua River.",
+      "lat": 43.0758,
+      "lng": -70.7666,
+      "source_url": "https://en.wikipedia.org/wiki/Portsmouth_Harbor_Light",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "The Music Hall",
+      "year": 1878,
+      "summary": "1878 Victorian red-brick vaudeville theater on Chestnut Street in downtown Portsmouth.",
+      "lat": 43.0688,
+      "lng": -70.7576,
+      "source_url": "https://en.wikipedia.org/wiki/The_Music_Hall_(Portsmouth,_New_Hampshire)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Portsmouth Naval Shipyard — brass marine barometer gear",
+      "year": 1800,
+      "summary": "Established in 1800 on Piscataqua River islands as the nation's oldest naval shipyard.",
+      "lat": 43.0728,
+      "lng": -70.7616,
+      "source_url": "https://en.wikipedia.org/wiki/Portsmouth_Naval_Shipyard",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Portsmouth Naval Shipyard",
+        "product": "brass marine barometer gear",
+        "founder": "U.S. Navy Yard Engineers"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "New Hampshire Gazette",
+      "year": 1756,
+      "summary": "Founded in Portsmouth in 1756 by Daniel Fowle, America's oldest newspaper title.",
+      "lat": 43.0668,
+      "lng": -70.7656,
+      "source_url": "https://en.wikipedia.org/wiki/The_New_Hampshire_Gazette",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "111 Maplewood Ave",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "David Thomson (1623) & Paper Birch",
+      "year": 1623,
+      "summary": "Portsmouth was founded in 1623 by David Thomson; paired with regional shade tree (Paper Birch).",
+      "lat": 43.0738,
+      "lng": -70.7586,
+      "source_url": "https://en.wikipedia.org/wiki/Portsmouth%2C_New_Hampshire",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "David Thomson",
+        "founding_year": 1623,
+        "regional_tree": "Paper Birch",
+        "monument": "David Thomson Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Portsmouth Harbor Light",
+      "year": 1771,
+      "summary": "1771 colonial-founded harbor lighthouse guiding ships into the Piscataqua River.",
+      "lat": 43.0758,
+      "lng": -70.7666,
+      "source_url": "https://en.wikipedia.org/wiki/Portsmouth_Harbor_Light",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "The Music Hall",
+      "year": 1878,
+      "summary": "1878 Victorian red-brick vaudeville theater on Chestnut Street in downtown Portsmouth.",
+      "lat": 43.0688,
+      "lng": -70.7576,
+      "source_url": "https://en.wikipedia.org/wiki/The_Music_Hall_(Portsmouth,_New_Hampshire)",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Portsmouth Naval Shipyard — brass marine barometer gear",
+      "year": 1800,
+      "summary": "Established in 1800 on Piscataqua River islands as the nation's oldest naval shipyard.",
+      "lat": 43.0728,
+      "lng": -70.7616,
+      "source_url": "https://en.wikipedia.org/wiki/Portsmouth_Naval_Shipyard",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "New Hampshire Gazette",
+      "year": 1756,
+      "summary": "Founded in Portsmouth in 1756 by Daniel Fowle, America's oldest newspaper title.",
+      "lat": 43.0668,
+      "lng": -70.7656,
+      "source_url": "https://en.wikipedia.org/wiki/The_New_Hampshire_Gazette",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "David Thomson (1623) & Paper Birch",
+      "year": 1623,
+      "summary": "Portsmouth was founded in 1623 by David Thomson; paired with regional shade tree (Paper Birch).",
+      "lat": 43.0738,
+      "lng": -70.7586,
+      "source_url": "https://en.wikipedia.org/wiki/Portsmouth%2C_New_Hampshire",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Portsmouth Historic District",
+      "year": 1623,
+      "summary": "Market Square Federal red-brick rowhouses & white North Church steeple, Portsmouth Harbor white cast-iron lighthouse on Piscataqua River, and vertical-lift steel harbor bridge.",
+      "lat": 43.0718,
+      "lng": -70.7626,
+      "source_url": "https://en.wikipedia.org/wiki/Portsmouth%2C_New_Hampshire",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

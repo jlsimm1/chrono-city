@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_nv_reno",
+  "generated_at": "2026-12-26T22:43:20.025451+00:00",
+  "city_profile": {
+    "city_name": "Reno",
+    "state_abbr": "NV",
+    "state_name": "Nevada",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1868,
+    "founder": "Myron Lake",
+    "regional_tree": "Single-leaf Pinyon",
+    "coordinates": {
+      "lat": 39.5296,
+      "lng": -119.8138
+    },
+    "downtown_bbox": {
+      "south": 39.5176,
+      "north": 39.5416,
+      "west": -119.8288,
+      "east": -119.7988
+    },
+    "wikipedia_summary": "Reno, Nevada (founded 1868 by Myron Lake) — Sierra Nevada snow-dusted peaks, Virginia Street glowing neon Reno Arch, Truckee River stone-arch bridge beside red-brick Riverside Hotel, and Washoe County Courthouse copper dome..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Reno%2C_Nevada",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "mountain_rail",
+  "theme_metadata": {
+    "architectural_theme": "mountain_rail",
+    "theme_label": "Mountain Rail & Timber Depot",
+    "palette_seed": {
+      "sky_present": "#5E86B5",
+      "sky_past": "#CEB492",
+      "masonry_primary": "#6E5A4F",
+      "masonry_secondary": "#4E6151",
+      "accent_metal": "#C27D38",
+      "foliage": "#2A543B",
+      "neon_sign": "#E69F00"
+    },
+    "motif_hints": [
+      "stone_rail_depot",
+      "ridge_silhouette",
+      "timber_water_tower",
+      "iron_trestle_bridge"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Reno Arch",
+      "year": 1926,
+      "summary": "1926 illuminated Virginia Street welcome arch reading 'The Biggest Little City in the World'.",
+      "lat": 39.5336,
+      "lng": -119.8178,
+      "source_url": "https://en.wikipedia.org/wiki/Reno_Arch",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Washoe County Courthouse",
+      "year": 1910,
+      "summary": "1910 Classical Revival sandstone and copper-domed courthouse on South Virginia Street.",
+      "lat": 39.5266,
+      "lng": -119.8088,
+      "source_url": "https://en.wikipedia.org/wiki/Washoe_County_Courthouse",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Central Pacific Reno Roundhouse — rotary plow brass coupling",
+      "year": 1868,
+      "summary": "1868 Truckee Meadows rail division workshops serving Sierra Nevada mountain grades.",
+      "lat": 39.5306,
+      "lng": -119.8128,
+      "source_url": "https://en.wikipedia.org/wiki/Reno,_Nevada",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Central Pacific Reno Roundhouse",
+        "product": "rotary plow brass coupling",
+        "founder": "Central Pacific Rail Mechanics"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Riverside Hotel",
+      "year": 1927,
+      "summary": "1927 red-brick Gothic Revival landmark hotel beside the Truckee River.",
+      "lat": 39.5246,
+      "lng": -119.8168,
+      "source_url": "https://en.wikipedia.org/wiki/Riverside_Hotel_(Reno,_Nevada)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "17 S Virginia St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Myron Lake (1868) & Single-leaf Pinyon",
+      "year": 1868,
+      "summary": "Reno was founded in 1868 by Myron Lake; paired with regional shade tree (Single-leaf Pinyon).",
+      "lat": 39.5316,
+      "lng": -119.8098,
+      "source_url": "https://en.wikipedia.org/wiki/Reno%2C_Nevada",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Myron Lake",
+        "founding_year": 1868,
+        "regional_tree": "Single-leaf Pinyon",
+        "monument": "Myron Lake Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Reno Arch",
+      "year": 1926,
+      "summary": "1926 illuminated Virginia Street welcome arch reading 'The Biggest Little City in the World'.",
+      "lat": 39.5336,
+      "lng": -119.8178,
+      "source_url": "https://en.wikipedia.org/wiki/Reno_Arch",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Washoe County Courthouse",
+      "year": 1910,
+      "summary": "1910 Classical Revival sandstone and copper-domed courthouse on South Virginia Street.",
+      "lat": 39.5266,
+      "lng": -119.8088,
+      "source_url": "https://en.wikipedia.org/wiki/Washoe_County_Courthouse",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Central Pacific Reno Roundhouse — rotary plow brass coupling",
+      "year": 1868,
+      "summary": "1868 Truckee Meadows rail division workshops serving Sierra Nevada mountain grades.",
+      "lat": 39.5306,
+      "lng": -119.8128,
+      "source_url": "https://en.wikipedia.org/wiki/Reno,_Nevada",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Riverside Hotel",
+      "year": 1927,
+      "summary": "1927 red-brick Gothic Revival landmark hotel beside the Truckee River.",
+      "lat": 39.5246,
+      "lng": -119.8168,
+      "source_url": "https://en.wikipedia.org/wiki/Riverside_Hotel_(Reno,_Nevada)",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Myron Lake (1868) & Single-leaf Pinyon",
+      "year": 1868,
+      "summary": "Reno was founded in 1868 by Myron Lake; paired with regional shade tree (Single-leaf Pinyon).",
+      "lat": 39.5316,
+      "lng": -119.8098,
+      "source_url": "https://en.wikipedia.org/wiki/Reno%2C_Nevada",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Reno Historic District",
+      "year": 1868,
+      "summary": "Sierra Nevada snow-dusted peaks, Virginia Street glowing neon Reno Arch, Truckee River stone-arch bridge beside red-brick Riverside Hotel, and Washoe County Courthouse copper dome.",
+      "lat": 39.5296,
+      "lng": -119.8138,
+      "source_url": "https://en.wikipedia.org/wiki/Reno%2C_Nevada",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

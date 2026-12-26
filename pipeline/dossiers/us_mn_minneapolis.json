@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_mn_minneapolis",
+  "generated_at": "2026-12-26T22:43:20.011949+00:00",
+  "city_profile": {
+    "city_name": "Minneapolis",
+    "state_abbr": "MN",
+    "state_name": "Minnesota",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1856,
+    "founder": "John H. Stevens",
+    "regional_tree": "Red Pine",
+    "coordinates": {
+      "lat": 44.9778,
+      "lng": -93.265
+    },
+    "downtown_bbox": {
+      "south": 44.9658,
+      "north": 44.9898,
+      "west": -93.28,
+      "east": -93.25
+    },
+    "wikipedia_summary": "Minneapolis, Minnesota (founded 1856 by John H. Stevens) — Stone Arch Bridge granite railroad arches over St. Anthony Falls on the Mississippi River, Washburn A Mill brick flour-mill district & grain silos, and Foshay Tower obelisk..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Minneapolis%2C_Minnesota",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "riverfront",
+  "theme_metadata": {
+    "architectural_theme": "riverfront",
+    "theme_label": "Riverfront & Canal Landing",
+    "palette_seed": {
+      "sky_present": "#6CA6CD",
+      "sky_past": "#D6C49E",
+      "masonry_primary": "#9C6B4F",
+      "masonry_secondary": "#4A6475",
+      "accent_metal": "#C49A45",
+      "foliage": "#2F6F4E",
+      "neon_sign": "#45B8AC"
+    },
+    "motif_hints": [
+      "stone_canal_locks",
+      "arched_river_bridge",
+      "steamboat_wharf",
+      "brick_mercantile_row"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Stone Arch Bridge",
+      "year": 1883,
+      "summary": "1883 23-arch limestone railroad bridge crossing the Mississippi River at St. Anthony Falls.",
+      "lat": 44.9818,
+      "lng": -93.269,
+      "source_url": "https://en.wikipedia.org/wiki/Stone_Arch_Bridge_(Minneapolis)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Foshay Tower",
+      "year": 1929,
+      "summary": "1929 Art Deco limestone obelisk skyscraper inspired by the Washington Monument.",
+      "lat": 44.9748,
+      "lng": -93.26,
+      "source_url": "https://en.wikipedia.org/wiki/Foshay_Tower",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Minneapolis-Honeywell — brass thermostat damper spring",
+      "year": 1885,
+      "summary": "Pioneering Minneapolis heat-regulator and precision thermostat manufacturer founded in 1885.",
+      "lat": 44.9788,
+      "lng": -93.264,
+      "source_url": "https://en.wikipedia.org/wiki/Honeywell",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Minneapolis-Honeywell",
+        "product": "brass thermostat damper spring",
+        "founder": "Albert Butz"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Minnesota Star Tribune",
+      "year": 1867,
+      "summary": "Historic Minneapolis daily press tracing its roots to the 1867 Minneapolis Tribune.",
+      "lat": 44.9728,
+      "lng": -93.268,
+      "source_url": "https://en.wikipedia.org/wiki/Minnesota_Star_Tribune",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "650 3rd Ave S",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "John H. Stevens (1856) & Red Pine",
+      "year": 1856,
+      "summary": "Minneapolis was founded in 1856 by John H. Stevens; paired with regional shade tree (Red Pine).",
+      "lat": 44.9798,
+      "lng": -93.261,
+      "source_url": "https://en.wikipedia.org/wiki/Minneapolis%2C_Minnesota",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "John H. Stevens",
+        "founding_year": 1856,
+        "regional_tree": "Red Pine",
+        "monument": "John H. Stevens Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Stone Arch Bridge",
+      "year": 1883,
+      "summary": "1883 23-arch limestone railroad bridge crossing the Mississippi River at St. Anthony Falls.",
+      "lat": 44.9818,
+      "lng": -93.269,
+      "source_url": "https://en.wikipedia.org/wiki/Stone_Arch_Bridge_(Minneapolis)",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Foshay Tower",
+      "year": 1929,
+      "summary": "1929 Art Deco limestone obelisk skyscraper inspired by the Washington Monument.",
+      "lat": 44.9748,
+      "lng": -93.26,
+      "source_url": "https://en.wikipedia.org/wiki/Foshay_Tower",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Minneapolis-Honeywell — brass thermostat damper spring",
+      "year": 1885,
+      "summary": "Pioneering Minneapolis heat-regulator and precision thermostat manufacturer founded in 1885.",
+      "lat": 44.9788,
+      "lng": -93.264,
+      "source_url": "https://en.wikipedia.org/wiki/Honeywell",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Minnesota Star Tribune",
+      "year": 1867,
+      "summary": "Historic Minneapolis daily press tracing its roots to the 1867 Minneapolis Tribune.",
+      "lat": 44.9728,
+      "lng": -93.268,
+      "source_url": "https://en.wikipedia.org/wiki/Minnesota_Star_Tribune",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "John H. Stevens (1856) & Red Pine",
+      "year": 1856,
+      "summary": "Minneapolis was founded in 1856 by John H. Stevens; paired with regional shade tree (Red Pine).",
+      "lat": 44.9798,
+      "lng": -93.261,
+      "source_url": "https://en.wikipedia.org/wiki/Minneapolis%2C_Minnesota",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Minneapolis Historic District",
+      "year": 1856,
+      "summary": "Stone Arch Bridge granite railroad arches over St. Anthony Falls on the Mississippi River, Washburn A Mill brick flour-mill district & grain silos, and Foshay Tower obelisk.",
+      "lat": 44.9778,
+      "lng": -93.265,
+      "source_url": "https://en.wikipedia.org/wiki/Minneapolis%2C_Minnesota",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

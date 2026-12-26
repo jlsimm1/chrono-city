@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#3F679B" />
+<stop offset="0.6" stop-color="#5E86B5" />
+<stop offset="1" stop-color="#F0C98A" />
+</linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#8A7A70" />
+<stop offset="1" stop-color="#5C4F4A" />
+</linearGradient>
+</defs>
+<rect width="960" height="430" fill="url(#sky)" />
+<ellipse cx="330" cy="60" rx="70" ry="14" fill="#DCE8F2" opacity="0.8" />
+<ellipse cx="560" cy="95" rx="55" ry="10" fill="#DCE8F2" opacity="0.7" />
+
+<polygon points="0,250 120,200 230,225 340,185 470,222 600,190 740,220 860,196 960,225 960,320 0,320" fill="#4A6690" stroke="#1A1625" stroke-width="2" />
+<polygon points="340,185 380,205 350,210 320,222 300,205" fill="#7F9CC0" />
+
+<g stroke="#1A1625" stroke-width="2.5">
+<rect x="268" y="250" width="100" height="70" fill="#B9A88E" />
+<rect x="298" y="222" width="40" height="30" fill="#CDBD9F" />
+<path d="M294,224 Q318,170 342,224 Z" fill="#E69F00" />
+<path d="M318,186 Q334,200 338,224 L342,224 Q336,196 318,186Z" fill="#B87400" stroke="none" />
+<path d="M306,214 Q308,196 316,190" fill="none" stroke="#FFE08A" stroke-width="3" />
+<rect x="314" y="170" width="8" height="14" fill="#E69F00" />
+<line x1="318" y1="170" x2="318" y2="158" />
+</g>
+
+<g stroke="#1A1625" stroke-width="2.5">
+<rect x="395" y="262" width="230" height="58" fill="#B58372" />
+<polygon points="388,262 632,262 610,244 410,244" fill="#4E6151" />
+<rect x="478" y="150" width="50" height="170" fill="#C48E7C" />
+<rect x="514" y="150" width="14" height="170" fill="#96685B" stroke="none" />
+<polygon points="472,150 534,150 503,96" fill="#4E6151" />
+<polygon points="503,96 534,150 516,150" fill="#35453A" stroke="none" />
+<circle cx="503" cy="180" r="15" fill="#F4E9C8" />
+<polyline points="503,170 503,180 510,184" fill="none" />
+<path d="M492,240 v-18 a11,11 0 0 1 22,0 v18z" fill="#3A2C33" />
+<path d="M420,320 v-28 a12,12 0 0 1 24,0 v28z M560,320 v-28 a12,12 0 0 1 24,0 v28z" fill="#3A2C33" />
+<rect x="478" y="204" width="50" height="6" fill="#8E8A8C" />
+</g>
+
+<g stroke="#1A1625" stroke-width="2.5" fill="none">
+<rect x="625" y="268" width="150" height="8" fill="#C27D38" />
+<polyline points="625,268 650,244 675,268 700,244 725,268 750,244 775,268" />
+<line x1="650" y1="244" x2="750" y2="244" />
+<path d="M655,276V320M700,276V320M745,276V320" />
+</g>
+
+<g stroke="#1A1625" stroke-width="2.5">
+<path d="M688,214 L680,320 M732,214 L740,320 M684,270 L738,300 M736,270 L682,300" fill="none" stroke-width="3" />
+<rect x="680" y="160" width="60" height="54" fill="#9A6A3C" />
+<rect x="722" y="160" width="18" height="54" fill="#6E4826" stroke="none" />
+<path d="M692,162V212M704,162V212M716,162V212" stroke-width="1.2" />
+<rect x="678" y="176" width="64" height="5" fill="#C27D38" />
+<rect x="678" y="198" width="64" height="5" fill="#C27D38" />
+<polygon points="674,160 746,160 710,132" fill="#4E6151" />
+</g>
+
+<rect x="250" y="296" width="540" height="24" fill="#4E6151" stroke="#1A1625" stroke-width="2.5" />
+<rect x="250" y="296" width="540" height="6" fill="#6F8672" />
+
+<g stroke="#1A1625" stroke-width="3">
+<polygon points="0,22 262,58 262,320 0,320" fill="#8A4B3A" />
+<polygon points="226,53 262,58 262,320 226,320" fill="#5E3028" stroke="none" />
+<polygon points="0,10 270,48 270,66 0,34" fill="#D9C7A3" />
+<polygon points="0,34 270,66 270,72 0,42" fill="#9C8763" stroke="none" />
+<path d="M30,150 v-50 a20,20 0 0 1 40,0 v50z M105,156 v-48 a19,19 0 0 1 38,0 v48z M175,162 v-46 a17,17 0 0 1 34,0 v46z" fill="#2B3550" />
+<path d="M36,146 v-44 a14,14 0 0 1 10,-13z M110,152 v-42 a13,13 0 0 1 9,-12z M180,158 v-40 a12,12 0 0 1 8,-11z" fill="#8FB4DA" stroke="none" />
+<path d="M26,152H74M101,158H147M171,164H213" stroke="#D9C7A3" stroke-width="5" />
+
+<polygon points="0,196 240,206 252,236 0,236" fill="#3A2C33" />
+<polygon points="0,236 252,236 244,250 0,252" fill="#C27D38" />
+<polygon points="14,202 226,210 232,230 14,230" fill="#F4E9C8" />
+<text x="46" y="226" font-family="Georgia,serif" font-size="21" font-weight="bold" fill="#8A2A1E" stroke="none" letter-spacing="3">ATLAS 1887</text>
+<rect x="60" y="262" width="110" height="58" fill="#3A2C33" />
+<rect x="68" y="270" width="44" height="50" fill="#E69F00" />
+<rect x="118" y="270" width="44" height="50" fill="#E69F00" />
+<polygon points="68,270 86,270 68,300" fill="#FFD76A" stroke="none" />
+<rect x="190" y="268" width="36" height="40" fill="#F4E9C8" />
+<rect x="195" y="273" width="26" height="30" fill="#4E6151" stroke-width="1.5" />
+</g>
+<g fill="#FFE08A" stroke="#1A1625" stroke-width="1.2">
+<circle cx="20" cy="244" r="4" /><circle cx="55" cy="244" r="4" /><circle cx="90" cy="244" r="4" /><circle cx="125" cy="244" r="4" /><circle cx="160" cy="243" r="4" /><circle cx="195" cy="243" r="4" /><circle cx="230" cy="243" r="4" />
+</g>
+<g fill="#6E3327"><rect x="20" y="170" width="26" height="7" /><rect x="150" y="186" width="26" height="7" /><rect x="90" y="70" width="24" height="6" /><rect x="200" y="96" width="20" height="6" /></g>
+
+<g stroke="#1A1625" stroke-width="3">
+<polygon points="778,70 960,30 960,320 778,320" fill="#6E5A4F" />
+<polygon points="778,70 812,62 812,320 778,320" fill="#4B3B35" stroke="none" />
+<polygon points="770,60 960,16 960,40 770,78" fill="#4E6151" />
+<rect x="840" y="110" width="40" height="56" fill="#2B3550" />
+<rect x="906" y="98" width="40" height="60" fill="#2B3550" />
+<polygon points="840,110 858,110 840,140" fill="#8FB4DA" stroke="none" />
+
+<rect x="826" y="170" width="130" height="7" fill="#C27D38" />
+<path d="M830,177V200H952V177M850,177V200M870,177V200M890,177V200M910,177V200M930,177V200" fill="none" stroke-width="2" />
+<path d="M836,200L880,262M848,200L892,262" fill="none" stroke-width="2.5" />
+<rect x="860" y="240" width="58" height="80" fill="#4E6151" />
+<rect x="868" y="248" width="42" height="26" fill="#35453A" stroke-width="2" />
+<circle cx="908" cy="286" r="3" fill="#E69F00" />
+
+<path d="M800,214 h22 v10" fill="none" />
+<polygon points="812,224 832,224 828,242 816,242" fill="#E69F00" />
+</g>
+<g fill="#8A7266"><rect x="822" y="84" width="24" height="6" /><rect x="920" y="216" width="26" height="7" /><rect x="820" y="280" width="24" height="7" /><rect x="930" y="60" width="22" height="6" /></g>
+
+<g stroke="#1A1625" stroke-width="2.5"><path d="M740,300 q-6,-30 16,-34 q24,-4 26,20 q4,14 -6,16z" fill="#2A543B" /><path d="M752,274 q10,-6 18,4" fill="none" stroke="#4E8A5E" /></g>
+
+<rect x="0" y="315" width="960" height="115" fill="url(#floor)" />
+<rect x="0" y="315" width="960" height="7" fill="#B5A596" />
+<line x1="0" y1="315" x2="960" y2="315" stroke="#1A1625" stroke-width="3" />
+<g stroke="#1A1625" stroke-width="1.5" opacity="0.55">
+<line x1="0" y1="340" x2="960" y2="340" /><line x1="0" y1="372" x2="960" y2="372" /><line x1="0" y1="408" x2="960" y2="408" />
+<path d="M420,322L380,430M540,322L580,430M300,322L180,430M660,322L780,430M180,322L-20,430M780,322L980,430" />
+</g>
+<polygon points="0,322 250,322 150,350 0,350" fill="#E69F00" opacity="0.18" />
+<path d="M8,392 l22,-12 v8 h30 v8 h-30 v8z" fill="#E69F00" stroke="#1A1625" stroke-width="2" opacity="0.7" />
+</svg>

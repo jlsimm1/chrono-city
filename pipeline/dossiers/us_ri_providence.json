@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_ri_providence",
+  "generated_at": "2026-12-26T22:43:20.054321+00:00",
+  "city_profile": {
+    "city_name": "Providence",
+    "state_abbr": "RI",
+    "state_name": "Rhode Island",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1636,
+    "founder": "Roger Williams",
+    "regional_tree": "Red Maple",
+    "coordinates": {
+      "lat": 41.824,
+      "lng": -71.4128
+    },
+    "downtown_bbox": {
+      "south": 41.812,
+      "north": 41.836,
+      "west": -71.4278,
+      "east": -71.3978
+    },
+    "wikipedia_summary": "Providence, Rhode Island (founded 1636 by Roger Williams) — Rhode Island State House white marble dome & gilded statue, Industrial Trust Tower stepped Art Deco spire, Providence River masonry bridges, and College Hill brick Colonial gables..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Providence%2C_Rhode_Island",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "coastal_harbor",
+  "theme_metadata": {
+    "architectural_theme": "coastal_harbor",
+    "theme_label": "Coastal Harbor & Maritime",
+    "palette_seed": {
+      "sky_present": "#5B9BD5",
+      "sky_past": "#D4C6AA",
+      "masonry_primary": "#788B99",
+      "masonry_secondary": "#A65E4E",
+      "accent_metal": "#D69E2E",
+      "foliage": "#376D5C",
+      "neon_sign": "#38B2AC"
+    },
+    "motif_hints": [
+      "timber_wharf_pilings",
+      "granite_customhouse",
+      "harbor_lighthouse",
+      "clapboard_storefronts"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Rhode Island State House",
+      "year": 1904,
+      "summary": "1904 white Georgia marble Neoclassical capitol featuring one of the world's largest self-supporting marble domes.",
+      "lat": 41.828,
+      "lng": -71.4168,
+      "source_url": "https://en.wikipedia.org/wiki/Rhode_Island_State_House",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Industrial Trust Tower",
+      "year": 1928,
+      "summary": "1928 stepped Art Deco limestone skyscraper affectionately known as Providence's Superman Building.",
+      "lat": 41.821,
+      "lng": -71.4078,
+      "source_url": "https://en.wikipedia.org/wiki/Industrial_Trust_Tower",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Brown & Sharpe — micrometer vernier brass caliper",
+      "year": 1853,
+      "summary": "Pioneering Providence precision toolmaker that standardized American vernier micrometers.",
+      "lat": 41.825,
+      "lng": -71.4118,
+      "source_url": "https://en.wikipedia.org/wiki/Brown_%26_Sharpe",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Brown & Sharpe",
+        "product": "micrometer vernier brass caliper",
+        "founder": "Joseph R. Brown"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "The Providence Journal",
+      "year": 1829,
+      "summary": "Continuously published daily newspaper serving Providence and Rhode Island since 1829.",
+      "lat": 41.819,
+      "lng": -71.4158,
+      "source_url": "https://en.wikipedia.org/wiki/The_Providence_Journal",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "75 Fountain St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Roger Williams (1636) & Red Maple",
+      "year": 1636,
+      "summary": "Providence was founded in 1636 by Roger Williams; paired with regional shade tree (Red Maple).",
+      "lat": 41.826,
+      "lng": -71.4088,
+      "source_url": "https://en.wikipedia.org/wiki/Providence%2C_Rhode_Island",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Roger Williams",
+        "founding_year": 1636,
+        "regional_tree": "Red Maple",
+        "monument": "Roger Williams Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Rhode Island State House",
+      "year": 1904,
+      "summary": "1904 white Georgia marble Neoclassical capitol featuring one of the world's largest self-supporting marble domes.",
+      "lat": 41.828,
+      "lng": -71.4168,
+      "source_url": "https://en.wikipedia.org/wiki/Rhode_Island_State_House",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Industrial Trust Tower",
+      "year": 1928,
+      "summary": "1928 stepped Art Deco limestone skyscraper affectionately known as Providence's Superman Building.",
+      "lat": 41.821,
+      "lng": -71.4078,
+      "source_url": "https://en.wikipedia.org/wiki/Industrial_Trust_Tower",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Brown & Sharpe — micrometer vernier brass caliper",
+      "year": 1853,
+      "summary": "Pioneering Providence precision toolmaker that standardized American vernier micrometers.",
+      "lat": 41.825,
+      "lng": -71.4118,
+      "source_url": "https://en.wikipedia.org/wiki/Brown_%26_Sharpe",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "The Providence Journal",
+      "year": 1829,
+      "summary": "Continuously published daily newspaper serving Providence and Rhode Island since 1829.",
+      "lat": 41.819,
+      "lng": -71.4158,
+      "source_url": "https://en.wikipedia.org/wiki/The_Providence_Journal",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Roger Williams (1636) & Red Maple",
+      "year": 1636,
+      "summary": "Providence was founded in 1636 by Roger Williams; paired with regional shade tree (Red Maple).",
+      "lat": 41.826,
+      "lng": -71.4088,
+      "source_url": "https://en.wikipedia.org/wiki/Providence%2C_Rhode_Island",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Providence Historic District",
+      "year": 1636,
+      "summary": "Rhode Island State House white marble dome & gilded statue, Industrial Trust Tower stepped Art Deco spire, Providence River masonry bridges, and College Hill brick Colonial gables.",
+      "lat": 41.824,
+      "lng": -71.4128,
+      "source_url": "https://en.wikipedia.org/wiki/Providence%2C_Rhode_Island",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

@@ -29,19 +29,23 @@
   "screens": {
     "present_plaza": {
       "title": "Lock 3 Plaza (2026)",
-      "subtitle": "Downtown Akron, Ohio \u2014 South Main St"
+      "subtitle": "Downtown Akron, Ohio — South Main St",
+      "bg_asset": "assets/packs/us_oh_akron/bg_present_plaza.svg"
     },
     "present_alley": {
       "title": "Main Street Historic Tavern Alley (2026)",
-      "subtitle": "Akron Canal District \u2014 Operating Since 1912"
+      "subtitle": "Akron Canal District — Operating Since 1912",
+      "bg_asset": "assets/packs/us_oh_akron/bg_present_alley.svg"
     },
     "past_hub": {
       "title": "Goodyear Plant #1 Hangar (Sept 17, 1920)",
-      "subtitle": "Rubber Capital of the World \u2014 Airship Contract Signing"
+      "subtitle": "Rubber Capital of the World — Airship Contract Signing",
+      "bg_asset": "assets/packs/us_oh_akron/bg_past_hub.svg"
     },
     "past_alley": {
       "title": "Canal District Back Alley (Sept 17, 1920)",
-      "subtitle": "Early Prohibition Era \u2014 Eight Months Dry"
+      "subtitle": "Early Prohibition Era — Eight Months Dry",
+      "bg_asset": "assets/packs/us_oh_akron/bg_past_alley.svg"
     }
   },
   "templates": {
@@ -198,55 +202,55 @@
     "item_quarter": {
       "id": "item_quarter",
       "name": "Pocket Quarter",
-      "icon": "\ud83e\ude99",
+      "icon": "🪙",
       "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
     },
     "item_timken_grease": {
       "id": "item_timken_grease",
       "name": "Can of Silicone Sealant",
-      "icon": "\ud83d\udee2\ufe0f",
+      "icon": "🛢️",
       "desc": "Industrial Akron lubricant. Loosens rusted screws and seals gaskets."
     },
     "item_hupmobile_emblem": {
       "id": "item_hupmobile_emblem",
       "name": "1920 Wingfoot Medallion",
-      "icon": "\ud83d\udee1\ufe0f",
+      "icon": "🛡️",
       "desc": "Original 1920 brass medallion. Perfect temporal anchor for the Chrono-Booth."
     },
     "item_timken_bearing": {
       "id": "item_timken_bearing",
       "name": "Goodrich Rubber Seal",
-      "icon": "\u2699\ufe0f",
+      "icon": "⚙️",
       "desc": "A precision souvenir vulcanized rubber seal from B.F. Goodrich. Needs sealant."
     },
     "item_greased_bearing": {
       "id": "item_greased_bearing",
       "name": "Sealed Goodrich Gasket",
-      "icon": "\u2728",
+      "icon": "✨",
       "desc": "Lubricated vulcanized rubber perfection. Ready for the 1920 hangar tractor."
     },
     "item_oily_shop_rag": {
       "id": "item_oily_shop_rag",
       "name": "Oily Hangar Rag",
-      "icon": "\ud83e\uddfb",
+      "icon": "🧻",
       "desc": "Great for wiping canal mud off buried brass markers."
     },
     "item_empty_mop_pail": {
       "id": "item_empty_mop_pail",
       "name": "Empty Tin Mop Pail",
-      "icon": "\ud83e\udea3",
+      "icon": "🪣",
       "desc": "A sturdy tin pail from the Canal District alley."
     },
     "item_beer_pail": {
       "id": "item_beer_pail",
       "name": "Pail of Burkhardt's Brew",
-      "icon": "\ud83c\udf7a",
-      "desc": "Ice-cold local Akron brew\u2014officially labeled 'Rubber City Root Beer.'"
+      "icon": "🍺",
+      "desc": "Ice-cold local Akron brew—officially labeled 'Rubber City Root Beer.'"
     },
     "item_blank_charter": {
       "id": "item_blank_charter",
       "name": "Airship Contract Blueprint",
-      "icon": "\ud83d\udcdc",
+      "icon": "📜",
       "desc": "The official 1920 contract launching Akron's legendary lighter-than-air era."
     }
   },
@@ -267,7 +271,7 @@
       },
       {
         "speaker": "Paul Litchfield",
-        "text": "I'll get the blueprints right out of my Summit Iron Vault\u2014just as soon as I remember the combination!"
+        "text": "I'll get the blueprints right out of my Summit Iron Vault—just as soon as I remember the combination!"
       }
     ],
     "tour_guide": {
@@ -284,7 +288,7 @@
           "lines": [
             {
               "speaker": "Paul Litchfield",
-              "text": "Rigid dirigibles, kid\u2014and yes, blimps too! If this contract falls through, the future will just remember us for balloon animals! Grab that oily hangar rag off my bench if it helps."
+              "text": "Rigid dirigibles, kid—and yes, blimps too! If this contract falls through, the future will just remember us for balloon animals! Grab that oily hangar rag off my bench if it helps."
             }
           ]
         },
@@ -306,7 +310,7 @@
           "lines": [
             {
               "speaker": "Paul Litchfield",
-              "text": "It's Akron's 1825 founding year and 1920\u2014and I wrote the backup in my Lock 3 alley lockbox! Totally safe unless a 100-year-old Buckeye tree crushes it!"
+              "text": "It's Akron's 1825 founding year and 1920—and I wrote the backup in my Lock 3 alley lockbox! Totally safe unless a 100-year-old Buckeye tree crushes it!"
             }
           ]
         },
@@ -317,7 +321,7 @@
           "lines": [
             {
               "speaker": "Paul Litchfield",
-              "text": "Try the Canal District tavern's back alley door\u2014if you know their secret speakeasy password! Nobody's gonna print that password for a hundred years!"
+              "text": "Try the Canal District tavern's back alley door—if you know their secret speakeasy password! Nobody's gonna print that password for a hundred years!"
             }
           ]
         }
@@ -325,7 +329,7 @@
     },
     "jim_thorpe": {
       "before_beer": "Bring me a cold tin pail from the Canal District alley and I'll stay at the negotiating table.",
-      "on_beer": "Now THAT is authentic 'Rubber City Root Beer.' Inspector, sit tight\u2014we're signing!",
+      "on_beer": "Now THAT is authentic 'Rubber City Root Beer.' Inspector, sit tight—we're signing!",
       "after_beer": "Coldest pail in Summit County. Now crack that vault!"
     },
     "george_halas": {
@@ -334,7 +338,7 @@
     },
     "mechanic": {
       "before_fix": "Busted gasket jammed the whole axle. Bring me a sealed B.F. Goodrich rubber gasket!",
-      "need_grease": "Nice Goodrich rubber seal\u2014coat it with silicone sealant first so it holds pressure!",
+      "need_grease": "Nice Goodrich rubber seal—coat it with silicone sealant first so it holds pressure!",
       "on_fix": "Goodrich quality never fails! Rolling the tractor right into the hangar!"
     },
     "bartender": {
@@ -344,8 +348,8 @@
       "after_pour": "Good luck over at Plant #1, kid."
     },
     "parks_worker": {
-      "before_pin": "City orders\u2014plant this Ohio Buckeye sapling right here in the alley.",
-      "on_pin": "WHOA! That's Simon Perkins' 1825 Ohio & Erie Canal marker! I can't plant a tree on Akron's founder's survey pin\u2014moving this sapling across the alley right now!",
+      "before_pin": "City orders—plant this Ohio Buckeye sapling right here in the alley.",
+      "on_pin": "WHOA! That's Simon Perkins' 1825 Ohio & Erie Canal marker! I can't plant a tree on Akron's founder's survey pin—moving this sapling across the alley right now!",
       "after_pin": "Safely planted across the alley where it won't crush anything for the next hundred years."
     },
     "victory": [
@@ -359,9 +363,9 @@
       },
       {
         "speaker": "Frank Seiberling",
-        "text": "Here's to the Rubber Capital of the World\u2014and to lighter-than-air history!"
+        "text": "Here's to the Rubber Capital of the World—and to lighter-than-air history!"
       }
     ]
   },
-  "act2_hook": "CHRONOMETER ALERT: 1929 ANOMALY DETECTED \u2014 AKRON CIVIC THEATRE! ORGAN PIPES MISSING!"
+  "act2_hook": "CHRONOMETER ALERT: 1929 ANOMALY DETECTED — AKRON CIVIC THEATRE! ORGAN PIPES MISSING!"
 }

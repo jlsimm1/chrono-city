@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_mi_detroit",
+  "generated_at": "2026-12-26T22:43:20.009376+00:00",
+  "city_profile": {
+    "city_name": "Detroit",
+    "state_abbr": "MI",
+    "state_name": "Michigan",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1701,
+    "founder": "Antoine de la Mothe Cadillac",
+    "regional_tree": "Eastern White Pine",
+    "coordinates": {
+      "lat": 42.3314,
+      "lng": -83.0458
+    },
+    "downtown_bbox": {
+      "south": 42.3194,
+      "north": 42.3434,
+      "west": -83.0608,
+      "east": -83.0308
+    },
+    "wikipedia_summary": "Detroit, Michigan (founded 1701 by Antoine de la Mothe Cadillac) — Michigan Central Station Beaux-Arts limestone depot & 18-story tower, Guardian Building Art Deco orange brick & tile arch, Fox Theatre marquee, and Ambassador suspension bridge..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Detroit%2C_Michigan",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "rust_belt_brick",
+  "theme_metadata": {
+    "architectural_theme": "rust_belt_brick",
+    "theme_label": "Rust Belt Brick & Steel",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Guardian Building",
+      "year": 1929,
+      "summary": "1929 Art Deco Cathedral of Finance clad in Pewabic tile and orange brick on Griswold Street.",
+      "lat": 42.3354,
+      "lng": -83.0498,
+      "source_url": "https://en.wikipedia.org/wiki/Guardian_Building",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Michigan Central Station",
+      "year": 1913,
+      "summary": "1913 Beaux-Arts limestone rail terminal and 18-story office tower in Corktown, Detroit.",
+      "lat": 42.3284,
+      "lng": -83.0408,
+      "source_url": "https://en.wikipedia.org/wiki/Michigan_Central_Station",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Ford Highland Park Plant — assembly-line brass timing gear",
+      "year": 1910,
+      "summary": "1910 Crystal Palace factory where Ford introduced the moving automotive assembly line.",
+      "lat": 42.3324,
+      "lng": -83.0448,
+      "source_url": "https://en.wikipedia.org/wiki/Highland_Park_Ford_Plant",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Ford Highland Park Plant",
+        "product": "assembly-line brass timing gear",
+        "founder": "Henry Ford"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Lafayette Coney Island",
+      "year": 1914,
+      "summary": "Classic 1914 downtown Detroit chili-dog diner anchoring Lafayette Boulevard.",
+      "lat": 42.3264,
+      "lng": -83.0488,
+      "source_url": "https://en.wikipedia.org/wiki/Lafayette_Coney_Island",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "118 W Lafayette Blvd",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Antoine de la Mothe Cadillac (1701) & Eastern White Pine",
+      "year": 1701,
+      "summary": "Detroit was founded in 1701 by Antoine de la Mothe Cadillac; paired with regional shade tree (Eastern White Pine).",
+      "lat": 42.3334,
+      "lng": -83.0418,
+      "source_url": "https://en.wikipedia.org/wiki/Detroit%2C_Michigan",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Antoine de la Mothe Cadillac",
+        "founding_year": 1701,
+        "regional_tree": "Eastern White Pine",
+        "monument": "Antoine de la Mothe Cadillac Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Guardian Building",
+      "year": 1929,
+      "summary": "1929 Art Deco Cathedral of Finance clad in Pewabic tile and orange brick on Griswold Street.",
+      "lat": 42.3354,
+      "lng": -83.0498,
+      "source_url": "https://en.wikipedia.org/wiki/Guardian_Building",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Michigan Central Station",
+      "year": 1913,
+      "summary": "1913 Beaux-Arts limestone rail terminal and 18-story office tower in Corktown, Detroit.",
+      "lat": 42.3284,
+      "lng": -83.0408,
+      "source_url": "https://en.wikipedia.org/wiki/Michigan_Central_Station",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Ford Highland Park Plant — assembly-line brass timing gear",
+      "year": 1910,
+      "summary": "1910 Crystal Palace factory where Ford introduced the moving automotive assembly line.",
+      "lat": 42.3324,
+      "lng": -83.0448,
+      "source_url": "https://en.wikipedia.org/wiki/Highland_Park_Ford_Plant",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Lafayette Coney Island",
+      "year": 1914,
+      "summary": "Classic 1914 downtown Detroit chili-dog diner anchoring Lafayette Boulevard.",
+      "lat": 42.3264,
+      "lng": -83.0488,
+      "source_url": "https://en.wikipedia.org/wiki/Lafayette_Coney_Island",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Antoine de la Mothe Cadillac (1701) & Eastern White Pine",
+      "year": 1701,
+      "summary": "Detroit was founded in 1701 by Antoine de la Mothe Cadillac; paired with regional shade tree (Eastern White Pine).",
+      "lat": 42.3334,
+      "lng": -83.0418,
+      "source_url": "https://en.wikipedia.org/wiki/Detroit%2C_Michigan",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Detroit Historic District",
+      "year": 1701,
+      "summary": "Michigan Central Station Beaux-Arts limestone depot & 18-story tower, Guardian Building Art Deco orange brick & tile arch, Fox Theatre marquee, and Ambassador suspension bridge.",
+      "lat": 42.3314,
+      "lng": -83.0458,
+      "source_url": "https://en.wikipedia.org/wiki/Detroit%2C_Michigan",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

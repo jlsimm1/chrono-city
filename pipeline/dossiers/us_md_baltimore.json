@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_md_baltimore",
+  "generated_at": "2026-12-26T22:43:20.003625+00:00",
+  "city_profile": {
+    "city_name": "Baltimore",
+    "state_abbr": "MD",
+    "state_name": "Maryland",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1729,
+    "founder": "Charles Calvert",
+    "regional_tree": "White Oak",
+    "coordinates": {
+      "lat": 39.2904,
+      "lng": -76.6122
+    },
+    "downtown_bbox": {
+      "south": 39.2784,
+      "north": 39.3024,
+      "west": -76.6272,
+      "east": -76.5972
+    },
+    "wikipedia_summary": "Baltimore, Maryland (founded 1729 by Charles Calvert) — Bromo Seltzer Arts Tower Florentine brick clocktower, Inner Harbor tall-ship masts & brick warehouses, Federal Hill rowhouses with white marble stoops, and Washington Monument column..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Baltimore%2C_Maryland",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "coastal_harbor",
+  "theme_metadata": {
+    "architectural_theme": "coastal_harbor",
+    "theme_label": "Coastal Harbor & Maritime",
+    "palette_seed": {
+      "sky_present": "#5B9BD5",
+      "sky_past": "#D4C6AA",
+      "masonry_primary": "#788B99",
+      "masonry_secondary": "#A65E4E",
+      "accent_metal": "#D69E2E",
+      "foliage": "#376D5C",
+      "neon_sign": "#38B2AC"
+    },
+    "motif_hints": [
+      "timber_wharf_pilings",
+      "granite_customhouse",
+      "harbor_lighthouse",
+      "clapboard_storefronts"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Washington Monument",
+      "year": 1829,
+      "summary": "178-foot white marble Doric column completed in 1829 in Mount Vernon Place, Baltimore.",
+      "lat": 39.2944,
+      "lng": -76.6162,
+      "source_url": "https://en.wikipedia.org/wiki/Washington_Monument_(Baltimore)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Bromo Seltzer Arts Tower",
+      "year": 1911,
+      "summary": "1911 Palazzo Vecchio-inspired brick clocktower on Eutaw Street in downtown Baltimore.",
+      "lat": 39.2874,
+      "lng": -76.6072,
+      "source_url": "https://en.wikipedia.org/wiki/Bromo_Seltzer_Arts_Tower",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Crown Cork & Seal Company — bottle-cap crimping die",
+      "year": 1892,
+      "summary": "Founded in Baltimore in 1892 after William Painter invented the crown cork bottle cap.",
+      "lat": 39.2914,
+      "lng": -76.6112,
+      "source_url": "https://en.wikipedia.org/wiki/Crown_Holdings",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Crown Cork & Seal Company",
+        "product": "bottle-cap crimping die",
+        "founder": "William Painter"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Lexington Market",
+      "year": 1782,
+      "summary": "One of the oldest continuously operating public markets in the world, founded in 1782.",
+      "lat": 39.2854,
+      "lng": -76.6152,
+      "source_url": "https://en.wikipedia.org/wiki/Lexington_Market",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "400 W Lexington St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Charles Calvert (1729) & White Oak",
+      "year": 1729,
+      "summary": "Baltimore was founded in 1729 by Charles Calvert; paired with regional shade tree (White Oak).",
+      "lat": 39.2924,
+      "lng": -76.6082,
+      "source_url": "https://en.wikipedia.org/wiki/Baltimore%2C_Maryland",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Charles Calvert",
+        "founding_year": 1729,
+        "regional_tree": "White Oak",
+        "monument": "Charles Calvert Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Washington Monument",
+      "year": 1829,
+      "summary": "178-foot white marble Doric column completed in 1829 in Mount Vernon Place, Baltimore.",
+      "lat": 39.2944,
+      "lng": -76.6162,
+      "source_url": "https://en.wikipedia.org/wiki/Washington_Monument_(Baltimore)",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Bromo Seltzer Arts Tower",
+      "year": 1911,
+      "summary": "1911 Palazzo Vecchio-inspired brick clocktower on Eutaw Street in downtown Baltimore.",
+      "lat": 39.2874,
+      "lng": -76.6072,
+      "source_url": "https://en.wikipedia.org/wiki/Bromo_Seltzer_Arts_Tower",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Crown Cork & Seal Company — bottle-cap crimping die",
+      "year": 1892,
+      "summary": "Founded in Baltimore in 1892 after William Painter invented the crown cork bottle cap.",
+      "lat": 39.2914,
+      "lng": -76.6112,
+      "source_url": "https://en.wikipedia.org/wiki/Crown_Holdings",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Lexington Market",
+      "year": 1782,
+      "summary": "One of the oldest continuously operating public markets in the world, founded in 1782.",
+      "lat": 39.2854,
+      "lng": -76.6152,
+      "source_url": "https://en.wikipedia.org/wiki/Lexington_Market",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Charles Calvert (1729) & White Oak",
+      "year": 1729,
+      "summary": "Baltimore was founded in 1729 by Charles Calvert; paired with regional shade tree (White Oak).",
+      "lat": 39.2924,
+      "lng": -76.6082,
+      "source_url": "https://en.wikipedia.org/wiki/Baltimore%2C_Maryland",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Baltimore Historic District",
+      "year": 1729,
+      "summary": "Bromo Seltzer Arts Tower Florentine brick clocktower, Inner Harbor tall-ship masts & brick warehouses, Federal Hill rowhouses with white marble stoops, and Washington Monument column.",
+      "lat": 39.2904,
+      "lng": -76.6122,
+      "source_url": "https://en.wikipedia.org/wiki/Baltimore%2C_Maryland",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_ga_savannah",
+  "generated_at": "2026-12-26T22:43:19.978972+00:00",
+  "city_profile": {
+    "city_name": "Savannah",
+    "state_abbr": "GA",
+    "state_name": "Georgia",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1733,
+    "founder": "James Oglethorpe",
+    "regional_tree": "Southern Live Oak",
+    "coordinates": {
+      "lat": 32.0809,
+      "lng": -81.0912
+    },
+    "downtown_bbox": {
+      "south": 32.0689,
+      "north": 32.0929,
+      "west": -81.1062,
+      "east": -81.0762
+    },
+    "wikipedia_summary": "Savannah, Georgia (founded 1733 by James Oglethorpe) — Spanish-moss-draped Southern Live Oaks framing Forsyth Park white cast-iron fountain, Savannah Cotton Exchange red-brick & terracotta arches, and River Street iron bridges..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Savannah%2C_Georgia",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "coastal_harbor",
+  "theme_metadata": {
+    "architectural_theme": "coastal_harbor",
+    "theme_label": "Coastal Harbor & Maritime",
+    "palette_seed": {
+      "sky_present": "#5B9BD5",
+      "sky_past": "#D4C6AA",
+      "masonry_primary": "#788B99",
+      "masonry_secondary": "#A65E4E",
+      "accent_metal": "#D69E2E",
+      "foliage": "#376D5C",
+      "neon_sign": "#38B2AC"
+    },
+    "motif_hints": [
+      "timber_wharf_pilings",
+      "granite_customhouse",
+      "harbor_lighthouse",
+      "clapboard_storefronts"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Forsyth Park Fountain",
+      "year": 1858,
+      "summary": "Iconic 1858 Parisian-inspired cast-iron fountain anchoring Savannah's historic 30-acre Forsyth Park.",
+      "lat": 32.0849,
+      "lng": -81.0952,
+      "source_url": "https://en.wikipedia.org/wiki/Forsyth_Park",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Savannah Cotton Exchange",
+      "year": 1887,
+      "summary": "1887 Romanesque red-brick & terracotta trading exchange built atop River Street's Factors Walk.",
+      "lat": 32.0779,
+      "lng": -81.0862,
+      "source_url": "https://en.wikipedia.org/wiki/Savannah_Cotton_Exchange",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Central of Georgia Railway Shops — locomotive brass steam valve",
+      "year": 1853,
+      "summary": "Antebellum brick roundhouse and locomotive repair shops in downtown Savannah.",
+      "lat": 32.0819,
+      "lng": -81.0902,
+      "source_url": "https://en.wikipedia.org/wiki/Georgia_State_Railroad_Museum",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Central of Georgia Railway Shops",
+        "product": "locomotive brass steam valve",
+        "founder": "Central of Georgia Engineers"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "The Pirates' House",
+      "year": 1753,
+      "summary": "1753 colonial-era seafarers' inn and tavern near Trustees' Garden in Savannah.",
+      "lat": 32.0759,
+      "lng": -81.0942,
+      "source_url": "https://en.wikipedia.org/wiki/The_Pirates%27_House",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "20 E Broad St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "James Oglethorpe (1733) & Southern Live Oak",
+      "year": 1733,
+      "summary": "Savannah was founded in 1733 by James Oglethorpe; paired with regional shade tree (Southern Live Oak).",
+      "lat": 32.0829,
+      "lng": -81.0872,
+      "source_url": "https://en.wikipedia.org/wiki/Savannah%2C_Georgia",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "James Oglethorpe",
+        "founding_year": 1733,
+        "regional_tree": "Southern Live Oak",
+        "monument": "James Oglethorpe Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Forsyth Park Fountain",
+      "year": 1858,
+      "summary": "Iconic 1858 Parisian-inspired cast-iron fountain anchoring Savannah's historic 30-acre Forsyth Park.",
+      "lat": 32.0849,
+      "lng": -81.0952,
+      "source_url": "https://en.wikipedia.org/wiki/Forsyth_Park",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Savannah Cotton Exchange",
+      "year": 1887,
+      "summary": "1887 Romanesque red-brick & terracotta trading exchange built atop River Street's Factors Walk.",
+      "lat": 32.0779,
+      "lng": -81.0862,
+      "source_url": "https://en.wikipedia.org/wiki/Savannah_Cotton_Exchange",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Central of Georgia Railway Shops — locomotive brass steam valve",
+      "year": 1853,
+      "summary": "Antebellum brick roundhouse and locomotive repair shops in downtown Savannah.",
+      "lat": 32.0819,
+      "lng": -81.0902,
+      "source_url": "https://en.wikipedia.org/wiki/Georgia_State_Railroad_Museum",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "The Pirates' House",
+      "year": 1753,
+      "summary": "1753 colonial-era seafarers' inn and tavern near Trustees' Garden in Savannah.",
+      "lat": 32.0759,
+      "lng": -81.0942,
+      "source_url": "https://en.wikipedia.org/wiki/The_Pirates%27_House",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "James Oglethorpe (1733) & Southern Live Oak",
+      "year": 1733,
+      "summary": "Savannah was founded in 1733 by James Oglethorpe; paired with regional shade tree (Southern Live Oak).",
+      "lat": 32.0829,
+      "lng": -81.0872,
+      "source_url": "https://en.wikipedia.org/wiki/Savannah%2C_Georgia",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Savannah Historic District",
+      "year": 1733,
+      "summary": "Spanish-moss-draped Southern Live Oaks framing Forsyth Park white cast-iron fountain, Savannah Cotton Exchange red-brick & terracotta arches, and River Street iron bridges.",
+      "lat": 32.0809,
+      "lng": -81.0912,
+      "source_url": "https://en.wikipedia.org/wiki/Savannah%2C_Georgia",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

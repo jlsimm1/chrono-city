@@ -1,0 +1,926 @@
+{
+  "$schema": "./schema-v2.json",
+  "schema_version": 2,
+  "pack_id": "us_ia_des_moines",
+  "architectural_theme": "prairie_courthouse",
+  "palette_seed": {
+    "sky_present": "#72A8D8",
+    "sky_past": "#DFC89B",
+    "masonry_primary": "#C2A67D",
+    "masonry_secondary": "#7A5C43",
+    "accent_metal": "#D4A74A",
+    "foliage": "#4E7A44",
+    "neon_sign": "#E07A38"
+  },
+  "theme_metadata": {
+    "architectural_theme": "prairie_courthouse",
+    "theme_label": "Prairie Courthouse Square",
+    "palette_seed": {
+      "sky_present": "#72A8D8",
+      "sky_past": "#DFC89B",
+      "masonry_primary": "#C2A67D",
+      "masonry_secondary": "#7A5C43",
+      "accent_metal": "#D4A74A",
+      "foliage": "#4E7A44",
+      "neon_sign": "#E07A38"
+    },
+    "motif_hints": [
+      "limestone_clocktower",
+      "gazebo_town_square",
+      "grain_elevator_horizon",
+      "cast_iron_streetlamps"
+    ]
+  },
+  "city_metadata": {
+    "city_name": "Des Moines",
+    "state_region": "Iowa",
+    "act_title": "Act 1: The Des Moines Charter Crisis",
+    "subtitle": "Polk County Courthouse (1906) & Iowa State Capitol",
+    "coordinates": {
+      "lat": 41.5868,
+      "lng": -93.625
+    },
+    "eras": {
+      "present_year": 2026,
+      "past_year": 1906,
+      "past_years": [
+        1906
+      ]
+    },
+    "time_machine_core": {
+      "historic_brand": "Wood Brothers Thresher Co. Chronometer Works",
+      "flavor_text": "Salvaged 1906 chronometer calibrated for Des Moines, Iowa."
+    },
+    "threatened_modern_landmark": {
+      "real_name": "Iowa State Capitol",
+      "glitched_name": "Des Moines World Kazoo & Accordion Annex"
+    },
+    "anchor_item_name": "1906 Des Moines Brass Emblem",
+    "tour_guide_org": "Visit Des Moines",
+    "architectural_theme": "prairie_courthouse",
+    "palette_seed": {
+      "sky_present": "#72A8D8",
+      "sky_past": "#DFC89B",
+      "masonry_primary": "#C2A67D",
+      "masonry_secondary": "#7A5C43",
+      "accent_metal": "#D4A74A",
+      "foliage": "#4E7A44",
+      "neon_sign": "#E07A38"
+    },
+    "motif_hints": [
+      "limestone_clocktower",
+      "gazebo_town_square",
+      "grain_elevator_horizon",
+      "cast_iron_streetlamps"
+    ]
+  },
+  "acts": [
+    {
+      "act_id": "act_1",
+      "act_number": 1,
+      "title": "Act 1: The Des Moines Charter Crisis",
+      "subtitle": "Polk County Courthouse (1906) & Iowa State Capitol",
+      "default_screen": "present_plaza",
+      "available_eras": [
+        2026,
+        1906
+      ],
+      "screens": [
+        "present_plaza",
+        "present_alley",
+        "past_hub",
+        "past_alley"
+      ],
+      "completion_flag": "TIMELINE_RESTORED",
+      "next_act_id": null,
+      "locked": false
+    }
+  ],
+  "screens": [
+    {
+      "screen_id": "present_plaza",
+      "era": 2026,
+      "short_label": "2026 Plaza",
+      "title": "Downtown Des Moines Plaza (2026)",
+      "subtitle": "Downtown Des Moines, Iowa — Landmark Watch: Iowa State Capitol",
+      "bg_asset": "assets/packs/us_ia_des_moines/bg_present_plaza.svg",
+      "map_node_id": "node_present_plaza",
+      "sam_default": {
+        "x": 224,
+        "y": 356
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_alley",
+          "target_screen": "present_alley",
+          "label": "Walk to Hotel Fort Des Moines Alley",
+          "x": 822,
+          "y": 320,
+          "w": 116,
+          "h": 52,
+          "stand_x": 800,
+          "stand_y": 356
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Chrono-Booth (Wood Brothers Thresher Co. Chronometer Works)",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "tour_guide",
+          "name": "Visit Des Moines Tour Guide",
+          "sprite": "tour_guide",
+          "interaction": "tour_guide",
+          "x": 334,
+          "y": 232,
+          "w": 64,
+          "h": 115,
+          "stand_x": 304,
+          "stand_y": 352
+        },
+        {
+          "entity_id": "kiosk",
+          "name": "MADE IN DES MOINES: WOOD BROTHERS THRESHER CO. Kiosk",
+          "sprite": "kiosk",
+          "interaction": "kiosk",
+          "x": 438,
+          "y": 210,
+          "w": 138,
+          "h": 134,
+          "stand_x": 507,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "archive_lockbox",
+          "name": "Des Moines Estate Archive Lockbox",
+          "sprite": "archive_lockbox",
+          "interaction": "archive_lockbox",
+          "x": 682,
+          "y": 298,
+          "w": 66,
+          "h": 50,
+          "stand_x": 650,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "buckeye_tree",
+          "name": "Giant Bur Oak",
+          "sprite": "buckeye_tree",
+          "interaction": "buckeye_tree",
+          "x": 632,
+          "y": 162,
+          "w": 168,
+          "h": 184,
+          "stand_x": 608,
+          "stand_y": 354,
+          "state_overrides": {
+            "WORLD_TREE_MOVED": {
+              "x": 168,
+              "w": 156,
+              "stand_x": 246
+            }
+          }
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "present_alley",
+      "era": 2026,
+      "short_label": "2026 Alley",
+      "title": "Hotel Fort Des Moines & Historic Alley (2026)",
+      "subtitle": "1000 Walnut St — Record Since 1919",
+      "bg_asset": "assets/packs/us_ia_des_moines/bg_present_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 212,
+        "y": 360
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_plaza",
+          "target_screen": "present_plaza",
+          "label": "Back to Downtown Des Moines Plaza",
+          "x": 20,
+          "y": 344,
+          "w": 126,
+          "h": 50,
+          "stand_x": 170,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "historic_menu",
+          "name": "Framed Historic Notice (1919)",
+          "sprite": "historic_menu",
+          "interaction": "historic_menu",
+          "x": 760,
+          "y": 120,
+          "w": 122,
+          "h": 94,
+          "stand_x": 734,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shadowbox",
+          "name": "Rusted 1906 Shadowbox",
+          "sprite": "shadowbox",
+          "interaction": "shadowbox",
+          "x": 274,
+          "y": 184,
+          "w": 112,
+          "h": 98,
+          "stand_x": 330,
+          "stand_y": 348
+        },
+        {
+          "entity_id": "maintenance_cart",
+          "name": "Street Maintenance Cart",
+          "sprite": "maintenance_cart",
+          "interaction": "maintenance_cart",
+          "x": 560,
+          "y": 262,
+          "w": 136,
+          "h": 88,
+          "stand_x": 530,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_hub",
+      "era": 1906,
+      "short_label": "1906 Hub",
+      "title": "Polk County Courthouse (1906)",
+      "subtitle": "Historic Des Moines — Charter Signing Crisis",
+      "bg_asset": "assets/packs/us_ia_des_moines/bg_past_hub.svg",
+      "map_node_id": "node_past_hub",
+      "sam_default": {
+        "x": 292,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_alley",
+          "target_screen": "past_alley",
+          "label": "Walk to 1906 Back Alley",
+          "x": 832,
+          "y": 348,
+          "w": 112,
+          "h": 48,
+          "stand_x": 814,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Return to 2026 Plaza",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 16,
+          "y": 208,
+          "w": 80,
+          "h": 140,
+          "stand_x": 112,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shop_rag",
+          "name": "Oily Shop Rag",
+          "sprite": "shop_rag",
+          "interaction": "shop_rag",
+          "x": 114,
+          "y": 298,
+          "w": 48,
+          "h": 36,
+          "stand_x": 138,
+          "stand_y": 348,
+          "visible_if": "!HAS_TOOK_RAG"
+        },
+        {
+          "entity_id": "mechanic",
+          "name": "Des Moines Master Mechanic",
+          "sprite": "mechanic",
+          "interaction": "mechanic",
+          "x": 186,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 218,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "hupmobile",
+          "name": "1906 Touring Carriage",
+          "sprite": "hupmobile",
+          "interaction": "hupmobile",
+          "x": 332,
+          "y": 238,
+          "w": 184,
+          "h": 102,
+          "stand_x": 422,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "x": 352,
+              "stand_x": 444
+            }
+          }
+        },
+        {
+          "entity_id": "george_halas",
+          "name": "Board Treasurer",
+          "sprite": "george_halas",
+          "interaction": "george_halas",
+          "x": 536,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 568,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "jim_thorpe",
+          "name": "Chief Delegate",
+          "sprite": "jim_thorpe",
+          "interaction": "jim_thorpe",
+          "x": 676,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 708,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "ralph_hay",
+          "name": "Des Moines Civic Chair",
+          "sprite": "ralph_hay",
+          "interaction": "ralph_hay",
+          "x": 746,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 778,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "diebold_safe",
+          "name": "Des Moines Iron Safe",
+          "sprite": "diebold_safe",
+          "interaction": "diebold_safe",
+          "x": 824,
+          "y": 204,
+          "w": 114,
+          "h": 132,
+          "stand_x": 804,
+          "stand_y": 352
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_alley",
+      "era": 1906,
+      "short_label": "1906 Alley",
+      "title": "Hotel Fort Des Moines Back Alley (1906)",
+      "subtitle": "Historic Des Moines Service Corridor",
+      "bg_asset": "assets/packs/us_ia_des_moines/bg_past_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 248,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_hub",
+          "target_screen": "past_hub",
+          "label": "Back to Polk County Courthouse",
+          "x": 18,
+          "y": 344,
+          "w": 122,
+          "h": 50,
+          "stand_x": 162,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "speakeasy_door",
+          "name": "Hotel Fort Des Moines Back Door",
+          "sprite": "speakeasy_door",
+          "interaction": "speakeasy_door",
+          "x": 136,
+          "y": 162,
+          "w": 86,
+          "h": 174,
+          "stand_x": 244,
+          "stand_y": 350
+        },
+        {
+          "entity_id": "mop_pail",
+          "name": "Empty Tin Mop Pail",
+          "sprite": "mop_pail",
+          "interaction": "mop_pail",
+          "x": 258,
+          "y": 292,
+          "w": 52,
+          "h": 52,
+          "stand_x": 284,
+          "stand_y": 352,
+          "visible_if": "!HAS_TOOK_PAIL"
+        },
+        {
+          "entity_id": "muddy_plate",
+          "name": "Muddy Brass Plate",
+          "sprite": "muddy_plate",
+          "interaction": "muddy_plate",
+          "x": 562,
+          "y": 334,
+          "w": 64,
+          "h": 38,
+          "stand_x": 540,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "parks_worker",
+          "name": "Des Moines Parks Worker",
+          "sprite": "parks_worker",
+          "interaction": "parks_worker",
+          "x": 720,
+          "y": 228,
+          "w": 64,
+          "h": 115,
+          "stand_x": 696,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    }
+  ],
+  "map_nodes": [
+    {
+      "node_id": "node_present_plaza",
+      "label": "Downtown Des…",
+      "district": "Downtown Des Moines",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_plaza"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Civic plaza anchor housing Sam's Chrono-Booth, Wood Brothers Thresher Co. kiosk, and Des Moines's estate lockbox.",
+      "x": 316.8,
+      "y": 165.3
+    },
+    {
+      "node_id": "node_historic_alley",
+      "label": "Hotel Fort Des…",
+      "district": "1000 Walnut St",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_alley",
+        "1906": "past_alley"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!FLAG_REFRESHMENTS_DELIVERED",
+      "restored_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "description": "Historic Des Moines landmark (1919) connecting 2026 lore to 1906.",
+      "x": 337.6,
+      "y": 279.3
+    },
+    {
+      "node_id": "node_past_hub",
+      "label": "Polk County…",
+      "district": "1906 Civic Site",
+      "act_number": 1,
+      "era_screens": {
+        "1906": "past_hub"
+      },
+      "unlock_flag": "CHRONO_UNLOCKED",
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "1906 Beaux-Arts limestone courthouse and clocktower anchoring downtown Des Moines.",
+      "x": 504.0,
+      "y": 254.0
+    }
+  ],
+  "history_cards": [
+    {
+      "card_id": "card_act1_1",
+      "act_number": 1,
+      "year": 1886,
+      "title": "Iowa State Capitol",
+      "landmark": "Iowa State Capitol (Des Moines, Iowa)",
+      "summary": "1886 five-domed Renaissance Revival limestone capitol crowned with a 23-karat gold-leaf dome.",
+      "fun_fact": "Documented Des Moines heritage (1886).",
+      "source_url": "https://en.wikipedia.org/wiki/Iowa_State_Capitol",
+      "unlock_flag": "TIMELINE_RESTORED"
+    },
+    {
+      "card_id": "card_act1_2",
+      "act_number": 1,
+      "year": 1906,
+      "title": "Polk County Courthouse",
+      "landmark": "Polk County Courthouse (Des Moines, Iowa)",
+      "summary": "1906 Beaux-Arts limestone courthouse and clocktower anchoring downtown Des Moines.",
+      "fun_fact": "Documented Des Moines heritage (1906).",
+      "source_url": "https://en.wikipedia.org/wiki/Polk_County_Courthouse_(Iowa)",
+      "unlock_flag": "VISITED_PAST_HUB"
+    },
+    {
+      "card_id": "card_act1_3",
+      "act_number": 1,
+      "year": 1893,
+      "title": "Wood Brothers Thresher Co. — prairie thresher brass clutch",
+      "landmark": "Wood Brothers Thresher Co. — prairie thresher brass clutch (Des Moines, Iowa)",
+      "summary": "Des Moines agricultural steam-thresher factory serving Midwest grain harvests.",
+      "fun_fact": "Documented Des Moines heritage (1893).",
+      "source_url": "https://en.wikipedia.org/wiki/Des_Moines,_Iowa",
+      "unlock_flag": "FLAG_SEATING_FIXED"
+    },
+    {
+      "card_id": "card_act1_4",
+      "act_number": 1,
+      "year": 1919,
+      "title": "Hotel Fort Des Moines",
+      "landmark": "Hotel Fort Des Moines (Des Moines, Iowa)",
+      "summary": "1919 red-brick and terracotta Beaux-Arts hotel on Walnut Street.",
+      "fun_fact": "Documented Des Moines heritage (1919).",
+      "source_url": "https://en.wikipedia.org/wiki/Hotel_Fort_Des_Moines",
+      "unlock_flag": "VISITED_PRESENT_ALLEY"
+    },
+    {
+      "card_id": "card_act1_5",
+      "act_number": 1,
+      "year": 1843,
+      "title": "James Allen (1843) & Bur Oak",
+      "landmark": "James Allen (1843) & Bur Oak (Des Moines, Iowa)",
+      "summary": "Des Moines was founded in 1843 by James Allen; paired with regional shade tree (Bur Oak).",
+      "fun_fact": "Documented Des Moines heritage (1843).",
+      "source_url": "https://en.wikipedia.org/wiki/Des_Moines%2C_Iowa",
+      "unlock_flag": "KNOWS_SAFE_COMBO"
+    },
+    {
+      "card_id": "card_act1_6",
+      "act_number": 1,
+      "year": 1843,
+      "title": "Downtown Des Moines Historic District",
+      "landmark": "Downtown Des Moines Historic District (Des Moines, Iowa)",
+      "summary": "Iowa State Capitol five-domed skyline with gleaming gold-leaf central cupola, Polk County Courthouse limestone clocktower, Des Moines River bridges, and Court Avenue brick facades.",
+      "fun_fact": "Documented Des Moines heritage (1843).",
+      "source_url": "https://en.wikipedia.org/wiki/Des_Moines%2C_Iowa",
+      "unlock_flag": "VISITED_PRESENT_PLAZA"
+    }
+  ],
+  "templates": {
+    "FOUNDING_EVENT_NODE": {
+      "template_type": "HUB_CRISIS_RULE_OF_THREE",
+      "screen_id": "past_hub",
+      "present_counterpart_screen_id": "present_plaza",
+      "historical_payload": {
+        "event_date": "September 17, 1906",
+        "venue_name": "Polk County Courthouse",
+        "modern_site_name": "Downtown Des Moines Plaza",
+        "host_npc": {
+          "id": "npc_ralph_hay",
+          "name": "Des Moines Civic Chair",
+          "role": "Event Organizer",
+          "personality_tags": [
+            "frantic",
+            "proud"
+          ]
+        },
+        "vip_npcs": [
+          {
+            "id": "npc_jim_thorpe",
+            "name": "Chief Delegate",
+            "role": "Keynote Signer",
+            "personality_tags": [
+              "deadpan",
+              "thirsty"
+            ]
+          },
+          {
+            "id": "npc_george_halas",
+            "name": "Board Treasurer",
+            "role": "Charter Witness",
+            "personality_tags": [
+              "intense"
+            ]
+          }
+        ],
+        "locked_container": {
+          "object_id": "obj_diebold_safe",
+          "name": "Des Moines Iron Safe",
+          "local_connection": "Historic vault in Des Moines, Iowa",
+          "contents_item_id": "item_blank_charter",
+          "combination_code": "18-43-06",
+          "combination_digits": [
+            18,
+            43,
+            6
+          ],
+          "combination_lore": "1843 (Des Moines founded) & 1906 (Polk County Courthouse)"
+        }
+      },
+      "win_conditions": {
+        "required_flags": [
+          "FLAG_SEATING_FIXED",
+          "FLAG_REFRESHMENTS_DELIVERED",
+          "FLAG_CHARTER_RETRIEVED"
+        ],
+        "on_complete_event": "trigger_act1_climax_restore_timeline"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "template_type": "PRESENT_TO_PAST_MECHANICAL_TRANSFER",
+      "resolves_flag": "FLAG_SEATING_FIXED",
+      "historical_payload": {
+        "broken_prop_past": {
+          "object_id": "obj_hupmobile_1920",
+          "name": "1906 Touring Carriage",
+          "problem_description": "Seized front axle jammed in the doorway."
+        },
+        "mechanic_npc_id": "npc_showroom_mechanic",
+        "mechanic_name": "Des Moines Master Mechanic",
+        "local_manufacturer": {
+          "company_name": "Wood Brothers Thresher Co.",
+          "founding_city_year": 1893,
+          "founder_name": "Franz Wood",
+          "kiosk_label": "MADE IN DES MOINES: WOOD BROTHERS THRESHER CO."
+        },
+        "required_items": [
+          {
+            "item_id": "item_timken_bearing",
+            "display_name": "Wood Brothers Thresher Co. Prairie Thresher Brass Clutch",
+            "found_era": "present",
+            "found_location_id": "obj_made_in_canton_kiosk"
+          },
+          {
+            "item_id": "item_timken_grease",
+            "display_name": "Heavy Machine Grease",
+            "found_era": "present",
+            "found_location_id": "obj_alley_maintenance_cart"
+          }
+        ],
+        "combined_item": {
+          "item_id": "item_greased_bearing",
+          "display_name": "Greased Prairie Thresher Brass Clutch"
+        }
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "template_type": "FUTURE_LORE_TO_PAST_PASSWORD",
+      "resolves_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "historical_payload": {
+        "business_name": "Hotel Fort Des Moines",
+        "established_year": 1919,
+        "street_address": "1000 Walnut St",
+        "era_obstacle": "Historic Alley Gatekeeper (1906)",
+        "present_clue_object": {
+          "object_id": "obj_framed_historic_menu",
+          "clue_text": "1906 Local Lore: Regulars whispered 'Des Moines Hotel Sarsaparilla' at the alley door for a cold tin pail of Des Moines brew.",
+          "unlocks_knowledge_flag": "KNOWS_SPEAKEASY_PASSWORD"
+        },
+        "past_gatekeeper": {
+          "npc_id": "npc_benders_bartender",
+          "name": "Alley Bartender",
+          "correct_password": "Des Moines Hotel Sarsaparilla",
+          "required_container_item_id": "item_empty_mop_pail",
+          "reward_item_id": "item_beer_pail",
+          "reward_display_name": "Pail of Des Moines Brew"
+        }
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "template_type": "PAST_ACTION_TO_PRESENT_ENV_CHANGE",
+      "resolves_flag": "FLAG_CHARTER_RETRIEVED",
+      "historical_payload": {
+        "city_founder": {
+          "name": "James Allen",
+          "founding_year": 1843,
+          "occupation": "City Founder"
+        },
+        "regional_tree_species": "Bur Oak",
+        "present_blocked_prop": {
+          "object_id": "obj_archive_lockbox",
+          "name": "Des Moines Estate Archive Lockbox",
+          "blocker_description": "Crushed shut by 100-year-old Bur Oak roots.",
+          "unblocked_clue_flag": "KNOWS_SAFE_COMBO"
+        },
+        "past_trigger_objects": {
+          "dirty_object_id": "obj_muddy_plate",
+          "cleaning_item_id": "item_oily_shop_rag",
+          "revealed_object_name": "1843 James Allen Survey Marker",
+          "worker_npc_id": "npc_parks_worker",
+          "worker_name": "Des Moines Parks Worker"
+        }
+      }
+    }
+  },
+  "items": {
+    "item_quarter": {
+      "id": "item_quarter",
+      "name": "Pocket Quarter",
+      "icon": "🪙",
+      "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
+    },
+    "item_timken_grease": {
+      "id": "item_timken_grease",
+      "name": "Heavy Machine Grease",
+      "icon": "🛢️",
+      "desc": "Industrial lubricant used across Des Moines's historic workshops."
+    },
+    "item_hupmobile_emblem": {
+      "id": "item_hupmobile_emblem",
+      "name": "1906 Des Moines Brass Emblem",
+      "icon": "🛡️",
+      "desc": "Original 1906 brass emblem. Locks Sam's Chrono-Booth onto 1906."
+    },
+    "item_timken_bearing": {
+      "id": "item_timken_bearing",
+      "name": "Wood Brothers Thresher Co. Prairie Thresher Brass Clutch",
+      "icon": "⚙️",
+      "desc": "Souvenir prairie thresher brass clutch crafted by Wood Brothers Thresher Co. in Des Moines. Needs grease."
+    },
+    "item_greased_bearing": {
+      "id": "item_greased_bearing",
+      "name": "Greased Prairie Thresher Brass Clutch",
+      "icon": "✨",
+      "desc": "Lubricated Wood Brothers Thresher Co. part ready for the 1906 carriage axle."
+    },
+    "item_oily_shop_rag": {
+      "id": "item_oily_shop_rag",
+      "name": "Oily Shop Rag",
+      "icon": "🧻",
+      "desc": "Wipes century-old mud off buried brass survey markers."
+    },
+    "item_empty_mop_pail": {
+      "id": "item_empty_mop_pail",
+      "name": "Empty Tin Mop Pail",
+      "icon": "🪣",
+      "desc": "Clean tin pail from Hotel Fort Des Moines's 1906 alley."
+    },
+    "item_beer_pail": {
+      "id": "item_beer_pail",
+      "name": "Pail of Des Moines Brew",
+      "icon": "🍺",
+      "desc": "Ice-cold local refreshment from Hotel Fort Des Moines."
+    },
+    "item_blank_charter": {
+      "id": "item_blank_charter",
+      "name": "Des Moines Historic Charter",
+      "icon": "📜",
+      "desc": "Official 1906 civic charter locked inside the Des Moines Iron Safe."
+    }
+  },
+  "dialogue": {
+    "intro_banner": "SPARK! FIZZLE! Your Wood Brothers Thresher Co. Chronometer Works Chrono-Booth hiccups, and across Des Moines, Iowa State Capitol flickers into the 'Des Moines World Kazoo & Accordion Annex'! History weeps, in polka time!",
+    "showroom_intro": [
+      {
+        "speaker": "Des Moines Civic Chair",
+        "text": "Don't leave! We are moments away from signing Des Moines's 1906 charter at Polk County Courthouse, and I've already practiced my fancy signature!"
+      },
+      {
+        "speaker": "Board Treasurer",
+        "text": "The touring carriage is wedged in the doorway like a hog in a hatbox, so there's nowhere to sit!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "And it's so sweltering in here my mustache is wilting! Fetch us a cold pail from the back alley and crack that iron safe!"
+      }
+    ],
+    "tour_guide": {
+      "glitched": "Help! My Visit Des Moines guide says Iowa State Capitol is now the 'Des Moines World Kazoo & Accordion Annex', and it has a gift shop! Check Hotel Fort Des Moines Alley for a 1906 emblem to lock your Chrono-Booth!",
+      "restored": "You did it! Iowa State Capitol is back on the Des Moines skyline, gold dome gleaming and not an accordion in earshot!"
+    },
+    "ralph_hay": {
+      "greeting_default": "Quick, traveler! Help save Des Moines's 1906 charter meeting at Polk County Courthouse before everyone remembers they have somewhere cooler to be!",
+      "greeting_progress": "Splendid headway! Clear the remaining blockers and we can sign this charter before my pen dries out!",
+      "options": [
+        {
+          "id": "nfl_name",
+          "label": "Why is Iowa State Capitol flickering in 2026?",
+          "lines": [
+            {
+              "speaker": "Des Moines Civic Chair",
+              "text": "If this 1906 charter fails, Des Moines's timeline unravels like a cheap sweater! Grab that oily shop rag off the counter if it helps. It certainly isn't helping the counter!"
+            }
+          ]
+        },
+        {
+          "id": "hupmobile",
+          "hide_if": "FLAG_SEATING_FIXED",
+          "label": "Why is the touring carriage jammed in the doorway?",
+          "lines": [
+            {
+              "speaker": "Des Moines Civic Chair",
+              "text": "Busted axle! Only a greased prairie thresher brass clutch from Wood Brothers Thresher Co. can free it for seating. I tried asking it nicely!"
+            }
+          ]
+        },
+        {
+          "id": "safe",
+          "hide_if": "FLAG_CHARTER_RETRIEVED",
+          "label": "What's the safe combination?",
+          "lines": [
+            {
+              "speaker": "Des Moines Civic Chair",
+              "text": "It's based on Des Moines's 1843 founding and 1906. Forget the rest? The backup ledger is inside my estate lockbox by the plaza, where I keep all my forgetting!"
+            }
+          ]
+        },
+        {
+          "id": "refreshments",
+          "hide_if": "FLAG_REFRESHMENTS_DELIVERED",
+          "label": "Where can we find cold refreshments?",
+          "lines": [
+            {
+              "speaker": "Des Moines Civic Chair",
+              "text": "Try Hotel Fort Des Moines's back alley door, if you know their secret 1906 password! And no, 'please' doesn't work. I checked."
+            }
+          ]
+        }
+      ]
+    },
+    "jim_thorpe": {
+      "before_beer": "Bring me a cold tin pail from Hotel Fort Des Moines Alley and I'll stay for the vote! My civic duty runs on refreshments.",
+      "on_beer": "Now THAT tastes like genuine 'Des Moines Hotel Sarsaparilla'! We're staying, and I may even read the fine print!",
+      "after_beer": "Ahh, refreshing! Now get that iron safe open while I guard this pail with my life!"
+    },
+    "george_halas": {
+      "before_car": "Fix that jammed touring carriage so we have proper running-board seating! I refuse to make history standing up!",
+      "after_car": "Now this is executive seating! Bring out the charter, and perhaps a small cushion!"
+    },
+    "mechanic": {
+      "before_fix": "Bring me a greased prairie thresher brass clutch from Wood Brothers Thresher Co.! I've tried kicking it, and that's my whole other technique.",
+      "need_grease": "Ooh, genuine Wood Brothers Thresher Co. craftsmanship! But coat that prairie thresher brass clutch in heavy machine grease first, or it'll squeal like a prize pig!",
+      "on_fix": "Fits like a dream, the good kind with no wolves in it! Rolling the carriage inside!"
+    },
+    "bartender": {
+      "no_password": "Back-alley rule, kid: no secret password, no pour! And quit guessing 'password.'",
+      "need_pail": "So you know 'Des Moines Hotel Sarsaparilla'! Now bring me an empty tin pail to fill, unless you're planning to use your hat.",
+      "on_pour": "One cold tin pail coming up! Keep it discreet, and try not to slosh suspiciously.",
+      "after_pour": "Good luck over at Polk County Courthouse, kid. If anyone asks, I'm a very talkative door."
+    },
+    "parks_worker": {
+      "before_pin": "City orders: plant this Bur Oak sapling right here in the alley patch. I don't question the paperwork, I just water it.",
+      "on_pin": "WHOA! That's James Allen's 1843 survey marker (James Allen Survey Marker)! I nearly gave history a root canal! Replanting this sapling across the alley right away!",
+      "after_pin": "Safely replanted across the alley! The little fella already prefers the view."
+    },
+    "victory": [
+      {
+        "speaker": "Sam",
+        "text": "One official Des Moines Charter, fresh out of the Des Moines Iron Safe and only slightly musty!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "Signed, sealed, and barely smudged! Iowa State Capitol and Des Moines's 1906 timeline are saved, and the kazoos have been asked to leave!"
+      }
+    ]
+  },
+  "act2_hook": "CHRONOMETER ALERT: NEW TEMPORAL ANOMALY DETECTED IN DES MOINES, IOWA!"
+}

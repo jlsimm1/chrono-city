@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_nd_fargo",
+  "generated_at": "2026-12-26T22:43:20.041863+00:00",
+  "city_profile": {
+    "city_name": "Fargo",
+    "state_abbr": "ND",
+    "state_name": "North Dakota",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1871,
+    "founder": "William Fargo",
+    "regional_tree": "American Elm",
+    "coordinates": {
+      "lat": 46.8772,
+      "lng": -96.7898
+    },
+    "downtown_bbox": {
+      "south": 46.8652,
+      "north": 46.8892,
+      "west": -96.8048,
+      "east": -96.7748
+    },
+    "wikipedia_summary": "Fargo, North Dakota (founded 1871 by William Fargo) — Fargo Theatre Art Deco cream stucco & glowing vertical 'FARGO' marquee on Broadway, Cass County Courthouse limestone clocktower, Red River truss bridge, and grain elevators..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Fargo%2C_North_Dakota",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "prairie_courthouse",
+  "theme_metadata": {
+    "architectural_theme": "prairie_courthouse",
+    "theme_label": "Prairie Courthouse Square",
+    "palette_seed": {
+      "sky_present": "#72A8D8",
+      "sky_past": "#DFC89B",
+      "masonry_primary": "#C2A67D",
+      "masonry_secondary": "#7A5C43",
+      "accent_metal": "#D4A74A",
+      "foliage": "#4E7A44",
+      "neon_sign": "#E07A38"
+    },
+    "motif_hints": [
+      "limestone_clocktower",
+      "gazebo_town_square",
+      "grain_elevator_horizon",
+      "cast_iron_streetlamps"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Fargo Theatre",
+      "year": 1926,
+      "summary": "1926 Art Deco cinema palace on Broadway famous for its glowing vertical 'FARGO' marquee.",
+      "lat": 46.8812,
+      "lng": -96.7938,
+      "source_url": "https://en.wikipedia.org/wiki/Fargo_Theatre",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Northern Pacific Depot",
+      "year": 1898,
+      "summary": "1898 Romanesque Revival red-brick depot designed by Cass Gilbert on Main Avenue.",
+      "lat": 46.8742,
+      "lng": -96.7848,
+      "source_url": "https://en.wikipedia.org/wiki/Fargo,_North_Dakota",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Northern Pacific Prairie Shops — rotary snowplow brass valve",
+      "year": 1885,
+      "summary": "Red River Valley rail shops keeping transcontinental trains clear of Dakota blizzards.",
+      "lat": 46.8782,
+      "lng": -96.7888,
+      "source_url": "https://en.wikipedia.org/wiki/Northern_Pacific_Railway",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Northern Pacific Prairie Shops",
+        "product": "rotary snowplow brass valve",
+        "founder": "Northern Pacific Engineers"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "The Forum of Fargo-Moorhead",
+      "year": 1878,
+      "summary": "Historic Red River Valley newspaper continuously published in Fargo since 1878.",
+      "lat": 46.8722,
+      "lng": -96.7928,
+      "source_url": "https://en.wikipedia.org/wiki/The_Forum_of_Fargo-Moorhead",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "101 5th St N",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "William Fargo (1871) & American Elm",
+      "year": 1871,
+      "summary": "Fargo was founded in 1871 by William Fargo; paired with regional shade tree (American Elm).",
+      "lat": 46.8792,
+      "lng": -96.7858,
+      "source_url": "https://en.wikipedia.org/wiki/Fargo%2C_North_Dakota",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "William Fargo",
+        "founding_year": 1871,
+        "regional_tree": "American Elm",
+        "monument": "William Fargo Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Fargo Theatre",
+      "year": 1926,
+      "summary": "1926 Art Deco cinema palace on Broadway famous for its glowing vertical 'FARGO' marquee.",
+      "lat": 46.8812,
+      "lng": -96.7938,
+      "source_url": "https://en.wikipedia.org/wiki/Fargo_Theatre",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Northern Pacific Depot",
+      "year": 1898,
+      "summary": "1898 Romanesque Revival red-brick depot designed by Cass Gilbert on Main Avenue.",
+      "lat": 46.8742,
+      "lng": -96.7848,
+      "source_url": "https://en.wikipedia.org/wiki/Fargo,_North_Dakota",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Northern Pacific Prairie Shops — rotary snowplow brass valve",
+      "year": 1885,
+      "summary": "Red River Valley rail shops keeping transcontinental trains clear of Dakota blizzards.",
+      "lat": 46.8782,
+      "lng": -96.7888,
+      "source_url": "https://en.wikipedia.org/wiki/Northern_Pacific_Railway",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "The Forum of Fargo-Moorhead",
+      "year": 1878,
+      "summary": "Historic Red River Valley newspaper continuously published in Fargo since 1878.",
+      "lat": 46.8722,
+      "lng": -96.7928,
+      "source_url": "https://en.wikipedia.org/wiki/The_Forum_of_Fargo-Moorhead",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "William Fargo (1871) & American Elm",
+      "year": 1871,
+      "summary": "Fargo was founded in 1871 by William Fargo; paired with regional shade tree (American Elm).",
+      "lat": 46.8792,
+      "lng": -96.7858,
+      "source_url": "https://en.wikipedia.org/wiki/Fargo%2C_North_Dakota",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Fargo Historic District",
+      "year": 1871,
+      "summary": "Fargo Theatre Art Deco cream stucco & glowing vertical 'FARGO' marquee on Broadway, Cass County Courthouse limestone clocktower, Red River truss bridge, and grain elevators.",
+      "lat": 46.8772,
+      "lng": -96.7898,
+      "source_url": "https://en.wikipedia.org/wiki/Fargo%2C_North_Dakota",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

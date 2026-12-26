@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_vt_burlington",
+  "generated_at": "2026-12-26T22:43:20.073419+00:00",
+  "city_profile": {
+    "city_name": "Burlington",
+    "state_abbr": "VT",
+    "state_name": "Vermont",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1763,
+    "founder": "Ira Allen",
+    "regional_tree": "Sugar Maple",
+    "coordinates": {
+      "lat": 44.4759,
+      "lng": -73.2121
+    },
+    "downtown_bbox": {
+      "south": 44.4639,
+      "north": 44.4879,
+      "west": -73.2271,
+      "east": -73.1971
+    },
+    "wikipedia_summary": "Burlington, Vermont (founded 1763 by Ira Allen) — Lake Champlain waterfront breakwall lighthouse with Adirondack peaks across the water, Church Street Marketplace red-brick mansard storefronts, and Flynn Theatre Art Deco marquee..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Burlington%2C_Vermont",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "mountain_rail",
+  "theme_metadata": {
+    "architectural_theme": "mountain_rail",
+    "theme_label": "Mountain Rail & Timber Depot",
+    "palette_seed": {
+      "sky_present": "#5E86B5",
+      "sky_past": "#CEB492",
+      "masonry_primary": "#6E5A4F",
+      "masonry_secondary": "#4E6151",
+      "accent_metal": "#C27D38",
+      "foliage": "#2A543B",
+      "neon_sign": "#E69F00"
+    },
+    "motif_hints": [
+      "stone_rail_depot",
+      "ridge_silhouette",
+      "timber_water_tower",
+      "iron_trestle_bridge"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Burlington City Hall",
+      "year": 1928,
+      "summary": "1928 Georgian Revival red-brick and marble cupola civic hall on Church Street Marketplace.",
+      "lat": 44.4799,
+      "lng": -73.2161,
+      "source_url": "https://en.wikipedia.org/wiki/Burlington,_Vermont",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Flynn Center for the Performing Arts",
+      "year": 1930,
+      "summary": "1930 Art Deco movie palace and glowing Main Street marquee in downtown Burlington.",
+      "lat": 44.4729,
+      "lng": -73.2071,
+      "source_url": "https://en.wikipedia.org/wiki/Flynn_Center_for_the_Performing_Arts",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Lake Champlain Steamboat Co. — brass marine engine telegraph",
+      "year": 1809,
+      "summary": "Early Lake Champlain steamboat shipyards launching the Vermont on Burlington Bay in 1809.",
+      "lat": 44.4769,
+      "lng": -73.2111,
+      "source_url": "https://en.wikipedia.org/wiki/Lake_Champlain",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Lake Champlain Steamboat Co.",
+        "product": "brass marine engine telegraph",
+        "founder": "Winans Steamboat Engineers"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "The Burlington Free Press",
+      "year": 1827,
+      "summary": "Vermont's flagship daily newspaper continuously published in Burlington since 1827.",
+      "lat": 44.4709,
+      "lng": -73.2151,
+      "source_url": "https://en.wikipedia.org/wiki/The_Burlington_Free_Press",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "100 Bank St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Ira Allen (1763) & Sugar Maple",
+      "year": 1763,
+      "summary": "Burlington was founded in 1763 by Ira Allen; paired with regional shade tree (Sugar Maple).",
+      "lat": 44.4779,
+      "lng": -73.2081,
+      "source_url": "https://en.wikipedia.org/wiki/Burlington%2C_Vermont",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Ira Allen",
+        "founding_year": 1763,
+        "regional_tree": "Sugar Maple",
+        "monument": "Ira Allen Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Burlington City Hall",
+      "year": 1928,
+      "summary": "1928 Georgian Revival red-brick and marble cupola civic hall on Church Street Marketplace.",
+      "lat": 44.4799,
+      "lng": -73.2161,
+      "source_url": "https://en.wikipedia.org/wiki/Burlington,_Vermont",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Flynn Center for the Performing Arts",
+      "year": 1930,
+      "summary": "1930 Art Deco movie palace and glowing Main Street marquee in downtown Burlington.",
+      "lat": 44.4729,
+      "lng": -73.2071,
+      "source_url": "https://en.wikipedia.org/wiki/Flynn_Center_for_the_Performing_Arts",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Lake Champlain Steamboat Co. — brass marine engine telegraph",
+      "year": 1809,
+      "summary": "Early Lake Champlain steamboat shipyards launching the Vermont on Burlington Bay in 1809.",
+      "lat": 44.4769,
+      "lng": -73.2111,
+      "source_url": "https://en.wikipedia.org/wiki/Lake_Champlain",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "The Burlington Free Press",
+      "year": 1827,
+      "summary": "Vermont's flagship daily newspaper continuously published in Burlington since 1827.",
+      "lat": 44.4709,
+      "lng": -73.2151,
+      "source_url": "https://en.wikipedia.org/wiki/The_Burlington_Free_Press",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Ira Allen (1763) & Sugar Maple",
+      "year": 1763,
+      "summary": "Burlington was founded in 1763 by Ira Allen; paired with regional shade tree (Sugar Maple).",
+      "lat": 44.4779,
+      "lng": -73.2081,
+      "source_url": "https://en.wikipedia.org/wiki/Burlington%2C_Vermont",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Burlington Historic District",
+      "year": 1763,
+      "summary": "Lake Champlain waterfront breakwall lighthouse with Adirondack peaks across the water, Church Street Marketplace red-brick mansard storefronts, and Flynn Theatre Art Deco marquee.",
+      "lat": 44.4759,
+      "lng": -73.2121,
+      "source_url": "https://en.wikipedia.org/wiki/Burlington%2C_Vermont",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

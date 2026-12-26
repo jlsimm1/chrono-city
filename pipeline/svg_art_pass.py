@@ -181,7 +181,52 @@ CITY_LANDMARK_HINTS: Dict[str, str] = {
         "Over-the-Rhine Italianate red-brick rowhouses with ornate brackets & tall arched windows, "
         "Carew Tower stepped Art Deco skyscraper, and 1933 Union Terminal Art Deco half-dome."
     ),
+    "us_oh_cleveland": (
+        "Cleveland, Ohio: Terminal Tower Art Deco limestone spire on Public Square, "
+        "1931 Cleveland Municipal Stadium lakefront facade, Cuyahoga River steel lift bridges, "
+        "West Side Market yellow-brick clocktower & Guastavino vault, and Cleveland Museum of Art classical Ionic portico."
+    ),
+    "us_oh_columbus": (
+        "Columbus, Ohio: Ohio Statehouse Greek Revival limestone rotunda & dome on Capitol Square, "
+        "1922 Ohio Stadium ('The Horseshoe') monumental arched concrete facade, "
+        "LeVeque Tower Art Deco setback skyscraper along the Scioto Riverfront, and Thurber/Short North brick arches."
+    ),
+    "us_oh_akron": (
+        "Akron, Ohio ('Rubber Capital of the World'): colossal parabolic steel-arch Goodyear Airdock hangar, "
+        "Goodyear Plant #1 brick smokestacks & Wingfoot crest, Lock 3 Ohio & Erie Canal stone lock walls, "
+        "and vintage lighter-than-air dirigible silhouette drifting high in the sky."
+    ),
+    "us_oh_north_canton": (
+        "North Canton, Ohio: historic Hoover Company red-brick factory & clocktower campus, "
+        "Price Park shady creekside pavilion & wooden footbridge, "
+        "Main Street early-1900s Stark County brick storefronts, and vintage tin-front hardware awnings."
+    ),
+    "us_oh_marietta": (
+        "Marietta, Ohio ('Pioneer City' at Ohio & Muskingum Rivers confluence): Campus Martius historic timber blockhouse, "
+        "sternwheel steamboat & brick riverfront levee on the Ohio River, "
+        "Lafayette Hotel & Putnam Street Federal/Victorian red-brick storefronts, and stone frontier monument."
+    ),
 }
+
+
+def _load_manifest_landmark_hints() -> Dict[str, str]:
+    hints: Dict[str, str] = {}
+    manifest_dir = SCRIPT_DIR / "manifests"
+    if manifest_dir.is_dir():
+        for mpath in sorted(manifest_dir.glob("*.json")):
+            try:
+                mdata = json.loads(mpath.read_text(encoding="utf-8"))
+                for entry in mdata.get("cities") or []:
+                    pid = str(entry.get("pack_id") or "")
+                    hint = str(entry.get("landmarks_hint") or "").strip()
+                    if pid and hint:
+                        hints[pid] = f"{entry.get('city')}, {entry.get('state_name')}: {hint}"
+            except Exception:
+                continue
+    return hints
+
+
+MANIFEST_LANDMARK_HINTS: Dict[str, str] = _load_manifest_landmark_hints()
 
 
 def _local_tag_and_ns(raw_tag: str) -> Tuple[str, str]:
@@ -363,6 +408,8 @@ def _extract_screen_historical_context(pack: Dict[str, Any], screen: Dict[str, A
     bits: List[str] = []
     if pack_id in CITY_LANDMARK_HINTS:
         bits.append(CITY_LANDMARK_HINTS[pack_id])
+    elif pack_id in MANIFEST_LANDMARK_HINTS:
+        bits.append(MANIFEST_LANDMARK_HINTS[pack_id])
     if landmark.get("real_name"):
         bits.append(f"Threatened modern landmark: {landmark['real_name']}.")
     if core.get("historic_brand"):
@@ -687,9 +734,25 @@ def run_svg_art_pass(
             }
             continue
 
-        screens = pack_data.get("screens")
-        if not isinstance(screens, list):
-            raise ValueError(f"Pack {pack_id} must use schema-v2 list `screens`")
+        screens_raw = pack_data.get("screens")
+        eras_meta = (pack_data.get("city_metadata") or {}).get("eras") or {}
+        present_year = eras_meta.get("present_year", 2026)
+        past_year = eras_meta.get("past_year", 1920)
+        if isinstance(screens_raw, list):
+            screens = screens_raw
+        elif isinstance(screens_raw, dict):
+            screens = []
+            for s_id, s_obj in screens_raw.items():
+                if not isinstance(s_obj, dict):
+                    continue
+                s_norm = dict(s_obj)
+                s_norm.setdefault("screen_id", s_id)
+                if "era" not in s_norm:
+                    s_norm["era"] = present_year if "present" in str(s_id).lower() else past_year
+                s_norm.setdefault("exits", [])
+                screens.append(s_norm)
+        else:
+            raise ValueError(f"Pack {pack_id} has unsupported `screens` structure")
 
         target_cids: List[str] = []
         pack_est_in = 0
@@ -705,14 +768,18 @@ def run_svg_art_pass(
             cid = f"svg__{pack_id}__{scr_id}"
             sys_prompt, user_prompt, exp_out = build_svg_screen_prompt(pack_data, scr)
             est_in = estimate_tokens(sys_prompt) + estimate_tokens(user_prompt) + 32
+            params: Dict[str, Any] = {
+                "model": resolved_model,
+                "max_tokens": resolved_max_tokens,
+                "system": sys_prompt,
+                "messages": [{"role": "user", "content": user_prompt}],
+            }
+            if "fable" in resolved_model.lower():
+                params["thinking"] = {"type": "adaptive"}
+                params["output_config"] = {"effort": "low"}
             req = {
                 "custom_id": cid,
-                "params": {
-                    "model": resolved_model,
-                    "max_tokens": resolved_max_tokens,
-                    "system": sys_prompt,
-                    "messages": [{"role": "user", "content": user_prompt}],
-                },
+                "params": params,
             }
             batch_requests.append(req)
             request_meta[cid] = {
@@ -757,7 +824,7 @@ def run_svg_art_pass(
     if provider == "anthropic":
         client = anthropic_client or AnthropicProvider(
             model=resolved_model,
-            max_poll_sec=900.0,
+            max_poll_sec=1800.0,
         )
         check_budget_guard(
             total_est_usd,
@@ -872,7 +939,11 @@ def run_svg_art_pass(
             continue
 
         pack_copy = pst["pack"]
-        screens_by_id = {s["screen_id"]: s for s in pack_copy["screens"]}
+        raw_screens_copy = pack_copy["screens"]
+        if isinstance(raw_screens_copy, list):
+            screens_by_id = {s["screen_id"]: s for s in raw_screens_copy}
+        else:
+            screens_by_id = raw_screens_copy
         pack_in_tok = 0
         pack_out_tok = 0
         pack_modified = False

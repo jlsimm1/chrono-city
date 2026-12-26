@@ -1,0 +1,926 @@
+{
+  "$schema": "./schema-v2.json",
+  "schema_version": 2,
+  "pack_id": "us_or_portland",
+  "architectural_theme": "riverfront",
+  "palette_seed": {
+    "sky_present": "#6CA6CD",
+    "sky_past": "#D6C49E",
+    "masonry_primary": "#9C6B4F",
+    "masonry_secondary": "#4A6475",
+    "accent_metal": "#C49A45",
+    "foliage": "#2F6F4E",
+    "neon_sign": "#45B8AC"
+  },
+  "theme_metadata": {
+    "architectural_theme": "riverfront",
+    "theme_label": "Riverfront & Canal Landing",
+    "palette_seed": {
+      "sky_present": "#6CA6CD",
+      "sky_past": "#D6C49E",
+      "masonry_primary": "#9C6B4F",
+      "masonry_secondary": "#4A6475",
+      "accent_metal": "#C49A45",
+      "foliage": "#2F6F4E",
+      "neon_sign": "#45B8AC"
+    },
+    "motif_hints": [
+      "stone_canal_locks",
+      "arched_river_bridge",
+      "steamboat_wharf",
+      "brick_mercantile_row"
+    ]
+  },
+  "city_metadata": {
+    "city_name": "Portland",
+    "state_region": "Oregon",
+    "act_title": "Act 1: The Portland Charter Crisis",
+    "subtitle": "Portland Union Station (1896) & White Stag Sign",
+    "coordinates": {
+      "lat": 45.5152,
+      "lng": -122.6784
+    },
+    "eras": {
+      "present_year": 2026,
+      "past_year": 1896,
+      "past_years": [
+        1896
+      ]
+    },
+    "time_machine_core": {
+      "historic_brand": "Willamette Iron and Steel Works Chronometer Works",
+      "flavor_text": "Salvaged 1896 chronometer calibrated for Portland, Oregon."
+    },
+    "threatened_modern_landmark": {
+      "real_name": "White Stag Sign",
+      "glitched_name": "Portland Inflatable Flamingo Conservatory"
+    },
+    "anchor_item_name": "1896 Portland Brass Emblem",
+    "tour_guide_org": "Visit Portland",
+    "architectural_theme": "riverfront",
+    "palette_seed": {
+      "sky_present": "#6CA6CD",
+      "sky_past": "#D6C49E",
+      "masonry_primary": "#9C6B4F",
+      "masonry_secondary": "#4A6475",
+      "accent_metal": "#C49A45",
+      "foliage": "#2F6F4E",
+      "neon_sign": "#45B8AC"
+    },
+    "motif_hints": [
+      "stone_canal_locks",
+      "arched_river_bridge",
+      "steamboat_wharf",
+      "brick_mercantile_row"
+    ]
+  },
+  "acts": [
+    {
+      "act_id": "act_1",
+      "act_number": 1,
+      "title": "Act 1: The Portland Charter Crisis",
+      "subtitle": "Portland Union Station (1896) & White Stag Sign",
+      "default_screen": "present_plaza",
+      "available_eras": [
+        2026,
+        1896
+      ],
+      "screens": [
+        "present_plaza",
+        "present_alley",
+        "past_hub",
+        "past_alley"
+      ],
+      "completion_flag": "TIMELINE_RESTORED",
+      "next_act_id": null,
+      "locked": false
+    }
+  ],
+  "screens": [
+    {
+      "screen_id": "present_plaza",
+      "era": 2026,
+      "short_label": "2026 Plaza",
+      "title": "Downtown Portland Plaza (2026)",
+      "subtitle": "Downtown Portland, Oregon — Landmark Watch: White Stag Sign",
+      "bg_asset": "assets/packs/us_or_portland/bg_present_plaza.svg",
+      "map_node_id": "node_present_plaza",
+      "sam_default": {
+        "x": 224,
+        "y": 356
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_alley",
+          "target_screen": "present_alley",
+          "label": "Walk to Huber's Alley",
+          "x": 822,
+          "y": 320,
+          "w": 116,
+          "h": 52,
+          "stand_x": 800,
+          "stand_y": 356
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Chrono-Booth (Willamette Iron and Steel Works Chronometer Works)",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "tour_guide",
+          "name": "Visit Portland Tour Guide",
+          "sprite": "tour_guide",
+          "interaction": "tour_guide",
+          "x": 334,
+          "y": 232,
+          "w": 64,
+          "h": 115,
+          "stand_x": 304,
+          "stand_y": 352
+        },
+        {
+          "entity_id": "kiosk",
+          "name": "MADE IN PORTLAND: WILLAMETTE IRON AND STEEL WORKS Kiosk",
+          "sprite": "kiosk",
+          "interaction": "kiosk",
+          "x": 438,
+          "y": 210,
+          "w": 138,
+          "h": 134,
+          "stand_x": 507,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "archive_lockbox",
+          "name": "Portland Estate Archive Lockbox",
+          "sprite": "archive_lockbox",
+          "interaction": "archive_lockbox",
+          "x": 682,
+          "y": 298,
+          "w": 66,
+          "h": 50,
+          "stand_x": 650,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "buckeye_tree",
+          "name": "Giant Douglas Fir",
+          "sprite": "buckeye_tree",
+          "interaction": "buckeye_tree",
+          "x": 632,
+          "y": 162,
+          "w": 168,
+          "h": 184,
+          "stand_x": 608,
+          "stand_y": 354,
+          "state_overrides": {
+            "WORLD_TREE_MOVED": {
+              "x": 168,
+              "w": 156,
+              "stand_x": 246
+            }
+          }
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "present_alley",
+      "era": 2026,
+      "short_label": "2026 Alley",
+      "title": "Huber's & Historic Alley (2026)",
+      "subtitle": "411 SW 3rd Ave — Record Since 1879",
+      "bg_asset": "assets/packs/us_or_portland/bg_present_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 212,
+        "y": 360
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_plaza",
+          "target_screen": "present_plaza",
+          "label": "Back to Downtown Portland Plaza",
+          "x": 20,
+          "y": 344,
+          "w": 126,
+          "h": 50,
+          "stand_x": 170,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "historic_menu",
+          "name": "Framed Historic Notice (1879)",
+          "sprite": "historic_menu",
+          "interaction": "historic_menu",
+          "x": 760,
+          "y": 120,
+          "w": 122,
+          "h": 94,
+          "stand_x": 734,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shadowbox",
+          "name": "Rusted 1896 Shadowbox",
+          "sprite": "shadowbox",
+          "interaction": "shadowbox",
+          "x": 274,
+          "y": 184,
+          "w": 112,
+          "h": 98,
+          "stand_x": 330,
+          "stand_y": 348
+        },
+        {
+          "entity_id": "maintenance_cart",
+          "name": "Street Maintenance Cart",
+          "sprite": "maintenance_cart",
+          "interaction": "maintenance_cart",
+          "x": 560,
+          "y": 262,
+          "w": 136,
+          "h": 88,
+          "stand_x": 530,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_hub",
+      "era": 1896,
+      "short_label": "1896 Hub",
+      "title": "Portland Union Station (1896)",
+      "subtitle": "Historic Portland — Charter Signing Crisis",
+      "bg_asset": "assets/packs/us_or_portland/bg_past_hub.svg",
+      "map_node_id": "node_past_hub",
+      "sam_default": {
+        "x": 292,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_alley",
+          "target_screen": "past_alley",
+          "label": "Walk to 1896 Back Alley",
+          "x": 832,
+          "y": 348,
+          "w": 112,
+          "h": 48,
+          "stand_x": 814,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Return to 2026 Plaza",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 16,
+          "y": 208,
+          "w": 80,
+          "h": 140,
+          "stand_x": 112,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shop_rag",
+          "name": "Oily Shop Rag",
+          "sprite": "shop_rag",
+          "interaction": "shop_rag",
+          "x": 114,
+          "y": 298,
+          "w": 48,
+          "h": 36,
+          "stand_x": 138,
+          "stand_y": 348,
+          "visible_if": "!HAS_TOOK_RAG"
+        },
+        {
+          "entity_id": "mechanic",
+          "name": "Portland Master Mechanic",
+          "sprite": "mechanic",
+          "interaction": "mechanic",
+          "x": 186,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 218,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "hupmobile",
+          "name": "1896 Touring Carriage",
+          "sprite": "hupmobile",
+          "interaction": "hupmobile",
+          "x": 332,
+          "y": 238,
+          "w": 184,
+          "h": 102,
+          "stand_x": 422,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "x": 352,
+              "stand_x": 444
+            }
+          }
+        },
+        {
+          "entity_id": "george_halas",
+          "name": "Board Treasurer",
+          "sprite": "george_halas",
+          "interaction": "george_halas",
+          "x": 536,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 568,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "jim_thorpe",
+          "name": "Chief Delegate",
+          "sprite": "jim_thorpe",
+          "interaction": "jim_thorpe",
+          "x": 676,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 708,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "ralph_hay",
+          "name": "Portland Civic Chair",
+          "sprite": "ralph_hay",
+          "interaction": "ralph_hay",
+          "x": 746,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 778,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "diebold_safe",
+          "name": "Portland Iron Safe",
+          "sprite": "diebold_safe",
+          "interaction": "diebold_safe",
+          "x": 824,
+          "y": 204,
+          "w": 114,
+          "h": 132,
+          "stand_x": 804,
+          "stand_y": 352
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_alley",
+      "era": 1896,
+      "short_label": "1896 Alley",
+      "title": "Huber's Back Alley (1896)",
+      "subtitle": "Historic Portland Service Corridor",
+      "bg_asset": "assets/packs/us_or_portland/bg_past_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 248,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_hub",
+          "target_screen": "past_hub",
+          "label": "Back to Portland Union Station",
+          "x": 18,
+          "y": 344,
+          "w": 122,
+          "h": 50,
+          "stand_x": 162,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "speakeasy_door",
+          "name": "Huber's Back Door",
+          "sprite": "speakeasy_door",
+          "interaction": "speakeasy_door",
+          "x": 136,
+          "y": 162,
+          "w": 86,
+          "h": 174,
+          "stand_x": 244,
+          "stand_y": 350
+        },
+        {
+          "entity_id": "mop_pail",
+          "name": "Empty Tin Mop Pail",
+          "sprite": "mop_pail",
+          "interaction": "mop_pail",
+          "x": 258,
+          "y": 292,
+          "w": 52,
+          "h": 52,
+          "stand_x": 284,
+          "stand_y": 352,
+          "visible_if": "!HAS_TOOK_PAIL"
+        },
+        {
+          "entity_id": "muddy_plate",
+          "name": "Muddy Brass Plate",
+          "sprite": "muddy_plate",
+          "interaction": "muddy_plate",
+          "x": 562,
+          "y": 334,
+          "w": 64,
+          "h": 38,
+          "stand_x": 540,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "parks_worker",
+          "name": "Portland Parks Worker",
+          "sprite": "parks_worker",
+          "interaction": "parks_worker",
+          "x": 720,
+          "y": 228,
+          "w": 64,
+          "h": 115,
+          "stand_x": 696,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    }
+  ],
+  "map_nodes": [
+    {
+      "node_id": "node_present_plaza",
+      "label": "Downtown Portland…",
+      "district": "Downtown Portland",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_plaza"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Civic plaza anchor housing Sam's Chrono-Booth, Willamette Iron and Steel Works kiosk, and Portland's estate lockbox.",
+      "x": 316.8,
+      "y": 165.3
+    },
+    {
+      "node_id": "node_historic_alley",
+      "label": "Huber's",
+      "district": "411 SW 3rd Ave",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_alley",
+        "1896": "past_alley"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!FLAG_REFRESHMENTS_DELIVERED",
+      "restored_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "description": "Historic Portland landmark (1879) connecting 2026 lore to 1896.",
+      "x": 337.6,
+      "y": 279.3
+    },
+    {
+      "node_id": "node_past_hub",
+      "label": "Portland Union…",
+      "district": "1896 Civic Site",
+      "act_number": 1,
+      "era_screens": {
+        "1896": "past_hub"
+      },
+      "unlock_flag": "CHRONO_UNLOCKED",
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "1896 Romanesque Revival brick depot topped with a 150-foot clocktower and 'GO BY TRAIN' neon.",
+      "x": 504.0,
+      "y": 254.0
+    }
+  ],
+  "history_cards": [
+    {
+      "card_id": "card_act1_1",
+      "act_number": 1,
+      "year": 1940,
+      "title": "White Stag Sign",
+      "landmark": "White Stag Sign (Portland, Oregon)",
+      "summary": "1940 illuminated rooftop neon leaping-stag landmark overlooking Burnside Bridge in Old Town.",
+      "fun_fact": "Documented Portland heritage (1940).",
+      "source_url": "https://en.wikipedia.org/wiki/White_Stag_sign",
+      "unlock_flag": "TIMELINE_RESTORED"
+    },
+    {
+      "card_id": "card_act1_2",
+      "act_number": 1,
+      "year": 1896,
+      "title": "Portland Union Station",
+      "landmark": "Portland Union Station (Portland, Oregon)",
+      "summary": "1896 Romanesque Revival brick depot topped with a 150-foot clocktower and 'GO BY TRAIN' neon.",
+      "fun_fact": "Documented Portland heritage (1896).",
+      "source_url": "https://en.wikipedia.org/wiki/Union_Station_(Portland,_Oregon)",
+      "unlock_flag": "VISITED_PAST_HUB"
+    },
+    {
+      "card_id": "card_act1_3",
+      "act_number": 1,
+      "year": 1900,
+      "title": "Willamette Iron and Steel Works — donkey-engine brass steam valve",
+      "landmark": "Willamette Iron and Steel Works — donkey-engine brass steam valve (Portland, Oregon)",
+      "summary": "Portland marine and logging machinery works building steam donkey engines and riverboats.",
+      "fun_fact": "Documented Portland heritage (1900).",
+      "source_url": "https://en.wikipedia.org/wiki/Willamette_Iron_and_Steel_Works",
+      "unlock_flag": "FLAG_SEATING_FIXED"
+    },
+    {
+      "card_id": "card_act1_4",
+      "act_number": 1,
+      "year": 1879,
+      "title": "Huber's",
+      "landmark": "Huber's (Portland, Oregon)",
+      "summary": "Portland's oldest restaurant, founded in 1879 under stained-glass skylights downtown.",
+      "fun_fact": "Documented Portland heritage (1879).",
+      "source_url": "https://en.wikipedia.org/wiki/Huber%27s",
+      "unlock_flag": "VISITED_PRESENT_ALLEY"
+    },
+    {
+      "card_id": "card_act1_5",
+      "act_number": 1,
+      "year": 1845,
+      "title": "Asa Lovejoy (1845) & Douglas Fir",
+      "landmark": "Asa Lovejoy (1845) & Douglas Fir (Portland, Oregon)",
+      "summary": "Portland was founded in 1845 by Asa Lovejoy; paired with regional shade tree (Douglas Fir).",
+      "fun_fact": "Documented Portland heritage (1845).",
+      "source_url": "https://en.wikipedia.org/wiki/Portland%2C_Oregon",
+      "unlock_flag": "KNOWS_SAFE_COMBO"
+    },
+    {
+      "card_id": "card_act1_6",
+      "act_number": 1,
+      "year": 1845,
+      "title": "Downtown Portland Historic District",
+      "landmark": "Downtown Portland Historic District (Portland, Oregon)",
+      "summary": "Mount Hood snowy volcano on the horizon, Willamette River St. Johns Gothic suspension bridge & Steel Bridge lift span, Portland Union Station clocktower, and Old Town White Stag neon.",
+      "fun_fact": "Documented Portland heritage (1845).",
+      "source_url": "https://en.wikipedia.org/wiki/Portland%2C_Oregon",
+      "unlock_flag": "VISITED_PRESENT_PLAZA"
+    }
+  ],
+  "templates": {
+    "FOUNDING_EVENT_NODE": {
+      "template_type": "HUB_CRISIS_RULE_OF_THREE",
+      "screen_id": "past_hub",
+      "present_counterpart_screen_id": "present_plaza",
+      "historical_payload": {
+        "event_date": "September 17, 1896",
+        "venue_name": "Portland Union Station",
+        "modern_site_name": "Downtown Portland Plaza",
+        "host_npc": {
+          "id": "npc_ralph_hay",
+          "name": "Portland Civic Chair",
+          "role": "Event Organizer",
+          "personality_tags": [
+            "frantic",
+            "proud"
+          ]
+        },
+        "vip_npcs": [
+          {
+            "id": "npc_jim_thorpe",
+            "name": "Chief Delegate",
+            "role": "Keynote Signer",
+            "personality_tags": [
+              "deadpan",
+              "thirsty"
+            ]
+          },
+          {
+            "id": "npc_george_halas",
+            "name": "Board Treasurer",
+            "role": "Charter Witness",
+            "personality_tags": [
+              "intense"
+            ]
+          }
+        ],
+        "locked_container": {
+          "object_id": "obj_diebold_safe",
+          "name": "Portland Iron Safe",
+          "local_connection": "Historic vault in Portland, Oregon",
+          "contents_item_id": "item_blank_charter",
+          "combination_code": "18-45-96",
+          "combination_digits": [
+            18,
+            45,
+            96
+          ],
+          "combination_lore": "1845 (Portland founded) & 1896 (Portland Union Station)"
+        }
+      },
+      "win_conditions": {
+        "required_flags": [
+          "FLAG_SEATING_FIXED",
+          "FLAG_REFRESHMENTS_DELIVERED",
+          "FLAG_CHARTER_RETRIEVED"
+        ],
+        "on_complete_event": "trigger_act1_climax_restore_timeline"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "template_type": "PRESENT_TO_PAST_MECHANICAL_TRANSFER",
+      "resolves_flag": "FLAG_SEATING_FIXED",
+      "historical_payload": {
+        "broken_prop_past": {
+          "object_id": "obj_hupmobile_1920",
+          "name": "1896 Touring Carriage",
+          "problem_description": "Seized front axle jammed in the doorway."
+        },
+        "mechanic_npc_id": "npc_showroom_mechanic",
+        "mechanic_name": "Portland Master Mechanic",
+        "local_manufacturer": {
+          "company_name": "Willamette Iron and Steel Works",
+          "founding_city_year": 1900,
+          "founder_name": "Willamette Engineers",
+          "kiosk_label": "MADE IN PORTLAND: WILLAMETTE IRON AND STEEL WORKS"
+        },
+        "required_items": [
+          {
+            "item_id": "item_timken_bearing",
+            "display_name": "Willamette Iron and Steel Works Donkey-Engine Brass Steam Valve",
+            "found_era": "present",
+            "found_location_id": "obj_made_in_canton_kiosk"
+          },
+          {
+            "item_id": "item_timken_grease",
+            "display_name": "Heavy Machine Grease",
+            "found_era": "present",
+            "found_location_id": "obj_alley_maintenance_cart"
+          }
+        ],
+        "combined_item": {
+          "item_id": "item_greased_bearing",
+          "display_name": "Greased Donkey-Engine Brass Steam Valve"
+        }
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "template_type": "FUTURE_LORE_TO_PAST_PASSWORD",
+      "resolves_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "historical_payload": {
+        "business_name": "Huber's",
+        "established_year": 1879,
+        "street_address": "411 SW 3rd Ave",
+        "era_obstacle": "Historic Alley Gatekeeper (1896)",
+        "present_clue_object": {
+          "object_id": "obj_framed_historic_menu",
+          "clue_text": "1896 Local Lore: Regulars whispered 'Portland Huber Sarsaparilla' at the alley door for a cold tin pail of Portland brew.",
+          "unlocks_knowledge_flag": "KNOWS_SPEAKEASY_PASSWORD"
+        },
+        "past_gatekeeper": {
+          "npc_id": "npc_benders_bartender",
+          "name": "Alley Bartender",
+          "correct_password": "Portland Huber Sarsaparilla",
+          "required_container_item_id": "item_empty_mop_pail",
+          "reward_item_id": "item_beer_pail",
+          "reward_display_name": "Pail of Portland Brew"
+        }
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "template_type": "PAST_ACTION_TO_PRESENT_ENV_CHANGE",
+      "resolves_flag": "FLAG_CHARTER_RETRIEVED",
+      "historical_payload": {
+        "city_founder": {
+          "name": "Asa Lovejoy",
+          "founding_year": 1845,
+          "occupation": "City Founder"
+        },
+        "regional_tree_species": "Douglas Fir",
+        "present_blocked_prop": {
+          "object_id": "obj_archive_lockbox",
+          "name": "Portland Estate Archive Lockbox",
+          "blocker_description": "Crushed shut by 100-year-old Douglas Fir roots.",
+          "unblocked_clue_flag": "KNOWS_SAFE_COMBO"
+        },
+        "past_trigger_objects": {
+          "dirty_object_id": "obj_muddy_plate",
+          "cleaning_item_id": "item_oily_shop_rag",
+          "revealed_object_name": "1845 Asa Lovejoy Survey Marker",
+          "worker_npc_id": "npc_parks_worker",
+          "worker_name": "Portland Parks Worker"
+        }
+      }
+    }
+  },
+  "items": {
+    "item_quarter": {
+      "id": "item_quarter",
+      "name": "Pocket Quarter",
+      "icon": "🪙",
+      "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
+    },
+    "item_timken_grease": {
+      "id": "item_timken_grease",
+      "name": "Heavy Machine Grease",
+      "icon": "🛢️",
+      "desc": "Industrial lubricant used across Portland's historic workshops."
+    },
+    "item_hupmobile_emblem": {
+      "id": "item_hupmobile_emblem",
+      "name": "1896 Portland Brass Emblem",
+      "icon": "🛡️",
+      "desc": "Original 1896 brass emblem. Locks Sam's Chrono-Booth onto 1896."
+    },
+    "item_timken_bearing": {
+      "id": "item_timken_bearing",
+      "name": "Willamette Iron and Steel Works Donkey-Engine Brass Steam Valve",
+      "icon": "⚙️",
+      "desc": "Souvenir donkey-engine brass steam valve crafted by Willamette Iron and Steel Works in Portland. Needs grease."
+    },
+    "item_greased_bearing": {
+      "id": "item_greased_bearing",
+      "name": "Greased Donkey-Engine Brass Steam Valve",
+      "icon": "✨",
+      "desc": "Lubricated Willamette Iron and Steel Works part ready for the 1896 carriage axle."
+    },
+    "item_oily_shop_rag": {
+      "id": "item_oily_shop_rag",
+      "name": "Oily Shop Rag",
+      "icon": "🧻",
+      "desc": "Wipes century-old mud off buried brass survey markers."
+    },
+    "item_empty_mop_pail": {
+      "id": "item_empty_mop_pail",
+      "name": "Empty Tin Mop Pail",
+      "icon": "🪣",
+      "desc": "Clean tin pail from Huber's's 1896 alley."
+    },
+    "item_beer_pail": {
+      "id": "item_beer_pail",
+      "name": "Pail of Portland Brew",
+      "icon": "🍺",
+      "desc": "Ice-cold local refreshment from Huber's."
+    },
+    "item_blank_charter": {
+      "id": "item_blank_charter",
+      "name": "Portland Historic Charter",
+      "icon": "📜",
+      "desc": "Official 1896 civic charter locked inside the Portland Iron Safe."
+    }
+  },
+  "dialogue": {
+    "intro_banner": "ZAP! Your Willamette Iron and Steel Works Chronometer Works Chrono-Booth hiccups! Across Portland, the White Stag Sign flickers into 'Portland Inflatable Flamingo Conservatory'!",
+    "showroom_intro": [
+      {
+        "speaker": "Portland Civic Chair",
+        "text": "Don't leave! We are moments away from signing Portland's 1896 charter at Portland Union Station, and I already licked the envelope!"
+      },
+      {
+        "speaker": "Board Treasurer",
+        "text": "The touring carriage is wedged in the doorway like a cork in a bottle, and there's nowhere to sit!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "It's so hot in here my mustache is wilting! Fetch us a cold pail from the back alley and crack that iron safe!"
+      }
+    ],
+    "tour_guide": {
+      "glitched": "Help! My Visit Portland guide swears the White Stag Sign is now the 'Portland Inflatable Flamingo Conservatory'! Check Huber's Alley for a 1896 emblem to lock your Chrono-Booth, before I have to learn flamingo facts!",
+      "restored": "Amazing! The White Stag Sign is back on the Portland skyline, and not a flamingo in sight!"
+    },
+    "ralph_hay": {
+      "greeting_default": "Quick, traveler! Portland's 1896 charter meeting at Portland Union Station is falling apart, and you look suspiciously competent!",
+      "greeting_progress": "Splendid headway! Clear the last few blockers and we can sign this charter before my pen dries out!",
+      "options": [
+        {
+          "id": "nfl_name",
+          "label": "Why is White Stag Sign flickering in 2026?",
+          "lines": [
+            {
+              "speaker": "Portland Civic Chair",
+              "text": "If this 1896 charter flops, Portland's timeline unravels like a cheap sweater! Grab that oily shop rag off the counter if it helps!"
+            }
+          ]
+        },
+        {
+          "id": "hupmobile",
+          "hide_if": "FLAG_SEATING_FIXED",
+          "label": "Why is the touring carriage jammed in the doorway?",
+          "lines": [
+            {
+              "speaker": "Portland Civic Chair",
+              "text": "Busted axle! Only a greased donkey-engine brass steam valve from Willamette Iron and Steel Works can free it for seating. I tried asking it nicely!"
+            }
+          ]
+        },
+        {
+          "id": "safe",
+          "hide_if": "FLAG_CHARTER_RETRIEVED",
+          "label": "What's the safe combination?",
+          "lines": [
+            {
+              "speaker": "Portland Civic Chair",
+              "text": "It's based on Portland's 1845 founding and 1896. If your memory's like mine, the backup ledger is inside my estate lockbox by the plaza!"
+            }
+          ]
+        },
+        {
+          "id": "refreshments",
+          "hide_if": "FLAG_REFRESHMENTS_DELIVERED",
+          "label": "Where can we find cold refreshments?",
+          "lines": [
+            {
+              "speaker": "Portland Civic Chair",
+              "text": "Try Huber's's back alley door, if you know their secret 1896 password! Knocking politely only gets you more door."
+            }
+          ]
+        }
+      ]
+    },
+    "jim_thorpe": {
+      "before_beer": "Bring me a cold tin pail from Huber's Alley and I'll stay for the vote! Democracy is thirsty work.",
+      "on_beer": "Now THAT is genuine 'Portland Huber Sarsaparilla'! We're staying, and my taste buds second the motion!",
+      "after_beer": "Ahh, refreshing! Now get that iron safe open while I'm still in a good mood!"
+    },
+    "george_halas": {
+      "before_car": "Fix that jammed touring carriage! I refuse to make history without proper running-board seating!",
+      "after_car": "Now this is executive seating! Bring out the charter before I get too comfortable!"
+    },
+    "mechanic": {
+      "before_fix": "Bring me a greased donkey-engine brass steam valve from Willamette Iron and Steel Works! No donkey required.",
+      "need_grease": "Ah, genuine Willamette Iron and Steel Works craftsmanship! Now coat that donkey-engine brass steam valve in heavy machine grease, because it's drier than my uncle's toasts!",
+      "on_fix": "Fits like a dream, and I dream about valves a lot! Rolling the carriage inside!"
+    },
+    "bartender": {
+      "no_password": "Back-alley rule, kid: no secret password, no pour! And no, \"please\" isn't it.",
+      "need_pail": "So you know 'Portland Huber Sarsaparilla'! Now bring me an empty tin pail to fill, unless you plan on cupping your hands.",
+      "on_pour": "One cold tin pail coming up! Keep it discreet, and try not to slosh suspiciously.",
+      "after_pour": "Good luck over at Portland Union Station, kid. If anyone asks, I'm just a very talkative door."
+    },
+    "parks_worker": {
+      "before_pin": "City orders: this Douglas Fir sapling goes right here in the alley patch. I don't question the paperwork, I just dig.",
+      "on_pin": "WHOA! That's Asa Lovejoy's 1845 survey marker (Asa Lovejoy Survey Marker), and I nearly put a tree on it! Replanting this sapling across the alley right away!",
+      "after_pin": "Safely replanted across the alley! The sapling says it prefers the view."
+    },
+    "victory": [
+      {
+        "speaker": "Sam",
+        "text": "One official Portland Charter, fresh out of the Portland Iron Safe and only slightly musty!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "Signed and sealed! The White Stag Sign and Portland's 1896 timeline are saved, and the flamingos have been politely deflated!"
+      }
+    ]
+  },
+  "act2_hook": "CHRONOMETER ALERT: NEW TEMPORAL ANOMALY DETECTED IN PORTLAND, OREGON!"
+}

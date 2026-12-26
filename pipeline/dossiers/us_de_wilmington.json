@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_de_wilmington",
+  "generated_at": "2026-12-26T22:43:19.973550+00:00",
+  "city_profile": {
+    "city_name": "Wilmington",
+    "state_abbr": "DE",
+    "state_name": "Delaware",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1638,
+    "founder": "Peter Minuit",
+    "regional_tree": "American Holly",
+    "coordinates": {
+      "lat": 39.7391,
+      "lng": -75.5398
+    },
+    "downtown_bbox": {
+      "south": 39.7271,
+      "north": 39.7511,
+      "west": -75.5548,
+      "east": -75.5248
+    },
+    "wikipedia_summary": "Wilmington, Delaware (founded 1638 by Peter Minuit) — Grand Opera House ornate white cast-iron Market Street facade, Frank Furness red-brick Wilmington Station clocktower, Brandywine stone millrace, and Christina Riverfront..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Wilmington%2C_Delaware",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "coastal_harbor",
+  "theme_metadata": {
+    "architectural_theme": "coastal_harbor",
+    "theme_label": "Coastal Harbor & Maritime",
+    "palette_seed": {
+      "sky_present": "#5B9BD5",
+      "sky_past": "#D4C6AA",
+      "masonry_primary": "#788B99",
+      "masonry_secondary": "#A65E4E",
+      "accent_metal": "#D69E2E",
+      "foliage": "#376D5C",
+      "neon_sign": "#38B2AC"
+    },
+    "motif_hints": [
+      "timber_wharf_pilings",
+      "granite_customhouse",
+      "harbor_lighthouse",
+      "clapboard_storefronts"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Grand Opera House",
+      "year": 1871,
+      "summary": "1871 Second Empire cast-iron Masonic Hall and opera house on Market Street in Wilmington.",
+      "lat": 39.7431,
+      "lng": -75.5438,
+      "source_url": "https://en.wikipedia.org/wiki/Grand_Opera_House_(Wilmington,_Delaware)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Wilmington Station",
+      "year": 1907,
+      "summary": "1907 Frank Furness red-brick and terracotta railroad station along the Christina River.",
+      "lat": 39.7361,
+      "lng": -75.5348,
+      "source_url": "https://en.wikipedia.org/wiki/Wilmington_station_(Delaware)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "DuPont Brandywine Mills — brass mill governor gear",
+      "year": 1802,
+      "summary": "Historic 1802 stone powder-mill complex along Brandywine Creek.",
+      "lat": 39.7401,
+      "lng": -75.5388,
+      "source_url": "https://en.wikipedia.org/wiki/Hagley_Museum_and_Library",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "DuPont Brandywine Mills",
+        "product": "brass mill governor gear",
+        "founder": "Éleuthère Irénée du Pont"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Hotel du Pont",
+      "year": 1913,
+      "summary": "1913 Italian Renaissance Revival landmark hotel on Rodney Square in Wilmington.",
+      "lat": 39.7341,
+      "lng": -75.5428,
+      "source_url": "https://en.wikipedia.org/wiki/Hotel_du_Pont",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "42 W 11th St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Peter Minuit (1638) & American Holly",
+      "year": 1638,
+      "summary": "Wilmington was founded in 1638 by Peter Minuit; paired with regional shade tree (American Holly).",
+      "lat": 39.7411,
+      "lng": -75.5358,
+      "source_url": "https://en.wikipedia.org/wiki/Wilmington%2C_Delaware",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Peter Minuit",
+        "founding_year": 1638,
+        "regional_tree": "American Holly",
+        "monument": "Peter Minuit Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Grand Opera House",
+      "year": 1871,
+      "summary": "1871 Second Empire cast-iron Masonic Hall and opera house on Market Street in Wilmington.",
+      "lat": 39.7431,
+      "lng": -75.5438,
+      "source_url": "https://en.wikipedia.org/wiki/Grand_Opera_House_(Wilmington,_Delaware)",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Wilmington Station",
+      "year": 1907,
+      "summary": "1907 Frank Furness red-brick and terracotta railroad station along the Christina River.",
+      "lat": 39.7361,
+      "lng": -75.5348,
+      "source_url": "https://en.wikipedia.org/wiki/Wilmington_station_(Delaware)",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "DuPont Brandywine Mills — brass mill governor gear",
+      "year": 1802,
+      "summary": "Historic 1802 stone powder-mill complex along Brandywine Creek.",
+      "lat": 39.7401,
+      "lng": -75.5388,
+      "source_url": "https://en.wikipedia.org/wiki/Hagley_Museum_and_Library",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Hotel du Pont",
+      "year": 1913,
+      "summary": "1913 Italian Renaissance Revival landmark hotel on Rodney Square in Wilmington.",
+      "lat": 39.7341,
+      "lng": -75.5428,
+      "source_url": "https://en.wikipedia.org/wiki/Hotel_du_Pont",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Peter Minuit (1638) & American Holly",
+      "year": 1638,
+      "summary": "Wilmington was founded in 1638 by Peter Minuit; paired with regional shade tree (American Holly).",
+      "lat": 39.7411,
+      "lng": -75.5358,
+      "source_url": "https://en.wikipedia.org/wiki/Wilmington%2C_Delaware",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Wilmington Historic District",
+      "year": 1638,
+      "summary": "Grand Opera House ornate white cast-iron Market Street facade, Frank Furness red-brick Wilmington Station clocktower, Brandywine stone millrace, and Christina Riverfront.",
+      "lat": 39.7391,
+      "lng": -75.5398,
+      "source_url": "https://en.wikipedia.org/wiki/Wilmington%2C_Delaware",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

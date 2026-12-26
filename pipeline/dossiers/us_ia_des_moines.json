@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_ia_des_moines",
+  "generated_at": "2026-12-26T22:43:19.991363+00:00",
+  "city_profile": {
+    "city_name": "Des Moines",
+    "state_abbr": "IA",
+    "state_name": "Iowa",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1843,
+    "founder": "James Allen",
+    "regional_tree": "Bur Oak",
+    "coordinates": {
+      "lat": 41.5868,
+      "lng": -93.625
+    },
+    "downtown_bbox": {
+      "south": 41.5748,
+      "north": 41.5988,
+      "west": -93.64,
+      "east": -93.61
+    },
+    "wikipedia_summary": "Des Moines, Iowa (founded 1843 by James Allen) — Iowa State Capitol five-domed skyline with gleaming gold-leaf central cupola, Polk County Courthouse limestone clocktower, Des Moines River bridges, and Court Avenue brick facades..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Des_Moines%2C_Iowa",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "prairie_courthouse",
+  "theme_metadata": {
+    "architectural_theme": "prairie_courthouse",
+    "theme_label": "Prairie Courthouse Square",
+    "palette_seed": {
+      "sky_present": "#72A8D8",
+      "sky_past": "#DFC89B",
+      "masonry_primary": "#C2A67D",
+      "masonry_secondary": "#7A5C43",
+      "accent_metal": "#D4A74A",
+      "foliage": "#4E7A44",
+      "neon_sign": "#E07A38"
+    },
+    "motif_hints": [
+      "limestone_clocktower",
+      "gazebo_town_square",
+      "grain_elevator_horizon",
+      "cast_iron_streetlamps"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Iowa State Capitol",
+      "year": 1886,
+      "summary": "1886 five-domed Renaissance Revival limestone capitol crowned with a 23-karat gold-leaf dome.",
+      "lat": 41.5908,
+      "lng": -93.629,
+      "source_url": "https://en.wikipedia.org/wiki/Iowa_State_Capitol",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Polk County Courthouse",
+      "year": 1906,
+      "summary": "1906 Beaux-Arts limestone courthouse and clocktower anchoring downtown Des Moines.",
+      "lat": 41.5838,
+      "lng": -93.62,
+      "source_url": "https://en.wikipedia.org/wiki/Polk_County_Courthouse_(Iowa)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Wood Brothers Thresher Co. — prairie thresher brass clutch",
+      "year": 1893,
+      "summary": "Des Moines agricultural steam-thresher factory serving Midwest grain harvests.",
+      "lat": 41.5878,
+      "lng": -93.624,
+      "source_url": "https://en.wikipedia.org/wiki/Des_Moines,_Iowa",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Wood Brothers Thresher Co.",
+        "product": "prairie thresher brass clutch",
+        "founder": "Franz Wood"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Hotel Fort Des Moines",
+      "year": 1919,
+      "summary": "1919 red-brick and terracotta Beaux-Arts hotel on Walnut Street.",
+      "lat": 41.5818,
+      "lng": -93.628,
+      "source_url": "https://en.wikipedia.org/wiki/Hotel_Fort_Des_Moines",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "1000 Walnut St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "James Allen (1843) & Bur Oak",
+      "year": 1843,
+      "summary": "Des Moines was founded in 1843 by James Allen; paired with regional shade tree (Bur Oak).",
+      "lat": 41.5888,
+      "lng": -93.621,
+      "source_url": "https://en.wikipedia.org/wiki/Des_Moines%2C_Iowa",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "James Allen",
+        "founding_year": 1843,
+        "regional_tree": "Bur Oak",
+        "monument": "James Allen Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Iowa State Capitol",
+      "year": 1886,
+      "summary": "1886 five-domed Renaissance Revival limestone capitol crowned with a 23-karat gold-leaf dome.",
+      "lat": 41.5908,
+      "lng": -93.629,
+      "source_url": "https://en.wikipedia.org/wiki/Iowa_State_Capitol",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Polk County Courthouse",
+      "year": 1906,
+      "summary": "1906 Beaux-Arts limestone courthouse and clocktower anchoring downtown Des Moines.",
+      "lat": 41.5838,
+      "lng": -93.62,
+      "source_url": "https://en.wikipedia.org/wiki/Polk_County_Courthouse_(Iowa)",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Wood Brothers Thresher Co. — prairie thresher brass clutch",
+      "year": 1893,
+      "summary": "Des Moines agricultural steam-thresher factory serving Midwest grain harvests.",
+      "lat": 41.5878,
+      "lng": -93.624,
+      "source_url": "https://en.wikipedia.org/wiki/Des_Moines,_Iowa",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Hotel Fort Des Moines",
+      "year": 1919,
+      "summary": "1919 red-brick and terracotta Beaux-Arts hotel on Walnut Street.",
+      "lat": 41.5818,
+      "lng": -93.628,
+      "source_url": "https://en.wikipedia.org/wiki/Hotel_Fort_Des_Moines",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "James Allen (1843) & Bur Oak",
+      "year": 1843,
+      "summary": "Des Moines was founded in 1843 by James Allen; paired with regional shade tree (Bur Oak).",
+      "lat": 41.5888,
+      "lng": -93.621,
+      "source_url": "https://en.wikipedia.org/wiki/Des_Moines%2C_Iowa",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Des Moines Historic District",
+      "year": 1843,
+      "summary": "Iowa State Capitol five-domed skyline with gleaming gold-leaf central cupola, Polk County Courthouse limestone clocktower, Des Moines River bridges, and Court Avenue brick facades.",
+      "lat": 41.5868,
+      "lng": -93.625,
+      "source_url": "https://en.wikipedia.org/wiki/Des_Moines%2C_Iowa",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

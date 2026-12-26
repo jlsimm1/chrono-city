@@ -1,0 +1,926 @@
+{
+  "$schema": "./schema-v2.json",
+  "schema_version": 2,
+  "pack_id": "us_nc_asheville",
+  "architectural_theme": "mountain_rail",
+  "palette_seed": {
+    "sky_present": "#5E86B5",
+    "sky_past": "#CEB492",
+    "masonry_primary": "#6E5A4F",
+    "masonry_secondary": "#4E6151",
+    "accent_metal": "#C27D38",
+    "foliage": "#2A543B",
+    "neon_sign": "#E69F00"
+  },
+  "theme_metadata": {
+    "architectural_theme": "mountain_rail",
+    "theme_label": "Mountain Rail & Timber Depot",
+    "palette_seed": {
+      "sky_present": "#5E86B5",
+      "sky_past": "#CEB492",
+      "masonry_primary": "#6E5A4F",
+      "masonry_secondary": "#4E6151",
+      "accent_metal": "#C27D38",
+      "foliage": "#2A543B",
+      "neon_sign": "#E69F00"
+    },
+    "motif_hints": [
+      "stone_rail_depot",
+      "ridge_silhouette",
+      "timber_water_tower",
+      "iron_trestle_bridge"
+    ]
+  },
+  "city_metadata": {
+    "city_name": "Asheville",
+    "state_region": "North Carolina",
+    "act_title": "Act 1: The Asheville Charter Crisis",
+    "subtitle": "Omni Grove Park Inn (1913) & Basilica of Saint Lawrence",
+    "coordinates": {
+      "lat": 35.5951,
+      "lng": -82.5515
+    },
+    "eras": {
+      "present_year": 2026,
+      "past_year": 1913,
+      "past_years": [
+        1913
+      ]
+    },
+    "time_machine_core": {
+      "historic_brand": "Asheville Guastavino Guild Chronometer Works",
+      "flavor_text": "Salvaged 1913 chronometer calibrated for Asheville, North Carolina."
+    },
+    "threatened_modern_landmark": {
+      "real_name": "Basilica of Saint Lawrence",
+      "glitched_name": "Asheville Miniature Turnip Wax Museum"
+    },
+    "anchor_item_name": "1913 Asheville Brass Emblem",
+    "tour_guide_org": "Visit Asheville",
+    "architectural_theme": "mountain_rail",
+    "palette_seed": {
+      "sky_present": "#5E86B5",
+      "sky_past": "#CEB492",
+      "masonry_primary": "#6E5A4F",
+      "masonry_secondary": "#4E6151",
+      "accent_metal": "#C27D38",
+      "foliage": "#2A543B",
+      "neon_sign": "#E69F00"
+    },
+    "motif_hints": [
+      "stone_rail_depot",
+      "ridge_silhouette",
+      "timber_water_tower",
+      "iron_trestle_bridge"
+    ]
+  },
+  "acts": [
+    {
+      "act_id": "act_1",
+      "act_number": 1,
+      "title": "Act 1: The Asheville Charter Crisis",
+      "subtitle": "Omni Grove Park Inn (1913) & Basilica of Saint Lawrence",
+      "default_screen": "present_plaza",
+      "available_eras": [
+        2026,
+        1913
+      ],
+      "screens": [
+        "present_plaza",
+        "present_alley",
+        "past_hub",
+        "past_alley"
+      ],
+      "completion_flag": "TIMELINE_RESTORED",
+      "next_act_id": null,
+      "locked": false
+    }
+  ],
+  "screens": [
+    {
+      "screen_id": "present_plaza",
+      "era": 2026,
+      "short_label": "2026 Plaza",
+      "title": "Downtown Asheville Plaza (2026)",
+      "subtitle": "Downtown Asheville, North Carolina — Landmark Watch: Basilica of Saint Lawrence",
+      "bg_asset": "assets/packs/us_nc_asheville/bg_present_plaza.svg",
+      "map_node_id": "node_present_plaza",
+      "sam_default": {
+        "x": 224,
+        "y": 356
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_alley",
+          "target_screen": "present_alley",
+          "label": "Walk to Asheville Citizen-Times Alley",
+          "x": 822,
+          "y": 320,
+          "w": 116,
+          "h": 52,
+          "stand_x": 800,
+          "stand_y": 356
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Chrono-Booth (Asheville Guastavino Guild Chronometer Works)",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "tour_guide",
+          "name": "Visit Asheville Tour Guide",
+          "sprite": "tour_guide",
+          "interaction": "tour_guide",
+          "x": 334,
+          "y": 232,
+          "w": 64,
+          "h": 115,
+          "stand_x": 304,
+          "stand_y": 352
+        },
+        {
+          "entity_id": "kiosk",
+          "name": "MADE IN ASHEVILLE: ASHEVILLE GUASTAVINO GUILD Kiosk",
+          "sprite": "kiosk",
+          "interaction": "kiosk",
+          "x": 438,
+          "y": 210,
+          "w": 138,
+          "h": 134,
+          "stand_x": 507,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "archive_lockbox",
+          "name": "Asheville Estate Archive Lockbox",
+          "sprite": "archive_lockbox",
+          "interaction": "archive_lockbox",
+          "x": 682,
+          "y": 298,
+          "w": 66,
+          "h": 50,
+          "stand_x": 650,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "buckeye_tree",
+          "name": "Giant Longleaf Pine",
+          "sprite": "buckeye_tree",
+          "interaction": "buckeye_tree",
+          "x": 632,
+          "y": 162,
+          "w": 168,
+          "h": 184,
+          "stand_x": 608,
+          "stand_y": 354,
+          "state_overrides": {
+            "WORLD_TREE_MOVED": {
+              "x": 168,
+              "w": 156,
+              "stand_x": 246
+            }
+          }
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "present_alley",
+      "era": 2026,
+      "short_label": "2026 Alley",
+      "title": "Asheville Citizen-Times & Historic Alley (2026)",
+      "subtitle": "14 O'Henry Ave — Record Since 1870",
+      "bg_asset": "assets/packs/us_nc_asheville/bg_present_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 212,
+        "y": 360
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_plaza",
+          "target_screen": "present_plaza",
+          "label": "Back to Downtown Asheville Plaza",
+          "x": 20,
+          "y": 344,
+          "w": 126,
+          "h": 50,
+          "stand_x": 170,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "historic_menu",
+          "name": "Framed Historic Notice (1870)",
+          "sprite": "historic_menu",
+          "interaction": "historic_menu",
+          "x": 760,
+          "y": 120,
+          "w": 122,
+          "h": 94,
+          "stand_x": 734,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shadowbox",
+          "name": "Rusted 1913 Shadowbox",
+          "sprite": "shadowbox",
+          "interaction": "shadowbox",
+          "x": 274,
+          "y": 184,
+          "w": 112,
+          "h": 98,
+          "stand_x": 330,
+          "stand_y": 348
+        },
+        {
+          "entity_id": "maintenance_cart",
+          "name": "Street Maintenance Cart",
+          "sprite": "maintenance_cart",
+          "interaction": "maintenance_cart",
+          "x": 560,
+          "y": 262,
+          "w": 136,
+          "h": 88,
+          "stand_x": 530,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_hub",
+      "era": 1913,
+      "short_label": "1913 Hub",
+      "title": "Omni Grove Park Inn (1913)",
+      "subtitle": "Historic Asheville — Charter Signing Crisis",
+      "bg_asset": "assets/packs/us_nc_asheville/bg_past_hub.svg",
+      "map_node_id": "node_past_hub",
+      "sam_default": {
+        "x": 292,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_alley",
+          "target_screen": "past_alley",
+          "label": "Walk to 1913 Back Alley",
+          "x": 832,
+          "y": 348,
+          "w": 112,
+          "h": 48,
+          "stand_x": 814,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Return to 2026 Plaza",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 16,
+          "y": 208,
+          "w": 80,
+          "h": 140,
+          "stand_x": 112,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shop_rag",
+          "name": "Oily Shop Rag",
+          "sprite": "shop_rag",
+          "interaction": "shop_rag",
+          "x": 114,
+          "y": 298,
+          "w": 48,
+          "h": 36,
+          "stand_x": 138,
+          "stand_y": 348,
+          "visible_if": "!HAS_TOOK_RAG"
+        },
+        {
+          "entity_id": "mechanic",
+          "name": "Asheville Master Mechanic",
+          "sprite": "mechanic",
+          "interaction": "mechanic",
+          "x": 186,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 218,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "hupmobile",
+          "name": "1913 Touring Carriage",
+          "sprite": "hupmobile",
+          "interaction": "hupmobile",
+          "x": 332,
+          "y": 238,
+          "w": 184,
+          "h": 102,
+          "stand_x": 422,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "x": 352,
+              "stand_x": 444
+            }
+          }
+        },
+        {
+          "entity_id": "george_halas",
+          "name": "Board Treasurer",
+          "sprite": "george_halas",
+          "interaction": "george_halas",
+          "x": 536,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 568,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "jim_thorpe",
+          "name": "Chief Delegate",
+          "sprite": "jim_thorpe",
+          "interaction": "jim_thorpe",
+          "x": 676,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 708,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "ralph_hay",
+          "name": "Asheville Civic Chair",
+          "sprite": "ralph_hay",
+          "interaction": "ralph_hay",
+          "x": 746,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 778,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "diebold_safe",
+          "name": "Asheville Iron Safe",
+          "sprite": "diebold_safe",
+          "interaction": "diebold_safe",
+          "x": 824,
+          "y": 204,
+          "w": 114,
+          "h": 132,
+          "stand_x": 804,
+          "stand_y": 352
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_alley",
+      "era": 1913,
+      "short_label": "1913 Alley",
+      "title": "Asheville Citizen-Times Back Alley (1913)",
+      "subtitle": "Historic Asheville Service Corridor",
+      "bg_asset": "assets/packs/us_nc_asheville/bg_past_alley.svg",
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 248,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_hub",
+          "target_screen": "past_hub",
+          "label": "Back to Omni Grove Park Inn",
+          "x": 18,
+          "y": 344,
+          "w": 122,
+          "h": 50,
+          "stand_x": 162,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "speakeasy_door",
+          "name": "Asheville Citizen-Times Back Door",
+          "sprite": "speakeasy_door",
+          "interaction": "speakeasy_door",
+          "x": 136,
+          "y": 162,
+          "w": 86,
+          "h": 174,
+          "stand_x": 244,
+          "stand_y": 350
+        },
+        {
+          "entity_id": "mop_pail",
+          "name": "Empty Tin Mop Pail",
+          "sprite": "mop_pail",
+          "interaction": "mop_pail",
+          "x": 258,
+          "y": 292,
+          "w": 52,
+          "h": 52,
+          "stand_x": 284,
+          "stand_y": 352,
+          "visible_if": "!HAS_TOOK_PAIL"
+        },
+        {
+          "entity_id": "muddy_plate",
+          "name": "Muddy Brass Plate",
+          "sprite": "muddy_plate",
+          "interaction": "muddy_plate",
+          "x": 562,
+          "y": 334,
+          "w": 64,
+          "h": 38,
+          "stand_x": 540,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "parks_worker",
+          "name": "Asheville Parks Worker",
+          "sprite": "parks_worker",
+          "interaction": "parks_worker",
+          "x": 720,
+          "y": 228,
+          "w": 64,
+          "h": 115,
+          "stand_x": 696,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    }
+  ],
+  "map_nodes": [
+    {
+      "node_id": "node_present_plaza",
+      "label": "Downtown Asheville…",
+      "district": "Downtown Asheville",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_plaza"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Civic plaza anchor housing Sam's Chrono-Booth, Asheville Guastavino Guild kiosk, and Asheville's estate lockbox.",
+      "x": 316.8,
+      "y": 165.3
+    },
+    {
+      "node_id": "node_historic_alley",
+      "label": "Asheville…",
+      "district": "14 O'Henry Ave",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_alley",
+        "1913": "past_alley"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!FLAG_REFRESHMENTS_DELIVERED",
+      "restored_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "description": "Historic Asheville landmark (1870) connecting 2026 lore to 1913.",
+      "x": 337.6,
+      "y": 279.3
+    },
+    {
+      "node_id": "node_past_hub",
+      "label": "Omni Grove Park Inn",
+      "district": "1913 Civic Site",
+      "act_number": 1,
+      "era_screens": {
+        "1913": "past_hub"
+      },
+      "unlock_flag": "CHRONO_UNLOCKED",
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "1913 Sunset Mountain boulder-stone Arts & Crafts hotel overlooking downtown Asheville.",
+      "x": 504.0,
+      "y": 254.0
+    }
+  ],
+  "history_cards": [
+    {
+      "card_id": "card_act1_1",
+      "act_number": 1,
+      "year": 1909,
+      "title": "Basilica of Saint Lawrence",
+      "landmark": "Basilica of Saint Lawrence (Asheville, North Carolina)",
+      "summary": "1909 Spanish Renaissance brick church featuring Rafael Guastavino's largest freestanding tile dome.",
+      "fun_fact": "Documented Asheville heritage (1909).",
+      "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Saint_Lawrence,_Asheville",
+      "unlock_flag": "TIMELINE_RESTORED"
+    },
+    {
+      "card_id": "card_act1_2",
+      "act_number": 1,
+      "year": 1913,
+      "title": "Omni Grove Park Inn",
+      "landmark": "Omni Grove Park Inn (Asheville, North Carolina)",
+      "summary": "1913 Sunset Mountain boulder-stone Arts & Crafts hotel overlooking downtown Asheville.",
+      "fun_fact": "Documented Asheville heritage (1913).",
+      "source_url": "https://en.wikipedia.org/wiki/Omni_Grove_Park_Inn",
+      "unlock_flag": "VISITED_PAST_HUB"
+    },
+    {
+      "card_id": "card_act1_3",
+      "act_number": 1,
+      "year": 1905,
+      "title": "Asheville Guastavino Guild — terracotta vault keystone",
+      "landmark": "Asheville Guastavino Guild — terracotta vault keystone (Asheville, North Carolina)",
+      "summary": "Master acoustic tile-arch masonry workshop centered in Asheville's early-1900s building boom.",
+      "fun_fact": "Documented Asheville heritage (1905).",
+      "source_url": "https://en.wikipedia.org/wiki/Asheville,_North_Carolina",
+      "unlock_flag": "FLAG_SEATING_FIXED"
+    },
+    {
+      "card_id": "card_act1_4",
+      "act_number": 1,
+      "year": 1870,
+      "title": "Asheville Citizen-Times",
+      "landmark": "Asheville Citizen-Times (Asheville, North Carolina)",
+      "summary": "Western North Carolina's historic newspaper founded in 1870 in downtown Asheville.",
+      "fun_fact": "Documented Asheville heritage (1870).",
+      "source_url": "https://en.wikipedia.org/wiki/Asheville_Citizen-Times",
+      "unlock_flag": "VISITED_PRESENT_ALLEY"
+    },
+    {
+      "card_id": "card_act1_5",
+      "act_number": 1,
+      "year": 1797,
+      "title": "John Burton (1797) & Longleaf Pine",
+      "landmark": "John Burton (1797) & Longleaf Pine (Asheville, North Carolina)",
+      "summary": "Asheville was founded in 1797 by John Burton; paired with regional shade tree (Longleaf Pine).",
+      "fun_fact": "Documented Asheville heritage (1797).",
+      "source_url": "https://en.wikipedia.org/wiki/Asheville%2C_North_Carolina",
+      "unlock_flag": "KNOWS_SAFE_COMBO"
+    },
+    {
+      "card_id": "card_act1_6",
+      "act_number": 1,
+      "year": 1797,
+      "title": "Downtown Asheville Historic District",
+      "landmark": "Downtown Asheville Historic District (Asheville, North Carolina)",
+      "summary": "Blue Ridge Mountains misty layered ridges, Asheville City Building pink-brick & terracotta Art Deco spire on Pack Square, Basilica of Saint Lawrence twin brick towers, and Grove Arcade.",
+      "fun_fact": "Documented Asheville heritage (1797).",
+      "source_url": "https://en.wikipedia.org/wiki/Asheville%2C_North_Carolina",
+      "unlock_flag": "VISITED_PRESENT_PLAZA"
+    }
+  ],
+  "templates": {
+    "FOUNDING_EVENT_NODE": {
+      "template_type": "HUB_CRISIS_RULE_OF_THREE",
+      "screen_id": "past_hub",
+      "present_counterpart_screen_id": "present_plaza",
+      "historical_payload": {
+        "event_date": "September 17, 1913",
+        "venue_name": "Omni Grove Park Inn",
+        "modern_site_name": "Downtown Asheville Plaza",
+        "host_npc": {
+          "id": "npc_ralph_hay",
+          "name": "Asheville Civic Chair",
+          "role": "Event Organizer",
+          "personality_tags": [
+            "frantic",
+            "proud"
+          ]
+        },
+        "vip_npcs": [
+          {
+            "id": "npc_jim_thorpe",
+            "name": "Chief Delegate",
+            "role": "Keynote Signer",
+            "personality_tags": [
+              "deadpan",
+              "thirsty"
+            ]
+          },
+          {
+            "id": "npc_george_halas",
+            "name": "Board Treasurer",
+            "role": "Charter Witness",
+            "personality_tags": [
+              "intense"
+            ]
+          }
+        ],
+        "locked_container": {
+          "object_id": "obj_diebold_safe",
+          "name": "Asheville Iron Safe",
+          "local_connection": "Historic vault in Asheville, North Carolina",
+          "contents_item_id": "item_blank_charter",
+          "combination_code": "17-97-13",
+          "combination_digits": [
+            17,
+            97,
+            13
+          ],
+          "combination_lore": "1797 (Asheville founded) & 1913 (Omni Grove Park Inn)"
+        }
+      },
+      "win_conditions": {
+        "required_flags": [
+          "FLAG_SEATING_FIXED",
+          "FLAG_REFRESHMENTS_DELIVERED",
+          "FLAG_CHARTER_RETRIEVED"
+        ],
+        "on_complete_event": "trigger_act1_climax_restore_timeline"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "template_type": "PRESENT_TO_PAST_MECHANICAL_TRANSFER",
+      "resolves_flag": "FLAG_SEATING_FIXED",
+      "historical_payload": {
+        "broken_prop_past": {
+          "object_id": "obj_hupmobile_1920",
+          "name": "1913 Touring Carriage",
+          "problem_description": "Seized front axle jammed in the doorway."
+        },
+        "mechanic_npc_id": "npc_showroom_mechanic",
+        "mechanic_name": "Asheville Master Mechanic",
+        "local_manufacturer": {
+          "company_name": "Asheville Guastavino Guild",
+          "founding_city_year": 1905,
+          "founder_name": "Rafael Guastavino",
+          "kiosk_label": "MADE IN ASHEVILLE: ASHEVILLE GUASTAVINO GUILD"
+        },
+        "required_items": [
+          {
+            "item_id": "item_timken_bearing",
+            "display_name": "Asheville Guastavino Guild Terracotta Vault Keystone",
+            "found_era": "present",
+            "found_location_id": "obj_made_in_canton_kiosk"
+          },
+          {
+            "item_id": "item_timken_grease",
+            "display_name": "Heavy Machine Grease",
+            "found_era": "present",
+            "found_location_id": "obj_alley_maintenance_cart"
+          }
+        ],
+        "combined_item": {
+          "item_id": "item_greased_bearing",
+          "display_name": "Greased Terracotta Vault Keystone"
+        }
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "template_type": "FUTURE_LORE_TO_PAST_PASSWORD",
+      "resolves_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "historical_payload": {
+        "business_name": "Asheville Citizen-Times",
+        "established_year": 1870,
+        "street_address": "14 O'Henry Ave",
+        "era_obstacle": "Historic Alley Gatekeeper (1913)",
+        "present_clue_object": {
+          "object_id": "obj_framed_historic_menu",
+          "clue_text": "1913 Local Lore: Regulars whispered 'Asheville Citizen Sarsaparilla' at the alley door for a cold tin pail of Asheville brew.",
+          "unlocks_knowledge_flag": "KNOWS_SPEAKEASY_PASSWORD"
+        },
+        "past_gatekeeper": {
+          "npc_id": "npc_benders_bartender",
+          "name": "Alley Bartender",
+          "correct_password": "Asheville Citizen Sarsaparilla",
+          "required_container_item_id": "item_empty_mop_pail",
+          "reward_item_id": "item_beer_pail",
+          "reward_display_name": "Pail of Asheville Brew"
+        }
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "template_type": "PAST_ACTION_TO_PRESENT_ENV_CHANGE",
+      "resolves_flag": "FLAG_CHARTER_RETRIEVED",
+      "historical_payload": {
+        "city_founder": {
+          "name": "John Burton",
+          "founding_year": 1797,
+          "occupation": "City Founder"
+        },
+        "regional_tree_species": "Longleaf Pine",
+        "present_blocked_prop": {
+          "object_id": "obj_archive_lockbox",
+          "name": "Asheville Estate Archive Lockbox",
+          "blocker_description": "Crushed shut by 100-year-old Longleaf Pine roots.",
+          "unblocked_clue_flag": "KNOWS_SAFE_COMBO"
+        },
+        "past_trigger_objects": {
+          "dirty_object_id": "obj_muddy_plate",
+          "cleaning_item_id": "item_oily_shop_rag",
+          "revealed_object_name": "1797 John Burton Survey Marker",
+          "worker_npc_id": "npc_parks_worker",
+          "worker_name": "Asheville Parks Worker"
+        }
+      }
+    }
+  },
+  "items": {
+    "item_quarter": {
+      "id": "item_quarter",
+      "name": "Pocket Quarter",
+      "icon": "🪙",
+      "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
+    },
+    "item_timken_grease": {
+      "id": "item_timken_grease",
+      "name": "Heavy Machine Grease",
+      "icon": "🛢️",
+      "desc": "Industrial lubricant used across Asheville's historic workshops."
+    },
+    "item_hupmobile_emblem": {
+      "id": "item_hupmobile_emblem",
+      "name": "1913 Asheville Brass Emblem",
+      "icon": "🛡️",
+      "desc": "Original 1913 brass emblem. Locks Sam's Chrono-Booth onto 1913."
+    },
+    "item_timken_bearing": {
+      "id": "item_timken_bearing",
+      "name": "Asheville Guastavino Guild Terracotta Vault Keystone",
+      "icon": "⚙️",
+      "desc": "Souvenir terracotta vault keystone crafted by Asheville Guastavino Guild in Asheville. Needs grease."
+    },
+    "item_greased_bearing": {
+      "id": "item_greased_bearing",
+      "name": "Greased Terracotta Vault Keystone",
+      "icon": "✨",
+      "desc": "Lubricated Asheville Guastavino Guild part ready for the 1913 carriage axle."
+    },
+    "item_oily_shop_rag": {
+      "id": "item_oily_shop_rag",
+      "name": "Oily Shop Rag",
+      "icon": "🧻",
+      "desc": "Wipes century-old mud off buried brass survey markers."
+    },
+    "item_empty_mop_pail": {
+      "id": "item_empty_mop_pail",
+      "name": "Empty Tin Mop Pail",
+      "icon": "🪣",
+      "desc": "Clean tin pail from Asheville Citizen-Times's 1913 alley."
+    },
+    "item_beer_pail": {
+      "id": "item_beer_pail",
+      "name": "Pail of Asheville Brew",
+      "icon": "🍺",
+      "desc": "Ice-cold local refreshment from Asheville Citizen-Times."
+    },
+    "item_blank_charter": {
+      "id": "item_blank_charter",
+      "name": "Asheville Historic Charter",
+      "icon": "📜",
+      "desc": "Official 1913 civic charter locked inside the Asheville Iron Safe."
+    }
+  },
+  "dialogue": {
+    "intro_banner": "SPARK! FIZZLE! Your Asheville Guastavino Guild Chronometer Works Chrono-Booth misfires! Across Asheville, Basilica of Saint Lawrence flickers into the 'Asheville Miniature Turnip Wax Museum'!",
+    "showroom_intro": [
+      {
+        "speaker": "Asheville Civic Chair",
+        "text": "Don't leave! We are moments away from signing Asheville's 1913 charter at Omni Grove Park Inn, and I already practiced my fancy signature!"
+      },
+      {
+        "speaker": "Board Treasurer",
+        "text": "The touring carriage is wedged in the doorway like a cork in a jug, and there's nowhere to sit!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "And it's so sweltering my mustache is wilting! Bring us a cold pail from the back alley and crack that iron safe!"
+      }
+    ],
+    "tour_guide": {
+      "glitched": "Help! My Visit Asheville guide says Basilica of Saint Lawrence is now the 'Asheville Miniature Turnip Wax Museum'! Check Asheville Citizen-Times Alley for a 1913 emblem to lock your Chrono-Booth, before I have to learn turnip facts!",
+      "restored": "Amazing! Basilica of Saint Lawrence is back on the Asheville skyline, and not a waxy turnip in sight!"
+    },
+    "ralph_hay": {
+      "greeting_default": "Quick, traveler! Help save Asheville's 1913 charter meeting at Omni Grove Park Inn, before history adjourns without us!",
+      "greeting_progress": "Great headway! Clear the remaining blockers so we can sign the charter before my pen dries out!",
+      "options": [
+        {
+          "id": "nfl_name",
+          "label": "Why is Basilica of Saint Lawrence flickering in 2026?",
+          "lines": [
+            {
+              "speaker": "Asheville Civic Chair",
+              "text": "If this 1913 charter fails, Asheville's timeline unravels like a cheap sweater! Grab that oily shop rag off the counter if it helps. Please. It's staring at me."
+            }
+          ]
+        },
+        {
+          "id": "hupmobile",
+          "hide_if": "FLAG_SEATING_FIXED",
+          "label": "Why is the touring carriage jammed in the doorway?",
+          "lines": [
+            {
+              "speaker": "Asheville Civic Chair",
+              "text": "Busted axle! Only a greased terracotta vault keystone from Asheville Guastavino Guild can free it for seating. I tried yelling at it already!"
+            }
+          ]
+        },
+        {
+          "id": "safe",
+          "hide_if": "FLAG_CHARTER_RETRIEVED",
+          "label": "What's the safe combination?",
+          "lines": [
+            {
+              "speaker": "Asheville Civic Chair",
+              "text": "It's based on Asheville's 1797 founding and 1913. The backup ledger is inside my estate lockbox by the plaza, safe from everyone, including my memory!"
+            }
+          ]
+        },
+        {
+          "id": "refreshments",
+          "hide_if": "FLAG_REFRESHMENTS_DELIVERED",
+          "label": "Where can we find cold refreshments?",
+          "lines": [
+            {
+              "speaker": "Asheville Civic Chair",
+              "text": "Try the back alley door at Asheville Citizen-Times, if you know their secret 1913 password! And no, it isn't \"please.\""
+            }
+          ]
+        }
+      ]
+    },
+    "jim_thorpe": {
+      "before_beer": "Bring me a cold tin pail from Asheville Citizen-Times Alley and I'll stay for the vote! Democracy is thirsty work.",
+      "on_beer": "Now THAT tastes like genuine 'Asheville Citizen Sarsaparilla'! We're staying, and I'm not sharing!",
+      "after_beer": "Ahh, refreshing! Now get that iron safe open while I guard this pail!"
+    },
+    "george_halas": {
+      "before_car": "Fix that jammed touring carriage so we have proper running-board seating! I refuse to make history standing up!",
+      "after_car": "Now this is executive seating! Bring out the charter, and maybe a cushion!"
+    },
+    "mechanic": {
+      "before_fix": "Bring me a greased terracotta vault keystone from Asheville Guastavino Guild! My backup plan is kicking it, and my toe votes no.",
+      "need_grease": "Ooh, genuine Asheville Guastavino Guild craftsmanship! But coat that terracotta vault keystone in heavy machine grease first, or it'll squeak louder than I do!",
+      "on_fix": "Fits like a dream, and greasier than my lunch! Rolling the carriage inside!"
+    },
+    "bartender": {
+      "no_password": "Back-alley rule, kid. No secret password, no pour, and puppy-dog eyes don't count!",
+      "need_pail": "So you know 'Asheville Citizen Sarsaparilla'! Bring me an empty tin pail to fill, unless you plan on using your hat.",
+      "on_pour": "One cold tin pail coming up. Keep it discreet, and try not to slosh suspiciously!",
+      "after_pour": "Good luck over at Omni Grove Park Inn, kid. You never saw me, but do tip well."
+    },
+    "parks_worker": {
+      "before_pin": "City orders: plant this Longleaf Pine sapling right here in the alley patch. I don't ask questions, I just dig.",
+      "on_pin": "WHOA! That's John Burton's 1797 survey marker (John Burton Survey Marker)! I'm replanting this sapling across the alley before history files a complaint!",
+      "after_pin": "Safely replanted across the alley! The sapling says it prefers the view."
+    },
+    "victory": [
+      {
+        "speaker": "Sam",
+        "text": "One official Asheville Charter, fresh out of the Asheville Iron Safe and only slightly musty!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "Signed and sealed! Basilica of Saint Lawrence and Asheville's 1913 timeline are saved, and the turnips have been notified!"
+      }
+    ]
+  },
+  "act2_hook": "CHRONOMETER ALERT: NEW TEMPORAL ANOMALY DETECTED IN ASHEVILLE, NORTH CAROLINA!"
+}

@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_or_portland",
+  "generated_at": "2026-12-26T22:43:20.049170+00:00",
+  "city_profile": {
+    "city_name": "Portland",
+    "state_abbr": "OR",
+    "state_name": "Oregon",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1845,
+    "founder": "Asa Lovejoy",
+    "regional_tree": "Douglas Fir",
+    "coordinates": {
+      "lat": 45.5152,
+      "lng": -122.6784
+    },
+    "downtown_bbox": {
+      "south": 45.5032,
+      "north": 45.5272,
+      "west": -122.6934,
+      "east": -122.6634
+    },
+    "wikipedia_summary": "Portland, Oregon (founded 1845 by Asa Lovejoy) — Mount Hood snowy volcano on the horizon, Willamette River St. Johns Gothic suspension bridge & Steel Bridge lift span, Portland Union Station clocktower, and Old Town White Stag neon..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Portland%2C_Oregon",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "riverfront",
+  "theme_metadata": {
+    "architectural_theme": "riverfront",
+    "theme_label": "Riverfront & Canal Landing",
+    "palette_seed": {
+      "sky_present": "#6CA6CD",
+      "sky_past": "#D6C49E",
+      "masonry_primary": "#9C6B4F",
+      "masonry_secondary": "#4A6475",
+      "accent_metal": "#C49A45",
+      "foliage": "#2F6F4E",
+      "neon_sign": "#45B8AC"
+    },
+    "motif_hints": [
+      "stone_canal_locks",
+      "arched_river_bridge",
+      "steamboat_wharf",
+      "brick_mercantile_row"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "White Stag Sign",
+      "year": 1940,
+      "summary": "1940 illuminated rooftop neon leaping-stag landmark overlooking Burnside Bridge in Old Town.",
+      "lat": 45.5192,
+      "lng": -122.6824,
+      "source_url": "https://en.wikipedia.org/wiki/White_Stag_sign",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Portland Union Station",
+      "year": 1896,
+      "summary": "1896 Romanesque Revival brick depot topped with a 150-foot clocktower and 'GO BY TRAIN' neon.",
+      "lat": 45.5122,
+      "lng": -122.6734,
+      "source_url": "https://en.wikipedia.org/wiki/Union_Station_(Portland,_Oregon)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Willamette Iron and Steel Works — donkey-engine brass steam valve",
+      "year": 1900,
+      "summary": "Portland marine and logging machinery works building steam donkey engines and riverboats.",
+      "lat": 45.5162,
+      "lng": -122.6774,
+      "source_url": "https://en.wikipedia.org/wiki/Willamette_Iron_and_Steel_Works",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Willamette Iron and Steel Works",
+        "product": "donkey-engine brass steam valve",
+        "founder": "Willamette Engineers"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Huber's",
+      "year": 1879,
+      "summary": "Portland's oldest restaurant, founded in 1879 under stained-glass skylights downtown.",
+      "lat": 45.5102,
+      "lng": -122.6814,
+      "source_url": "https://en.wikipedia.org/wiki/Huber%27s",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "411 SW 3rd Ave",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Asa Lovejoy (1845) & Douglas Fir",
+      "year": 1845,
+      "summary": "Portland was founded in 1845 by Asa Lovejoy; paired with regional shade tree (Douglas Fir).",
+      "lat": 45.5172,
+      "lng": -122.6744,
+      "source_url": "https://en.wikipedia.org/wiki/Portland%2C_Oregon",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Asa Lovejoy",
+        "founding_year": 1845,
+        "regional_tree": "Douglas Fir",
+        "monument": "Asa Lovejoy Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "White Stag Sign",
+      "year": 1940,
+      "summary": "1940 illuminated rooftop neon leaping-stag landmark overlooking Burnside Bridge in Old Town.",
+      "lat": 45.5192,
+      "lng": -122.6824,
+      "source_url": "https://en.wikipedia.org/wiki/White_Stag_sign",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Portland Union Station",
+      "year": 1896,
+      "summary": "1896 Romanesque Revival brick depot topped with a 150-foot clocktower and 'GO BY TRAIN' neon.",
+      "lat": 45.5122,
+      "lng": -122.6734,
+      "source_url": "https://en.wikipedia.org/wiki/Union_Station_(Portland,_Oregon)",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Willamette Iron and Steel Works — donkey-engine brass steam valve",
+      "year": 1900,
+      "summary": "Portland marine and logging machinery works building steam donkey engines and riverboats.",
+      "lat": 45.5162,
+      "lng": -122.6774,
+      "source_url": "https://en.wikipedia.org/wiki/Willamette_Iron_and_Steel_Works",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Huber's",
+      "year": 1879,
+      "summary": "Portland's oldest restaurant, founded in 1879 under stained-glass skylights downtown.",
+      "lat": 45.5102,
+      "lng": -122.6814,
+      "source_url": "https://en.wikipedia.org/wiki/Huber%27s",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Asa Lovejoy (1845) & Douglas Fir",
+      "year": 1845,
+      "summary": "Portland was founded in 1845 by Asa Lovejoy; paired with regional shade tree (Douglas Fir).",
+      "lat": 45.5172,
+      "lng": -122.6744,
+      "source_url": "https://en.wikipedia.org/wiki/Portland%2C_Oregon",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Portland Historic District",
+      "year": 1845,
+      "summary": "Mount Hood snowy volcano on the horizon, Willamette River St. Johns Gothic suspension bridge & Steel Bridge lift span, Portland Union Station clocktower, and Old Town White Stag neon.",
+      "lat": 45.5152,
+      "lng": -122.6784,
+      "source_url": "https://en.wikipedia.org/wiki/Portland%2C_Oregon",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

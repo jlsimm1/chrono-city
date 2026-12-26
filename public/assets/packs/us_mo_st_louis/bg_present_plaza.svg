@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#3F7FB0" />
+<stop offset="0.6" stop-color="#6CA6CD" />
+<stop offset="1" stop-color="#CFE6EE" />
+</linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#F4F8FB" />
+<stop offset="0.5" stop-color="#B9C6D2" />
+<stop offset="1" stop-color="#7C8C9C" />
+</linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#B9A58E" />
+<stop offset="1" stop-color="#8E7B6A" />
+</linearGradient>
+</defs>
+<rect width="960" height="430" fill="url(#sky)" />
+
+<g fill="#F3F8FA" stroke="#1A1625" stroke-width="2">
+<path d="M90 70 q20 -26 50 -10 q30 -18 50 8 q26 2 20 20 h-130 q-14 -10 10 -18z" />
+<path d="M640 50 q18 -20 42 -8 q24 -12 40 8 q20 4 12 18 h-104 q-10 -10 10 -18z" />
+</g>
+
+<g fill="#5C84A3" stroke="#1A1625" stroke-width="2">
+<rect x="250" y="200" width="40" height="70" />
+<rect x="290" y="175" width="34" height="95" />
+<polygon points="324,270 324,190 345,170 366,190 366,270" />
+<rect x="560" y="185" width="44" height="85" />
+<rect x="604" y="210" width="50" height="60" />
+</g>
+<g fill="#A9CBDD">
+<rect x="296" y="185" width="6" height="70" /><rect x="310" y="185" width="6" height="70" />
+<rect x="568" y="195" width="6" height="60" /><rect x="584" y="195" width="6" height="60" />
+</g>
+
+<path d="M262 285 C300 60 350 22 440 22 C530 22 580 60 618 285 L590 285 C556 90 520 52 440 52 C360 52 324 90 290 285 Z" fill="url(#steel)" stroke="#1A1625" stroke-width="3.5" stroke-linejoin="round" />
+<path d="M276 285 C312 80 356 36 440 36" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.8" />
+<path d="M604 285 C570 85 528 40 450 37" fill="none" stroke="#5E6E7E" stroke-width="3" />
+<g stroke="#1A1625" stroke-width="1.2" opacity="0.6">
+<line x1="300" y1="160" x2="328" y2="166" /><line x1="340" y1="80" x2="362" y2="98" /><line x1="440" y1="22" x2="440" y2="52" /><line x1="540" y1="80" x2="518" y2="98" /><line x1="580" y1="160" x2="552" y2="166" /><line x1="276" y1="230" x2="302" y2="234" /><line x1="604" y1="230" x2="578" y2="234" />
+</g>
+<rect x="428" y="30" width="24" height="4" fill="#1A1625" />
+
+<rect x="0" y="262" width="960" height="40" fill="#4A6475" stroke="#1A1625" stroke-width="2.5" />
+<g stroke="#9FC4D6" stroke-width="2" fill="none">
+<path d="M240 276 q10 -5 20 0 t20 0" /><path d="M420 290 q10 -5 20 0 t20 0" /><path d="M560 274 q10 -5 20 0 t20 0" /><path d="M330 284 q10 -5 20 0" />
+</g>
+
+<g stroke="#1A1625" stroke-width="2.5">
+<rect x="200" y="222" width="500" height="10" fill="#4A6475" />
+<path d="M232 262 Q300 212 368 262" fill="none" stroke-width="6" />
+<path d="M392 262 Q460 212 528 262" fill="none" stroke-width="6" />
+<path d="M552 262 Q620 212 688 262" fill="none" stroke-width="6" />
+<path d="M232 262 Q300 212 368 262M392 262 Q460 212 528 262M552 262 Q620 212 688 262" fill="none" stroke="#7F9BAD" stroke-width="2.5" />
+<rect x="366" y="218" width="28" height="60" fill="#C9B79A" />
+<rect x="526" y="218" width="28" height="60" fill="#C9B79A" />
+<rect x="686" y="218" width="24" height="60" fill="#C9B79A" />
+</g>
+<g stroke="#1A1625" stroke-width="1.5">
+<line x1="270" y1="232" x2="270" y2="240" /><line x1="300" y1="232" x2="300" y2="237" /><line x1="330" y1="232" x2="330" y2="240" />
+<line x1="430" y1="232" x2="430" y2="240" /><line x1="460" y1="232" x2="460" y2="237" /><line x1="490" y1="232" x2="490" y2="240" />
+<line x1="590" y1="232" x2="590" y2="240" /><line x1="620" y1="232" x2="620" y2="237" /><line x1="650" y1="232" x2="650" y2="240" />
+</g>
+<rect x="386" y="218" width="8" height="60" fill="#9C8A72" /><rect x="546" y="218" width="8" height="60" fill="#9C8A72" />
+
+<g stroke="#1A1625" stroke-width="2.5">
+<rect x="436" y="246" width="8" height="24" fill="#1A1625" /><rect x="452" y="246" width="8" height="24" fill="#1A1625" />
+<rect x="434" y="243" width="12" height="5" fill="#C49A45" /><rect x="450" y="243" width="12" height="5" fill="#C49A45" />
+<rect x="420" y="268" width="80" height="12" fill="#F6F1E4" />
+<rect x="410" y="280" width="100" height="12" fill="#F6F1E4" />
+<path d="M400 292 h124 l-8 12 h-108z" fill="#B23A32" />
+<circle cx="522" cy="290" r="13" fill="#B23A32" />
+</g>
+<path d="M522 277 v26 M509 290 h26" stroke="#1A1625" stroke-width="2" />
+<g fill="#4A6475"><rect x="418" y="283" width="6" height="6" /><rect x="432" y="283" width="6" height="6" /><rect x="446" y="283" width="6" height="6" /><rect x="460" y="283" width="6" height="6" /><rect x="474" y="283" width="6" height="6" /><rect x="430" y="271" width="6" height="6" /><rect x="446" y="271" width="6" height="6" /><rect x="462" y="271" width="6" height="6" /></g>
+
+<rect x="0" y="298" width="960" height="18" fill="#C9B79A" stroke="#1A1625" stroke-width="2.5" />
+<rect x="0" y="309" width="960" height="6" fill="#9C8A72" />
+<g stroke="#1A1625" stroke-width="1.5"><line x1="260" y1="298" x2="260" y2="315" /><line x1="340" y1="298" x2="340" y2="315" /><line x1="420" y1="298" x2="420" y2="315" /><line x1="500" y1="298" x2="500" y2="315" /><line x1="580" y1="298" x2="580" y2="315" /><line x1="660" y1="298" x2="660" y2="315" /></g>
+
+<g stroke="#1A1625" stroke-width="3" stroke-linejoin="round">
+<polygon points="0,150 150,170 150,315 0,315" fill="#C9B08A" />
+<polygon points="0,118 158,150 150,172 0,150" fill="#A8473A" />
+<polygon points="150,170 200,180 200,315 150,315" fill="#9C8562" />
+
+<polygon points="92,60 152,66 150,315 96,315" fill="#D8C29C" />
+<polygon points="152,66 172,74 170,315 150,315" fill="#9C8562" />
+<polygon points="84,62 122,-6 176,74 152,58" fill="#A8473A" />
+<polygon points="122,-6 176,74 152,66" fill="#7A2F28" />
+<circle cx="122" cy="104" r="20" fill="#F6F1E4" />
+<path d="M24 315 v-60 q22 -30 44 0 v60z" fill="#3A2C3A" />
+<path d="M106 200 q16 -20 32 0 v40 h-32z" fill="#3A4E5E" />
+</g>
+<circle cx="122" cy="104" r="20" fill="none" stroke="#C49A45" stroke-width="3" />
+<path d="M122 104 v-13 M122 104 l9 5" stroke="#1A1625" stroke-width="2.5" stroke-linecap="round" />
+<path d="M96 62 l4 250" stroke="#F3E6C8" stroke-width="4" />
+<g fill="#3A4E5E" stroke="#1A1625" stroke-width="2">
+<path d="M14 215 v-26 q8 -10 16 0 v26z" /><path d="M48 218 v-26 q8 -10 16 0 v26z" />
+<rect x="110" y="150" width="8" height="26" /><rect x="126" y="151" width="8" height="26" />
+<rect x="110" y="262" width="24" height="30" />
+</g>
+<path d="M0 232 l92 6" stroke="#9C8562" stroke-width="4" />
+
+<g stroke="#1A1625" stroke-width="2.5">
+<rect x="212" y="270" width="8" height="45" fill="#5A3E2E" />
+<path d="M190 272 q-12 -24 12 -34 q14 -22 34 -4 q20 8 8 30 q-4 14 -54 8z" fill="#2F6F4E" />
+</g>
+<path d="M200 248 q12 -14 28 -6" stroke="#5FA57A" stroke-width="3" fill="none" />
+
+<g stroke="#1A1625" stroke-width="3" stroke-linejoin="round">
+<polygon points="700,150 790,138 790,315 700,315" fill="#7A4F3A" />
+<polygon points="694,150 790,134 790,146 694,160" fill="#C9B79A" />
+
+<polygon points="790,170 856,170 856,315 790,315" fill="#2E3D4C" />
+<polygon points="806,315 806,215 840,215 840,315" fill="#6CA6CD" stroke-width="2" />
+<polygon points="856,96 960,80 960,315 856,315" fill="#9C6B4F" />
+<polygon points="850,96 960,76 960,90 850,108" fill="#C9B79A" />
+
+<rect x="884" y="42" width="40" height="34" fill="#8A5A3C" />
+<polygon points="880,42 904,24 928,42" fill="#4A6475" />
+<path d="M888 76 v10 M920 76 v6" />
+</g>
+<path d="M856 108 v207" stroke="#6E4632" stroke-width="10" />
+<path d="M700 160 v155" stroke="#5A3828" stroke-width="8" />
+<g fill="#3A4E5E" stroke="#1A1625" stroke-width="2">
+<path d="M716 215 v-30 q10 -12 20 0 v30z" /><path d="M752 211 v-30 q10 -12 20 0 v30z" />
+<path d="M716 272 v-30 q10 -12 20 0 v30z" /><path d="M752 270 v-30 q10 -12 20 0 v30z" />
+<path d="M876 170 v-34 q11 -13 22 0 v34z" /><path d="M916 166 v-34 q11 -13 22 0 v34z" />
+</g>
+<g stroke="#9FC4D6" stroke-width="2"><path d="M720 208 l10 -18M756 204 l10 -18M881 160 l11 -20M921 156 l11 -20" /></g>
+
+<g stroke="#6E4632" stroke-width="2"><path d="M872 120 h14M900 190 h14M930 112 h14M940 200 h12M870 200 h12M712 228 h12M760 224 h12M740 168 h12" /></g>
+
+<g stroke="#1A1625" stroke-width="2.5">
+<rect x="866" y="212" width="90" height="26" fill="#1F4F4A" />
+<circle cx="800" cy="186" r="13" fill="#C49A45" />
+<path d="M790 172 h66 v6 h-66z" fill="#C49A45" />
+</g>
+<path d="M800 186 l6 -7" stroke="#1A1625" stroke-width="2.5" />
+<text x="911" y="230" font-family="Georgia,serif" font-size="14" font-weight="bold" fill="#45B8AC" text-anchor="middle">BREWERY</text>
+
+<rect x="872" y="262" width="88" height="53" fill="#3A2C3A" stroke="#1A1625" stroke-width="2.5" />
+<rect x="882" y="272" width="40" height="34" fill="#F2D58A" stroke="#1A1625" stroke-width="2" />
+<polygon points="864,248 960,244 960,264 858,268" fill="#45B8AC" stroke="#1A1625" stroke-width="2.5" />
+<path d="M884 248 l-4 19M908 247 l-3 19M932 246 l-2 19" stroke="#F6F1E4" stroke-width="5" />
+
+<rect x="0" y="315" width="960" height="115" fill="url(#floor)" />
+<rect x="0" y="315" width="960" height="7" fill="#DCCDB4" />
+<line x1="0" y1="315" x2="960" y2="315" stroke="#1A1625" stroke-width="3" />
+<g stroke="#6E5E50" stroke-width="2">
+<line x1="0" y1="345" x2="960" y2="345" /><line x1="0" y1="382" x2="960" y2="382" />
+<line x1="440" y1="322" x2="430" y2="430" /><line x1="340" y1="322" x2="250" y2="430" /><line x1="240" y1="322" x2="70" y2="430" /><line x1="140" y1="322" x2="-90" y2="430" />
+<line x1="540" y1="322" x2="610" y2="430" /><line x1="640" y1="322" x2="790" y2="430" /><line x1="740" y1="322" x2="970" y2="430" /><line x1="840" y1="322" x2="1100" y2="430" />
+</g>
+<polygon points="790,322 856,322 900,345 770,345" fill="#DCCDB4" opacity="0.5" />
+<path d="M0 322 h200 l-30 14 h-170z" fill="#6E5E50" opacity="0.35" />
+</svg>

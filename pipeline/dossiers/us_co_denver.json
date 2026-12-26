@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_co_denver",
+  "generated_at": "2026-12-26T22:43:19.968447+00:00",
+  "city_profile": {
+    "city_name": "Denver",
+    "state_abbr": "CO",
+    "state_name": "Colorado",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1858,
+    "founder": "William Larimer Jr.",
+    "regional_tree": "Colorado Blue Spruce",
+    "coordinates": {
+      "lat": 39.7392,
+      "lng": -104.9903
+    },
+    "downtown_bbox": {
+      "south": 39.7272,
+      "north": 39.7512,
+      "west": -105.0053,
+      "east": -104.9753
+    },
+    "wikipedia_summary": "Denver, Colorado (founded 1858 by William Larimer Jr.) — Front Range Rocky Mountains snowy peaks, Denver Union Station granite Beaux-Arts arches & 'TRAVEL BY TRAIN' neon, Colorado State Capitol gold dome, and Larimer Square brick storefronts..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Denver%2C_Colorado",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "mountain_rail",
+  "theme_metadata": {
+    "architectural_theme": "mountain_rail",
+    "theme_label": "Mountain Rail & Timber Depot",
+    "palette_seed": {
+      "sky_present": "#5E86B5",
+      "sky_past": "#CEB492",
+      "masonry_primary": "#6E5A4F",
+      "masonry_secondary": "#4E6151",
+      "accent_metal": "#C27D38",
+      "foliage": "#2A543B",
+      "neon_sign": "#E69F00"
+    },
+    "motif_hints": [
+      "stone_rail_depot",
+      "ridge_silhouette",
+      "timber_water_tower",
+      "iron_trestle_bridge"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Denver Union Station",
+      "year": 1914,
+      "summary": "1914 Beaux-Arts granite railroad terminal anchoring Lower Downtown Denver.",
+      "lat": 39.7432,
+      "lng": -104.9943,
+      "source_url": "https://en.wikipedia.org/wiki/Denver_Union_Station",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Colorado State Capitol",
+      "year": 1894,
+      "summary": "White granite capitol topped with a 24-karat gold-leaf dome honoring the Colorado Gold Rush.",
+      "lat": 39.7362,
+      "lng": -104.9853,
+      "source_url": "https://en.wikipedia.org/wiki/Colorado_State_Capitol",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Denver Mint — coinage press die gear",
+      "year": 1906,
+      "summary": "Historic Denver coinage facility striking its first gold and silver coins in 1906.",
+      "lat": 39.7402,
+      "lng": -104.9893,
+      "source_url": "https://en.wikipedia.org/wiki/Denver_Mint",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Denver Mint",
+        "product": "coinage press die gear",
+        "founder": "U.S. Mint Denver Engineers"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Brown Palace Hotel",
+      "year": 1892,
+      "summary": "1892 red-sandstone Renaissance Revival triangle hotel in downtown Denver.",
+      "lat": 39.7342,
+      "lng": -104.9933,
+      "source_url": "https://en.wikipedia.org/wiki/Brown_Palace_Hotel",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "321 17th St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "William Larimer Jr. (1858) & Colorado Blue Spruce",
+      "year": 1858,
+      "summary": "Denver was founded in 1858 by William Larimer Jr.; paired with regional shade tree (Colorado Blue Spruce).",
+      "lat": 39.7412,
+      "lng": -104.9863,
+      "source_url": "https://en.wikipedia.org/wiki/Denver%2C_Colorado",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "William Larimer Jr.",
+        "founding_year": 1858,
+        "regional_tree": "Colorado Blue Spruce",
+        "monument": "William Larimer Jr. Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Denver Union Station",
+      "year": 1914,
+      "summary": "1914 Beaux-Arts granite railroad terminal anchoring Lower Downtown Denver.",
+      "lat": 39.7432,
+      "lng": -104.9943,
+      "source_url": "https://en.wikipedia.org/wiki/Denver_Union_Station",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Colorado State Capitol",
+      "year": 1894,
+      "summary": "White granite capitol topped with a 24-karat gold-leaf dome honoring the Colorado Gold Rush.",
+      "lat": 39.7362,
+      "lng": -104.9853,
+      "source_url": "https://en.wikipedia.org/wiki/Colorado_State_Capitol",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Denver Mint — coinage press die gear",
+      "year": 1906,
+      "summary": "Historic Denver coinage facility striking its first gold and silver coins in 1906.",
+      "lat": 39.7402,
+      "lng": -104.9893,
+      "source_url": "https://en.wikipedia.org/wiki/Denver_Mint",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Brown Palace Hotel",
+      "year": 1892,
+      "summary": "1892 red-sandstone Renaissance Revival triangle hotel in downtown Denver.",
+      "lat": 39.7342,
+      "lng": -104.9933,
+      "source_url": "https://en.wikipedia.org/wiki/Brown_Palace_Hotel",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "William Larimer Jr. (1858) & Colorado Blue Spruce",
+      "year": 1858,
+      "summary": "Denver was founded in 1858 by William Larimer Jr.; paired with regional shade tree (Colorado Blue Spruce).",
+      "lat": 39.7412,
+      "lng": -104.9863,
+      "source_url": "https://en.wikipedia.org/wiki/Denver%2C_Colorado",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Denver Historic District",
+      "year": 1858,
+      "summary": "Front Range Rocky Mountains snowy peaks, Denver Union Station granite Beaux-Arts arches & 'TRAVEL BY TRAIN' neon, Colorado State Capitol gold dome, and Larimer Square brick storefronts.",
+      "lat": 39.7392,
+      "lng": -104.9903,
+      "source_url": "https://en.wikipedia.org/wiki/Denver%2C_Colorado",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}

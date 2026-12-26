@@ -102,8 +102,8 @@
       "era": 2026,
       "short_label": "2026 Plaza",
       "title": "Downtown North Canton Plaza (2026)",
-      "subtitle": "Downtown North Canton, Ohio \u2014 Landmark Watch: Hoover Company Historic District",
-      "bg_asset": null,
+      "subtitle": "Downtown North Canton, Ohio — Landmark Watch: Hoover Company Historic District",
+      "bg_asset": "assets/packs/us_oh_north_canton/bg_present_plaza.svg",
       "map_node_id": "node_present_plaza",
       "sam_default": {
         "x": 224,
@@ -203,8 +203,8 @@
       "era": 2026,
       "short_label": "2026 Alley",
       "title": "North Canton Public Library & Historic Alley (2026)",
-      "subtitle": "Downtown North Canton \u2014 Record Since 1905",
-      "bg_asset": null,
+      "subtitle": "Downtown North Canton — Record Since 1905",
+      "bg_asset": "assets/packs/us_oh_north_canton/bg_present_alley.svg",
       "map_node_id": "node_historic_alley",
       "sam_default": {
         "x": 212,
@@ -273,8 +273,8 @@
       "era": 1908,
       "short_label": "1908 Hub",
       "title": "The Hoover Company Founding (1908) (1908)",
-      "subtitle": "Historic North Canton \u2014 Charter Signing Crisis",
-      "bg_asset": null,
+      "subtitle": "Historic North Canton — Charter Signing Crisis",
+      "bg_asset": "assets/packs/us_oh_north_canton/bg_past_hub.svg",
       "map_node_id": "node_past_hub",
       "sam_default": {
         "x": 292,
@@ -421,7 +421,7 @@
       "short_label": "1908 Alley",
       "title": "North Canton Public Library Back Alley (1908)",
       "subtitle": "Historic North Canton Service Corridor",
-      "bg_asset": null,
+      "bg_asset": "assets/packs/us_oh_north_canton/bg_past_alley.svg",
       "map_node_id": "node_historic_alley",
       "sam_default": {
         "x": 248,
@@ -502,7 +502,7 @@
   "map_nodes": [
     {
       "node_id": "node_present_plaza",
-      "label": "Downtown North\u2026",
+      "label": "Downtown North…",
       "district": "Downtown North Canton",
       "act_number": 1,
       "era_screens": {
@@ -517,7 +517,7 @@
     },
     {
       "node_id": "node_historic_alley",
-      "label": "North Canton\u2026",
+      "label": "North Canton…",
       "district": "Downtown North Canton",
       "act_number": 1,
       "era_screens": {
@@ -533,7 +533,7 @@
     },
     {
       "node_id": "node_past_hub",
-      "label": "The Hoover Company\u2026",
+      "label": "The Hoover Company…",
       "district": "1908 Civic Site",
       "act_number": 1,
       "era_screens": {
@@ -574,8 +574,8 @@
       "card_id": "card_act1_3",
       "act_number": 1,
       "year": 1908,
-      "title": "The Hoover Company \u2014 vacuum cleaner",
-      "landmark": "The Hoover Company \u2014 vacuum cleaner (North Canton, Ohio)",
+      "title": "The Hoover Company — vacuum cleaner",
+      "landmark": "The Hoover Company — vacuum cleaner (North Canton, Ohio)",
       "summary": "The Hoover Company is a home appliance company founded in Ohio, United States, in 1908. It also established a major base in the United Kingdom, where it dominated the electric vacuum cleaner industry during most of the 20th century, to...",
       "fun_fact": "Documented North Canton heritage (1908).",
       "source_url": "https://en.wikipedia.org/wiki/The_Hoover_Company",
@@ -765,55 +765,55 @@
     "item_quarter": {
       "id": "item_quarter",
       "name": "Pocket Quarter",
-      "icon": "\ud83e\ude99",
+      "icon": "🪙",
       "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
     },
     "item_timken_grease": {
       "id": "item_timken_grease",
       "name": "Heavy Machine Grease",
-      "icon": "\ud83d\udee2\ufe0f",
+      "icon": "🛢️",
       "desc": "Industrial lubricant used across North Canton's historic workshops."
     },
     "item_hupmobile_emblem": {
       "id": "item_hupmobile_emblem",
       "name": "1908 North Canton Brass Emblem",
-      "icon": "\ud83d\udee1\ufe0f",
+      "icon": "🛡️",
       "desc": "Original 1908 brass emblem. Locks Sam's Chrono-Booth onto 1908."
     },
     "item_timken_bearing": {
       "id": "item_timken_bearing",
       "name": "The Hoover Company Vacuum Cleaner",
-      "icon": "\u2699\ufe0f",
+      "icon": "⚙️",
       "desc": "Souvenir vacuum cleaner crafted by The Hoover Company in North Canton. Needs grease."
     },
     "item_greased_bearing": {
       "id": "item_greased_bearing",
       "name": "Greased Vacuum Cleaner",
-      "icon": "\u2728",
+      "icon": "✨",
       "desc": "Lubricated The Hoover Company part ready for the 1908 carriage axle."
     },
     "item_oily_shop_rag": {
       "id": "item_oily_shop_rag",
       "name": "Oily Shop Rag",
-      "icon": "\ud83e\uddfb",
+      "icon": "🧻",
       "desc": "Wipes century-old mud off buried brass survey markers."
     },
     "item_empty_mop_pail": {
       "id": "item_empty_mop_pail",
       "name": "Empty Tin Mop Pail",
-      "icon": "\ud83e\udea3",
+      "icon": "🪣",
       "desc": "Clean tin pail from North Canton Public Library's 1908 alley."
     },
     "item_beer_pail": {
       "id": "item_beer_pail",
       "name": "Pail of North Canton Brew",
-      "icon": "\ud83c\udf7a",
+      "icon": "🍺",
       "desc": "Ice-cold local refreshment from North Canton Public Library."
     },
     "item_blank_charter": {
       "id": "item_blank_charter",
       "name": "North Canton Historic Charter",
-      "icon": "\ud83d\udcdc",
+      "icon": "📜",
       "desc": "Official 1908 civic charter locked inside the North Canton Iron Safe."
     }
   },
@@ -830,15 +830,15 @@
       },
       {
         "speaker": "Chief Delegate",
-        "text": "And it's sweltering in here\u2014bring us a cold pail from the back alley and crack that iron safe! Even time travelers hydrate before signing history."
+        "text": "And it's sweltering in here—bring us a cold pail from the back alley and crack that iron safe! Even time travelers hydrate before signing history."
       }
     ],
     "tour_guide": {
       "glitched": "Code red! My Visit North Canton guide says Hoover Company Historic District has turned into 'North Canton Miniature Turnip Wax Museum'! Check North Canton Public Library Alley for a 1908 emblem to lock your Chrono-Booth! Apparently time-travel doesn't come with a warranty!",
-      "restored": "Phew\u2014my tour brochure stopped vibrating! Hoover Company Historic District is restored across the North Canton skyline!"
+      "restored": "Phew—my tour brochure stopped vibrating! Hoover Company Historic District is restored across the North Canton skyline!"
     },
     "ralph_hay": {
-      "greeting_default": "Thank goodness\u2014someone who actually looks like they own a wrench! Help save North Canton's 1908 charter meeting at The Hoover Company Founding (1908)!",
+      "greeting_default": "Thank goodness—someone who actually looks like they own a wrench! Help save North Canton's 1908 charter meeting at The Hoover Company Founding (1908)!",
       "greeting_progress": "Great headway! Clear the remaining blockers so we can sign the charter! We're one signature away from not becoming a footnote.",
       "options": [
         {
@@ -869,7 +869,7 @@
           "lines": [
             {
               "speaker": "North Canton Civic Chair",
-              "text": "It's based on North Canton's 1825 founding and 1908\u2014the backup ledger is inside my estate lockbox by the plaza!"
+              "text": "It's based on North Canton's 1825 founding and 1908—the backup ledger is inside my estate lockbox by the plaza!"
             }
           ]
         },
@@ -880,7 +880,7 @@
           "lines": [
             {
               "speaker": "North Canton Civic Chair",
-              "text": "Try North Canton Public Library's back alley door\u2014if you know their secret 1908 password!"
+              "text": "Try North Canton Public Library's back alley door—if you know their secret 1908 password!"
             }
           ]
         }
@@ -897,17 +897,17 @@
     },
     "mechanic": {
       "before_fix": "Bring me a greased vacuum cleaner from The Hoover Company! Dry metal makes this mechanic cry.",
-      "need_grease": "Genuine The Hoover Company craftsmanship\u2014coat that vacuum cleaner in heavy machine grease first!",
+      "need_grease": "Genuine The Hoover Company craftsmanship—coat that vacuum cleaner in heavy machine grease first!",
       "on_fix": "Spins smoother than a pocket watch! Fits like a dream! Rolling the carriage inside!"
     },
     "bartender": {
-      "no_password": "Back-alley house rules, pal. No secret password, no tin pail\u2014not even for a time traveler.",
+      "no_password": "Back-alley house rules, pal. No secret password, no tin pail—not even for a time traveler.",
       "need_pail": "You know 'North Canton Library Sarsaparilla'! Bring me an empty tin pail to fill.",
-      "on_pour": "One cold tin pail coming up\u2014keep it discreet! If the constable asks, it's artisanal North Canton radiator coolant.",
+      "on_pour": "One cold tin pail coming up—keep it discreet! If the constable asks, it's artisanal North Canton radiator coolant.",
       "after_pour": "Good luck over at The Hoover Company Founding (1908), kid. Try not to spill history on the cobblestones."
     },
     "parks_worker": {
-      "before_pin": "City orders\u2014plant this Ohio Buckeye Tree sapling right here in the alley patch. Nobody told me the soil came with extra mystery.",
+      "before_pin": "City orders—plant this Ohio Buckeye Tree sapling right here in the alley patch. Nobody told me the soil came with extra mystery.",
       "on_pin": "WHOA! That's North Canton Town Surveyor's 1825 survey marker (North Canton Surveyor Marker)! Replanting this sapling across the alley right away!",
       "after_pin": "Safely replanted across the alley! Zero future lockboxes harmed in the making of this park!"
     },

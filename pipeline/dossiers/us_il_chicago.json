@@ -1,0 +1,227 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_il_chicago",
+  "generated_at": "2026-12-26T22:43:19.985771+00:00",
+  "city_profile": {
+    "city_name": "Chicago",
+    "state_abbr": "IL",
+    "state_name": "Illinois",
+    "country_code": "US",
+    "county": null,
+    "wikidata_qid": null,
+    "population": null,
+    "founding_year": 1833,
+    "founder": "Jean Baptiste Point du Sable",
+    "regional_tree": "White Oak",
+    "coordinates": {
+      "lat": 41.8781,
+      "lng": -87.6298
+    },
+    "downtown_bbox": {
+      "south": 41.8661,
+      "north": 41.8901,
+      "west": -87.6448,
+      "east": -87.6148
+    },
+    "wikipedia_summary": "Chicago, Illinois (founded 1833 by Jean Baptiste Point du Sable) — Loop elevated steel L-train trestle, Wrigley Building white terracotta clocktower beside Chicago River bascule bridges, Chicago Water Tower Gothic limestone turret, and Chicago Theatre marquee..",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Chicago%2C_Illinois",
+      "wikidata": null,
+      "openstreetmap": null
+    }
+  },
+  "richness_score": 76,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 20,
+    "osm_density_oldest_biz_pts": 10,
+    "nrhp_newspapers_pts": 6,
+    "distinct_eras_pts": 10,
+    "distinct_era_count": 3
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 1,
+  "acts_requested": "1",
+  "architectural_theme": "rust_belt_brick",
+  "theme_metadata": {
+    "architectural_theme": "rust_belt_brick",
+    "theme_label": "Rust Belt Brick & Steel",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Chicago Water Tower",
+      "year": 1869,
+      "summary": "1869 Joliet limestone Gothic Revival pumping tower famous for surviving the Great Chicago Fire.",
+      "lat": 41.8821,
+      "lng": -87.6338,
+      "source_url": "https://en.wikipedia.org/wiki/Chicago_Water_Tower",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "landmark"
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Wrigley Building",
+      "year": 1924,
+      "summary": "1924 gleaming white glazed terracotta clocktower anchoring Michigan Avenue at the Chicago River.",
+      "lat": 41.8751,
+      "lng": -87.6248,
+      "source_url": "https://en.wikipedia.org/wiki/Wrigley_Building",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "milestone_kind": "civic_heritage",
+        "era_window": "1870-1945"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Pullman Palace Car Company — railcar brass brake valve",
+      "year": 1867,
+      "summary": "Pioneering Chicago sleeping-car works founded by George Pullman in 1867.",
+      "lat": 41.8791,
+      "lng": -87.6288,
+      "source_url": "https://en.wikipedia.org/wiki/Pullman_Company",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Pullman Palace Car Company",
+        "product": "railcar brass brake valve",
+        "founder": "George Pullman"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "The Berghoff",
+      "year": 1898,
+      "summary": "Iconic Loop tavern and restaurant serving downtown Chicago since 1898.",
+      "lat": 41.8731,
+      "lng": -87.6328,
+      "source_url": "https://en.wikipedia.org/wiki/The_Berghoff",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "address": "17 W Adams St",
+        "category": "historic_business"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "Jean Baptiste Point du Sable (1833) & White Oak",
+      "year": 1833,
+      "summary": "Chicago was founded in 1833 by Jean Baptiste Point du Sable; paired with regional shade tree (White Oak).",
+      "lat": 41.8801,
+      "lng": -87.6258,
+      "source_url": "https://en.wikipedia.org/wiki/Chicago%2C_Illinois",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "founder": "Jean Baptiste Point du Sable",
+        "founding_year": 1833,
+        "regional_tree": "White Oak",
+        "monument": "Jean Baptiste Point du Sable Survey Marker"
+      }
+    }
+  },
+  "expansion_eras": [],
+  "history_card_seeds": [
+    {
+      "title": "Chicago Water Tower",
+      "year": 1869,
+      "summary": "1869 Joliet limestone Gothic Revival pumping tower famous for surviving the Great Chicago Fire.",
+      "lat": 41.8821,
+      "lng": -87.6338,
+      "source_url": "https://en.wikipedia.org/wiki/Chicago_Water_Tower",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Wrigley Building",
+      "year": 1924,
+      "summary": "1924 gleaming white glazed terracotta clocktower anchoring Michigan Avenue at the Chicago River.",
+      "lat": 41.8751,
+      "lng": -87.6248,
+      "source_url": "https://en.wikipedia.org/wiki/Wrigley_Building",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Pullman Palace Car Company — railcar brass brake valve",
+      "year": 1867,
+      "summary": "Pioneering Chicago sleeping-car works founded by George Pullman in 1867.",
+      "lat": 41.8791,
+      "lng": -87.6288,
+      "source_url": "https://en.wikipedia.org/wiki/Pullman_Company",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "The Berghoff",
+      "year": 1898,
+      "summary": "Iconic Loop tavern and restaurant serving downtown Chicago since 1898.",
+      "lat": 41.8731,
+      "lng": -87.6328,
+      "source_url": "https://en.wikipedia.org/wiki/The_Berghoff",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "high"
+    },
+    {
+      "title": "Jean Baptiste Point du Sable (1833) & White Oak",
+      "year": 1833,
+      "summary": "Chicago was founded in 1833 by Jean Baptiste Point du Sable; paired with regional shade tree (White Oak).",
+      "lat": 41.8801,
+      "lng": -87.6258,
+      "source_url": "https://en.wikipedia.org/wiki/Chicago%2C_Illinois",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "Downtown Chicago Historic District",
+      "year": 1833,
+      "summary": "Loop elevated steel L-train trestle, Wrigley Building white terracotta clocktower beside Chicago River bascule bridges, Chicago Water Tower Gothic limestone turret, and Chicago Theatre marquee.",
+      "lat": 41.8781,
+      "lng": -87.6298,
+      "source_url": "https://en.wikipedia.org/wiki/Chicago%2C_Illinois",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [],
+    "wikidata_landmarks": [],
+    "newspapers": []
+  },
+  "harvest_diagnostics": {
+    "mode": "manifest_grounded",
+    "warnings": []
+  }
+}
