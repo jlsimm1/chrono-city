@@ -756,9 +756,16 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
                 if bg_asset:
                     bg_path = PUBLIC_DIR / bg_asset
                     self.assertTrue(bg_path.is_file(), msg=f"{pack_file.name}/{scr['screen_id']} missing bg_asset {bg_asset}")
-                    with Image.open(bg_path) as im:
-                        self.assertEqual(im.format, "WEBP", msg=str(bg_path))
-                        self.assertEqual(im.size, (960, 430), msg=f"{bg_path} expected 960x430")
+                    if bg_path.suffix.lower() == ".svg":
+                        import svg_art_pass
+                        ok_svg, _, svg_reasons = svg_art_pass.sanitize_and_validate_svg(
+                            bg_path.read_text(encoding="utf-8")
+                        )
+                        self.assertTrue(ok_svg, msg=f"{bg_path} failed SVG validation: {svg_reasons}")
+                    else:
+                        with Image.open(bg_path) as im:
+                            self.assertEqual(im.format, "WEBP", msg=str(bg_path))
+                            self.assertEqual(im.size, (960, 430), msg=f"{bg_path} expected 960x430")
                 wb = scr.get("walk_box")
                 if data.get("pack_id") != "us_oh_canton":
                     self.assertIsInstance(wb, dict, msg=f"{pack_file.name}/{scr['screen_id']} missing walk_box")

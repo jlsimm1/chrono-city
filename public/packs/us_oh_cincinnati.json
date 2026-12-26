@@ -102,8 +102,8 @@
       "era": 2026,
       "short_label": "2026 Plaza",
       "title": "Downtown Cincinnati Plaza (2026)",
-      "subtitle": "Downtown Cincinnati, Ohio \u2014 Landmark Watch: Carew Tower",
-      "bg_asset": null,
+      "subtitle": "Downtown Cincinnati, Ohio — Landmark Watch: Carew Tower",
+      "bg_asset": "assets/packs/us_oh_cincinnati/bg_present_plaza.svg",
       "map_node_id": "node_present_plaza",
       "sam_default": {
         "x": 224,
@@ -203,8 +203,8 @@
       "era": 2026,
       "short_label": "2026 Alley",
       "title": "Cincinnati Business Courier & Historic Alley (2026)",
-      "subtitle": "Downtown Cincinnati \u2014 Record Since 1895",
-      "bg_asset": null,
+      "subtitle": "Downtown Cincinnati — Record Since 1895",
+      "bg_asset": "assets/packs/us_oh_cincinnati/bg_present_alley.svg",
       "map_node_id": "node_historic_alley",
       "sam_default": {
         "x": 212,
@@ -273,8 +273,8 @@
       "era": 1933,
       "short_label": "1933 Hub",
       "title": "Cincinnati Museum Center at Union Terminal (1933)",
-      "subtitle": "Historic Cincinnati \u2014 Charter Signing Crisis",
-      "bg_asset": null,
+      "subtitle": "Historic Cincinnati — Charter Signing Crisis",
+      "bg_asset": "assets/packs/us_oh_cincinnati/bg_past_hub.svg",
       "map_node_id": "node_past_hub",
       "sam_default": {
         "x": 292,
@@ -421,7 +421,7 @@
       "short_label": "1933 Alley",
       "title": "Cincinnati Business Courier Back Alley (1933)",
       "subtitle": "Historic Cincinnati Service Corridor",
-      "bg_asset": null,
+      "bg_asset": "assets/packs/us_oh_cincinnati/bg_past_alley.svg",
       "map_node_id": "node_historic_alley",
       "sam_default": {
         "x": 248,
@@ -502,7 +502,7 @@
   "map_nodes": [
     {
       "node_id": "node_present_plaza",
-      "label": "Downtown\u2026",
+      "label": "Downtown…",
       "district": "Downtown Cincinnati",
       "act_number": 1,
       "era_screens": {
@@ -517,7 +517,7 @@
     },
     {
       "node_id": "node_historic_alley",
-      "label": "Cincinnati\u2026",
+      "label": "Cincinnati…",
       "district": "Downtown Cincinnati",
       "act_number": 1,
       "era_screens": {
@@ -533,7 +533,7 @@
     },
     {
       "node_id": "node_past_hub",
-      "label": "Cincinnati Museum\u2026",
+      "label": "Cincinnati Museum…",
       "district": "1933 Civic Site",
       "act_number": 1,
       "era_screens": {
@@ -574,8 +574,8 @@
       "card_id": "card_act1_3",
       "act_number": 1,
       "year": 1862,
-      "title": "Baldwin Piano Company \u2014 piano",
-      "landmark": "Baldwin Piano Company \u2014 piano (Cincinnati, Ohio)",
+      "title": "Baldwin Piano Company — piano",
+      "landmark": "Baldwin Piano Company — piano (Cincinnati, Ohio)",
       "summary": "The Baldwin Piano Company is an American piano brand. Founded in 1890, the company was for a time the largest U.S.-based manufacturer of keyboard instruments. In 2001, it was acquired by Gibson Brands, Inc. Baldwin ceased domestic...",
       "fun_fact": "Documented Cincinnati heritage (1862).",
       "source_url": "https://en.wikipedia.org/wiki/Baldwin_Piano_Company",
@@ -765,55 +765,55 @@
     "item_quarter": {
       "id": "item_quarter",
       "name": "Pocket Quarter",
-      "icon": "\ud83e\ude99",
+      "icon": "🪙",
       "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
     },
     "item_timken_grease": {
       "id": "item_timken_grease",
       "name": "Heavy Machine Grease",
-      "icon": "\ud83d\udee2\ufe0f",
+      "icon": "🛢️",
       "desc": "Industrial lubricant used across Cincinnati's historic workshops."
     },
     "item_hupmobile_emblem": {
       "id": "item_hupmobile_emblem",
       "name": "1933 Cincinnati Brass Emblem",
-      "icon": "\ud83d\udee1\ufe0f",
+      "icon": "🛡️",
       "desc": "Original 1933 brass emblem. Locks Sam's Chrono-Booth onto 1933."
     },
     "item_timken_bearing": {
       "id": "item_timken_bearing",
       "name": "Baldwin Piano Company Piano",
-      "icon": "\u2699\ufe0f",
+      "icon": "⚙️",
       "desc": "Souvenir piano crafted by Baldwin Piano Company in Cincinnati. Needs grease."
     },
     "item_greased_bearing": {
       "id": "item_greased_bearing",
       "name": "Greased Piano",
-      "icon": "\u2728",
+      "icon": "✨",
       "desc": "Lubricated Baldwin Piano Company part ready for the 1933 carriage axle."
     },
     "item_oily_shop_rag": {
       "id": "item_oily_shop_rag",
       "name": "Oily Shop Rag",
-      "icon": "\ud83e\uddfb",
+      "icon": "🧻",
       "desc": "Wipes century-old mud off buried brass survey markers."
     },
     "item_empty_mop_pail": {
       "id": "item_empty_mop_pail",
       "name": "Empty Tin Mop Pail",
-      "icon": "\ud83e\udea3",
+      "icon": "🪣",
       "desc": "Clean tin pail from Cincinnati Business Courier's 1933 alley."
     },
     "item_beer_pail": {
       "id": "item_beer_pail",
       "name": "Pail of Cincinnati Brew",
-      "icon": "\ud83c\udf7a",
+      "icon": "🍺",
       "desc": "Ice-cold local refreshment from Cincinnati Business Courier."
     },
     "item_blank_charter": {
       "id": "item_blank_charter",
       "name": "Cincinnati Historic Charter",
-      "icon": "\ud83d\udcdc",
+      "icon": "📜",
       "desc": "Official 1933 civic charter locked inside the Cincinnati Iron Safe."
     }
   },

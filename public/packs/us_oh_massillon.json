@@ -102,8 +102,8 @@
       "era": 2026,
       "short_label": "2026 Plaza",
       "title": "Downtown Massillon Plaza (2026)",
-      "subtitle": "Downtown Massillon, Ohio \u2014 Landmark Watch: Spring Hill Historic Home",
-      "bg_asset": null,
+      "subtitle": "Downtown Massillon, Ohio — Landmark Watch: Spring Hill Historic Home",
+      "bg_asset": "assets/packs/us_oh_massillon/bg_present_plaza.svg",
       "map_node_id": "node_present_plaza",
       "sam_default": {
         "x": 224,
@@ -203,8 +203,8 @@
       "era": 2026,
       "short_label": "2026 Alley",
       "title": "The Independent & Historic Alley (2026)",
-      "subtitle": "Downtown Massillon \u2014 Record Since 1863",
-      "bg_asset": null,
+      "subtitle": "Downtown Massillon — Record Since 1863",
+      "bg_asset": "assets/packs/us_oh_massillon/bg_present_alley.svg",
       "map_node_id": "node_historic_alley",
       "sam_default": {
         "x": 212,
@@ -273,8 +273,8 @@
       "era": 1876,
       "short_label": "1876 Hub",
       "title": "St. Mary's Catholic Church (1876)",
-      "subtitle": "Historic Massillon \u2014 Charter Signing Crisis",
-      "bg_asset": null,
+      "subtitle": "Historic Massillon — Charter Signing Crisis",
+      "bg_asset": "assets/packs/us_oh_massillon/bg_past_hub.svg",
       "map_node_id": "node_past_hub",
       "sam_default": {
         "x": 292,
@@ -421,7 +421,7 @@
       "short_label": "1876 Alley",
       "title": "The Independent Back Alley (1876)",
       "subtitle": "Historic Massillon Service Corridor",
-      "bg_asset": null,
+      "bg_asset": "assets/packs/us_oh_massillon/bg_past_alley.svg",
       "map_node_id": "node_historic_alley",
       "sam_default": {
         "x": 248,
@@ -502,7 +502,7 @@
   "map_nodes": [
     {
       "node_id": "node_present_plaza",
-      "label": "Downtown Massillon\u2026",
+      "label": "Downtown Massillon…",
       "district": "Downtown Massillon",
       "act_number": 1,
       "era_screens": {
@@ -533,7 +533,7 @@
     },
     {
       "node_id": "node_past_hub",
-      "label": "St. Mary's\u2026",
+      "label": "St. Mary's…",
       "district": "1876 Civic Site",
       "act_number": 1,
       "era_screens": {
@@ -574,8 +574,8 @@
       "card_id": "card_act1_3",
       "act_number": 1,
       "year": 1905,
-      "title": "Jewell \u2014 car",
-      "landmark": "Jewell \u2014 car (Massillon, Ohio)",
+      "title": "Jewell — car",
+      "landmark": "Jewell — car (Massillon, Ohio)",
       "summary": "The Jewell Motor Car Company of Massillon, Ohio, formerly the Forest City Motor Car Company, manufactured the Jewell brass era automobile from 1906 to 1909.",
       "fun_fact": "Documented Massillon heritage (1905).",
       "source_url": "https://en.wikipedia.org/wiki/Jewell_(automobile)",
@@ -765,55 +765,55 @@
     "item_quarter": {
       "id": "item_quarter",
       "name": "Pocket Quarter",
-      "icon": "\ud83e\ude99",
+      "icon": "🪙",
       "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
     },
     "item_timken_grease": {
       "id": "item_timken_grease",
       "name": "Heavy Machine Grease",
-      "icon": "\ud83d\udee2\ufe0f",
+      "icon": "🛢️",
       "desc": "Industrial lubricant used across Massillon's historic workshops."
     },
     "item_hupmobile_emblem": {
       "id": "item_hupmobile_emblem",
       "name": "1876 Massillon Brass Emblem",
-      "icon": "\ud83d\udee1\ufe0f",
+      "icon": "🛡️",
       "desc": "Original 1876 brass emblem. Locks Sam's Chrono-Booth onto 1876."
     },
     "item_timken_bearing": {
       "id": "item_timken_bearing",
       "name": "Jewell Car",
-      "icon": "\u2699\ufe0f",
+      "icon": "⚙️",
       "desc": "Souvenir car crafted by Jewell in Massillon. Needs grease."
     },
     "item_greased_bearing": {
       "id": "item_greased_bearing",
       "name": "Greased Car",
-      "icon": "\u2728",
+      "icon": "✨",
       "desc": "Lubricated Jewell part ready for the 1876 carriage axle."
     },
     "item_oily_shop_rag": {
       "id": "item_oily_shop_rag",
       "name": "Oily Shop Rag",
-      "icon": "\ud83e\uddfb",
+      "icon": "🧻",
       "desc": "Wipes century-old mud off buried brass survey markers."
     },
     "item_empty_mop_pail": {
       "id": "item_empty_mop_pail",
       "name": "Empty Tin Mop Pail",
-      "icon": "\ud83e\udea3",
+      "icon": "🪣",
       "desc": "Clean tin pail from The Independent's 1876 alley."
     },
     "item_beer_pail": {
       "id": "item_beer_pail",
       "name": "Pail of Massillon Brew",
-      "icon": "\ud83c\udf7a",
+      "icon": "🍺",
       "desc": "Ice-cold local refreshment from The Independent."
     },
     "item_blank_charter": {
       "id": "item_blank_charter",
       "name": "Massillon Historic Charter",
-      "icon": "\ud83d\udcdc",
+      "icon": "📜",
       "desc": "Official 1876 civic charter locked inside the Massillon Iron Safe."
     }
   },

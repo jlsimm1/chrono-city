@@ -102,8 +102,8 @@
       "era": 2026,
       "short_label": "2026 Plaza",
       "title": "Downtown Dayton Plaza (2026)",
-      "subtitle": "Downtown Dayton, Ohio \u2014 Landmark Watch: Victoria Theatre",
-      "bg_asset": null,
+      "subtitle": "Downtown Dayton, Ohio — Landmark Watch: Victoria Theatre",
+      "bg_asset": "assets/packs/us_oh_dayton/bg_present_plaza.svg",
       "map_node_id": "node_present_plaza",
       "sam_default": {
         "x": 224,
@@ -203,8 +203,8 @@
       "era": 2026,
       "short_label": "2026 Alley",
       "title": "Dayton Daily News & Historic Alley (2026)",
-      "subtitle": "Downtown Dayton \u2014 Record Since 1898",
-      "bg_asset": null,
+      "subtitle": "Downtown Dayton — Record Since 1898",
+      "bg_asset": "assets/packs/us_oh_dayton/bg_present_alley.svg",
       "map_node_id": "node_historic_alley",
       "sam_default": {
         "x": 212,
@@ -273,8 +273,8 @@
       "era": 1942,
       "short_label": "1942 Hub",
       "title": "Deeds Carillon (1942)",
-      "subtitle": "Historic Dayton \u2014 Charter Signing Crisis",
-      "bg_asset": null,
+      "subtitle": "Historic Dayton — Charter Signing Crisis",
+      "bg_asset": "assets/packs/us_oh_dayton/bg_past_hub.svg",
       "map_node_id": "node_past_hub",
       "sam_default": {
         "x": 292,
@@ -421,7 +421,7 @@
       "short_label": "1942 Alley",
       "title": "Dayton Daily News Back Alley (1942)",
       "subtitle": "Historic Dayton Service Corridor",
-      "bg_asset": null,
+      "bg_asset": "assets/packs/us_oh_dayton/bg_past_alley.svg",
       "map_node_id": "node_historic_alley",
       "sam_default": {
         "x": 248,
@@ -502,7 +502,7 @@
   "map_nodes": [
     {
       "node_id": "node_present_plaza",
-      "label": "Downtown Dayton\u2026",
+      "label": "Downtown Dayton…",
       "district": "Downtown Dayton",
       "act_number": 1,
       "era_screens": {
@@ -542,7 +542,7 @@
       "unlock_flag": "CHRONO_UNLOCKED",
       "glitch_flag": "!TIMELINE_RESTORED",
       "restored_flag": "TIMELINE_RESTORED",
-      "description": "Established in 1942, Deeds Carillon marks a pivotal 1870\u20131945 civic milestone in Dayton.",
+      "description": "Established in 1942, Deeds Carillon marks a pivotal 1870–1945 civic milestone in Dayton.",
       "x": 178.3,
       "y": 368.0
     }
@@ -565,7 +565,7 @@
       "year": 1942,
       "title": "Deeds Carillon",
       "landmark": "Deeds Carillon (Dayton, Ohio)",
-      "summary": "Established in 1942, Deeds Carillon marks a pivotal 1870\u20131945 civic milestone in Dayton.",
+      "summary": "Established in 1942, Deeds Carillon marks a pivotal 1870–1945 civic milestone in Dayton.",
       "fun_fact": "Documented Dayton heritage (1942).",
       "source_url": "https://www.wikidata.org/wiki/Q116465269",
       "unlock_flag": "VISITED_PAST_HUB"
@@ -574,8 +574,8 @@
       "card_id": "card_act1_3",
       "act_number": 1,
       "year": 1909,
-      "title": "Delco Electronics \u2014 vehicle audio",
-      "landmark": "Delco Electronics \u2014 vehicle audio (Dayton, Ohio)",
+      "title": "Delco Electronics — vehicle audio",
+      "landmark": "Delco Electronics — vehicle audio (Dayton, Ohio)",
       "summary": "Delco Electronics Corporation was the automotive electronics design and manufacturing subsidiary of General Motors based in Kokomo, Indiana, that manufactured Delco Automobile radios and other electric products found in GM cars. In 1972...",
       "fun_fact": "Documented Dayton heritage (1909).",
       "source_url": "https://en.wikipedia.org/wiki/Delco_Electronics",
@@ -765,55 +765,55 @@
     "item_quarter": {
       "id": "item_quarter",
       "name": "Pocket Quarter",
-      "icon": "\ud83e\ude99",
+      "icon": "🪙",
       "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
     },
     "item_timken_grease": {
       "id": "item_timken_grease",
       "name": "Heavy Machine Grease",
-      "icon": "\ud83d\udee2\ufe0f",
+      "icon": "🛢️",
       "desc": "Industrial lubricant used across Dayton's historic workshops."
     },
     "item_hupmobile_emblem": {
       "id": "item_hupmobile_emblem",
       "name": "1942 Dayton Brass Emblem",
-      "icon": "\ud83d\udee1\ufe0f",
+      "icon": "🛡️",
       "desc": "Original 1942 brass emblem. Locks Sam's Chrono-Booth onto 1942."
     },
     "item_timken_bearing": {
       "id": "item_timken_bearing",
       "name": "Delco Electronics Vehicle Audio",
-      "icon": "\u2699\ufe0f",
+      "icon": "⚙️",
       "desc": "Souvenir vehicle audio crafted by Delco Electronics in Dayton. Needs grease."
     },
     "item_greased_bearing": {
       "id": "item_greased_bearing",
       "name": "Greased Vehicle Audio",
-      "icon": "\u2728",
+      "icon": "✨",
       "desc": "Lubricated Delco Electronics part ready for the 1942 carriage axle."
     },
     "item_oily_shop_rag": {
       "id": "item_oily_shop_rag",
       "name": "Oily Shop Rag",
-      "icon": "\ud83e\uddfb",
+      "icon": "🧻",
       "desc": "Wipes century-old mud off buried brass survey markers."
     },
     "item_empty_mop_pail": {
       "id": "item_empty_mop_pail",
       "name": "Empty Tin Mop Pail",
-      "icon": "\ud83e\udea3",
+      "icon": "🪣",
       "desc": "Clean tin pail from Dayton Daily News's 1942 alley."
     },
     "item_beer_pail": {
       "id": "item_beer_pail",
       "name": "Pail of Dayton Brew",
-      "icon": "\ud83c\udf7a",
+      "icon": "🍺",
       "desc": "Ice-cold local refreshment from Dayton Daily News."
     },
     "item_blank_charter": {
       "id": "item_blank_charter",
       "name": "Dayton Historic Charter",
-      "icon": "\ud83d\udcdc",
+      "icon": "📜",
       "desc": "Official 1942 civic charter locked inside the Dayton Iron Safe."
     }
   },

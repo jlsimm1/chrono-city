@@ -103,9 +103,16 @@ class TestBetaReadinessAndScoutSeo(unittest.TestCase):
                     if bg:
                         bg_path = PUBLIC_DIR / bg
                         self.assertTrue(bg_path.exists(), msg=f"{pid} missing plate {bg_path}")
-                        with Image.open(bg_path) as im:
-                            self.assertEqual(im.size, (960, 430), msg=f"{bg_path} wrong size")
-                            self.assertEqual(im.format, "WEBP", msg=f"{bg_path} wrong format")
+                        if bg_path.suffix.lower() == ".svg":
+                            import svg_art_pass
+                            ok_svg, _, svg_reasons = svg_art_pass.sanitize_and_validate_svg(
+                                bg_path.read_text(encoding="utf-8")
+                            )
+                            self.assertTrue(ok_svg, msg=f"{bg_path} failed SVG validation: {svg_reasons}")
+                        else:
+                            with Image.open(bg_path) as im:
+                                self.assertEqual(im.size, (960, 430), msg=f"{bg_path} wrong size")
+                                self.assertEqual(im.format, "WEBP", msg=f"{bg_path} wrong format")
 
                 cards = data.get("history_cards") or []
                 self.assertGreaterEqual(len(cards), 5, msg=f"{pid} too few history_cards")

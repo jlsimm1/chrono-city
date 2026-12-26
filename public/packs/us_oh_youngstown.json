@@ -102,8 +102,8 @@
       "era": 2026,
       "short_label": "2026 Plaza",
       "title": "Downtown Youngstown Plaza (2026)",
-      "subtitle": "Downtown Youngstown, Ohio \u2014 Landmark Watch: Arms Family Museum",
-      "bg_asset": null,
+      "subtitle": "Downtown Youngstown, Ohio — Landmark Watch: Arms Family Museum",
+      "bg_asset": "assets/packs/us_oh_youngstown/bg_present_plaza.svg",
       "map_node_id": "node_present_plaza",
       "sam_default": {
         "x": 224,
@@ -203,8 +203,8 @@
       "era": 2026,
       "short_label": "2026 Alley",
       "title": "The Vindicator & Historic Alley (2026)",
-      "subtitle": "Downtown Youngstown \u2014 Record Since 1869",
-      "bg_asset": null,
+      "subtitle": "Downtown Youngstown — Record Since 1869",
+      "bg_asset": "assets/packs/us_oh_youngstown/bg_present_alley.svg",
       "map_node_id": "node_historic_alley",
       "sam_default": {
         "x": 212,
@@ -273,8 +273,8 @@
       "era": 1908,
       "short_label": "1908 Hub",
       "title": "Mahoning County Courthouse (1908)",
-      "subtitle": "Historic Youngstown \u2014 Charter Signing Crisis",
-      "bg_asset": null,
+      "subtitle": "Historic Youngstown — Charter Signing Crisis",
+      "bg_asset": "assets/packs/us_oh_youngstown/bg_past_hub.svg",
       "map_node_id": "node_past_hub",
       "sam_default": {
         "x": 292,
@@ -421,7 +421,7 @@
       "short_label": "1908 Alley",
       "title": "The Vindicator Back Alley (1908)",
       "subtitle": "Historic Youngstown Service Corridor",
-      "bg_asset": null,
+      "bg_asset": "assets/packs/us_oh_youngstown/bg_past_alley.svg",
       "map_node_id": "node_historic_alley",
       "sam_default": {
         "x": 248,
@@ -502,7 +502,7 @@
   "map_nodes": [
     {
       "node_id": "node_present_plaza",
-      "label": "Downtown\u2026",
+      "label": "Downtown…",
       "district": "Downtown Youngstown",
       "act_number": 1,
       "era_screens": {
@@ -533,7 +533,7 @@
     },
     {
       "node_id": "node_past_hub",
-      "label": "Mahoning County\u2026",
+      "label": "Mahoning County…",
       "district": "1908 Civic Site",
       "act_number": 1,
       "era_screens": {
@@ -542,7 +542,7 @@
       "unlock_flag": "CHRONO_UNLOCKED",
       "glitch_flag": "!TIMELINE_RESTORED",
       "restored_flag": "TIMELINE_RESTORED",
-      "description": "Established in 1908, Mahoning County Courthouse marks a pivotal 1870\u20131945 civic milestone in Youngstown.",
+      "description": "Established in 1908, Mahoning County Courthouse marks a pivotal 1870–1945 civic milestone in Youngstown.",
       "x": 491.8,
       "y": 303.4
     }
@@ -565,7 +565,7 @@
       "year": 1908,
       "title": "Mahoning County Courthouse",
       "landmark": "Mahoning County Courthouse (Youngstown, Ohio)",
-      "summary": "Established in 1908, Mahoning County Courthouse marks a pivotal 1870\u20131945 civic milestone in Youngstown.",
+      "summary": "Established in 1908, Mahoning County Courthouse marks a pivotal 1870–1945 civic milestone in Youngstown.",
       "fun_fact": "Documented Youngstown heritage (1908).",
       "source_url": "https://www.wikidata.org/wiki/Q112663087",
       "unlock_flag": "VISITED_PAST_HUB"
@@ -574,8 +574,8 @@
       "card_id": "card_act1_3",
       "act_number": 1,
       "year": 1900,
-      "title": "Youngstown Sheet and Tube \u2014 steel",
-      "landmark": "Youngstown Sheet and Tube \u2014 steel (Youngstown, Ohio)",
+      "title": "Youngstown Sheet and Tube — steel",
+      "landmark": "Youngstown Sheet and Tube — steel (Youngstown, Ohio)",
       "summary": "The Youngstown Sheet and Tube Company was an American steel manufacturer based in Youngstown, Ohio. Founded in 1900, it was one of the largest steel manufacturers in the United States during the 20th century before going defunct in 1977.",
       "fun_fact": "Documented Youngstown heritage (1900).",
       "source_url": "https://en.wikipedia.org/wiki/Youngstown_Sheet_and_Tube",
@@ -765,55 +765,55 @@
     "item_quarter": {
       "id": "item_quarter",
       "name": "Pocket Quarter",
-      "icon": "\ud83e\ude99",
+      "icon": "🪙",
       "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
     },
     "item_timken_grease": {
       "id": "item_timken_grease",
       "name": "Heavy Machine Grease",
-      "icon": "\ud83d\udee2\ufe0f",
+      "icon": "🛢️",
       "desc": "Industrial lubricant used across Youngstown's historic workshops."
     },
     "item_hupmobile_emblem": {
       "id": "item_hupmobile_emblem",
       "name": "1908 Youngstown Brass Emblem",
-      "icon": "\ud83d\udee1\ufe0f",
+      "icon": "🛡️",
       "desc": "Original 1908 brass emblem. Locks Sam's Chrono-Booth onto 1908."
     },
     "item_timken_bearing": {
       "id": "item_timken_bearing",
       "name": "Youngstown Sheet and Tube Steel",
-      "icon": "\u2699\ufe0f",
+      "icon": "⚙️",
       "desc": "Souvenir steel crafted by Youngstown Sheet and Tube in Youngstown. Needs grease."
     },
     "item_greased_bearing": {
       "id": "item_greased_bearing",
       "name": "Greased Steel",
-      "icon": "\u2728",
+      "icon": "✨",
       "desc": "Lubricated Youngstown Sheet and Tube part ready for the 1908 carriage axle."
     },
     "item_oily_shop_rag": {
       "id": "item_oily_shop_rag",
       "name": "Oily Shop Rag",
-      "icon": "\ud83e\uddfb",
+      "icon": "🧻",
       "desc": "Wipes century-old mud off buried brass survey markers."
     },
     "item_empty_mop_pail": {
       "id": "item_empty_mop_pail",
       "name": "Empty Tin Mop Pail",
-      "icon": "\ud83e\udea3",
+      "icon": "🪣",
       "desc": "Clean tin pail from The Vindicator's 1908 alley."
     },
     "item_beer_pail": {
       "id": "item_beer_pail",
       "name": "Pail of Youngstown Brew",
-      "icon": "\ud83c\udf7a",
+      "icon": "🍺",
       "desc": "Ice-cold local refreshment from The Vindicator."
     },
     "item_blank_charter": {
       "id": "item_blank_charter",
       "name": "Youngstown Historic Charter",
-      "icon": "\ud83d\udcdc",
+      "icon": "📜",
       "desc": "Official 1908 civic charter locked inside the Youngstown Iron Safe."
     }
   },

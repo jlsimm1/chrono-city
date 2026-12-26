@@ -3,7 +3,9 @@
 import glob
 import json
 import os
+import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 try:
@@ -88,6 +90,25 @@ def validate_all(
                             print(f"[FAIL] {path} ({scr.get('screen_id')}): missing bg_asset '{bg_asset}'")
                         errors += 1
                         schema_ok = False
+                    elif asset_path.suffix.lower() == ".svg":
+                        try:
+                            svg_root = ET.fromstring(asset_path.read_text(encoding="utf-8"))
+                            vb = " ".join(str(svg_root.attrib.get("viewBox") or "").split())
+                            if svg_root.tag.split("}")[-1].lower() != "svg" or vb != "0 0 960 430":
+                                raise ValueError(f"invalid SVG root/viewBox '{vb}'")
+                            for el in svg_root.iter():
+                                t = el.tag.split("}")[-1].lower()
+                                if t in ("script", "foreignobject"):
+                                    raise ValueError(f"unsafe SVG tag '{t}'")
+                                for ak, av in el.attrib.items():
+                                    al = ak.split("}")[-1].lower()
+                                    if al.startswith("on") or re.search(r"javascript\s*:", str(av), re.I):
+                                        raise ValueError(f"unsafe SVG attr '{al}'")
+                        except Exception as svg_exc:
+                            if verbose:
+                                print(f"[FAIL] {path} ({scr.get('screen_id')}): invalid bg_asset SVG '{bg_asset}' ({svg_exc})")
+                            errors += 1
+                            schema_ok = False
 
         if schema_ok and schema_version == 2 and verify_pack_solvability is not None:
             solvable, sol_errors = verify_pack_solvability(data)
