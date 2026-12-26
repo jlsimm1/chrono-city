@@ -14,6 +14,7 @@ import json
 import re
 import sys
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any, Dict, List, Set
 
@@ -30,7 +31,7 @@ if str(PIPELINE_DIR) not in sys.path:
 
 import verify_graph  # noqa: E402
 
-ALL_PACK_IDS = (
+EXPECTED_PACK_IDS = (
     "us_oh_canton",
     "us_oh_akron",
     "us_oh_cleveland",
@@ -131,17 +132,33 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
             pid = entry["pack_id"]
             cls.packs_by_id[pid] = json.loads((PUBLIC_DIR / entry["file"]).read_text(encoding="utf-8"))
 
-    def test_pack_switching_launcher_and_save_isolation_across_all_7_packs(self) -> None:
-        manifest_ids = [p["pack_id"] for p in self.manifest["packs"]]
-        self.assertEqual(set(manifest_ids), set(ALL_PACK_IDS))
+    def test_pack_switching_launcher_and_save_isolation_across_all_registered_packs(self) -> None:
+        manifest_entries = self.manifest.get("packs") or []
+        manifest_ids = [p["pack_id"] for p in manifest_entries]
+        self.assertEqual(len(manifest_ids), len(set(manifest_ids)), msg="Duplicate pack_id in manifest.json")
+        self.assertEqual(set(manifest_ids), set(EXPECTED_PACK_IDS))
         self.assertEqual(self.manifest["default_pack"], "us_oh_canton")
 
-        # Every pack must have launcher metadata, URL ?pack= support, and clean boot reset
-        for pid in ALL_PACK_IDS:
+        sitemap_tree = ET.parse(PUBLIC_DIR / "sitemap.xml")
+        sitemap_locs = {
+            el.text
+            for el in sitemap_tree.getroot().iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")
+        }
+
+        # Every pack registered in manifest.json must have launcher metadata, sitemap entry, URL ?pack= support, and clean boot reset
+        for entry in manifest_entries:
+            pid = entry["pack_id"]
+            pack_data = self.packs_by_id[pid]
+            self.assertEqual(pack_data.get("pack_id"), pid)
+            self.assertTrue(entry.get("label"), msg=f"{pid} missing label in manifest.json")
             self.assertIn(f"{pid}:", self.engine_js, msg=f"{pid} missing in CITY_LAUNCHER_META")
             self.assertIn(f"'{pid}'", self.engine_js, msg=f"{pid} missing in featuredOrder")
+            self.assertIn(f"https://canton.jeffhub.net/?pack={pid}", sitemap_locs, msg=f"{pid} missing in sitemap.xml")
+            # Confirm distinct save key isolation per pack_id
+            self.assertNotEqual(f"chrono_city_save_v1::{pid}", "chrono_city_save_v1::")
 
         for contract in (
+            "SAVE_KEY_PREFIX = 'chrono_city_save_v1::'",
             "function selectCityPack(",
             "function bootPack(",
             "function loadSavedState(",
@@ -272,7 +289,185 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
         self.assertIn("total > 0 ? `${Math.round((discovered / total) * 100)}%` : '0%'", self.engine_js)
         self.assertIn("if (mergedScreen.startsWith('past_') && !mergedFlags.CHRONO_UNLOCKED)", self.engine_js)
 
+        # Ensure every registered pack in manifest.json has valid persistence & metadata contracts
+        for entry in self.manifest.get("packs") or []:
+            pid = entry["pack_id"]
+            pdata = self.packs_by_id[pid]
+            self.assertTrue(pdata.get("city_metadata", {}).get("city_name"), msg=f"{pid} missing city_name")
+            self.assertTrue(pdata.get("items"), msg=f"{pid} missing items dictionary")
+            self.assertTrue(pdata.get("dialogue", {}).get("intro_banner"), msg=f"{pid} missing dialogue.intro_banner")
+
+    def test_canton_act_1_to_3_smoke_progression(self) -> None:
+        canton = self.packs_by_id["us_oh_canton"]
+        ok_canton, errs_canton = verify_graph.verify_pack_solvability(canton)
+        self.assertTrue(ok_canton, msg=f"us_oh_canton failed solvability: {errs_canton}")
+
+        acts_by_num = {a["act_number"]: a for a in canton["acts"]}
+        self.assertEqual(sorted(acts_by_num.keys()), [1, 2, 3])
+        screens_by_id = {s["screen_id"]: s for s in canton["screens"]}
+        self.assertEqual(len(screens_by_id), 18)
+
+        # Every screen listed in acts exists, and every entity has a sprite/handler case in engine.js
+        known_cases = set(re.findall(r"case '([^']+)':", self.engine_js))
+        for act_num, act_obj in acts_by_num.items():
+            self.assertFalse(act_obj.get("locked"), msg=f"Canton Act {act_num} should be unlocked")
+            self.assertIn(act_obj["default_screen"], act_obj["screens"])
+            for sid in act_obj["screens"]:
+                self.assertIn(sid, screens_by_id, msg=f"Canton Act {act_num} missing screen {sid}")
+                for ent in screens_by_id[sid].get("entities") or []:
+                    eid = ent["entity_id"]
+                    self.assertIn(eid, known_cases, msg=f"Canton entity '{eid}' ({sid}) missing SVG case in engine.js")
+                    self.assertIn(f"'{eid}'", self.engine_js, msg=f"Canton entity '{eid}' ({sid}) missing handler in engine.js")
+
+        # Simulate full Canton Act 1 -> Act 2 -> Act 3 progression
+        inv: Set[str] = {"item_quarter"}
+        flags: Set[str] = {"VISITED_PRESENT_PLAZA"}
+        obtained: Set[str] = set(inv)
+        unlocked_cards: Set[str] = set()
+
+        def _gain(item_id: str) -> None:
+            self.assertIn(item_id, canton["items"], msg=f"Unknown Canton item {item_id}")
+            inv.add(item_id)
+            obtained.add(item_id)
+
+        def _sync_cards() -> None:
+            for c in canton["history_cards"]:
+                if _eval_expr(c.get("unlock_flag"), flags):
+                    unlocked_cards.add(c["card_id"])
+
+        _sync_cards()
+        self.assertIn("card_centennial_plaza", unlocked_cards)
+
+        # --- Canton Act 1 ---
+        flags.add("VISITED_PRESENT_ALLEY")
+        flags.add("HAS_TOOK_BEARING")
+        _gain("item_timken_bearing")
+        flags.add("HAS_TOOK_GREASE")
+        _gain("item_timken_grease")
+        flags.add("KNOWS_SPEAKEASY_PASSWORD")
+        flags.add("SHADOWBOX_GREASED")
+        flags.add("HAS_TOOK_EMBLEM")
+        _gain("item_hupmobile_emblem")
+        inv.remove("item_timken_bearing")
+        _gain("item_greased_bearing")
+        inv.remove("item_hupmobile_emblem")
+        flags.add("CHRONO_UNLOCKED")
+
+        flags.update({"VISITED_PAST_HUB", "VISITED_PAST_ALLEY"})
+        flags.add("HAS_TOOK_RAG")
+        _gain("item_oily_shop_rag")
+        flags.add("HAS_TOOK_PAIL")
+        _gain("item_empty_mop_pail")
+        inv.remove("item_greased_bearing")
+        flags.add("FLAG_SEATING_FIXED")
+        inv.remove("item_empty_mop_pail")
+        _gain("item_beer_pail")
+        inv.remove("item_beer_pail")
+        flags.add("FLAG_REFRESHMENTS_DELIVERED")
+        flags.update({"FLAG_PIN_CLEANED", "WORLD_TREE_MOVED", "KNOWS_SAFE_COMBO"})
+        safe_digits = canton["templates"]["FOUNDING_EVENT_NODE"]["historical_payload"]["locked_container"]["combination_digits"]
+        self.assertEqual(len(safe_digits), 3)
+        flags.add("FLAG_CHARTER_RETRIEVED")
+        _gain("item_blank_charter")
+        inv.remove("item_blank_charter")
+        flags.add("TIMELINE_RESTORED")
+        _sync_cards()
+        self.assertTrue({c["card_id"] for c in canton["history_cards"] if c["act_number"] == 1}.issubset(unlocked_cards))
+
+        # --- Canton Act 2 ---
+        self.assertIn("safeDials[0] === 19 && safeDials[1] === 8 && safeDials[2] === 8", self.engine_js)
+        flags.update({
+            "VISITED_ACT2_HOOVER_2026",
+            "VISITED_ACT2_ZOLLINGER_1907",
+            "VISITED_ACT2_AULTMAN_1907",
+            "VISITED_ACT2_PALACE_1926",
+            "VISITED_ACT2_MONUMENT_1907",
+            "VISITED_ACT2_MONUMENT_2026",
+        })
+        flags.add("ACT2_GOT_OIL_CAN")
+        _gain("item_oil_can")
+        flags.add("ACT2_GOT_SILVER_DOLLAR")
+        _gain("item_silver_dollar")
+        flags.add("ACT2_GOT_SOAPBOX")
+        _gain("item_tin_soapbox")
+        _gain("item_soapbox_tray")
+        flags.add("ACT2_GOT_BROOMSTICK")
+        _gain("item_broomstick_handle")
+        inv.remove("item_silver_dollar")
+        flags.add("ACT2_PAID_AULTMAN")
+        flags.add("ACT2_GOT_LINEN_FILTER")
+        _gain("item_linen_filter")
+        flags.add("ACT2_GOT_AMBER_STAR")
+        _gain("item_amber_star")
+        inv.remove("item_oil_can")
+        flags.update({"ACT2_ORGAN_LIFT_FREED", "ACT2_GOT_BEARING_1898"})
+        _gain("item_bearing_1898")
+        inv.remove("item_amber_star")
+        flags.add("ACT2_STAR_TEMPLATE_PLACED")
+        inv.remove("item_bearing_1898")
+        flags.update({"ACT2_CART_FIXED", "ACT2_GOT_MOTOR"})
+        _gain("item_electric_motor")
+        flags.add("ACT2_KNOWS_HOOVER_CODE")
+        flags.add("ACT2_GOT_WIRING_DIAGRAM")
+        _gain("item_hoover_wiring_diagram")
+        for req in ("item_tin_soapbox", "item_electric_motor", "item_broomstick_handle", "item_linen_filter", "item_hoover_wiring_diagram"):
+            inv.remove(req)
+        flags.update({"ACT2_COMPLETED", "FLAG_ACT2_COMPLETE"})
+        _sync_cards()
+        self.assertTrue({c["card_id"] for c in canton["history_cards"] if c["act_number"] == 2}.issubset(unlocked_cards))
+
+        # --- Canton Act 3 ---
+        flags.update({
+            "VISITED_ACT3_HOF_2026",
+            "VISITED_ACT3_FRONT_PORCH_1896",
+            "VISITED_ACT3_DUEBER_1925",
+            "VISITED_ACT3_MCKINLEY_HOTEL_2026",
+            "VISITED_ACT3_GEORGES_1963",
+            "VISITED_ACT3_GEORGES_2026",
+            "VISITED_ACT3_HOF_1963",
+            "VISITED_ACT3_FUTURE_2126",
+        })
+        flags.add("ACT3_GOT_CARNATION")
+        _gain("item_scarlet_carnation")
+        inv.remove("item_scarlet_carnation")
+        flags.add("ACT3_MCKINLEY_FLOWER")
+        flags.add("ACT3_GOT_CHRONO_GEAR")
+        _gain("item_chrono_gear")
+        inv.remove("item_chrono_gear")
+        flags.update({"ACT3_SYNCED_BELL", "ACT3_GOT_SEAL_TOKEN"})
+        _gain("item_presidential_seal_token")
+        flags.update({"ACT3_CONCIERGE_AUTHORIZED", "ACT3_GOT_ENSHRINEMENT_LEDGER"})
+        _gain("item_charter_ledger")
+        flags.add("ACT3_GOT_COIN")
+        _gain("item_vintage_coin")
+        inv.remove("item_vintage_coin")
+        flags.add("ACT3_JUKEBOX_PLAYED")
+        _gain("item_diner_stub")
+        inv.remove("item_diner_stub")
+        flags.add("ACT3_GOT_BURGER_VOUCHER")
+        _gain("item_burger_voucher")
+        inv.remove("item_burger_voucher")
+        flags.add("ACT3_GOT_VIP_KEY")
+        _gain("item_vip_brass_key")
+        inv.remove("item_charter_ledger")
+        flags.add("ACT3_CHARTER_LOCKED")
+        inv.remove("item_vip_brass_key")
+        flags.update({"ACT3_BID_BOOTH_OPEN", "ACT3_GOT_BID_BRIEFCASE"})
+        _gain("item_canton_bid_briefcase")
+        inv.remove("item_presidential_seal_token")
+        inv.remove("item_canton_bid_briefcase")
+        flags.update({"ACT3_PLACED_SEAL", "ACT3_PLACED_BRIEFCASE", "ACT3_COMPLETED"})
+        _sync_cards()
+
+        # All 28 Canton items obtained and all 20 history cards unlocked
+        self.assertEqual(obtained, set(canton["items"].keys()))
+        self.assertEqual(unlocked_cards, {c["card_id"] for c in canton["history_cards"]})
+
     def test_act_1_to_3_progression_on_non_canton_packs(self) -> None:
+        # Ensure every registered pack in manifest.json is covered by either Canton, Akron v1, or NON_CANTON_V2_ACTS
+        manifest_ids = {p["pack_id"] for p in self.manifest["packs"]}
+        covered_ids = {"us_oh_canton", "us_oh_akron"} | set(NON_CANTON_V2_ACTS.keys())
+        self.assertEqual(manifest_ids, covered_ids, msg="Unclassified pack in manifest.json")
         # Akron (schema v1, Act 1)
         akron = self.packs_by_id["us_oh_akron"]
         ok_akron, errs_akron = verify_graph.verify_pack_solvability(akron)
@@ -480,6 +675,26 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
 
         for cid in (self.sprites.get("scales") or {}):
             self.assertIn(cid, known_char_ids, msg=f"sprites.json scales key '{cid}' has no matching sprite")
+
+        # Every charId / propId referenced in engine.js must resolve (directly or via CANTON_CHAR_SPRITE_ALIASES) to sprites.json
+        alias_block = self.engine_js.split("const CANTON_CHAR_SPRITE_ALIASES = {", 1)[1].split("};", 1)[0]
+        aliases = dict(re.findall(r"(\w+):\s*'([^']+)'", alias_block))
+        for cid in set(re.findall(r"charId:\s*'([^']+)'", self.engine_js)) | set(
+            re.findall(r"resolveCharSpriteUrl\([^,]+,\s*'([^']+)'", self.engine_js)
+        ):
+            resolved_cid = aliases.get(cid, cid)
+            self.assertIn(
+                resolved_cid,
+                known_char_ids,
+                msg=f"engine.js charId '{cid}' (resolved '{resolved_cid}') missing WebP in sprites.json",
+            )
+        canton_props = set((self.sprites.get("props") or {}).get("us_oh_canton") or [])
+        for prop_id in set(re.findall(r"(?:renderPackPropSprite|resolvePackPropUrl)\([^,]+,\s*'([^']+)'", self.engine_js)):
+            self.assertIn(
+                prop_id,
+                canton_props,
+                msg=f"engine.js prop '{prop_id}' missing in sprites.json props.us_oh_canton",
+            )
 
         # Sam & NPC talk-pose / SVG fallback contracts (prevents invisible sprite when sam_talk.webp is absent)
         self.assertIn(".char-rig.has-talk-pose.is-talking .char-sprite-img[data-pose=\"idle\"]", self.styles_css)

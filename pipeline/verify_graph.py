@@ -11,6 +11,7 @@ and zero soft-locks from initial state to final victory state.
 
 from __future__ import annotations
 
+import glob
 import json
 import sys
 from pathlib import Path
@@ -363,9 +364,21 @@ def main() -> int:
     if len(sys.argv) < 2:
         print("Usage: verify_graph.py <pack.json> [...]", file=sys.stderr)
         return 2
-    failed = 0
+    non_pack_names = {"manifest.json", "schema-v1.json", "schema-v2.json"}
+    paths: List[Path] = []
     for arg in sys.argv[1:]:
-        p = Path(arg)
+        if any(ch in arg for ch in ("*", "?", "[")):
+            matches = sorted(glob.glob(arg))
+            if matches:
+                for m in matches:
+                    mp = Path(m)
+                    if mp.name not in non_pack_names:
+                        paths.append(mp)
+                continue
+        paths.append(Path(arg))
+
+    failed = 0
+    for p in paths:
         with open(p, "r", encoding="utf-8") as f:
             data = json.load(f)
         ok, errs = verify_pack_solvability(data)
