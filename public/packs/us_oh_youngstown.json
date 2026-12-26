@@ -1,0 +1,926 @@
+{
+  "$schema": "./schema-v2.json",
+  "schema_version": 2,
+  "pack_id": "us_oh_youngstown",
+  "architectural_theme": "rust_belt_brick",
+  "palette_seed": {
+    "sky_present": "#6D8BA6",
+    "sky_past": "#C9B08B",
+    "masonry_primary": "#8B4535",
+    "masonry_secondary": "#5E3A32",
+    "accent_metal": "#B8860B",
+    "foliage": "#3B6E4C",
+    "neon_sign": "#E85D3F"
+  },
+  "theme_metadata": {
+    "architectural_theme": "rust_belt_brick",
+    "theme_label": "Rust Belt Brick & Steel",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "city_metadata": {
+    "city_name": "Youngstown",
+    "state_region": "Ohio",
+    "act_title": "Act 1: The Youngstown Charter Crisis",
+    "subtitle": "Mahoning County Courthouse (1908) & Arms Family Museum",
+    "coordinates": {
+      "lat": 41.1035786,
+      "lng": -80.6520161
+    },
+    "eras": {
+      "present_year": 2026,
+      "past_year": 1908,
+      "past_years": [
+        1908
+      ]
+    },
+    "time_machine_core": {
+      "historic_brand": "Youngstown Sheet and Tube Chronometer Works",
+      "flavor_text": "Salvaged 1908 chronometer calibrated for Youngstown, Ohio."
+    },
+    "threatened_modern_landmark": {
+      "real_name": "Arms Family Museum",
+      "glitched_name": "Youngstown Miniature Turnip Wax Museum"
+    },
+    "anchor_item_name": "1908 Youngstown Brass Emblem",
+    "tour_guide_org": "Visit Youngstown",
+    "architectural_theme": "rust_belt_brick",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "acts": [
+    {
+      "act_id": "act_1",
+      "act_number": 1,
+      "title": "Act 1: The Youngstown Charter Crisis",
+      "subtitle": "Mahoning County Courthouse (1908) & Arms Family Museum",
+      "default_screen": "present_plaza",
+      "available_eras": [
+        2026,
+        1908
+      ],
+      "screens": [
+        "present_plaza",
+        "present_alley",
+        "past_hub",
+        "past_alley"
+      ],
+      "completion_flag": "TIMELINE_RESTORED",
+      "next_act_id": null,
+      "locked": false
+    }
+  ],
+  "screens": [
+    {
+      "screen_id": "present_plaza",
+      "era": 2026,
+      "short_label": "2026 Plaza",
+      "title": "Downtown Youngstown Plaza (2026)",
+      "subtitle": "Downtown Youngstown, Ohio \u2014 Landmark Watch: Arms Family Museum",
+      "bg_asset": null,
+      "map_node_id": "node_present_plaza",
+      "sam_default": {
+        "x": 224,
+        "y": 356
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_alley",
+          "target_screen": "present_alley",
+          "label": "Walk to The Vindicator Alley",
+          "x": 822,
+          "y": 320,
+          "w": 116,
+          "h": 52,
+          "stand_x": 800,
+          "stand_y": 356
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Chrono-Booth (Youngstown Sheet and Tube Chronometer Works)",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "tour_guide",
+          "name": "Visit Youngstown Tour Guide",
+          "sprite": "tour_guide",
+          "interaction": "tour_guide",
+          "x": 334,
+          "y": 232,
+          "w": 64,
+          "h": 115,
+          "stand_x": 304,
+          "stand_y": 352
+        },
+        {
+          "entity_id": "kiosk",
+          "name": "MADE IN YOUNGSTOWN: YOUNGSTOWN SHEET AND TUBE Kiosk",
+          "sprite": "kiosk",
+          "interaction": "kiosk",
+          "x": 438,
+          "y": 210,
+          "w": 138,
+          "h": 134,
+          "stand_x": 507,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "archive_lockbox",
+          "name": "Youngstown Estate Archive Lockbox",
+          "sprite": "archive_lockbox",
+          "interaction": "archive_lockbox",
+          "x": 682,
+          "y": 298,
+          "w": 66,
+          "h": 50,
+          "stand_x": 650,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "buckeye_tree",
+          "name": "Giant Ohio Buckeye Tree",
+          "sprite": "buckeye_tree",
+          "interaction": "buckeye_tree",
+          "x": 632,
+          "y": 162,
+          "w": 168,
+          "h": 184,
+          "stand_x": 608,
+          "stand_y": 354,
+          "state_overrides": {
+            "WORLD_TREE_MOVED": {
+              "x": 168,
+              "w": 156,
+              "stand_x": 246
+            }
+          }
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "present_alley",
+      "era": 2026,
+      "short_label": "2026 Alley",
+      "title": "The Vindicator & Historic Alley (2026)",
+      "subtitle": "Downtown Youngstown \u2014 Record Since 1869",
+      "bg_asset": null,
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 212,
+        "y": 360
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_plaza",
+          "target_screen": "present_plaza",
+          "label": "Back to Downtown Youngstown Plaza",
+          "x": 20,
+          "y": 344,
+          "w": 126,
+          "h": 50,
+          "stand_x": 170,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "historic_menu",
+          "name": "Framed Historic Notice (1869)",
+          "sprite": "historic_menu",
+          "interaction": "historic_menu",
+          "x": 760,
+          "y": 120,
+          "w": 122,
+          "h": 94,
+          "stand_x": 734,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shadowbox",
+          "name": "Rusted 1908 Shadowbox",
+          "sprite": "shadowbox",
+          "interaction": "shadowbox",
+          "x": 274,
+          "y": 184,
+          "w": 112,
+          "h": 98,
+          "stand_x": 330,
+          "stand_y": 348
+        },
+        {
+          "entity_id": "maintenance_cart",
+          "name": "Street Maintenance Cart",
+          "sprite": "maintenance_cart",
+          "interaction": "maintenance_cart",
+          "x": 560,
+          "y": 262,
+          "w": 136,
+          "h": 88,
+          "stand_x": 530,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_hub",
+      "era": 1908,
+      "short_label": "1908 Hub",
+      "title": "Mahoning County Courthouse (1908)",
+      "subtitle": "Historic Youngstown \u2014 Charter Signing Crisis",
+      "bg_asset": null,
+      "map_node_id": "node_past_hub",
+      "sam_default": {
+        "x": 292,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_alley",
+          "target_screen": "past_alley",
+          "label": "Walk to 1908 Back Alley",
+          "x": 832,
+          "y": 348,
+          "w": 112,
+          "h": 48,
+          "stand_x": 814,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Return to 2026 Plaza",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 16,
+          "y": 208,
+          "w": 80,
+          "h": 140,
+          "stand_x": 112,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shop_rag",
+          "name": "Oily Shop Rag",
+          "sprite": "shop_rag",
+          "interaction": "shop_rag",
+          "x": 114,
+          "y": 298,
+          "w": 48,
+          "h": 36,
+          "stand_x": 138,
+          "stand_y": 348,
+          "visible_if": "!HAS_TOOK_RAG"
+        },
+        {
+          "entity_id": "mechanic",
+          "name": "Youngstown Master Mechanic",
+          "sprite": "mechanic",
+          "interaction": "mechanic",
+          "x": 186,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 218,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "hupmobile",
+          "name": "1908 Touring Carriage",
+          "sprite": "hupmobile",
+          "interaction": "hupmobile",
+          "x": 332,
+          "y": 238,
+          "w": 184,
+          "h": 102,
+          "stand_x": 422,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "x": 352,
+              "stand_x": 444
+            }
+          }
+        },
+        {
+          "entity_id": "george_halas",
+          "name": "Board Treasurer",
+          "sprite": "george_halas",
+          "interaction": "george_halas",
+          "x": 536,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 568,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "jim_thorpe",
+          "name": "Chief Delegate",
+          "sprite": "jim_thorpe",
+          "interaction": "jim_thorpe",
+          "x": 676,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 708,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "ralph_hay",
+          "name": "Youngstown Civic Chair",
+          "sprite": "ralph_hay",
+          "interaction": "ralph_hay",
+          "x": 746,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 778,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "diebold_safe",
+          "name": "Youngstown Iron Safe",
+          "sprite": "diebold_safe",
+          "interaction": "diebold_safe",
+          "x": 824,
+          "y": 204,
+          "w": 114,
+          "h": 132,
+          "stand_x": 804,
+          "stand_y": 352
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_alley",
+      "era": 1908,
+      "short_label": "1908 Alley",
+      "title": "The Vindicator Back Alley (1908)",
+      "subtitle": "Historic Youngstown Service Corridor",
+      "bg_asset": null,
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 248,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_hub",
+          "target_screen": "past_hub",
+          "label": "Back to Mahoning County Courthouse",
+          "x": 18,
+          "y": 344,
+          "w": 122,
+          "h": 50,
+          "stand_x": 162,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "speakeasy_door",
+          "name": "The Vindicator Back Door",
+          "sprite": "speakeasy_door",
+          "interaction": "speakeasy_door",
+          "x": 136,
+          "y": 162,
+          "w": 86,
+          "h": 174,
+          "stand_x": 244,
+          "stand_y": 350
+        },
+        {
+          "entity_id": "mop_pail",
+          "name": "Empty Tin Mop Pail",
+          "sprite": "mop_pail",
+          "interaction": "mop_pail",
+          "x": 258,
+          "y": 292,
+          "w": 52,
+          "h": 52,
+          "stand_x": 284,
+          "stand_y": 352,
+          "visible_if": "!HAS_TOOK_PAIL"
+        },
+        {
+          "entity_id": "muddy_plate",
+          "name": "Muddy Brass Plate",
+          "sprite": "muddy_plate",
+          "interaction": "muddy_plate",
+          "x": 562,
+          "y": 334,
+          "w": 64,
+          "h": 38,
+          "stand_x": 540,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "parks_worker",
+          "name": "Youngstown Parks Worker",
+          "sprite": "parks_worker",
+          "interaction": "parks_worker",
+          "x": 720,
+          "y": 228,
+          "w": 64,
+          "h": 115,
+          "stand_x": 696,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    }
+  ],
+  "map_nodes": [
+    {
+      "node_id": "node_present_plaza",
+      "label": "Downtown\u2026",
+      "district": "Downtown Youngstown",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_plaza"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Civic plaza anchor housing Sam's Chrono-Booth, Youngstown Sheet and Tube kiosk, and Youngstown's estate lockbox.",
+      "x": 495.7,
+      "y": 216.0
+    },
+    {
+      "node_id": "node_historic_alley",
+      "label": "The Vindicator",
+      "district": "Downtown Youngstown",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_alley",
+        "1908": "past_alley"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!FLAG_REFRESHMENTS_DELIVERED",
+      "restored_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "description": "Historic Youngstown landmark (1869) connecting 2026 lore to 1908.",
+      "x": 369.7,
+      "y": 226.5
+    },
+    {
+      "node_id": "node_past_hub",
+      "label": "Mahoning County\u2026",
+      "district": "1908 Civic Site",
+      "act_number": 1,
+      "era_screens": {
+        "1908": "past_hub"
+      },
+      "unlock_flag": "CHRONO_UNLOCKED",
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Established in 1908, Mahoning County Courthouse marks a pivotal 1870\u20131945 civic milestone in Youngstown.",
+      "x": 491.8,
+      "y": 303.4
+    }
+  ],
+  "history_cards": [
+    {
+      "card_id": "card_act1_1",
+      "act_number": 1,
+      "year": 1796,
+      "title": "Arms Family Museum",
+      "landmark": "Arms Family Museum (Youngstown, Ohio)",
+      "summary": "Arms Family Museum is a verified cultural landmark in Youngstown, Ohio.",
+      "fun_fact": "Documented Youngstown heritage (1796).",
+      "source_url": "https://www.wikidata.org/wiki/Q123089547",
+      "unlock_flag": "TIMELINE_RESTORED"
+    },
+    {
+      "card_id": "card_act1_2",
+      "act_number": 1,
+      "year": 1908,
+      "title": "Mahoning County Courthouse",
+      "landmark": "Mahoning County Courthouse (Youngstown, Ohio)",
+      "summary": "Established in 1908, Mahoning County Courthouse marks a pivotal 1870\u20131945 civic milestone in Youngstown.",
+      "fun_fact": "Documented Youngstown heritage (1908).",
+      "source_url": "https://www.wikidata.org/wiki/Q112663087",
+      "unlock_flag": "VISITED_PAST_HUB"
+    },
+    {
+      "card_id": "card_act1_3",
+      "act_number": 1,
+      "year": 1900,
+      "title": "Youngstown Sheet and Tube \u2014 steel",
+      "landmark": "Youngstown Sheet and Tube \u2014 steel (Youngstown, Ohio)",
+      "summary": "The Youngstown Sheet and Tube Company was an American steel manufacturer based in Youngstown, Ohio. Founded in 1900, it was one of the largest steel manufacturers in the United States during the 20th century before going defunct in 1977.",
+      "fun_fact": "Documented Youngstown heritage (1900).",
+      "source_url": "https://en.wikipedia.org/wiki/Youngstown_Sheet_and_Tube",
+      "unlock_flag": "FLAG_SEATING_FIXED"
+    },
+    {
+      "card_id": "card_act1_4",
+      "act_number": 1,
+      "year": 1869,
+      "title": "The Vindicator",
+      "landmark": "The Vindicator (Youngstown, Ohio)",
+      "summary": "Historic local newspaper 'The Vindicator' archiving early Youngstown business advertisements and civic notices.",
+      "fun_fact": "Documented Youngstown heritage (1869).",
+      "source_url": "https://en.wikipedia.org/wiki/The_Vindicator_(Ohio_newspaper)",
+      "unlock_flag": "VISITED_PRESENT_ALLEY"
+    },
+    {
+      "card_id": "card_act1_5",
+      "act_number": 1,
+      "year": 1796,
+      "title": "John Young (1796) & Ohio Buckeye Tree",
+      "landmark": "John Young (1796) & Ohio Buckeye Tree (Youngstown, Ohio)",
+      "summary": "Youngstown was founded/platted in 1796 by John Young; paired with regional shade tree (Ohio Buckeye Tree) and Seven Early Office Buildings at Central Square TR.",
+      "fun_fact": "Documented Youngstown heritage (1796).",
+      "source_url": "https://en.wikipedia.org/wiki/John_Young_(pioneer)",
+      "unlock_flag": "KNOWS_SAFE_COMBO"
+    },
+    {
+      "card_id": "card_act1_6",
+      "act_number": 1,
+      "year": 1927,
+      "title": "State Theater",
+      "landmark": "State Theater (Youngstown, Ohio)",
+      "summary": "The State Theater was an entertainment venue in Youngstown, Ohio which showed films until the early 1970s and later became a popular night club establishment catering to major rock 'n' roll acts of the 1970s and '80s. The theater opened...",
+      "fun_fact": "Documented Youngstown heritage (1927).",
+      "source_url": "https://en.wikipedia.org/wiki/State_Theater_(Youngstown%2C_Ohio)",
+      "unlock_flag": "VISITED_PRESENT_PLAZA"
+    }
+  ],
+  "templates": {
+    "FOUNDING_EVENT_NODE": {
+      "template_type": "HUB_CRISIS_RULE_OF_THREE",
+      "screen_id": "past_hub",
+      "present_counterpart_screen_id": "present_plaza",
+      "historical_payload": {
+        "event_date": "September 17, 1908",
+        "venue_name": "Mahoning County Courthouse",
+        "modern_site_name": "Downtown Youngstown Plaza",
+        "host_npc": {
+          "id": "npc_ralph_hay",
+          "name": "Youngstown Civic Chair",
+          "role": "Event Organizer",
+          "personality_tags": [
+            "frantic",
+            "proud"
+          ]
+        },
+        "vip_npcs": [
+          {
+            "id": "npc_jim_thorpe",
+            "name": "Chief Delegate",
+            "role": "Keynote Signer",
+            "personality_tags": [
+              "deadpan",
+              "thirsty"
+            ]
+          },
+          {
+            "id": "npc_george_halas",
+            "name": "Board Treasurer",
+            "role": "Charter Witness",
+            "personality_tags": [
+              "intense"
+            ]
+          }
+        ],
+        "locked_container": {
+          "object_id": "obj_diebold_safe",
+          "name": "Youngstown Iron Safe",
+          "local_connection": "Historic vault in Youngstown, Ohio",
+          "contents_item_id": "item_blank_charter",
+          "combination_code": "17-96-08",
+          "combination_digits": [
+            17,
+            96,
+            8
+          ],
+          "combination_lore": "1796 (Youngstown founded) & 1908 (Mahoning County Courthouse)"
+        }
+      },
+      "win_conditions": {
+        "required_flags": [
+          "FLAG_SEATING_FIXED",
+          "FLAG_REFRESHMENTS_DELIVERED",
+          "FLAG_CHARTER_RETRIEVED"
+        ],
+        "on_complete_event": "trigger_act1_climax_restore_timeline"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "template_type": "PRESENT_TO_PAST_MECHANICAL_TRANSFER",
+      "resolves_flag": "FLAG_SEATING_FIXED",
+      "historical_payload": {
+        "broken_prop_past": {
+          "object_id": "obj_hupmobile_1920",
+          "name": "1908 Touring Carriage",
+          "problem_description": "Seized front axle jammed in the doorway."
+        },
+        "mechanic_npc_id": "npc_showroom_mechanic",
+        "mechanic_name": "Youngstown Master Mechanic",
+        "local_manufacturer": {
+          "company_name": "Youngstown Sheet and Tube",
+          "founding_city_year": 1900,
+          "founder_name": "Youngstown Sheet and Tube Engineers",
+          "kiosk_label": "MADE IN YOUNGSTOWN: YOUNGSTOWN SHEET AND TUBE"
+        },
+        "required_items": [
+          {
+            "item_id": "item_timken_bearing",
+            "display_name": "Youngstown Sheet and Tube Steel",
+            "found_era": "present",
+            "found_location_id": "obj_made_in_canton_kiosk"
+          },
+          {
+            "item_id": "item_timken_grease",
+            "display_name": "Heavy Machine Grease",
+            "found_era": "present",
+            "found_location_id": "obj_alley_maintenance_cart"
+          }
+        ],
+        "combined_item": {
+          "item_id": "item_greased_bearing",
+          "display_name": "Greased Steel"
+        }
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "template_type": "FUTURE_LORE_TO_PAST_PASSWORD",
+      "resolves_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "historical_payload": {
+        "business_name": "The Vindicator",
+        "established_year": 1869,
+        "street_address": "Downtown Youngstown",
+        "era_obstacle": "Historic Alley Gatekeeper (1908)",
+        "present_clue_object": {
+          "object_id": "obj_framed_historic_menu",
+          "clue_text": "1908 Local Lore: Regulars whispered 'Youngstown Vindicator Sarsaparilla' at the alley door for a cold tin pail of Youngstown brew.",
+          "unlocks_knowledge_flag": "KNOWS_SPEAKEASY_PASSWORD"
+        },
+        "past_gatekeeper": {
+          "npc_id": "npc_benders_bartender",
+          "name": "Alley Bartender",
+          "correct_password": "Youngstown Vindicator Sarsaparilla",
+          "required_container_item_id": "item_empty_mop_pail",
+          "reward_item_id": "item_beer_pail",
+          "reward_display_name": "Pail of Youngstown Brew"
+        }
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "template_type": "PAST_ACTION_TO_PRESENT_ENV_CHANGE",
+      "resolves_flag": "FLAG_CHARTER_RETRIEVED",
+      "historical_payload": {
+        "city_founder": {
+          "name": "John Young",
+          "founding_year": 1796,
+          "occupation": "City Founder"
+        },
+        "regional_tree_species": "Ohio Buckeye Tree",
+        "present_blocked_prop": {
+          "object_id": "obj_archive_lockbox",
+          "name": "Youngstown Estate Archive Lockbox",
+          "blocker_description": "Crushed shut by 100-year-old Ohio Buckeye Tree roots.",
+          "unblocked_clue_flag": "KNOWS_SAFE_COMBO"
+        },
+        "past_trigger_objects": {
+          "dirty_object_id": "obj_muddy_plate",
+          "cleaning_item_id": "item_oily_shop_rag",
+          "revealed_object_name": "1796 John Young Survey Marker",
+          "worker_npc_id": "npc_parks_worker",
+          "worker_name": "Youngstown Parks Worker"
+        }
+      }
+    }
+  },
+  "items": {
+    "item_quarter": {
+      "id": "item_quarter",
+      "name": "Pocket Quarter",
+      "icon": "\ud83e\ude99",
+      "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
+    },
+    "item_timken_grease": {
+      "id": "item_timken_grease",
+      "name": "Heavy Machine Grease",
+      "icon": "\ud83d\udee2\ufe0f",
+      "desc": "Industrial lubricant used across Youngstown's historic workshops."
+    },
+    "item_hupmobile_emblem": {
+      "id": "item_hupmobile_emblem",
+      "name": "1908 Youngstown Brass Emblem",
+      "icon": "\ud83d\udee1\ufe0f",
+      "desc": "Original 1908 brass emblem. Locks Sam's Chrono-Booth onto 1908."
+    },
+    "item_timken_bearing": {
+      "id": "item_timken_bearing",
+      "name": "Youngstown Sheet and Tube Steel",
+      "icon": "\u2699\ufe0f",
+      "desc": "Souvenir steel crafted by Youngstown Sheet and Tube in Youngstown. Needs grease."
+    },
+    "item_greased_bearing": {
+      "id": "item_greased_bearing",
+      "name": "Greased Steel",
+      "icon": "\u2728",
+      "desc": "Lubricated Youngstown Sheet and Tube part ready for the 1908 carriage axle."
+    },
+    "item_oily_shop_rag": {
+      "id": "item_oily_shop_rag",
+      "name": "Oily Shop Rag",
+      "icon": "\ud83e\uddfb",
+      "desc": "Wipes century-old mud off buried brass survey markers."
+    },
+    "item_empty_mop_pail": {
+      "id": "item_empty_mop_pail",
+      "name": "Empty Tin Mop Pail",
+      "icon": "\ud83e\udea3",
+      "desc": "Clean tin pail from The Vindicator's 1908 alley."
+    },
+    "item_beer_pail": {
+      "id": "item_beer_pail",
+      "name": "Pail of Youngstown Brew",
+      "icon": "\ud83c\udf7a",
+      "desc": "Ice-cold local refreshment from The Vindicator."
+    },
+    "item_blank_charter": {
+      "id": "item_blank_charter",
+      "name": "Youngstown Historic Charter",
+      "icon": "\ud83d\udcdc",
+      "desc": "Official 1908 civic charter locked inside the Youngstown Iron Safe."
+    }
+  },
+  "dialogue": {
+    "intro_banner": "SPARK! Your Youngstown Sheet and Tube Chronometer Works Chrono-Booth hiccups! Across Youngstown, Arms Family Museum flickers into 'Youngstown Miniature Turnip Wax Museum'!",
+    "showroom_intro": [
+      {
+        "speaker": "Youngstown Civic Chair",
+        "text": "Don't leave! We are moments away from signing Youngstown's 1908 charter at Mahoning County Courthouse, and I already licked the pen!"
+      },
+      {
+        "speaker": "Board Treasurer",
+        "text": "The touring carriage is wedged in the doorway, so there's nowhere to sit and nowhere to park our dignity!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "And it's hotter than a griddle in here! Fetch us a cold pail from the back alley and crack that iron safe!"
+      }
+    ],
+    "tour_guide": {
+      "glitched": "Help! My Visit Youngstown guide says Arms Family Museum is now 'Youngstown Miniature Turnip Wax Museum'! Check The Vindicator Alley for a 1908 emblem to lock your Chrono-Booth!",
+      "restored": "Amazing! Arms Family Museum is back on the Youngstown skyline, and not a waxy turnip in sight!"
+    },
+    "ralph_hay": {
+      "greeting_default": "Quick, traveler! Help rescue Youngstown's 1908 charter meeting at Mahoning County Courthouse before history asks for a refund!",
+      "greeting_progress": "Splendid headway! Clear the remaining snags so we can sign that charter!",
+      "options": [
+        {
+          "id": "nfl_name",
+          "label": "Why is Arms Family Museum flickering in 2026?",
+          "lines": [
+            {
+              "speaker": "Youngstown Civic Chair",
+              "text": "If this 1908 charter flops, Youngstown's timeline unravels like a cheap sweater! Grab that oily shop rag off the counter if it helps!"
+            }
+          ]
+        },
+        {
+          "id": "hupmobile",
+          "hide_if": "FLAG_SEATING_FIXED",
+          "label": "Why is the touring carriage jammed in the doorway?",
+          "lines": [
+            {
+              "speaker": "Youngstown Civic Chair",
+              "text": "Busted axle! Only a greased steel from Youngstown Sheet and Tube can free our would-be sofa!"
+            }
+          ]
+        },
+        {
+          "id": "safe",
+          "hide_if": "FLAG_CHARTER_RETRIEVED",
+          "label": "What's the safe combination?",
+          "lines": [
+            {
+              "speaker": "Youngstown Civic Chair",
+              "text": "It's based on Youngstown's 1796 founding and 1908. The backup ledger is snoozing in my estate lockbox by the plaza!"
+            }
+          ]
+        },
+        {
+          "id": "refreshments",
+          "hide_if": "FLAG_REFRESHMENTS_DELIVERED",
+          "label": "Where can we find cold refreshments?",
+          "lines": [
+            {
+              "speaker": "Youngstown Civic Chair",
+              "text": "Try The Vindicator's back alley door, if you know their secret 1908 password! I'd tell you, but then it'd just be a word."
+            }
+          ]
+        }
+      ]
+    },
+    "jim_thorpe": {
+      "before_beer": "Bring me a cold tin pail from The Vindicator Alley and I'll stick around for the vote!",
+      "on_beer": "Now THAT tastes like genuine 'Youngstown Vindicator Sarsaparilla'! Pull up a chair, we're staying!",
+      "after_beer": "Ahh, refreshing! Now let's get that iron safe open!"
+    },
+    "george_halas": {
+      "before_car": "Fix that jammed touring carriage so a fella can get proper running-board seating!",
+      "after_car": "Now this is executive seating! Trot out the charter!"
+    },
+    "mechanic": {
+      "before_fix": "Bring me a greased steel from Youngstown Sheet and Tube, and I'll sweet-talk this axle!",
+      "need_grease": "Genuine Youngstown Sheet and Tube craftsmanship! Now slather that steel in heavy machine grease, 'cause dry won't fly.",
+      "on_fix": "Fits like a dream! Rolling the carriage inside, so mind your toes!"
+    },
+    "bartender": {
+      "no_password": "Back-alley rule, kid. No secret password, no pour, no puppy-dog eyes!",
+      "need_pail": "So you know 'Youngstown Vindicator Sarsaparilla'! Bring me an empty tin pail, 'cause I ain't pouring it in your hat.",
+      "on_pour": "One cold tin pail coming up! Keep it discreet, and keep it upright.",
+      "after_pour": "Good luck over at Mahoning County Courthouse, kid. Try not to spill any history."
+    },
+    "parks_worker": {
+      "before_pin": "City orders: this Ohio Buckeye Tree sapling gets planted right here in the alley patch. I don't make the rules, I just dig 'em.",
+      "on_pin": "WHOA! That's John Young's 1796 survey marker (Seven Early Office Buildings at Central Square TR)! This sapling's moving across the alley, pronto!",
+      "after_pin": "Safely replanted across the alley! The little fella loves his new view."
+    },
+    "victory": [
+      {
+        "speaker": "Sam",
+        "text": "One official Youngstown Charter, fresh out of the Youngstown Iron Safe and still crisp!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "Signed and sealed! Arms Family Museum and Youngstown's 1908 timeline are saved, and the turnips can finally retire!"
+      }
+    ]
+  },
+  "act2_hook": "CHRONOMETER ALERT: NEW TEMPORAL ANOMALY DETECTED IN YOUNGSTOWN, OHIO!"
+}

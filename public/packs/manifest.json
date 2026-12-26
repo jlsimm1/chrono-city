@@ -35,6 +35,36 @@
       "pack_id": "us_pa_pittsburgh",
       "label": "Pittsburgh, Pennsylvania \u2014 Act 1: The Pittsburgh Charter Crisis",
       "file": "packs/us_pa_pittsburgh.json"
+    },
+    {
+      "pack_id": "us_oh_massillon",
+      "label": "Massillon, Ohio \u2014 Act 1: The Massillon Charter Crisis",
+      "file": "packs/us_oh_massillon.json"
+    },
+    {
+      "pack_id": "us_oh_alliance",
+      "label": "Alliance, Ohio \u2014 Act 1: The Alliance Charter Crisis",
+      "file": "packs/us_oh_alliance.json"
+    },
+    {
+      "pack_id": "us_oh_wooster",
+      "label": "Wooster, Ohio \u2014 Act 1: The Wooster Charter Crisis",
+      "file": "packs/us_oh_wooster.json"
+    },
+    {
+      "pack_id": "us_oh_youngstown",
+      "label": "Youngstown, Ohio \u2014 Act 1: The Youngstown Charter Crisis",
+      "file": "packs/us_oh_youngstown.json"
+    },
+    {
+      "pack_id": "us_oh_dayton",
+      "label": "Dayton, Ohio \u2014 Act 1: The Dayton Charter Crisis",
+      "file": "packs/us_oh_dayton.json"
+    },
+    {
+      "pack_id": "us_oh_cincinnati",
+      "label": "Cincinnati, Ohio \u2014 Act 1: The Cincinnati Charter Crisis",
+      "file": "packs/us_oh_cincinnati.json"
     }
   ]
 }

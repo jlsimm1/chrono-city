@@ -290,6 +290,11 @@ class TestAnthropicProvider(unittest.TestCase):
                 ],
             )
             self.assertEqual(stats["fallbacks_triggered"], 1)
+            self.assertGreaterEqual(stats["lines_polished"], 1)
+            self.assertGreaterEqual(
+                transport.requests_by_id["comedy_us_oh_alliance"]["params"]["max_tokens"],
+                4096,
+            )
             self.assertEqual(stats["fallback_details"][0]["slot"], "tour_guide.glitched")
             # Mutated tour_guide.glitched fell back to original template line
             self.assertEqual(

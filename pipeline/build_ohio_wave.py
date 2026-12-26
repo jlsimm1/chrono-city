@@ -142,6 +142,7 @@ def format_wave_summary_table(rows: List[Dict[str, Any]]) -> str:
         "Pack ID",
         "Action",
         "Solvability",
+        "Polished",
         "Fallbacks",
         "In Tok",
         "Out Tok",
@@ -155,6 +156,7 @@ def format_wave_summary_table(rows: List[Dict[str, Any]]) -> str:
                 str(r["pack_id"]),
                 str(r["action"]),
                 str(r["solvability"]),
+                str(r.get("polished", 0)),
                 str(r["fallbacks"]),
                 str(r["input_tokens"]),
                 str(r["output_tokens"]),
@@ -328,13 +330,20 @@ def run_ohio_wave(
             ]
             if active_requests:
                 if batch:
+                    sig_items = []
+                    for r in active_requests:
+                        prep = client.prepare_comedy_request(
+                            pack_id=r["pack_id"],
+                            city_name=r["city_name"],
+                            items=r["items"],
+                        )
+                        sig_items.append(
+                            (r["pack_id"], len(r["items"]), prep["params"]["max_tokens"])
+                        )
                     sig = hashlib.sha256(
-                        json.dumps(
-                            [(r["pack_id"], len(r["items"])) for r in active_requests],
-                            sort_keys=True,
-                        ).encode("utf-8")
+                        json.dumps(sig_items, sort_keys=True).encode("utf-8")
                     ).hexdigest()[:12]
-                    wave_cache_key = f"ohio_wave_{resolved_model}_{sig}"
+                    wave_cache_key = f"ohio_wave_v2_{resolved_model}_{sig}"
                     batch_summary = client.run_multi_pack_batch(
                         active_requests,
                         dry_run=False,
@@ -389,6 +398,7 @@ def run_ohio_wave(
                     "pack_id": pid,
                     "action": action_mode.upper(),
                     "solvability": "PASS (EXISTING)",
+                    "polished": 0,
                     "fallbacks": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
@@ -421,6 +431,7 @@ def run_ohio_wave(
                     "pack_id": pid,
                     "action": action_label,
                     "solvability": "PASS" if sol_ok else "FAIL",
+                    "polished": 0,
                     "fallbacks": 0,
                     "input_tokens": in_tok,
                     "output_tokens": out_tok,
@@ -473,6 +484,7 @@ def run_ohio_wave(
                 "pack_id": pid,
                 "action": action_label,
                 "solvability": "PASS" if sol_ok else "FAIL",
+                "polished": int(c_stats.get("lines_polished") or 0),
                 "fallbacks": fallbacks,
                 "input_tokens": in_tok,
                 "output_tokens": out_tok,

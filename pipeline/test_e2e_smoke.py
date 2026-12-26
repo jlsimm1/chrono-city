@@ -39,6 +39,12 @@ EXPECTED_PACK_IDS = (
     "us_oh_north_canton",
     "us_oh_columbus",
     "us_pa_pittsburgh",
+    "us_oh_massillon",
+    "us_oh_alliance",
+    "us_oh_wooster",
+    "us_oh_youngstown",
+    "us_oh_dayton",
+    "us_oh_cincinnati",
 )
 
 NON_CANTON_V2_ACTS = {
@@ -47,6 +53,12 @@ NON_CANTON_V2_ACTS = {
     "us_pa_pittsburgh": [1, 2, 3],
     "us_oh_marietta": [1, 2],
     "us_oh_north_canton": [1],
+    "us_oh_massillon": [1],
+    "us_oh_alliance": [1],
+    "us_oh_wooster": [1],
+    "us_oh_youngstown": [1],
+    "us_oh_dayton": [1],
+    "us_oh_cincinnati": [1],
 }
 
 SUPPORTED_DECLARATIVE_SPRITE_KINDS = frozenset(
@@ -177,7 +189,18 @@ class TestMultiCityE2ESmoke(unittest.TestCase):
 
         # Verify 1-act and 2-act completion badges, victory scoping, and history button parity
         self.assertIn("packId === 'us_oh_marietta' ? 'All Acts Complete ✓' : 'Act 2 Restored ✓'", self.engine_js)
-        self.assertIn("packId === 'us_oh_north_canton' || packId === 'us_oh_akron'", self.engine_js)
+        self.assertIn("ONE_ACT_PACK_IDS.has(packId)", self.engine_js)
+        for one_act_pid in (
+            "us_oh_akron",
+            "us_oh_north_canton",
+            "us_oh_massillon",
+            "us_oh_alliance",
+            "us_oh_wooster",
+            "us_oh_youngstown",
+            "us_oh_dayton",
+            "us_oh_cincinnati",
+        ):
+            self.assertIn(f"'{one_act_pid}'", self.engine_js)
         self.assertIn("Acts Restored: ${restoredCount}/${totalActs}", self.engine_js)
         victory_block = self.engine_js.split("function triggerVictory()", 1)[1].split("function triggerAct2Victory()", 1)[0]
         self.assertLess(

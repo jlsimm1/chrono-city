@@ -1,0 +1,926 @@
+{
+  "$schema": "./schema-v2.json",
+  "schema_version": 2,
+  "pack_id": "us_oh_wooster",
+  "architectural_theme": "prairie_courthouse",
+  "palette_seed": {
+    "sky_present": "#72A8D8",
+    "sky_past": "#DFC89B",
+    "masonry_primary": "#C2A67D",
+    "masonry_secondary": "#7A5C43",
+    "accent_metal": "#D4A74A",
+    "foliage": "#4E7A44",
+    "neon_sign": "#E07A38"
+  },
+  "theme_metadata": {
+    "architectural_theme": "prairie_courthouse",
+    "theme_label": "Prairie Courthouse Square",
+    "palette_seed": {
+      "sky_present": "#72A8D8",
+      "sky_past": "#DFC89B",
+      "masonry_primary": "#C2A67D",
+      "masonry_secondary": "#7A5C43",
+      "accent_metal": "#D4A74A",
+      "foliage": "#4E7A44",
+      "neon_sign": "#E07A38"
+    },
+    "motif_hints": [
+      "limestone_clocktower",
+      "gazebo_town_square",
+      "grain_elevator_horizon",
+      "cast_iron_streetlamps"
+    ]
+  },
+  "city_metadata": {
+    "city_name": "Wooster",
+    "state_region": "Ohio",
+    "act_title": "Act 1: The Wooster Charter Crisis",
+    "subtitle": "Gertenslager Carriage and Wagon Company (1908) & Wayne County Courthouse District",
+    "coordinates": {
+      "lat": 40.7980976,
+      "lng": -81.9397733
+    },
+    "eras": {
+      "present_year": 2026,
+      "past_year": 1908,
+      "past_years": [
+        1908
+      ]
+    },
+    "time_machine_core": {
+      "historic_brand": "TechniGraphics, Inc. Chronometer Works",
+      "flavor_text": "Salvaged 1908 chronometer calibrated for Wooster, Ohio."
+    },
+    "threatened_modern_landmark": {
+      "real_name": "Wayne County Courthouse District",
+      "glitched_name": "Wooster Inflatable Flamingo Conservatory"
+    },
+    "anchor_item_name": "1908 Wooster Brass Emblem",
+    "tour_guide_org": "Visit Wooster",
+    "architectural_theme": "prairie_courthouse",
+    "palette_seed": {
+      "sky_present": "#72A8D8",
+      "sky_past": "#DFC89B",
+      "masonry_primary": "#C2A67D",
+      "masonry_secondary": "#7A5C43",
+      "accent_metal": "#D4A74A",
+      "foliage": "#4E7A44",
+      "neon_sign": "#E07A38"
+    },
+    "motif_hints": [
+      "limestone_clocktower",
+      "gazebo_town_square",
+      "grain_elevator_horizon",
+      "cast_iron_streetlamps"
+    ]
+  },
+  "acts": [
+    {
+      "act_id": "act_1",
+      "act_number": 1,
+      "title": "Act 1: The Wooster Charter Crisis",
+      "subtitle": "Gertenslager Carriage and Wagon Company (1908) & Wayne County Courthouse District",
+      "default_screen": "present_plaza",
+      "available_eras": [
+        2026,
+        1908
+      ],
+      "screens": [
+        "present_plaza",
+        "present_alley",
+        "past_hub",
+        "past_alley"
+      ],
+      "completion_flag": "TIMELINE_RESTORED",
+      "next_act_id": null,
+      "locked": false
+    }
+  ],
+  "screens": [
+    {
+      "screen_id": "present_plaza",
+      "era": 2026,
+      "short_label": "2026 Plaza",
+      "title": "Downtown Wooster Plaza (2026)",
+      "subtitle": "Downtown Wooster, Ohio \u2014 Landmark Watch: Wayne County Courthouse District",
+      "bg_asset": null,
+      "map_node_id": "node_present_plaza",
+      "sam_default": {
+        "x": 224,
+        "y": 356
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_alley",
+          "target_screen": "present_alley",
+          "label": "Walk to Daily Record Alley",
+          "x": 822,
+          "y": 320,
+          "w": 116,
+          "h": 52,
+          "stand_x": 800,
+          "stand_y": 356
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Chrono-Booth (TechniGraphics, Inc. Chronometer Works)",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "tour_guide",
+          "name": "Visit Wooster Tour Guide",
+          "sprite": "tour_guide",
+          "interaction": "tour_guide",
+          "x": 334,
+          "y": 232,
+          "w": 64,
+          "h": 115,
+          "stand_x": 304,
+          "stand_y": 352
+        },
+        {
+          "entity_id": "kiosk",
+          "name": "MADE IN WOOSTER: TECHNIGRAPHICS, INC. Kiosk",
+          "sprite": "kiosk",
+          "interaction": "kiosk",
+          "x": 438,
+          "y": 210,
+          "w": 138,
+          "h": 134,
+          "stand_x": 507,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "archive_lockbox",
+          "name": "Wooster Estate Archive Lockbox",
+          "sprite": "archive_lockbox",
+          "interaction": "archive_lockbox",
+          "x": 682,
+          "y": 298,
+          "w": 66,
+          "h": 50,
+          "stand_x": 650,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "buckeye_tree",
+          "name": "Giant Ohio Buckeye Tree",
+          "sprite": "buckeye_tree",
+          "interaction": "buckeye_tree",
+          "x": 632,
+          "y": 162,
+          "w": 168,
+          "h": 184,
+          "stand_x": 608,
+          "stand_y": 354,
+          "state_overrides": {
+            "WORLD_TREE_MOVED": {
+              "x": 168,
+              "w": 156,
+              "stand_x": 246
+            }
+          }
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "present_alley",
+      "era": 2026,
+      "short_label": "2026 Alley",
+      "title": "Daily Record & Historic Alley (2026)",
+      "subtitle": "Downtown Wooster \u2014 Record Since 1895",
+      "bg_asset": null,
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 212,
+        "y": 360
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_plaza",
+          "target_screen": "present_plaza",
+          "label": "Back to Downtown Wooster Plaza",
+          "x": 20,
+          "y": 344,
+          "w": 126,
+          "h": 50,
+          "stand_x": 170,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "historic_menu",
+          "name": "Framed Historic Notice (1895)",
+          "sprite": "historic_menu",
+          "interaction": "historic_menu",
+          "x": 760,
+          "y": 120,
+          "w": 122,
+          "h": 94,
+          "stand_x": 734,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shadowbox",
+          "name": "Rusted 1908 Shadowbox",
+          "sprite": "shadowbox",
+          "interaction": "shadowbox",
+          "x": 274,
+          "y": 184,
+          "w": 112,
+          "h": 98,
+          "stand_x": 330,
+          "stand_y": 348
+        },
+        {
+          "entity_id": "maintenance_cart",
+          "name": "Street Maintenance Cart",
+          "sprite": "maintenance_cart",
+          "interaction": "maintenance_cart",
+          "x": 560,
+          "y": 262,
+          "w": 136,
+          "h": 88,
+          "stand_x": 530,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_hub",
+      "era": 1908,
+      "short_label": "1908 Hub",
+      "title": "Gertenslager Carriage and Wagon Company (1908)",
+      "subtitle": "Historic Wooster \u2014 Charter Signing Crisis",
+      "bg_asset": null,
+      "map_node_id": "node_past_hub",
+      "sam_default": {
+        "x": 292,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_alley",
+          "target_screen": "past_alley",
+          "label": "Walk to 1908 Back Alley",
+          "x": 832,
+          "y": 348,
+          "w": 112,
+          "h": 48,
+          "stand_x": 814,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Return to 2026 Plaza",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 16,
+          "y": 208,
+          "w": 80,
+          "h": 140,
+          "stand_x": 112,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shop_rag",
+          "name": "Oily Shop Rag",
+          "sprite": "shop_rag",
+          "interaction": "shop_rag",
+          "x": 114,
+          "y": 298,
+          "w": 48,
+          "h": 36,
+          "stand_x": 138,
+          "stand_y": 348,
+          "visible_if": "!HAS_TOOK_RAG"
+        },
+        {
+          "entity_id": "mechanic",
+          "name": "Wooster Master Mechanic",
+          "sprite": "mechanic",
+          "interaction": "mechanic",
+          "x": 186,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 218,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "hupmobile",
+          "name": "1908 Touring Carriage",
+          "sprite": "hupmobile",
+          "interaction": "hupmobile",
+          "x": 332,
+          "y": 238,
+          "w": 184,
+          "h": 102,
+          "stand_x": 422,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "x": 352,
+              "stand_x": 444
+            }
+          }
+        },
+        {
+          "entity_id": "george_halas",
+          "name": "Board Treasurer",
+          "sprite": "george_halas",
+          "interaction": "george_halas",
+          "x": 536,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 568,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "jim_thorpe",
+          "name": "Chief Delegate",
+          "sprite": "jim_thorpe",
+          "interaction": "jim_thorpe",
+          "x": 676,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 708,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "ralph_hay",
+          "name": "Wooster Civic Chair",
+          "sprite": "ralph_hay",
+          "interaction": "ralph_hay",
+          "x": 746,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 778,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "diebold_safe",
+          "name": "Wooster Iron Safe",
+          "sprite": "diebold_safe",
+          "interaction": "diebold_safe",
+          "x": 824,
+          "y": 204,
+          "w": 114,
+          "h": 132,
+          "stand_x": 804,
+          "stand_y": 352
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_alley",
+      "era": 1908,
+      "short_label": "1908 Alley",
+      "title": "Daily Record Back Alley (1908)",
+      "subtitle": "Historic Wooster Service Corridor",
+      "bg_asset": null,
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 248,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_hub",
+          "target_screen": "past_hub",
+          "label": "Back to Gertenslager Carriage and Wagon Company",
+          "x": 18,
+          "y": 344,
+          "w": 122,
+          "h": 50,
+          "stand_x": 162,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "speakeasy_door",
+          "name": "Daily Record Back Door",
+          "sprite": "speakeasy_door",
+          "interaction": "speakeasy_door",
+          "x": 136,
+          "y": 162,
+          "w": 86,
+          "h": 174,
+          "stand_x": 244,
+          "stand_y": 350
+        },
+        {
+          "entity_id": "mop_pail",
+          "name": "Empty Tin Mop Pail",
+          "sprite": "mop_pail",
+          "interaction": "mop_pail",
+          "x": 258,
+          "y": 292,
+          "w": 52,
+          "h": 52,
+          "stand_x": 284,
+          "stand_y": 352,
+          "visible_if": "!HAS_TOOK_PAIL"
+        },
+        {
+          "entity_id": "muddy_plate",
+          "name": "Muddy Brass Plate",
+          "sprite": "muddy_plate",
+          "interaction": "muddy_plate",
+          "x": 562,
+          "y": 334,
+          "w": 64,
+          "h": 38,
+          "stand_x": 540,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "parks_worker",
+          "name": "Wooster Parks Worker",
+          "sprite": "parks_worker",
+          "interaction": "parks_worker",
+          "x": 720,
+          "y": 228,
+          "w": 64,
+          "h": 115,
+          "stand_x": 696,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    }
+  ],
+  "map_nodes": [
+    {
+      "node_id": "node_present_plaza",
+      "label": "Downtown Wooster\u2026",
+      "district": "Downtown Wooster",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_plaza"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Civic plaza anchor housing Sam's Chrono-Booth, TechniGraphics, Inc. kiosk, and Wooster's estate lockbox.",
+      "x": 324.8,
+      "y": 243.4
+    },
+    {
+      "node_id": "node_historic_alley",
+      "label": "Daily Record",
+      "district": "Downtown Wooster",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_alley",
+        "1908": "past_alley"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!FLAG_REFRESHMENTS_DELIVERED",
+      "restored_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "description": "Historic Wooster landmark (1895) connecting 2026 lore to 1908.",
+      "x": 450.8,
+      "y": 251.0
+    },
+    {
+      "node_id": "node_past_hub",
+      "label": "Gertenslager\u2026",
+      "district": "1908 Civic Site",
+      "act_number": 1,
+      "era_screens": {
+        "1908": "past_hub"
+      },
+      "unlock_flag": "CHRONO_UNLOCKED",
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Established in 1908, Gertenslager Carriage and Wagon Company marks a pivotal 1870\u20131945 civic milestone in Wooster.",
+      "x": 628.5,
+      "y": 230.4
+    }
+  ],
+  "history_cards": [
+    {
+      "card_id": "card_act1_1",
+      "act_number": 1,
+      "year": 1877,
+      "title": "Wayne County Courthouse District",
+      "landmark": "Wayne County Courthouse District (Wooster, Ohio)",
+      "summary": "The Wayne County Courthouse is located in Wooster, Ohio and was constructed to Thomas Boyd's design from 1877 to 1879. The building is designed in classic Second Empire style and is composed of sandstone. The architect originally...",
+      "fun_fact": "Documented Wooster heritage (1877).",
+      "source_url": "https://en.wikipedia.org/wiki/Wayne_County_Courthouse_District",
+      "unlock_flag": "TIMELINE_RESTORED"
+    },
+    {
+      "card_id": "card_act1_2",
+      "act_number": 1,
+      "year": 1908,
+      "title": "Gertenslager Carriage and Wagon Company",
+      "landmark": "Gertenslager Carriage and Wagon Company (Wooster, Ohio)",
+      "summary": "Established in 1908, Gertenslager Carriage and Wagon Company marks a pivotal 1870\u20131945 civic milestone in Wooster.",
+      "fun_fact": "Documented Wooster heritage (1908).",
+      "source_url": "https://www.wikidata.org/wiki/Q138765769",
+      "unlock_flag": "VISITED_PAST_HUB"
+    },
+    {
+      "card_id": "card_act1_3",
+      "act_number": 1,
+      "year": 1982,
+      "title": "TechniGraphics, Inc. \u2014 precision industrial equipment",
+      "landmark": "TechniGraphics, Inc. \u2014 precision industrial equipment (Wooster, Ohio)",
+      "summary": "TechniGraphics, Inc. was a multinational company with its headquarters in Wooster, Ohio, US. It was involved in geospatial and engineering services. In November 2010, the company was acquired by CACI International Inc.",
+      "fun_fact": "Documented Wooster heritage (1982).",
+      "source_url": "https://en.wikipedia.org/wiki/TechniGraphics",
+      "unlock_flag": "FLAG_SEATING_FIXED"
+    },
+    {
+      "card_id": "card_act1_4",
+      "act_number": 1,
+      "year": 1895,
+      "title": "Daily Record",
+      "landmark": "Daily Record (Wooster, Ohio)",
+      "summary": "Historic local newspaper 'Daily Record' archiving early Wooster business advertisements and civic notices.",
+      "fun_fact": "Documented Wooster heritage (1895).",
+      "source_url": "https://www.wikidata.org/wiki/Q56236893",
+      "unlock_flag": "VISITED_PRESENT_ALLEY"
+    },
+    {
+      "card_id": "card_act1_5",
+      "act_number": 1,
+      "year": 1808,
+      "title": "19th-Century Wooster Surveyor Marker & Ohio Buckeye Tree",
+      "landmark": "19th-Century Wooster Surveyor Marker & Ohio Buckeye Tree (Wooster, Ohio)",
+      "summary": "Fallback 19th-century brass surveyor marker (1808) entangled beneath a native Ohio Buckeye Tree.",
+      "fun_fact": "Documented Wooster heritage (1808).",
+      "source_url": "https://en.wikipedia.org/wiki/Wooster%2C_Ohio",
+      "unlock_flag": "KNOWS_SAFE_COMBO"
+    },
+    {
+      "card_id": "card_act1_6",
+      "act_number": 1,
+      "year": 1866,
+      "title": "College of Wooster",
+      "landmark": "College of Wooster (Wooster, Ohio)",
+      "summary": "The College of Wooster is a private liberal arts college in Wooster, Ohio, United States. Founded in 1866 by the Presbyterian Church as the University of Wooster, it has been officially non-sectarian since 1969. From its creation, the...",
+      "fun_fact": "Documented Wooster heritage (1866).",
+      "source_url": "https://en.wikipedia.org/wiki/College_of_Wooster",
+      "unlock_flag": "VISITED_PRESENT_PLAZA"
+    }
+  ],
+  "templates": {
+    "FOUNDING_EVENT_NODE": {
+      "template_type": "HUB_CRISIS_RULE_OF_THREE",
+      "screen_id": "past_hub",
+      "present_counterpart_screen_id": "present_plaza",
+      "historical_payload": {
+        "event_date": "September 17, 1908",
+        "venue_name": "Gertenslager Carriage and Wagon Company",
+        "modern_site_name": "Downtown Wooster Plaza",
+        "host_npc": {
+          "id": "npc_ralph_hay",
+          "name": "Wooster Civic Chair",
+          "role": "Event Organizer",
+          "personality_tags": [
+            "frantic",
+            "proud"
+          ]
+        },
+        "vip_npcs": [
+          {
+            "id": "npc_jim_thorpe",
+            "name": "Chief Delegate",
+            "role": "Keynote Signer",
+            "personality_tags": [
+              "deadpan",
+              "thirsty"
+            ]
+          },
+          {
+            "id": "npc_george_halas",
+            "name": "Board Treasurer",
+            "role": "Charter Witness",
+            "personality_tags": [
+              "intense"
+            ]
+          }
+        ],
+        "locked_container": {
+          "object_id": "obj_diebold_safe",
+          "name": "Wooster Iron Safe",
+          "local_connection": "Historic vault in Wooster, Ohio",
+          "contents_item_id": "item_blank_charter",
+          "combination_code": "18-08-08",
+          "combination_digits": [
+            18,
+            8,
+            8
+          ],
+          "combination_lore": "1808 (Wooster founded) & 1908 (Gertenslager Carriage and Wagon Company)"
+        }
+      },
+      "win_conditions": {
+        "required_flags": [
+          "FLAG_SEATING_FIXED",
+          "FLAG_REFRESHMENTS_DELIVERED",
+          "FLAG_CHARTER_RETRIEVED"
+        ],
+        "on_complete_event": "trigger_act1_climax_restore_timeline"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "template_type": "PRESENT_TO_PAST_MECHANICAL_TRANSFER",
+      "resolves_flag": "FLAG_SEATING_FIXED",
+      "historical_payload": {
+        "broken_prop_past": {
+          "object_id": "obj_hupmobile_1920",
+          "name": "1908 Touring Carriage",
+          "problem_description": "Seized front axle jammed in the doorway."
+        },
+        "mechanic_npc_id": "npc_showroom_mechanic",
+        "mechanic_name": "Wooster Master Mechanic",
+        "local_manufacturer": {
+          "company_name": "TechniGraphics, Inc.",
+          "founding_city_year": 1982,
+          "founder_name": "TechniGraphics, Inc. Engineers",
+          "kiosk_label": "MADE IN WOOSTER: TECHNIGRAPHICS, INC."
+        },
+        "required_items": [
+          {
+            "item_id": "item_timken_bearing",
+            "display_name": "TechniGraphics, Inc. Precision Industrial Equipment",
+            "found_era": "present",
+            "found_location_id": "obj_made_in_canton_kiosk"
+          },
+          {
+            "item_id": "item_timken_grease",
+            "display_name": "Heavy Machine Grease",
+            "found_era": "present",
+            "found_location_id": "obj_alley_maintenance_cart"
+          }
+        ],
+        "combined_item": {
+          "item_id": "item_greased_bearing",
+          "display_name": "Greased Precision Industrial Equipment"
+        }
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "template_type": "FUTURE_LORE_TO_PAST_PASSWORD",
+      "resolves_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "historical_payload": {
+        "business_name": "Daily Record",
+        "established_year": 1895,
+        "street_address": "Downtown Wooster",
+        "era_obstacle": "Historic Alley Gatekeeper (1908)",
+        "present_clue_object": {
+          "object_id": "obj_framed_historic_menu",
+          "clue_text": "1908 Local Lore: Regulars whispered 'Wooster Daily Sarsaparilla' at the alley door for a cold tin pail of Wooster brew.",
+          "unlocks_knowledge_flag": "KNOWS_SPEAKEASY_PASSWORD"
+        },
+        "past_gatekeeper": {
+          "npc_id": "npc_benders_bartender",
+          "name": "Alley Bartender",
+          "correct_password": "Wooster Daily Sarsaparilla",
+          "required_container_item_id": "item_empty_mop_pail",
+          "reward_item_id": "item_beer_pail",
+          "reward_display_name": "Pail of Wooster Brew"
+        }
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "template_type": "PAST_ACTION_TO_PRESENT_ENV_CHANGE",
+      "resolves_flag": "FLAG_CHARTER_RETRIEVED",
+      "historical_payload": {
+        "city_founder": {
+          "name": "Wooster Town Surveyor",
+          "founding_year": 1808,
+          "occupation": "City Founder"
+        },
+        "regional_tree_species": "Ohio Buckeye Tree",
+        "present_blocked_prop": {
+          "object_id": "obj_archive_lockbox",
+          "name": "Wooster Estate Archive Lockbox",
+          "blocker_description": "Crushed shut by 100-year-old Ohio Buckeye Tree roots.",
+          "unblocked_clue_flag": "KNOWS_SAFE_COMBO"
+        },
+        "past_trigger_objects": {
+          "dirty_object_id": "obj_muddy_plate",
+          "cleaning_item_id": "item_oily_shop_rag",
+          "revealed_object_name": "1808 Wooster Town Surveyor Survey Marker",
+          "worker_npc_id": "npc_parks_worker",
+          "worker_name": "Wooster Parks Worker"
+        }
+      }
+    }
+  },
+  "items": {
+    "item_quarter": {
+      "id": "item_quarter",
+      "name": "Pocket Quarter",
+      "icon": "\ud83e\ude99",
+      "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
+    },
+    "item_timken_grease": {
+      "id": "item_timken_grease",
+      "name": "Heavy Machine Grease",
+      "icon": "\ud83d\udee2\ufe0f",
+      "desc": "Industrial lubricant used across Wooster's historic workshops."
+    },
+    "item_hupmobile_emblem": {
+      "id": "item_hupmobile_emblem",
+      "name": "1908 Wooster Brass Emblem",
+      "icon": "\ud83d\udee1\ufe0f",
+      "desc": "Original 1908 brass emblem. Locks Sam's Chrono-Booth onto 1908."
+    },
+    "item_timken_bearing": {
+      "id": "item_timken_bearing",
+      "name": "TechniGraphics, Inc. Precision Industrial Equipment",
+      "icon": "\u2699\ufe0f",
+      "desc": "Souvenir precision industrial equipment crafted by TechniGraphics, Inc. in Wooster. Needs grease."
+    },
+    "item_greased_bearing": {
+      "id": "item_greased_bearing",
+      "name": "Greased Precision Industrial Equipment",
+      "icon": "\u2728",
+      "desc": "Lubricated TechniGraphics, Inc. part ready for the 1908 carriage axle."
+    },
+    "item_oily_shop_rag": {
+      "id": "item_oily_shop_rag",
+      "name": "Oily Shop Rag",
+      "icon": "\ud83e\uddfb",
+      "desc": "Wipes century-old mud off buried brass survey markers."
+    },
+    "item_empty_mop_pail": {
+      "id": "item_empty_mop_pail",
+      "name": "Empty Tin Mop Pail",
+      "icon": "\ud83e\udea3",
+      "desc": "Clean tin pail from Daily Record's 1908 alley."
+    },
+    "item_beer_pail": {
+      "id": "item_beer_pail",
+      "name": "Pail of Wooster Brew",
+      "icon": "\ud83c\udf7a",
+      "desc": "Ice-cold local refreshment from Daily Record."
+    },
+    "item_blank_charter": {
+      "id": "item_blank_charter",
+      "name": "Wooster Historic Charter",
+      "icon": "\ud83d\udcdc",
+      "desc": "Official 1908 civic charter locked inside the Wooster Iron Safe."
+    }
+  },
+  "dialogue": {
+    "intro_banner": "SPARK! Your TechniGraphics, Inc. Chronometer Works Chrono-Booth hiccups, and all across Wooster the Wayne County Courthouse District flickers into 'Wooster Inflatable Flamingo Conservatory'!",
+    "showroom_intro": [
+      {
+        "speaker": "Wooster Civic Chair",
+        "text": "Don't leave! We are moments away from signing Wooster's 1908 charter at Gertenslager Carriage and Wagon Company, and I've already licked the pen!"
+      },
+      {
+        "speaker": "Board Treasurer",
+        "text": "The touring carriage is wedged in the doorway, so there's nowhere to sit and nowhere to sulk!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "It's hotter than a blacksmith's socks in here, so fetch us a cold pail from the back alley and crack that iron safe!"
+      }
+    ],
+    "tour_guide": {
+      "glitched": "Help! My Visit Wooster guide says Wayne County Courthouse District is now 'Wooster Inflatable Flamingo Conservatory'! Check Daily Record Alley for a 1908 emblem to lock your Chrono-Booth!",
+      "restored": "Amazing! Wayne County Courthouse District is back on the Wooster skyline, without a single squeaky flamingo!"
+    },
+    "ralph_hay": {
+      "greeting_default": "Quick, traveler! Help save Wooster's 1908 charter meeting at Gertenslager Carriage and Wagon Company before history asks for a refund!",
+      "greeting_progress": "Splendid headway! Clear the last few snags and we can sign that charter!",
+      "options": [
+        {
+          "id": "nfl_name",
+          "label": "Why is Wayne County Courthouse District flickering in 2026?",
+          "lines": [
+            {
+              "speaker": "Wooster Civic Chair",
+              "text": "If this 1908 charter flops, Wooster's timeline unravels like a bargain sweater! Grab that oily shop rag off the counter if it helps!"
+            }
+          ]
+        },
+        {
+          "id": "hupmobile",
+          "hide_if": "FLAG_SEATING_FIXED",
+          "label": "Why is the touring carriage jammed in the doorway?",
+          "lines": [
+            {
+              "speaker": "Wooster Civic Chair",
+              "text": "Busted axle! Only a greased piece of precision industrial equipment from TechniGraphics, Inc. can free our seating!"
+            }
+          ]
+        },
+        {
+          "id": "safe",
+          "hide_if": "FLAG_CHARTER_RETRIEVED",
+          "label": "What's the safe combination?",
+          "lines": [
+            {
+              "speaker": "Wooster Civic Chair",
+              "text": "It's based on Wooster's 1808 founding and 1908, and the backup ledger is in my estate lockbox by the plaza!"
+            }
+          ]
+        },
+        {
+          "id": "refreshments",
+          "hide_if": "FLAG_REFRESHMENTS_DELIVERED",
+          "label": "Where can we find cold refreshments?",
+          "lines": [
+            {
+              "speaker": "Wooster Civic Chair",
+              "text": "Try the back alley door at Daily Record, provided you know their secret 1908 password! I'd tell you, but I was sworn to thirst."
+            }
+          ]
+        }
+      ]
+    },
+    "jim_thorpe": {
+      "before_beer": "Bring me a cold tin pail from Daily Record Alley and I'll stay for the vote, scout's honor!",
+      "on_beer": "Now THAT tastes like genuine 'Wooster Daily Sarsaparilla'! We're staying, and my mustache agrees!",
+      "after_beer": "Ahh, refreshing! Now pop that iron safe before I get thirsty again!"
+    },
+    "george_halas": {
+      "before_car": "Fix that jammed touring carriage so we have proper running-board seating! My knees refuse to vote standing up.",
+      "after_car": "Now THIS is executive seating! Bring out the charter and nobody wake me if it's long!"
+    },
+    "mechanic": {
+      "before_fix": "Bring me a greased piece of precision industrial equipment from TechniGraphics, Inc.! Yelling at the carriage has stopped working.",
+      "need_grease": "Genuine TechniGraphics, Inc. craftsmanship! Now slather that precision industrial equipment in heavy machine grease, and don't be shy.",
+      "on_fix": "Fits like a dream, and a greasy one! Rolling the carriage inside!"
+    },
+    "bartender": {
+      "no_password": "Back-alley rule, kid: no secret password, no pour. Puppy eyes don't count.",
+      "need_pail": "So you know 'Wooster Daily Sarsaparilla'! Bring me an empty tin pail, 'cause I ain't pouring it in your hat.",
+      "on_pour": "One cold tin pail coming up! Keep it discreet, and try not to slosh.",
+      "after_pour": "Good luck over at Gertenslager Carriage and Wagon Company, kid. Tell 'em the pail has a deposit."
+    },
+    "parks_worker": {
+      "before_pin": "City orders: this Ohio Buckeye Tree sapling goes right here in the alley patch. I don't argue with forms in triplicate.",
+      "on_pin": "WHOA! That's Wooster Town Surveyor's 1808 survey marker (Wooster Surveyor Marker)! I'm replanting this sapling across the alley right away!",
+      "after_pin": "Safely replanted across the alley! The little fella likes the view better already."
+    },
+    "victory": [
+      {
+        "speaker": "Sam",
+        "text": "One official Wooster Charter, fresh out of the Wooster Iron Safe and still crisp!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "Signed and sealed! Wayne County Courthouse District and Wooster's 1908 timeline are saved, and the flamingos have been deflated!"
+      }
+    ]
+  },
+  "act2_hook": "CHRONOMETER ALERT: NEW TEMPORAL ANOMALY DETECTED IN WOOSTER, OHIO!"
+}

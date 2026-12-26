@@ -1,0 +1,926 @@
+{
+  "$schema": "./schema-v2.json",
+  "schema_version": 2,
+  "pack_id": "us_oh_alliance",
+  "architectural_theme": "rust_belt_brick",
+  "palette_seed": {
+    "sky_present": "#6D8BA6",
+    "sky_past": "#C9B08B",
+    "masonry_primary": "#8B4535",
+    "masonry_secondary": "#5E3A32",
+    "accent_metal": "#B8860B",
+    "foliage": "#3B6E4C",
+    "neon_sign": "#E85D3F"
+  },
+  "theme_metadata": {
+    "architectural_theme": "rust_belt_brick",
+    "theme_label": "Rust Belt Brick & Steel",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "city_metadata": {
+    "city_name": "Alliance",
+    "state_region": "Ohio",
+    "act_title": "Act 1: The Alliance Charter Crisis",
+    "subtitle": "Glamorgan Castle (1904) & Eagles Building-Strand Theater",
+    "coordinates": {
+      "lat": 40.9153362,
+      "lng": -81.1059309
+    },
+    "eras": {
+      "present_year": 2026,
+      "past_year": 1904,
+      "past_years": [
+        1904
+      ]
+    },
+    "time_machine_core": {
+      "historic_brand": "The Genie Company Chronometer Works",
+      "flavor_text": "Salvaged 1904 chronometer calibrated for Alliance, Ohio."
+    },
+    "threatened_modern_landmark": {
+      "real_name": "Eagles Building-Strand Theater",
+      "glitched_name": "Alliance Competitive Origami Dome"
+    },
+    "anchor_item_name": "1904 Alliance Brass Emblem",
+    "tour_guide_org": "Visit Alliance",
+    "architectural_theme": "rust_belt_brick",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "acts": [
+    {
+      "act_id": "act_1",
+      "act_number": 1,
+      "title": "Act 1: The Alliance Charter Crisis",
+      "subtitle": "Glamorgan Castle (1904) & Eagles Building-Strand Theater",
+      "default_screen": "present_plaza",
+      "available_eras": [
+        2026,
+        1904
+      ],
+      "screens": [
+        "present_plaza",
+        "present_alley",
+        "past_hub",
+        "past_alley"
+      ],
+      "completion_flag": "TIMELINE_RESTORED",
+      "next_act_id": null,
+      "locked": false
+    }
+  ],
+  "screens": [
+    {
+      "screen_id": "present_plaza",
+      "era": 2026,
+      "short_label": "2026 Plaza",
+      "title": "Downtown Alliance Plaza (2026)",
+      "subtitle": "Downtown Alliance, Ohio \u2014 Landmark Watch: Eagles Building-Strand Theater",
+      "bg_asset": null,
+      "map_node_id": "node_present_plaza",
+      "sam_default": {
+        "x": 224,
+        "y": 356
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_alley",
+          "target_screen": "present_alley",
+          "label": "Walk to The Alliance Review Alley",
+          "x": 822,
+          "y": 320,
+          "w": 116,
+          "h": 52,
+          "stand_x": 800,
+          "stand_y": 356
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Chrono-Booth (The Genie Company Chronometer Works)",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 38,
+          "y": 196,
+          "w": 92,
+          "h": 156,
+          "stand_x": 150,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "tour_guide",
+          "name": "Visit Alliance Tour Guide",
+          "sprite": "tour_guide",
+          "interaction": "tour_guide",
+          "x": 334,
+          "y": 232,
+          "w": 64,
+          "h": 115,
+          "stand_x": 304,
+          "stand_y": 352
+        },
+        {
+          "entity_id": "kiosk",
+          "name": "MADE IN ALLIANCE: THE GENIE COMPANY Kiosk",
+          "sprite": "kiosk",
+          "interaction": "kiosk",
+          "x": 438,
+          "y": 210,
+          "w": 138,
+          "h": 134,
+          "stand_x": 507,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "archive_lockbox",
+          "name": "Alliance Estate Archive Lockbox",
+          "sprite": "archive_lockbox",
+          "interaction": "archive_lockbox",
+          "x": 682,
+          "y": 298,
+          "w": 66,
+          "h": 50,
+          "stand_x": 650,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "buckeye_tree",
+          "name": "Giant Ohio Buckeye Tree",
+          "sprite": "buckeye_tree",
+          "interaction": "buckeye_tree",
+          "x": 632,
+          "y": 162,
+          "w": 168,
+          "h": 184,
+          "stand_x": 608,
+          "stand_y": 354,
+          "state_overrides": {
+            "WORLD_TREE_MOVED": {
+              "x": 168,
+              "w": 156,
+              "stand_x": 246
+            }
+          }
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "present_alley",
+      "era": 2026,
+      "short_label": "2026 Alley",
+      "title": "The Alliance Review & Historic Alley (2026)",
+      "subtitle": "Downtown Alliance \u2014 Record Since 1888",
+      "bg_asset": null,
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 212,
+        "y": 360
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_present_plaza",
+          "target_screen": "present_plaza",
+          "label": "Back to Downtown Alliance Plaza",
+          "x": 20,
+          "y": 344,
+          "w": 126,
+          "h": 50,
+          "stand_x": 170,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "historic_menu",
+          "name": "Framed Historic Notice (1888)",
+          "sprite": "historic_menu",
+          "interaction": "historic_menu",
+          "x": 760,
+          "y": 120,
+          "w": 122,
+          "h": 94,
+          "stand_x": 734,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shadowbox",
+          "name": "Rusted 1904 Shadowbox",
+          "sprite": "shadowbox",
+          "interaction": "shadowbox",
+          "x": 274,
+          "y": 184,
+          "w": 112,
+          "h": 98,
+          "stand_x": 330,
+          "stand_y": 348
+        },
+        {
+          "entity_id": "maintenance_cart",
+          "name": "Street Maintenance Cart",
+          "sprite": "maintenance_cart",
+          "interaction": "maintenance_cart",
+          "x": 560,
+          "y": 262,
+          "w": 136,
+          "h": 88,
+          "stand_x": 530,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_hub",
+      "era": 1904,
+      "short_label": "1904 Hub",
+      "title": "Glamorgan Castle (1904)",
+      "subtitle": "Historic Alliance \u2014 Charter Signing Crisis",
+      "bg_asset": null,
+      "map_node_id": "node_past_hub",
+      "sam_default": {
+        "x": 292,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_alley",
+          "target_screen": "past_alley",
+          "label": "Walk to 1904 Back Alley",
+          "x": 832,
+          "y": 348,
+          "w": 112,
+          "h": 48,
+          "stand_x": 814,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "chrono_booth",
+          "name": "Return to 2026 Plaza",
+          "sprite": "chrono_booth",
+          "interaction": "chrono_booth",
+          "x": 16,
+          "y": 208,
+          "w": 80,
+          "h": 140,
+          "stand_x": 112,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "shop_rag",
+          "name": "Oily Shop Rag",
+          "sprite": "shop_rag",
+          "interaction": "shop_rag",
+          "x": 114,
+          "y": 298,
+          "w": 48,
+          "h": 36,
+          "stand_x": 138,
+          "stand_y": 348,
+          "visible_if": "!HAS_TOOK_RAG"
+        },
+        {
+          "entity_id": "mechanic",
+          "name": "Alliance Master Mechanic",
+          "sprite": "mechanic",
+          "interaction": "mechanic",
+          "x": 186,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 218,
+          "stand_y": 354
+        },
+        {
+          "entity_id": "hupmobile",
+          "name": "1904 Touring Carriage",
+          "sprite": "hupmobile",
+          "interaction": "hupmobile",
+          "x": 332,
+          "y": 238,
+          "w": 184,
+          "h": 102,
+          "stand_x": 422,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "x": 352,
+              "stand_x": 444
+            }
+          }
+        },
+        {
+          "entity_id": "george_halas",
+          "name": "Board Treasurer",
+          "sprite": "george_halas",
+          "interaction": "george_halas",
+          "x": 536,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 568,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "jim_thorpe",
+          "name": "Chief Delegate",
+          "sprite": "jim_thorpe",
+          "interaction": "jim_thorpe",
+          "x": 676,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 708,
+          "stand_y": 356,
+          "state_overrides": {
+            "FLAG_SEATING_FIXED": {
+              "y": 216
+            }
+          }
+        },
+        {
+          "entity_id": "ralph_hay",
+          "name": "Alliance Civic Chair",
+          "sprite": "ralph_hay",
+          "interaction": "ralph_hay",
+          "x": 746,
+          "y": 224,
+          "w": 64,
+          "h": 115,
+          "stand_x": 778,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "diebold_safe",
+          "name": "Alliance Iron Safe",
+          "sprite": "diebold_safe",
+          "interaction": "diebold_safe",
+          "x": 824,
+          "y": 204,
+          "w": 114,
+          "h": 132,
+          "stand_x": 804,
+          "stand_y": 352
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    },
+    {
+      "screen_id": "past_alley",
+      "era": 1904,
+      "short_label": "1904 Alley",
+      "title": "The Alliance Review Back Alley (1904)",
+      "subtitle": "Historic Alliance Service Corridor",
+      "bg_asset": null,
+      "map_node_id": "node_historic_alley",
+      "sam_default": {
+        "x": 248,
+        "y": 358
+      },
+      "exits": [
+        {
+          "entity_id": "exit_to_past_hub",
+          "target_screen": "past_hub",
+          "label": "Back to Glamorgan Castle",
+          "x": 18,
+          "y": 344,
+          "w": 122,
+          "h": 50,
+          "stand_x": 162,
+          "stand_y": 362
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "speakeasy_door",
+          "name": "The Alliance Review Back Door",
+          "sprite": "speakeasy_door",
+          "interaction": "speakeasy_door",
+          "x": 136,
+          "y": 162,
+          "w": 86,
+          "h": 174,
+          "stand_x": 244,
+          "stand_y": 350
+        },
+        {
+          "entity_id": "mop_pail",
+          "name": "Empty Tin Mop Pail",
+          "sprite": "mop_pail",
+          "interaction": "mop_pail",
+          "x": 258,
+          "y": 292,
+          "w": 52,
+          "h": 52,
+          "stand_x": 284,
+          "stand_y": 352,
+          "visible_if": "!HAS_TOOK_PAIL"
+        },
+        {
+          "entity_id": "muddy_plate",
+          "name": "Muddy Brass Plate",
+          "sprite": "muddy_plate",
+          "interaction": "muddy_plate",
+          "x": 562,
+          "y": 334,
+          "w": 64,
+          "h": 38,
+          "stand_x": 540,
+          "stand_y": 356
+        },
+        {
+          "entity_id": "parks_worker",
+          "name": "Alliance Parks Worker",
+          "sprite": "parks_worker",
+          "interaction": "parks_worker",
+          "x": 720,
+          "y": 228,
+          "w": 64,
+          "h": 115,
+          "stand_x": 696,
+          "stand_y": 354
+        }
+      ],
+      "walk_box": {
+        "minX": 48,
+        "maxX": 912,
+        "minY": 325,
+        "maxY": 410
+      }
+    }
+  ],
+  "map_nodes": [
+    {
+      "node_id": "node_present_plaza",
+      "label": "Downtown Alliance\u2026",
+      "district": "Downtown Alliance",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_plaza"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Civic plaza anchor housing Sam's Chrono-Booth, The Genie Company kiosk, and Alliance's estate lockbox.",
+      "x": 497.7,
+      "y": 90.2
+    },
+    {
+      "node_id": "node_historic_alley",
+      "label": "The Alliance Review",
+      "district": "Downtown Alliance",
+      "act_number": 1,
+      "era_screens": {
+        "2026": "present_alley",
+        "1904": "past_alley"
+      },
+      "unlock_flag": null,
+      "glitch_flag": "!FLAG_REFRESHMENTS_DELIVERED",
+      "restored_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "description": "Historic Alliance landmark (1888) connecting 2026 lore to 1904.",
+      "x": 400.0,
+      "y": 192.0
+    },
+    {
+      "node_id": "node_past_hub",
+      "label": "Glamorgan Castle",
+      "district": "1904 Civic Site",
+      "act_number": 1,
+      "era_screens": {
+        "1904": "past_hub"
+      },
+      "unlock_flag": "CHRONO_UNLOCKED",
+      "glitch_flag": "!TIMELINE_RESTORED",
+      "restored_flag": "TIMELINE_RESTORED",
+      "description": "Established in 1904, Glamorgan Castle marks a pivotal 1870\u20131945 civic milestone in Alliance.",
+      "x": 305.6,
+      "y": 257.2
+    }
+  ],
+  "history_cards": [
+    {
+      "card_id": "card_act1_1",
+      "act_number": 1,
+      "year": 1921,
+      "title": "Eagles Building-Strand Theater",
+      "landmark": "Eagles Building-Strand Theater (Alliance, Ohio)",
+      "summary": "The Eagles Building-Strand Theater is a building built in 1921 in Alliance, Ohio, also known as the Wallace Building. It historically served as a meeting hall and as a theater. It was listed on the National Register of Historic Places in...",
+      "fun_fact": "Documented Alliance heritage (1921).",
+      "source_url": "https://en.wikipedia.org/wiki/Eagles_Building-Strand_Theater",
+      "unlock_flag": "TIMELINE_RESTORED"
+    },
+    {
+      "card_id": "card_act1_2",
+      "act_number": 1,
+      "year": 1904,
+      "title": "Glamorgan Castle",
+      "landmark": "Glamorgan Castle (Alliance, Ohio)",
+      "summary": "Established in 1904, Glamorgan Castle marks a pivotal 1870\u20131945 civic milestone in Alliance.",
+      "fun_fact": "Documented Alliance heritage (1904).",
+      "source_url": "https://www.wikidata.org/wiki/Q137008760",
+      "unlock_flag": "VISITED_PAST_HUB"
+    },
+    {
+      "card_id": "card_act1_3",
+      "act_number": 1,
+      "year": 1923,
+      "title": "The Genie Company \u2014 precision industrial equipment",
+      "landmark": "The Genie Company \u2014 precision industrial equipment (Alliance, Ohio)",
+      "summary": "GMI Holdings Inc. is an American manufacturer of garage door openers & related accessories. It was founded in 1923 as the Alliance Manufacturing Company, located in Alliance, Ohio. At the time the company produced a broad line of...",
+      "fun_fact": "Documented Alliance heritage (1923).",
+      "source_url": "https://en.wikipedia.org/wiki/The_Genie_Company",
+      "unlock_flag": "FLAG_SEATING_FIXED"
+    },
+    {
+      "card_id": "card_act1_4",
+      "act_number": 1,
+      "year": 1888,
+      "title": "The Alliance Review",
+      "landmark": "The Alliance Review (Alliance, Ohio)",
+      "summary": "Historic local newspaper 'The Alliance Review' archiving early Alliance business advertisements and civic notices.",
+      "fun_fact": "Documented Alliance heritage (1888).",
+      "source_url": "https://en.wikipedia.org/wiki/The_Alliance_Review",
+      "unlock_flag": "VISITED_PRESENT_ALLEY"
+    },
+    {
+      "card_id": "card_act1_5",
+      "act_number": 1,
+      "year": 1854,
+      "title": "19th-Century Alliance Surveyor Marker & Ohio Buckeye Tree",
+      "landmark": "19th-Century Alliance Surveyor Marker & Ohio Buckeye Tree (Alliance, Ohio)",
+      "summary": "Fallback 19th-century brass surveyor marker (1854) entangled beneath a native Ohio Buckeye Tree.",
+      "fun_fact": "Documented Alliance heritage (1854).",
+      "source_url": "https://en.wikipedia.org/wiki/Alliance%2C_Ohio",
+      "unlock_flag": "KNOWS_SAFE_COMBO"
+    },
+    {
+      "card_id": "card_act1_6",
+      "act_number": 1,
+      "year": 1990,
+      "title": "Alliance",
+      "landmark": "Alliance (Alliance, Ohio)",
+      "summary": "Alliance station is an Amtrak train station in Alliance, Ohio, United States. It is served by the daily Floridian service. The station has a single side platform serving the south track of the Fort Wayne Line, with a brick shelter building.",
+      "fun_fact": "Documented Alliance heritage (1990).",
+      "source_url": "https://en.wikipedia.org/wiki/Alliance_station",
+      "unlock_flag": "VISITED_PRESENT_PLAZA"
+    }
+  ],
+  "templates": {
+    "FOUNDING_EVENT_NODE": {
+      "template_type": "HUB_CRISIS_RULE_OF_THREE",
+      "screen_id": "past_hub",
+      "present_counterpart_screen_id": "present_plaza",
+      "historical_payload": {
+        "event_date": "September 17, 1904",
+        "venue_name": "Glamorgan Castle",
+        "modern_site_name": "Downtown Alliance Plaza",
+        "host_npc": {
+          "id": "npc_ralph_hay",
+          "name": "Alliance Civic Chair",
+          "role": "Event Organizer",
+          "personality_tags": [
+            "frantic",
+            "proud"
+          ]
+        },
+        "vip_npcs": [
+          {
+            "id": "npc_jim_thorpe",
+            "name": "Chief Delegate",
+            "role": "Keynote Signer",
+            "personality_tags": [
+              "deadpan",
+              "thirsty"
+            ]
+          },
+          {
+            "id": "npc_george_halas",
+            "name": "Board Treasurer",
+            "role": "Charter Witness",
+            "personality_tags": [
+              "intense"
+            ]
+          }
+        ],
+        "locked_container": {
+          "object_id": "obj_diebold_safe",
+          "name": "Alliance Iron Safe",
+          "local_connection": "Historic vault in Alliance, Ohio",
+          "contents_item_id": "item_blank_charter",
+          "combination_code": "18-54-04",
+          "combination_digits": [
+            18,
+            54,
+            4
+          ],
+          "combination_lore": "1854 (Alliance founded) & 1904 (Glamorgan Castle)"
+        }
+      },
+      "win_conditions": {
+        "required_flags": [
+          "FLAG_SEATING_FIXED",
+          "FLAG_REFRESHMENTS_DELIVERED",
+          "FLAG_CHARTER_RETRIEVED"
+        ],
+        "on_complete_event": "trigger_act1_climax_restore_timeline"
+      }
+    },
+    "LOCAL_INVENTION_FIX": {
+      "template_type": "PRESENT_TO_PAST_MECHANICAL_TRANSFER",
+      "resolves_flag": "FLAG_SEATING_FIXED",
+      "historical_payload": {
+        "broken_prop_past": {
+          "object_id": "obj_hupmobile_1920",
+          "name": "1904 Touring Carriage",
+          "problem_description": "Seized front axle jammed in the doorway."
+        },
+        "mechanic_npc_id": "npc_showroom_mechanic",
+        "mechanic_name": "Alliance Master Mechanic",
+        "local_manufacturer": {
+          "company_name": "The Genie Company",
+          "founding_city_year": 1923,
+          "founder_name": "The Genie Company Engineers",
+          "kiosk_label": "MADE IN ALLIANCE: THE GENIE COMPANY"
+        },
+        "required_items": [
+          {
+            "item_id": "item_timken_bearing",
+            "display_name": "The Genie Company Precision Industrial Equipment",
+            "found_era": "present",
+            "found_location_id": "obj_made_in_canton_kiosk"
+          },
+          {
+            "item_id": "item_timken_grease",
+            "display_name": "Heavy Machine Grease",
+            "found_era": "present",
+            "found_location_id": "obj_alley_maintenance_cart"
+          }
+        ],
+        "combined_item": {
+          "item_id": "item_greased_bearing",
+          "display_name": "Greased Precision Industrial Equipment"
+        }
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "template_type": "FUTURE_LORE_TO_PAST_PASSWORD",
+      "resolves_flag": "FLAG_REFRESHMENTS_DELIVERED",
+      "historical_payload": {
+        "business_name": "The Alliance Review",
+        "established_year": 1888,
+        "street_address": "Downtown Alliance",
+        "era_obstacle": "Historic Alley Gatekeeper (1904)",
+        "present_clue_object": {
+          "object_id": "obj_framed_historic_menu",
+          "clue_text": "1904 Local Lore: Regulars whispered 'Alliance Review Sarsaparilla' at the alley door for a cold tin pail of Alliance brew.",
+          "unlocks_knowledge_flag": "KNOWS_SPEAKEASY_PASSWORD"
+        },
+        "past_gatekeeper": {
+          "npc_id": "npc_benders_bartender",
+          "name": "Alley Bartender",
+          "correct_password": "Alliance Review Sarsaparilla",
+          "required_container_item_id": "item_empty_mop_pail",
+          "reward_item_id": "item_beer_pail",
+          "reward_display_name": "Pail of Alliance Brew"
+        }
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "template_type": "PAST_ACTION_TO_PRESENT_ENV_CHANGE",
+      "resolves_flag": "FLAG_CHARTER_RETRIEVED",
+      "historical_payload": {
+        "city_founder": {
+          "name": "Alliance Town Surveyor",
+          "founding_year": 1854,
+          "occupation": "City Founder"
+        },
+        "regional_tree_species": "Ohio Buckeye Tree",
+        "present_blocked_prop": {
+          "object_id": "obj_archive_lockbox",
+          "name": "Alliance Estate Archive Lockbox",
+          "blocker_description": "Crushed shut by 100-year-old Ohio Buckeye Tree roots.",
+          "unblocked_clue_flag": "KNOWS_SAFE_COMBO"
+        },
+        "past_trigger_objects": {
+          "dirty_object_id": "obj_muddy_plate",
+          "cleaning_item_id": "item_oily_shop_rag",
+          "revealed_object_name": "1854 Alliance Town Surveyor Survey Marker",
+          "worker_npc_id": "npc_parks_worker",
+          "worker_name": "Alliance Parks Worker"
+        }
+      }
+    }
+  },
+  "items": {
+    "item_quarter": {
+      "id": "item_quarter",
+      "name": "Pocket Quarter",
+      "icon": "\ud83e\ude99",
+      "desc": "A trusty US quarter. Doubles as a pocket screwdriver."
+    },
+    "item_timken_grease": {
+      "id": "item_timken_grease",
+      "name": "Heavy Machine Grease",
+      "icon": "\ud83d\udee2\ufe0f",
+      "desc": "Industrial lubricant used across Alliance's historic workshops."
+    },
+    "item_hupmobile_emblem": {
+      "id": "item_hupmobile_emblem",
+      "name": "1904 Alliance Brass Emblem",
+      "icon": "\ud83d\udee1\ufe0f",
+      "desc": "Original 1904 brass emblem. Locks Sam's Chrono-Booth onto 1904."
+    },
+    "item_timken_bearing": {
+      "id": "item_timken_bearing",
+      "name": "The Genie Company Precision Industrial Equipment",
+      "icon": "\u2699\ufe0f",
+      "desc": "Souvenir precision industrial equipment crafted by The Genie Company in Alliance. Needs grease."
+    },
+    "item_greased_bearing": {
+      "id": "item_greased_bearing",
+      "name": "Greased Precision Industrial Equipment",
+      "icon": "\u2728",
+      "desc": "Lubricated The Genie Company part ready for the 1904 carriage axle."
+    },
+    "item_oily_shop_rag": {
+      "id": "item_oily_shop_rag",
+      "name": "Oily Shop Rag",
+      "icon": "\ud83e\uddfb",
+      "desc": "Wipes century-old mud off buried brass survey markers."
+    },
+    "item_empty_mop_pail": {
+      "id": "item_empty_mop_pail",
+      "name": "Empty Tin Mop Pail",
+      "icon": "\ud83e\udea3",
+      "desc": "Clean tin pail from The Alliance Review's 1904 alley."
+    },
+    "item_beer_pail": {
+      "id": "item_beer_pail",
+      "name": "Pail of Alliance Brew",
+      "icon": "\ud83c\udf7a",
+      "desc": "Ice-cold local refreshment from The Alliance Review."
+    },
+    "item_blank_charter": {
+      "id": "item_blank_charter",
+      "name": "Alliance Historic Charter",
+      "icon": "\ud83d\udcdc",
+      "desc": "Official 1904 civic charter locked inside the Alliance Iron Safe."
+    }
+  },
+  "dialogue": {
+    "intro_banner": "SPARK! Your Chrono-Booth from The Genie Company Chronometer Works hiccups! Across Alliance, Eagles Building-Strand Theater flickers into 'Alliance Competitive Origami Dome'!",
+    "showroom_intro": [
+      {
+        "speaker": "Alliance Civic Chair",
+        "text": "Don't leave! We are moments away from signing Alliance's 1904 charter at Glamorgan Castle, and I've already uncapped the good pen!"
+      },
+      {
+        "speaker": "Board Treasurer",
+        "text": "The touring carriage is wedged in the doorway, so there's nowhere to sit! We tried standing importantly, but our knees filed a complaint."
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "And it's sweltering in here! Fetch us a cold pail from the back alley and crack that iron safe before we melt into history."
+      }
+    ],
+    "tour_guide": {
+      "glitched": "Help! My Visit Alliance guide says Eagles Building-Strand Theater is now 'Alliance Competitive Origami Dome'! Check The Alliance Review Alley for a 1904 emblem to lock your Chrono-Booth!",
+      "restored": "Amazing! Eagles Building-Strand Theater is back on the Alliance skyline, without a single crease!"
+    },
+    "ralph_hay": {
+      "greeting_default": "Quick, traveler! Help save Alliance's 1904 charter meeting at Glamorgan Castle before history asks for a rain check!",
+      "greeting_progress": "Great headway! Clear the last few snags and we'll sign that charter with a flourish!",
+      "options": [
+        {
+          "id": "nfl_name",
+          "label": "Why is Eagles Building-Strand Theater flickering in 2026?",
+          "lines": [
+            {
+              "speaker": "Alliance Civic Chair",
+              "text": "If this 1904 charter flops, Alliance's timeline unravels like a cheap sweater! Grab that oily shop rag off the counter if it helps."
+            }
+          ]
+        },
+        {
+          "id": "hupmobile",
+          "hide_if": "FLAG_SEATING_FIXED",
+          "label": "Why is the touring carriage jammed in the doorway?",
+          "lines": [
+            {
+              "speaker": "Alliance Civic Chair",
+              "text": "Busted axle! Only a greased hunk of precision industrial equipment from The Genie Company can free our seating."
+            }
+          ]
+        },
+        {
+          "id": "safe",
+          "hide_if": "FLAG_CHARTER_RETRIEVED",
+          "label": "What's the safe combination?",
+          "lines": [
+            {
+              "speaker": "Alliance Civic Chair",
+              "text": "It's based on Alliance's 1854 founding and 1904! The backup ledger's in my estate lockbox by the plaza, in case my memory takes lunch."
+            }
+          ]
+        },
+        {
+          "id": "refreshments",
+          "hide_if": "FLAG_REFRESHMENTS_DELIVERED",
+          "label": "Where can we find cold refreshments?",
+          "lines": [
+            {
+              "speaker": "Alliance Civic Chair",
+              "text": "Try the back alley door at The Alliance Review, if you know their secret 1904 password. I'd tell you, but they'd cancel my subscription!"
+            }
+          ]
+        }
+      ]
+    },
+    "jim_thorpe": {
+      "before_beer": "Bring me a cold tin pail from The Alliance Review Alley and I'll stay for the vote. Otherwise, my thirst and I are leaving together!",
+      "on_beer": "Now THAT tastes like genuine 'Alliance Review Sarsaparilla'! We're staying, and my mustache concurs!",
+      "after_beer": "Refreshing! Now pop that iron safe while I'm still feeling agreeable!"
+    },
+    "george_halas": {
+      "before_car": "Unjam that touring carriage so we have proper running-board seating! My legs weren't built for this much history.",
+      "after_car": "Now this is executive seating! Bring out the charter before I get comfortable enough to nap!"
+    },
+    "mechanic": {
+      "before_fix": "Bring me a greased hunk of precision industrial equipment from The Genie Company, and I'll have this buggy behaving!",
+      "need_grease": "Genuine The Genie Company craftsmanship! But slather that precision industrial equipment in heavy machine grease first, or it'll squeal like a piglet.",
+      "on_fix": "Fits like a dream! Rolling the carriage inside, so mind your toes!"
+    },
+    "bartender": {
+      "no_password": "Back-alley rule, kid: no secret password, no pour. Not even if you make the puppy eyes.",
+      "need_pail": "So you know 'Alliance Review Sarsaparilla'! Bring me an empty tin pail, since pouring into your hands never ends well.",
+      "on_pour": "One cold tin pail coming up! Keep it discreet, and no slurping till you're round the corner.",
+      "after_pour": "Good luck over at Glamorgan Castle, kid. You never saw me, but you're welcome."
+    },
+    "parks_worker": {
+      "before_pin": "City orders: this Ohio Buckeye Tree sapling gets planted right here in the alley patch. The shovel and I have our instructions.",
+      "on_pin": "WHOA! That's Alliance Town Surveyor's 1854 survey marker (Alliance Surveyor Marker)! This sapling's moving across the alley, pronto!",
+      "after_pin": "Safely replanted across the alley! The little fella says he likes the view better anyhow."
+    },
+    "victory": [
+      {
+        "speaker": "Sam",
+        "text": "One official Alliance Charter, fresh from the Alliance Iron Safe and still crisp!"
+      },
+      {
+        "speaker": "Chief Delegate",
+        "text": "Signed and sealed! Eagles Building-Strand Theater and Alliance's 1904 timeline are saved. Take a bow, time traveler!"
+      }
+    ]
+  },
+  "act2_hook": "CHRONOMETER ALERT: NEW TEMPORAL ANOMALY DETECTED IN ALLIANCE, OHIO!"
+}

@@ -198,7 +198,7 @@ def build_comedy_batch_prompt(
     )
 
     orig_tokens = sum(estimate_tokens(it["original"]) for it in items)
-    expected_output_tokens = max(128, int(orig_tokens * 1.35) + len(items) * 14)
+    expected_output_tokens = max(256, int(orig_tokens * 1.8) + len(items) * 28)
     return system_prompt, user_prompt, expected_output_tokens
 
 
@@ -519,7 +519,7 @@ class AnthropicProvider:
             items=items,
         )
         est_in = estimate_tokens(system_prompt) + estimate_tokens(user_prompt) + 32
-        max_tokens = min(8192, max(512, expected_out + 256))
+        max_tokens = min(8192, max(4096, expected_out * 3 + 512))
         cid = custom_id or f"comedy_{pack_id}"
         return {
             "custom_id": cid,

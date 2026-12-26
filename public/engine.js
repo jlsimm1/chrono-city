@@ -5409,7 +5409,48 @@ const Engine = (() => {
       subtitle: 'Goodyear Airdock & Lighter-Than-Air Charter Demo',
       themeBadge: 'Demo Swap · 1 Act',
     },
+    us_oh_massillon: {
+      city: 'Massillon, Ohio',
+      subtitle: "Spring Hill Historic Home, St. Mary's Church & The Independent",
+      themeBadge: 'Rust Belt Brick · 1 Act',
+    },
+    us_oh_alliance: {
+      city: 'Alliance, Ohio',
+      subtitle: 'Glamorgan Castle, Strand Theater & The Alliance Review',
+      themeBadge: 'Rust Belt Brick · 1 Act',
+    },
+    us_oh_wooster: {
+      city: 'Wooster, Ohio',
+      subtitle: 'Wayne County Courthouse District, Gertenslager & Daily Record',
+      themeBadge: 'Prairie Courthouse · 1 Act',
+    },
+    us_oh_youngstown: {
+      city: 'Youngstown, Ohio',
+      subtitle: 'Arms Family Museum, Mahoning County Courthouse & The Vindicator',
+      themeBadge: 'Rust Belt Brick · 1 Act',
+    },
+    us_oh_dayton: {
+      city: 'Dayton, Ohio',
+      subtitle: 'Victoria Theatre, Deeds Carillon & Dayton Daily News',
+      themeBadge: 'Rust Belt Brick · 1 Act',
+    },
+    us_oh_cincinnati: {
+      city: 'Cincinnati, Ohio',
+      subtitle: 'Carew Tower, Union Terminal & Cincinnati Business Courier',
+      themeBadge: 'Riverfront · 1 Act',
+    },
   };
+
+  const ONE_ACT_PACK_IDS = new Set([
+    'us_oh_akron',
+    'us_oh_north_canton',
+    'us_oh_massillon',
+    'us_oh_alliance',
+    'us_oh_wooster',
+    'us_oh_youngstown',
+    'us_oh_dayton',
+    'us_oh_cincinnati',
+  ]);
 
   function getCityProgressBadge(packId) {
     try {
@@ -5422,7 +5463,7 @@ const Engine = (() => {
         return packId === 'us_oh_marietta' ? 'All Acts Complete ✓' : 'Act 2 Restored ✓';
       }
       if (flags.TIMELINE_RESTORED) {
-        return (packId === 'us_oh_north_canton' || packId === 'us_oh_akron')
+        return ONE_ACT_PACK_IDS.has(packId)
           ? 'All Acts Complete ✓'
           : 'Act 1 Restored ✓';
       }
@@ -5466,6 +5507,12 @@ const Engine = (() => {
       'us_oh_marietta',
       'us_oh_north_canton',
       'us_oh_akron',
+      'us_oh_massillon',
+      'us_oh_alliance',
+      'us_oh_wooster',
+      'us_oh_youngstown',
+      'us_oh_dayton',
+      'us_oh_cincinnati',
     ];
     const ordered = [...manifestPacks].sort((a, b) => {
       const ia = featuredOrder.indexOf(a.pack_id);
