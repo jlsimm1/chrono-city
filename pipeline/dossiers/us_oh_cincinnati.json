@@ -1,0 +1,1336 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_oh_cincinnati",
+  "generated_at": "2026-12-26T18:14:00.357216+00:00",
+  "city_profile": {
+    "city_name": "Cincinnati",
+    "state_abbr": "OH",
+    "state_name": "Ohio",
+    "country_code": "US",
+    "county": "Hamilton County",
+    "wikidata_qid": "Q43196",
+    "population": 309317,
+    "founding_year": 1788,
+    "founder": null,
+    "regional_tree": "Ohio Buckeye Tree",
+    "coordinates": {
+      "lat": 39.1012809,
+      "lng": -84.5127405
+    },
+    "downtown_bbox": {
+      "south": 39.092084,
+      "north": 39.111696,
+      "west": -84.525338,
+      "east": -84.496649
+    },
+    "wikipedia_summary": "Cincinnati is the most populous city in Hamilton County, Ohio, United States, and its county seat. It is located along the Ohio River across from its confluence with the Licking River in Kentucky. Cincinnati is the third-most populous city in Ohio, and the 66th-most populous city in the U.S., with a population of 309,317 at the 2020 census. The city serves...",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Cincinnati",
+      "wikidata": "https://www.wikidata.org/wiki/Q43196",
+      "openstreetmap": "https://www.openstreetmap.org/relation/183453"
+    }
+  },
+  "richness_score": 79,
+  "richness_breakdown": {
+    "core_metadata_pts": 10,
+    "companies_inventions_pts": 20,
+    "heritage_landmarks_pts": 25,
+    "osm_density_oldest_biz_pts": 6,
+    "nrhp_newspapers_pts": 3.0,
+    "distinct_eras_pts": 15,
+    "distinct_era_count": 4,
+    "verified_landmark_count": 25,
+    "verified_company_count": 15,
+    "osm_oldest_biz_count": 0,
+    "nrhp_count": 0,
+    "wikipedia_summary_count": 14
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 3,
+  "acts_requested": "1",
+  "architectural_theme": "riverfront",
+  "theme_metadata": {
+    "architectural_theme": "riverfront",
+    "theme_label": "Riverfront & Canal Landing",
+    "palette_seed": {
+      "sky_present": "#6CA6CD",
+      "sky_past": "#D6C49E",
+      "masonry_primary": "#9C6B4F",
+      "masonry_secondary": "#4A6475",
+      "accent_metal": "#C49A45",
+      "foliage": "#2F6F4E",
+      "neon_sign": "#45B8AC"
+    },
+    "motif_hints": [
+      "stone_canal_locks",
+      "arched_river_bridge",
+      "steamboat_wharf",
+      "brick_mercantile_row"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Carew Tower",
+      "year": 1930,
+      "summary": "Carew Tower is a 49-story, 574-foot (175 m) Art Deco skyscraper in downtown Cincinnati, Ohio. The second-tallest building in the city, it was Cincinnati's tallest from 1930 until 2011, when it was surpassed by Great American Tower at...",
+      "lat": 39.10083,
+      "lng": -84.5132,
+      "source_url": "https://en.wikipedia.org/wiki/Carew_Tower",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "skyscraper",
+        "nrhp_ref": "82003578",
+        "osm_node_id": null
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Cincinnati Museum Center at Union Terminal",
+      "year": 1933,
+      "summary": "The Cincinnati Museum Center is a museum complex operating out of the Cincinnati Union Terminal in the Queensgate neighborhood of Cincinnati, Ohio. It houses museums, theater, a library, and a symphonic pipe organ, as well as special...",
+      "lat": 39.11,
+      "lng": -84.537777777,
+      "source_url": "https://en.wikipedia.org/wiki/Cincinnati_Museum_Center",
+      "confidence": "high",
+      "source": "wikipedia",
+      "details": {
+        "milestone_kind": "museum",
+        "era_window": "1870-1945"
+      },
+      "fallback_used": false
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Baldwin Piano Company \u2014 piano",
+      "year": 1862,
+      "summary": "The Baldwin Piano Company is an American piano brand. Founded in 1890, the company was for a time the largest U.S.-based manufacturer of keyboard instruments. In 2001, it was acquired by Gibson Brands, Inc. Baldwin ceased domestic...",
+      "lat": 39.1012809,
+      "lng": -84.5127405,
+      "source_url": "https://en.wikipedia.org/wiki/Baldwin_Piano_Company",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Baldwin Piano Company",
+        "product": "piano",
+        "founder": "Dwight Hamilton Baldwin"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Cincinnati Business Courier",
+      "year": 1895,
+      "summary": "Historic local newspaper 'Cincinnati Business Courier' archiving early Cincinnati business advertisements and civic notices.",
+      "lat": 39.1012809,
+      "lng": -84.5127405,
+      "source_url": "https://en.wikipedia.org/wiki/Cincinnati_Business_Courier",
+      "confidence": "medium",
+      "source": "wikidata",
+      "fallback_used": true,
+      "details": {
+        "fallback_rule": "Carnegie Public Library / Historic Newspaper"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "19th-Century Cincinnati Surveyor Marker & Ohio Buckeye Tree",
+      "year": 1788,
+      "summary": "Fallback 19th-century brass surveyor marker (1788) entangled beneath a native Ohio Buckeye Tree.",
+      "lat": 39.09983,
+      "lng": -84.507185,
+      "source_url": "https://en.wikipedia.org/wiki/Cincinnati",
+      "confidence": "fallback",
+      "source": "fallback",
+      "fallback_used": true,
+      "details": {
+        "founder": "Cincinnati Town Surveyor",
+        "founding_year": 1788,
+        "regional_tree": "Ohio Buckeye Tree",
+        "monument": "Great American Tower at Queen City Square",
+        "fallback_rule": "19th-century surveyor marker + native shade tree"
+      }
+    }
+  },
+  "expansion_eras": [
+    {
+      "act_number": 2,
+      "era_bucket": "industrial_boom_1870_1909",
+      "era_year": 1883,
+      "era_label": "Gilded & Industrial Boom (1870\u20131909)",
+      "anchor_name": "Kroger",
+      "anchor_kind": "company",
+      "anchor_summary": "The Kroger Company is an American grocery company headquartered in Cincinnati, Ohio. It operates supermarkets and multi-department stores throughout the United States.",
+      "lat": null,
+      "lng": null,
+      "source_url": "https://en.wikipedia.org/wiki/Kroger",
+      "supporting_candidates": [
+        {
+          "name": "Vicks",
+          "kind": "company",
+          "year": 1890,
+          "source_url": "https://en.wikipedia.org/wiki/Vicks"
+        },
+        {
+          "name": "Carlisle & Finch",
+          "kind": "company",
+          "year": 1893,
+          "source_url": "https://en.wikipedia.org/wiki/Carlisle_%26_Finch"
+        },
+        {
+          "name": "American Financial Group",
+          "kind": "company",
+          "year": 1872,
+          "source_url": "https://en.wikipedia.org/wiki/American_Financial_Group"
+        }
+      ]
+    },
+    {
+      "act_number": 3,
+      "era_bucket": "midcentury_modern_1946_2005",
+      "era_year": 1958,
+      "era_label": "Mid-Century & Modern Cultural Era (1946\u20132005)",
+      "anchor_name": "Cincinnati Reds Hall of Fame and Museum",
+      "anchor_kind": "landmark",
+      "anchor_summary": "The Cincinnati Reds Hall of Fame and Museum is an entity established by Major League Baseball's Cincinnati Reds franchise that pays homage to the team's past through displays, photographs and multimedia. It was instituted in 1958 to...",
+      "lat": 39.0972,
+      "lng": -84.5084,
+      "source_url": "https://en.wikipedia.org/wiki/Cincinnati_Reds_Hall_of_Fame_and_Museum",
+      "supporting_candidates": [
+        {
+          "name": "Riverfront Stadium",
+          "kind": "landmark",
+          "year": 1970,
+          "source_url": "https://en.wikipedia.org/wiki/Riverfront_Stadium"
+        },
+        {
+          "name": "Great American Ball Park",
+          "kind": "landmark",
+          "year": 1970,
+          "source_url": "https://en.wikipedia.org/wiki/Great_American_Ball_Park"
+        },
+        {
+          "name": "Paycor Stadium",
+          "kind": "landmark",
+          "year": 2000,
+          "source_url": "https://en.wikipedia.org/wiki/Paycor_Stadium"
+        },
+        {
+          "name": "Aronoff Center",
+          "kind": "landmark",
+          "year": 1995,
+          "source_url": "https://en.wikipedia.org/wiki/Aronoff_Center"
+        }
+      ]
+    },
+    {
+      "act_number": 3,
+      "era_bucket": "early_founding_pre_1870",
+      "era_year": 1862,
+      "era_label": "Frontier & Canal Origins (Pre-1870)",
+      "anchor_name": "Baldwin Piano Company",
+      "anchor_kind": "company",
+      "anchor_summary": "The Baldwin Piano Company is an American piano brand. Founded in 1890, the company was for a time the largest U.S.-based manufacturer of keyboard instruments. In 2001, it was acquired by Gibson Brands, Inc. Baldwin ceased domestic...",
+      "lat": null,
+      "lng": null,
+      "source_url": "https://en.wikipedia.org/wiki/Baldwin_Piano_Company",
+      "supporting_candidates": [
+        {
+          "name": "Procter & Gamble",
+          "kind": "company",
+          "year": 1837,
+          "source_url": "https://en.wikipedia.org/wiki/Procter_%26_Gamble"
+        },
+        {
+          "name": "Rudolph Wurlitzer Company",
+          "kind": "company",
+          "year": 1856,
+          "source_url": "https://en.wikipedia.org/wiki/Wurlitzer"
+        },
+        {
+          "name": "Fifth Third Bank",
+          "kind": "company",
+          "year": 1858,
+          "source_url": "https://en.wikipedia.org/wiki/Fifth_Third_Bank"
+        }
+      ]
+    }
+  ],
+  "history_card_seeds": [
+    {
+      "title": "Carew Tower",
+      "year": 1930,
+      "summary": "Carew Tower is a 49-story, 574-foot (175 m) Art Deco skyscraper in downtown Cincinnati, Ohio. The second-tallest building in the city, it was Cincinnati's tallest from 1930 until 2011, when it was surpassed by Great American Tower at...",
+      "lat": 39.10083,
+      "lng": -84.5132,
+      "source_url": "https://en.wikipedia.org/wiki/Carew_Tower",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Cincinnati Museum Center at Union Terminal",
+      "year": 1933,
+      "summary": "The Cincinnati Museum Center is a museum complex operating out of the Cincinnati Union Terminal in the Queensgate neighborhood of Cincinnati, Ohio. It houses museums, theater, a library, and a symphonic pipe organ, as well as special...",
+      "lat": 39.11,
+      "lng": -84.537777777,
+      "source_url": "https://en.wikipedia.org/wiki/Cincinnati_Museum_Center",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Baldwin Piano Company \u2014 piano",
+      "year": 1862,
+      "summary": "The Baldwin Piano Company is an American piano brand. Founded in 1890, the company was for a time the largest U.S.-based manufacturer of keyboard instruments. In 2001, it was acquired by Gibson Brands, Inc. Baldwin ceased domestic...",
+      "lat": 39.1012809,
+      "lng": -84.5127405,
+      "source_url": "https://en.wikipedia.org/wiki/Baldwin_Piano_Company",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Cincinnati Business Courier",
+      "year": 1895,
+      "summary": "Historic local newspaper 'Cincinnati Business Courier' archiving early Cincinnati business advertisements and civic notices.",
+      "lat": 39.1012809,
+      "lng": -84.5127405,
+      "source_url": "https://en.wikipedia.org/wiki/Cincinnati_Business_Courier",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "medium"
+    },
+    {
+      "title": "19th-Century Cincinnati Surveyor Marker & Ohio Buckeye Tree",
+      "year": 1788,
+      "summary": "Fallback 19th-century brass surveyor marker (1788) entangled beneath a native Ohio Buckeye Tree.",
+      "lat": 39.09983,
+      "lng": -84.507185,
+      "source_url": "https://en.wikipedia.org/wiki/Cincinnati",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "fallback"
+    },
+    {
+      "title": "Cincinnati Reds Hall of Fame and Museum",
+      "year": 1958,
+      "summary": "The Cincinnati Reds Hall of Fame and Museum is an entity established by Major League Baseball's Cincinnati Reds franchise that pays homage to the team's past through displays, photographs and multimedia. It was instituted in 1958 to...",
+      "lat": 39.0972,
+      "lng": -84.5084,
+      "source_url": "https://en.wikipedia.org/wiki/Cincinnati_Reds_Hall_of_Fame_and_Museum",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Nippert Stadium",
+      "year": 1915,
+      "summary": "James Gamble Nippert Memorial Stadium is an outdoor stadium in Cincinnati, Ohio, located on the campus of the University of Cincinnati. Primarily used for American football, it has been home to the Cincinnati Bearcats of the Big 12...",
+      "lat": 39.131111111,
+      "lng": -84.516111111,
+      "source_url": "https://en.wikipedia.org/wiki/Nippert_Stadium",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Riverfront Stadium",
+      "year": 1970,
+      "summary": "Riverfront Stadium, also known as Cinergy Field from 1996 to 2002, was a multi-purpose stadium in Cincinnati, Ohio. It was the home of the Cincinnati Reds of Major League Baseball (MLB) from 1970 through 2002 and the Cincinnati Bengals...",
+      "lat": 39.096666666,
+      "lng": -84.508333333,
+      "source_url": "https://en.wikipedia.org/wiki/Riverfront_Stadium",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Taft Museum of Art",
+      "year": 1927,
+      "summary": "The Taft Museum of Art is a fine art collection in Cincinnati, Ohio. It occupies the 200-year-old historic house at 316 Pike Street. The house \u2013 the oldest domestic wooden structure in downtown Cincinnati \u2013 was built about 1820 and...",
+      "lat": 39.1025,
+      "lng": -84.503333,
+      "source_url": "https://en.wikipedia.org/wiki/Taft_Museum_of_Art",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Dixie Terminal",
+      "year": 1921,
+      "summary": "The Dixie Terminal is a set of buildings in Cincinnati, Ohio, that were completed in 1921 and served as a streetcar terminal, stock exchange, and office building in the city's downtown business district. They were designed by Cincinnati...",
+      "lat": 39.0999,
+      "lng": -84.5113,
+      "source_url": "https://en.wikipedia.org/wiki/Dixie_Terminal",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Great American Ball Park",
+      "year": 1970,
+      "summary": "Great American Ball Park is a baseball stadium in Cincinnati, Ohio, United States. It is the ballpark of Major League Baseball's Cincinnati Reds, and opened on March 31, 2003, replacing Cinergy Field, the Reds' former ballpark from 1970...",
+      "lat": 39.097222222,
+      "lng": -84.506944444,
+      "source_url": "https://en.wikipedia.org/wiki/Great_American_Ball_Park",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [
+      {
+        "osm_id": "node/12187408707",
+        "name": "Chestnut Street Cemetery",
+        "category": "memorial",
+        "lat": 39.1072506,
+        "lng": -84.5212313,
+        "address": "Downtown Cincinnati",
+        "street": null,
+        "start_year": 2021,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/12187408707"
+      },
+      {
+        "osm_id": "node/12188206998",
+        "name": "Peter H. Clark",
+        "category": "memorial",
+        "lat": 39.1054038,
+        "lng": -84.5221921,
+        "address": "Downtown Cincinnati",
+        "street": null,
+        "start_year": 2005,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/12188206998"
+      },
+      {
+        "osm_id": "node/12159388891",
+        "name": "American Legacy Tours",
+        "category": "attraction",
+        "lat": 39.1106267,
+        "lng": -84.5152317,
+        "address": "1332 Vine Street",
+        "street": "Vine Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/12159388891"
+      },
+      {
+        "osm_id": "node/3077193102",
+        "name": "Art Beyond Boundaries",
+        "category": "gallery",
+        "lat": 39.1115202,
+        "lng": -84.5120896,
+        "address": "1410 Main Street",
+        "street": "Main Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/3077193102"
+      },
+      {
+        "osm_id": "node/3994648555",
+        "name": "Berlin Wall Memorial",
+        "category": "memorial",
+        "lat": 39.097259,
+        "lng": -84.5115886,
+        "address": "Downtown Cincinnati",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/3994648555"
+      },
+      {
+        "osm_id": "node/1768347198",
+        "name": "Black Brigade Monument",
+        "category": "monument",
+        "lat": 39.0955241,
+        "lng": -84.5087391,
+        "address": "Downtown Cincinnati",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/1768347198"
+      },
+      {
+        "osm_id": "node/7108050605",
+        "name": "Campbell County District Court",
+        "category": "courthouse",
+        "lat": 39.0920837,
+        "lng": -84.4974229,
+        "address": "Downtown Cincinnati",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/7108050605"
+      },
+      {
+        "osm_id": "node/368153330",
+        "name": "Cincinnati Law Library",
+        "category": "library",
+        "lat": 39.1074657,
+        "lng": -84.5102903,
+        "address": "Downtown Cincinnati",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/368153330"
+      },
+      {
+        "osm_id": "node/12064456828",
+        "name": "Contemporary Arts Center",
+        "category": "gallery",
+        "lat": 39.1028292,
+        "lng": -84.5121375,
+        "address": "44 East 6th Street",
+        "street": "East 6th Street",
+        "start_year": null,
+        "wikidata_qid": "Q5164962",
+        "source_url": "https://www.openstreetmap.org/node/12064456828"
+      },
+      {
+        "osm_id": "node/9845534589",
+        "name": "Eighth Street",
+        "category": "monument",
+        "lat": 39.1054596,
+        "lng": -84.5074286,
+        "address": "Downtown Cincinnati",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/9845534589"
+      },
+      {
+        "osm_id": "node/1247872183",
+        "name": "Elephant",
+        "category": "monument",
+        "lat": 39.1024361,
+        "lng": -84.4966493,
+        "address": "Downtown Cincinnati",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/1247872183"
+      },
+      {
+        "osm_id": "node/344794226",
+        "name": "Fifth & Pike Street Gateway",
+        "category": "monument",
+        "lat": 39.1025948,
+        "lng": -84.5039771,
+        "address": "Downtown Cincinnati",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/344794226"
+      },
+      {
+        "osm_id": "node/357454269",
+        "name": "Fort Washington Monument",
+        "category": "monument",
+        "lat": 39.0995073,
+        "lng": -84.5060559,
+        "address": "Downtown Cincinnati",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/357454269"
+      },
+      {
+        "osm_id": "node/6989123690",
+        "name": "Fort Washington Powder Magazine",
+        "category": "information",
+        "lat": 39.1002857,
+        "lng": -84.5057751,
+        "address": "Downtown Cincinnati",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/6989123690"
+      },
+      {
+        "osm_id": "node/3522356691",
+        "name": "Gallery at Gumbo",
+        "category": "gallery",
+        "lat": 39.1099213,
+        "lng": -84.5116711,
+        "address": "1300 Main Street",
+        "street": "Main Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/3522356691"
+      },
+      {
+        "osm_id": "node/13069907763",
+        "name": "George Washington Williams",
+        "category": "memorial",
+        "lat": 39.1025143,
+        "lng": -84.5205489,
+        "address": "Downtown Cincinnati",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/13069907763"
+      },
+      {
+        "osm_id": "node/9488409314",
+        "name": "Ghost Baby",
+        "category": "theatre",
+        "lat": 39.1098028,
+        "lng": -84.5158879,
+        "address": "1314 Republic Street",
+        "street": "Republic Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/9488409314"
+      },
+      {
+        "osm_id": "node/1607334011",
+        "name": "Laurel\u2013Lincoln World War II Memorial",
+        "category": "memorial",
+        "lat": 39.1089805,
+        "lng": -84.5253382,
+        "address": "Downtown Cincinnati",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/1607334011"
+      },
+      {
+        "osm_id": "node/315743993",
+        "name": "Lucius Quinctius Cincinnatus",
+        "category": "monument",
+        "lat": 39.100156,
+        "lng": -84.4990007,
+        "address": "Downtown Cincinnati",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/315743993"
+      },
+      {
+        "osm_id": "node/12156865781",
+        "name": "Mean Street Gallery",
+        "category": "gallery",
+        "lat": 39.1116963,
+        "lng": -84.5124221,
+        "address": "1411 Main Street",
+        "street": "Main Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/12156865781"
+      },
+      {
+        "osm_id": "node/368152949",
+        "name": "Mercantile Library",
+        "category": "library",
+        "lat": 39.1006371,
+        "lng": -84.5109365,
+        "address": "414 Walnut Street",
+        "street": "Walnut Street",
+        "start_year": null,
+        "wikidata_qid": "Q6818027",
+        "source_url": "https://www.openstreetmap.org/node/368152949"
+      },
+      {
+        "osm_id": "node/357531704",
+        "name": "National Steamboat Monument",
+        "category": "monument",
+        "lat": 39.0965587,
+        "lng": -84.5050466,
+        "address": "Downtown Cincinnati",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/357531704"
+      },
+      {
+        "osm_id": "node/6917215561",
+        "name": "Proctor & Gamble",
+        "category": "memorial",
+        "lat": 39.1021115,
+        "lng": -84.5079956,
+        "address": "Downtown Cincinnati",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/6917215561"
+      },
+      {
+        "osm_id": "node/12196285211",
+        "name": "Schott Amphitheater",
+        "category": "theatre",
+        "lat": 39.102689,
+        "lng": -84.4957456,
+        "address": "Downtown Cincinnati",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/12196285211"
+      },
+      {
+        "osm_id": "node/12176891330",
+        "name": "StudioKroner",
+        "category": "gallery",
+        "lat": 39.1059958,
+        "lng": -84.5169378,
+        "address": "130 West Court Street",
+        "street": "West Court Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/12176891330"
+      }
+    ],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [
+      {
+        "qid": "Q118663",
+        "name": "Baldwin Piano Company",
+        "products": [
+          "piano"
+        ],
+        "product": "piano",
+        "inception_year": 1862,
+        "founder": "Dwight Hamilton Baldwin",
+        "lat": null,
+        "lng": null,
+        "formed_in_city": true,
+        "hq_in_city": false,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Baldwin_Piano_Company",
+        "wikipedia_title": "Baldwin Piano Company",
+        "summary": "The Baldwin Piano Company is an American piano brand. Founded in 1890, the company was for a time the largest U.S.-based manufacturer of keyboard instruments. In 2001, it was acquired by Gibson Brands, Inc. Baldwin ceased domestic..."
+      },
+      {
+        "qid": "Q153417",
+        "name": "Kroger",
+        "products": [
+          "big-box store"
+        ],
+        "product": "big-box store",
+        "inception_year": 1883,
+        "founder": "Bernard Kroger",
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Kroger",
+        "wikipedia_title": "Kroger",
+        "summary": "The Kroger Company is an American grocery company headquartered in Cincinnati, Ohio. It operates supermarkets and multi-department stores throughout the United States."
+      },
+      {
+        "qid": "Q910740",
+        "name": "Vicks",
+        "products": [
+          "Vicks VapoRub"
+        ],
+        "product": "Vicks VapoRub",
+        "inception_year": 1890,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Vicks",
+        "wikipedia_title": "Vicks",
+        "summary": "Vicks is an American brand of over-the-counter medications owned by the American companies Procter & Gamble and Kaz Incorporated. Vicks manufactures NyQuil and its sister medication, DayQuil as well as other medications in the \"Quil\" line...."
+      },
+      {
+        "qid": "Q5041342",
+        "name": "Carlisle & Finch",
+        "products": [
+          "toy",
+          "spotlight",
+          "clothes dryer",
+          "dynamo"
+        ],
+        "product": "toy",
+        "inception_year": 1893,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Carlisle_%26_Finch",
+        "wikipedia_title": "Carlisle & Finch",
+        "summary": "Carlisle & Finch is an American manufacturer of nautical equipment, headquartered in Cincinnati, Ohio. Founded in 1893 or 1894, the company has focused on searchlights for most of its history, especially for marine applications. Variants..."
+      },
+      {
+        "qid": "Q1141056",
+        "name": "Crosley",
+        "products": [
+          "car"
+        ],
+        "product": "car",
+        "inception_year": 1937,
+        "founder": "Powel Crosley, Jr.",
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Crosley_Motors",
+        "wikipedia_title": "Crosley Motors"
+      },
+      {
+        "qid": "Q1738830",
+        "name": "Kenner Products",
+        "products": [
+          "toy",
+          "action figure",
+          "die-cast toy",
+          "model car"
+        ],
+        "product": "toy",
+        "inception_year": 1946,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": true,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Kenner_Products",
+        "wikipedia_title": "Kenner Products"
+      },
+      {
+        "qid": "Q151224",
+        "name": "Skyline Chili",
+        "products": [
+          "Cincinnati chili"
+        ],
+        "product": "Cincinnati chili",
+        "inception_year": 1949,
+        "founder": "Nicholas Lambrinides",
+        "lat": null,
+        "lng": null,
+        "formed_in_city": true,
+        "hq_in_city": false,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Skyline_Chili",
+        "wikipedia_title": "Skyline Chili"
+      },
+      {
+        "qid": "Q212405",
+        "name": "Procter & Gamble",
+        "products": [
+          "Ariel",
+          "Charmin",
+          "Always",
+          "Bounty"
+        ],
+        "product": "Ariel",
+        "inception_year": 1837,
+        "founder": "James Gamble",
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Procter_%26_Gamble",
+        "wikipedia_title": "Procter & Gamble"
+      },
+      {
+        "qid": "Q1078587",
+        "name": "Rudolph Wurlitzer Company",
+        "products": [
+          "fairground organ"
+        ],
+        "product": "fairground organ",
+        "inception_year": 1856,
+        "founder": "Rudolph Wurlitzer",
+        "lat": null,
+        "lng": null,
+        "formed_in_city": true,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Wurlitzer",
+        "wikipedia_title": "Wurlitzer"
+      },
+      {
+        "qid": "Q938437",
+        "name": "CFM International",
+        "products": [
+          "gas turbine"
+        ],
+        "product": "gas turbine",
+        "inception_year": 1974,
+        "founder": "Safran Aircraft Engines",
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/CFM_International",
+        "wikipedia_title": "CFM International"
+      },
+      {
+        "qid": "Q4985900",
+        "name": "Buffalo Wings & Rings",
+        "products": [
+          "Buffalo wings"
+        ],
+        "product": "Buffalo wings",
+        "inception_year": 1984,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Buffalo_Wings_%26_Rings",
+        "wikipedia_title": "Buffalo Wings & Rings"
+      },
+      {
+        "qid": "Q3521118",
+        "name": "The Gravity Group",
+        "products": [
+          "wooden roller coaster"
+        ],
+        "product": "wooden roller coaster",
+        "inception_year": 2002,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/The_Gravity_Group",
+        "wikipedia_title": "The Gravity Group"
+      },
+      {
+        "qid": "Q4216245",
+        "name": "GE Honda Aero Engines",
+        "products": [
+          "jet engine"
+        ],
+        "product": "jet engine",
+        "inception_year": 2004,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/GE_Honda_Aero_Engines",
+        "wikipedia_title": "GE Honda Aero Engines"
+      },
+      {
+        "qid": "Q4743779",
+        "name": "American Financial Group",
+        "products": [
+          "insurance"
+        ],
+        "product": "insurance",
+        "inception_year": 1872,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/American_Financial_Group",
+        "wikipedia_title": "American Financial Group"
+      },
+      {
+        "qid": "Q1411810",
+        "name": "Fifth Third Bank",
+        "products": [
+          "retail banking"
+        ],
+        "product": "retail banking",
+        "inception_year": 1858,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Fifth_Third_Bank",
+        "wikipedia_title": "Fifth Third Bank"
+      }
+    ],
+    "wikidata_landmarks": [
+      {
+        "qid": "Q152129",
+        "name": "Carew Tower",
+        "category": "skyscraper",
+        "inception_year": 1930,
+        "lat": 39.10083,
+        "lng": -84.5132,
+        "nrhp_ref": "82003578",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Carew_Tower",
+        "wikipedia_title": "Carew Tower",
+        "summary": "Carew Tower is a 49-story, 574-foot (175 m) Art Deco skyscraper in downtown Cincinnati, Ohio. The second-tallest building in the city, it was Cincinnati's tallest from 1930 until 2011, when it was surpassed by Great American Tower at Queen..."
+      },
+      {
+        "qid": "Q863050",
+        "name": "Cincinnati Museum Center at Union Terminal",
+        "category": "museum",
+        "inception_year": 1933,
+        "lat": 39.11,
+        "lng": -84.537777777,
+        "nrhp_ref": "72001018",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Cincinnati_Museum_Center",
+        "wikipedia_title": "Cincinnati Museum Center",
+        "summary": "The Cincinnati Museum Center is a museum complex operating out of the Cincinnati Union Terminal in the Queensgate neighborhood of Cincinnati, Ohio. It houses museums, theater, a library, and a symphonic pipe organ, as well as special..."
+      },
+      {
+        "qid": "Q5120293",
+        "name": "Cincinnati Reds Hall of Fame and Museum",
+        "category": "museum",
+        "inception_year": 1958,
+        "lat": 39.0972,
+        "lng": -84.5084,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Cincinnati_Reds_Hall_of_Fame_and_Museum",
+        "wikipedia_title": "Cincinnati Reds Hall of Fame and Museum",
+        "summary": "The Cincinnati Reds Hall of Fame and Museum is an entity established by Major League Baseball's Cincinnati Reds franchise that pays homage to the team's past through displays, photographs and multimedia. It was instituted in 1958 to..."
+      },
+      {
+        "qid": "Q3342107",
+        "name": "Nippert Stadium",
+        "category": "stadium",
+        "inception_year": 1915,
+        "lat": 39.131111111,
+        "lng": -84.516111111,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Nippert_Stadium",
+        "wikipedia_title": "Nippert Stadium",
+        "summary": "James Gamble Nippert Memorial Stadium is an outdoor stadium in Cincinnati, Ohio, located on the campus of the University of Cincinnati. Primarily used for American football, it has been home to the Cincinnati Bearcats of the Big 12..."
+      },
+      {
+        "qid": "Q153824",
+        "name": "Riverfront Stadium",
+        "category": "stadium",
+        "inception_year": 1970,
+        "lat": 39.096666666,
+        "lng": -84.508333333,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Riverfront_Stadium",
+        "wikipedia_title": "Riverfront Stadium",
+        "summary": "Riverfront Stadium, also known as Cinergy Field from 1996 to 2002, was a multi-purpose stadium in Cincinnati, Ohio. It was the home of the Cincinnati Reds of Major League Baseball (MLB) from 1970 through 2002 and the Cincinnati Bengals of..."
+      },
+      {
+        "qid": "Q7675043",
+        "name": "Taft Museum of Art",
+        "category": "heritage_site",
+        "inception_year": 1927,
+        "lat": 39.1025,
+        "lng": -84.503333,
+        "nrhp_ref": "73001470",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Taft_Museum_of_Art",
+        "wikipedia_title": "Taft Museum of Art",
+        "summary": "The Taft Museum of Art is a fine art collection in Cincinnati, Ohio. It occupies the 200-year-old historic house at 316 Pike Street. The house \u2013 the oldest domestic wooden structure in downtown Cincinnati \u2013 was built about 1820 and housed..."
+      },
+      {
+        "qid": "Q5284899",
+        "name": "Dixie Terminal",
+        "category": "railway station",
+        "inception_year": 1921,
+        "lat": 39.0999,
+        "lng": -84.5113,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Dixie_Terminal",
+        "wikipedia_title": "Dixie Terminal",
+        "summary": "The Dixie Terminal is a set of buildings in Cincinnati, Ohio, that were completed in 1921 and served as a streetcar terminal, stock exchange, and office building in the city's downtown business district. They were designed by Cincinnati..."
+      },
+      {
+        "qid": "Q979975",
+        "name": "Great American Ball Park",
+        "category": "stadium",
+        "inception_year": 1970,
+        "lat": 39.097222222,
+        "lng": -84.506944444,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Great_American_Ball_Park",
+        "wikipedia_title": "Great American Ball Park",
+        "summary": "Great American Ball Park is a baseball stadium in Cincinnati, Ohio, United States. It is the ballpark of Major League Baseball's Cincinnati Reds, and opened on March 31, 2003, replacing Cinergy Field, the Reds' former ballpark from 1970 to..."
+      },
+      {
+        "qid": "Q971317",
+        "name": "Great American Tower at Queen City Square",
+        "category": "skyscraper",
+        "inception_year": 2011,
+        "lat": 39.09983,
+        "lng": -84.507185,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Great_American_Tower_at_Queen_City_Square",
+        "wikipedia_title": "Great American Tower at Queen City Square",
+        "summary": "The Great American Tower at Queen City Square is a 41-story, 667-foot-tall (203 m) skyscraper in Cincinnati, Ohio, which opened in January 2011. The tower was built by Western & Southern Financial Group at a cost of $322 million including..."
+      },
+      {
+        "qid": "Q34837501",
+        "name": "Hyde Park Square",
+        "category": "park",
+        "inception_year": null,
+        "lat": 39.139444444,
+        "lng": -84.442777777,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q34837501"
+      },
+      {
+        "qid": "Q1632294",
+        "name": "Paycor Stadium",
+        "category": "stadium",
+        "inception_year": 2000,
+        "lat": 39.095444444,
+        "lng": -84.516038888,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Paycor_Stadium",
+        "wikipedia_title": "Paycor Stadium"
+      },
+      {
+        "qid": "Q4795559",
+        "name": "Aronoff Center",
+        "category": "theatre building",
+        "inception_year": 1995,
+        "lat": 39.1036,
+        "lng": -84.5118,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Aronoff_Center",
+        "wikipedia_title": "Aronoff Center"
+      },
+      {
+        "qid": "Q6461913",
+        "name": "La Comedia Dinner Theatre",
+        "category": "theatre building",
+        "inception_year": 1975,
+        "lat": 39.5622,
+        "lng": -84.2592,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/La_Comedia_Dinner_Theatre",
+        "wikipedia_title": "La Comedia Dinner Theatre"
+      },
+      {
+        "qid": "Q14691320",
+        "name": "Taft Theatre",
+        "category": "theatre building",
+        "inception_year": 1928,
+        "lat": 39.10164,
+        "lng": -84.50772,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Taft_Theatre",
+        "wikipedia_title": "Taft Theatre"
+      },
+      {
+        "qid": "Q2462194",
+        "name": "20th Century Theatre",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 39.15115,
+        "lng": -84.43305,
+        "nrhp_ref": "93000879",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Twentieth_Century_Theatre",
+        "wikipedia_title": "Twentieth Century Theatre"
+      },
+      {
+        "qid": "Q9289351",
+        "name": "Cincinnati Music Hall",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 39.109444,
+        "lng": -84.518889,
+        "nrhp_ref": "70000496",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Cincinnati_Music_Hall",
+        "wikipedia_title": "Cincinnati Music Hall"
+      },
+      {
+        "qid": "Q5120285",
+        "name": "Cincinnati Playhouse in the Park",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 39.1112,
+        "lng": -84.4977,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Cincinnati_Playhouse_in_the_Park",
+        "wikipedia_title": "Cincinnati Playhouse in the Park"
+      },
+      {
+        "qid": "Q29093036",
+        "name": "Covedale Center for the Performing Arts",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 39.121531,
+        "lng": -84.600804,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Covedale_Center_for_the_Performing_Arts",
+        "wikipedia_title": "Covedale Center for the Performing Arts"
+      },
+      {
+        "qid": "Q5371003",
+        "name": "Emery Theatre",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 39.1082,
+        "lng": -84.5128,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Emery_Theatre",
+        "wikipedia_title": "Emery Theatre"
+      },
+      {
+        "qid": "Q5379960",
+        "name": "Ensemble Theatre Cincinnati",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 39.108,
+        "lng": -84.5149,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Ensemble_Theatre_Cincinnati",
+        "wikipedia_title": "Ensemble Theatre Cincinnati"
+      },
+      {
+        "qid": "Q6737679",
+        "name": "Majestic",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 39.096944,
+        "lng": -84.503333,
+        "nrhp_ref": "80003085",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Majestic_(riverboat)",
+        "wikipedia_title": "Majestic (riverboat)"
+      },
+      {
+        "qid": "Q7126205",
+        "name": "Palace Theatre",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.102519,
+        "lng": -84.512858,
+        "nrhp_ref": "80004067",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Palace_Theatre_(Cincinnati,_Ohio)",
+        "wikipedia_title": "Palace Theatre (Cincinnati, Ohio)"
+      },
+      {
+        "qid": "Q28457595",
+        "name": "Pike's Opera House",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 39.1,
+        "lng": -84.51166667,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Pike%27s_Opera_House_(Cincinnati)",
+        "wikipedia_title": "Pike's Opera House (Cincinnati)"
+      },
+      {
+        "qid": "Q7235289",
+        "name": "Potter Stewart United States Courthouse",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.101666666,
+        "lng": -84.510555555,
+        "nrhp_ref": "15000184",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Potter_Stewart_United_States_Courthouse",
+        "wikipedia_title": "Potter Stewart United States Courthouse"
+      },
+      {
+        "qid": "Q43159393",
+        "name": "Woodward Theater",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 39.1112964,
+        "lng": -84.512015,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q43159393"
+      }
+    ],
+    "newspapers": [
+      {
+        "qid": "Q55668435",
+        "name": "Cincinnati Business Courier",
+        "inception_year": null,
+        "source_url": "https://en.wikipedia.org/wiki/Cincinnati_Business_Courier",
+        "wikipedia_title": "Cincinnati Business Courier"
+      },
+      {
+        "qid": "Q55668436",
+        "name": "Cincinnati Call and Post",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q55668436"
+      },
+      {
+        "qid": "Q65077673",
+        "name": "T\u00e4gliches Cincinnatier Volksblatt",
+        "inception_year": 1836,
+        "source_url": "https://en.wikipedia.org/wiki/T%C3%A4gliches_Cincinnatier_Volksblatt",
+        "wikipedia_title": "T\u00e4gliches Cincinnatier Volksblatt"
+      },
+      {
+        "qid": "Q100277253",
+        "name": "Milford Advertiser-Press",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100277253"
+      },
+      {
+        "qid": "Q100278816",
+        "name": "Northeast Suburban Life",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100278816"
+      },
+      {
+        "qid": "Q100278849",
+        "name": "Northwest Press",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100278849"
+      },
+      {
+        "qid": "Q100278990",
+        "name": "The Ohio Organ, of the Temperance Reform",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100278990"
+      },
+      {
+        "qid": "Q100279437",
+        "name": "The Organ of the Temperance Reform",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100279437"
+      },
+      {
+        "qid": "Q100280551",
+        "name": "The Price Hill Press",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100280551"
+      },
+      {
+        "qid": "Q100285300",
+        "name": "Tri-County Press",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100285300"
+      }
+    ]
+  },
+  "harvest_diagnostics": {
+    "cache_hits": 0,
+    "network_requests": 26,
+    "errors": 2,
+    "mode": "live",
+    "geosearch_radius_m": 5000,
+    "overpass_radius_m": 5000,
+    "warnings": [
+      "[nrhp] HTTP 502 from https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/0/query",
+      "[chronicling_america] HTTP 503 from https://chroniclingamerica.loc.gov/search/titles/results/"
+    ]
+  }
+}

@@ -1,0 +1,616 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_oh_wooster",
+  "generated_at": "2026-12-26T18:13:05.036278+00:00",
+  "city_profile": {
+    "city_name": "Wooster",
+    "state_abbr": "OH",
+    "state_name": "Ohio",
+    "country_code": "US",
+    "county": "Wayne County",
+    "wikidata_qid": "Q989567",
+    "population": 27232,
+    "founding_year": 1808,
+    "founder": null,
+    "regional_tree": "Ohio Buckeye Tree",
+    "coordinates": {
+      "lat": 40.7980976,
+      "lng": -81.9397733
+    },
+    "downtown_bbox": {
+      "south": 40.790098,
+      "north": 40.810875,
+      "west": -81.949773,
+      "east": -81.929773
+    },
+    "wikipedia_summary": "Wooster is a city in Wayne County, Ohio, United States, and its county seat. Located in northeastern Ohio, the city lies approximately 50 miles (80 km) south-southwest of Cleveland, 35 miles (56 km) southwest of Akron and 30 miles (48 km) west of Canton. The population was 27,232 at the 2020 census. It is the largest in Wayne County, and the center of the...",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Wooster%2C_Ohio",
+      "wikidata": "https://www.wikidata.org/wiki/Q989567",
+      "openstreetmap": "https://www.openstreetmap.org/relation/183148"
+    }
+  },
+  "richness_score": 74,
+  "richness_breakdown": {
+    "core_metadata_pts": 10,
+    "companies_inventions_pts": 20,
+    "heritage_landmarks_pts": 25,
+    "osm_density_oldest_biz_pts": 6,
+    "nrhp_newspapers_pts": 1.5,
+    "distinct_eras_pts": 11.2,
+    "distinct_era_count": 3,
+    "verified_landmark_count": 10,
+    "verified_company_count": 5,
+    "osm_oldest_biz_count": 0,
+    "nrhp_count": 0,
+    "wikipedia_summary_count": 5
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 2,
+  "acts_requested": "1",
+  "architectural_theme": "prairie_courthouse",
+  "theme_metadata": {
+    "architectural_theme": "prairie_courthouse",
+    "theme_label": "Prairie Courthouse Square",
+    "palette_seed": {
+      "sky_present": "#72A8D8",
+      "sky_past": "#DFC89B",
+      "masonry_primary": "#C2A67D",
+      "masonry_secondary": "#7A5C43",
+      "accent_metal": "#D4A74A",
+      "foliage": "#4E7A44",
+      "neon_sign": "#E07A38"
+    },
+    "motif_hints": [
+      "limestone_clocktower",
+      "gazebo_town_square",
+      "grain_elevator_horizon",
+      "cast_iron_streetlamps"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Wayne County Courthouse District",
+      "year": 1877,
+      "summary": "The Wayne County Courthouse is located in Wooster, Ohio and was constructed to Thomas Boyd's design from 1877 to 1879. The building is designed in classic Second Empire style and is composed of sandstone. The architect originally...",
+      "lat": 40.798611,
+      "lng": -81.940556,
+      "source_url": "https://en.wikipedia.org/wiki/Wayne_County_Courthouse_District",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "heritage_site",
+        "nrhp_ref": "73001551",
+        "osm_node_id": null
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Gertenslager Carriage and Wagon Company",
+      "year": 1908,
+      "summary": "Established in 1908, Gertenslager Carriage and Wagon Company marks a pivotal 1870\u20131945 civic milestone in Wooster.",
+      "lat": 40.7995,
+      "lng": -81.93245,
+      "source_url": "https://www.wikidata.org/wiki/Q138765769",
+      "confidence": "medium",
+      "source": "wikidata",
+      "details": {
+        "milestone_kind": "heritage_site",
+        "era_window": "1870-1945"
+      },
+      "fallback_used": false
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "TechniGraphics, Inc. \u2014 precision industrial equipment",
+      "year": 1982,
+      "summary": "TechniGraphics, Inc. was a multinational company with its headquarters in Wooster, Ohio, US. It was involved in geospatial and engineering services. In November 2010, the company was acquired by CACI International Inc.",
+      "lat": 40.7980976,
+      "lng": -81.9397733,
+      "source_url": "https://en.wikipedia.org/wiki/TechniGraphics",
+      "confidence": "medium",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "TechniGraphics, Inc.",
+        "product": "precision industrial equipment",
+        "founder": null
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Daily Record",
+      "year": 1895,
+      "summary": "Historic local newspaper 'Daily Record' archiving early Wooster business advertisements and civic notices.",
+      "lat": 40.7980976,
+      "lng": -81.9397733,
+      "source_url": "https://www.wikidata.org/wiki/Q56236893",
+      "confidence": "medium",
+      "source": "wikidata",
+      "fallback_used": true,
+      "details": {
+        "fallback_rule": "Carnegie Public Library / Historic Newspaper"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "19th-Century Wooster Surveyor Marker & Ohio Buckeye Tree",
+      "year": 1808,
+      "summary": "Fallback 19th-century brass surveyor marker (1808) entangled beneath a native Ohio Buckeye Tree.",
+      "lat": 40.7980976,
+      "lng": -81.9397733,
+      "source_url": "https://en.wikipedia.org/wiki/Wooster%2C_Ohio",
+      "confidence": "fallback",
+      "source": "fallback",
+      "fallback_used": true,
+      "details": {
+        "founder": "Wooster Town Surveyor",
+        "founding_year": 1808,
+        "regional_tree": "Ohio Buckeye Tree",
+        "monument": "Wooster Surveyor Marker",
+        "fallback_rule": "19th-century surveyor marker + native shade tree"
+      }
+    }
+  },
+  "expansion_eras": [
+    {
+      "act_number": 2,
+      "era_bucket": "industrial_boom_1870_1909",
+      "era_year": 1902,
+      "era_label": "Gilded & Industrial Boom (1870\u20131909)",
+      "anchor_name": "Walnut Street School",
+      "anchor_kind": "landmark",
+      "anchor_summary": "Walnut Street School (1902) anchor for Gilded & Industrial Boom (1870\u20131909).",
+      "lat": 40.79582,
+      "lng": -81.94159,
+      "source_url": "https://www.wikidata.org/wiki/Q138764382",
+      "supporting_candidates": []
+    },
+    {
+      "act_number": 3,
+      "era_bucket": "midcentury_modern_1946_2005",
+      "era_year": 1992,
+      "era_label": "Mid-Century & Modern Cultural Era (1946\u20132005)",
+      "anchor_name": "The Wooster Book Company",
+      "anchor_kind": "company",
+      "anchor_summary": "The Wooster Book Company was a publishing firm and bookstore located in Wooster, Ohio.",
+      "lat": 40.79805,
+      "lng": -81.94186,
+      "source_url": "https://en.wikipedia.org/wiki/The_Wooster_Book_Company",
+      "supporting_candidates": [
+        {
+          "name": "G&S Titanium (United States)",
+          "kind": "company",
+          "year": 1979,
+          "source_url": "https://www.wikidata.org/wiki/Q30259077"
+        },
+        {
+          "name": "TechniGraphics, Inc.",
+          "kind": "company",
+          "year": 1982,
+          "source_url": "https://en.wikipedia.org/wiki/TechniGraphics"
+        }
+      ]
+    },
+    {
+      "act_number": 3,
+      "era_bucket": "early_founding_pre_1870",
+      "era_year": 1866,
+      "era_label": "Frontier & Canal Origins (Pre-1870)",
+      "anchor_name": "College of Wooster",
+      "anchor_kind": "landmark",
+      "anchor_summary": "The College of Wooster is a private liberal arts college in Wooster, Ohio, United States. Founded in 1866 by the Presbyterian Church as the University of Wooster, it has been officially non-sectarian since 1969. From its creation, the...",
+      "lat": 40.8117,
+      "lng": -81.9355,
+      "source_url": "https://en.wikipedia.org/wiki/College_of_Wooster",
+      "supporting_candidates": [
+        {
+          "name": "John McSweeney House",
+          "kind": "landmark",
+          "year": 1853,
+          "source_url": "https://www.wikidata.org/wiki/Q138764275"
+        }
+      ]
+    }
+  ],
+  "history_card_seeds": [
+    {
+      "title": "Wayne County Courthouse District",
+      "year": 1877,
+      "summary": "The Wayne County Courthouse is located in Wooster, Ohio and was constructed to Thomas Boyd's design from 1877 to 1879. The building is designed in classic Second Empire style and is composed of sandstone. The architect originally...",
+      "lat": 40.798611,
+      "lng": -81.940556,
+      "source_url": "https://en.wikipedia.org/wiki/Wayne_County_Courthouse_District",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Gertenslager Carriage and Wagon Company",
+      "year": 1908,
+      "summary": "Established in 1908, Gertenslager Carriage and Wagon Company marks a pivotal 1870\u20131945 civic milestone in Wooster.",
+      "lat": 40.7995,
+      "lng": -81.93245,
+      "source_url": "https://www.wikidata.org/wiki/Q138765769",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "medium"
+    },
+    {
+      "title": "TechniGraphics, Inc. \u2014 precision industrial equipment",
+      "year": 1982,
+      "summary": "TechniGraphics, Inc. was a multinational company with its headquarters in Wooster, Ohio, US. It was involved in geospatial and engineering services. In November 2010, the company was acquired by CACI International Inc.",
+      "lat": 40.7980976,
+      "lng": -81.9397733,
+      "source_url": "https://en.wikipedia.org/wiki/TechniGraphics",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "medium"
+    },
+    {
+      "title": "Daily Record",
+      "year": 1895,
+      "summary": "Historic local newspaper 'Daily Record' archiving early Wooster business advertisements and civic notices.",
+      "lat": 40.7980976,
+      "lng": -81.9397733,
+      "source_url": "https://www.wikidata.org/wiki/Q56236893",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "medium"
+    },
+    {
+      "title": "19th-Century Wooster Surveyor Marker & Ohio Buckeye Tree",
+      "year": 1808,
+      "summary": "Fallback 19th-century brass surveyor marker (1808) entangled beneath a native Ohio Buckeye Tree.",
+      "lat": 40.7980976,
+      "lng": -81.9397733,
+      "source_url": "https://en.wikipedia.org/wiki/Wooster%2C_Ohio",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "fallback"
+    },
+    {
+      "title": "College of Wooster",
+      "year": 1866,
+      "summary": "The College of Wooster is a private liberal arts college in Wooster, Ohio, United States. Founded in 1866 by the Presbyterian Church as the University of Wooster, it has been officially non-sectarian since 1969. From its creation, the...",
+      "lat": 40.8117,
+      "lng": -81.9355,
+      "source_url": "https://en.wikipedia.org/wiki/College_of_Wooster",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "John McSweeney House",
+      "year": 1853,
+      "summary": "Verified Wooster landmark (heritage_site).",
+      "lat": 40.80356,
+      "lng": -81.94101,
+      "source_url": "https://www.wikidata.org/wiki/Q138764275",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "medium"
+    },
+    {
+      "title": "Walnut Street School",
+      "year": 1902,
+      "summary": "Verified Wooster landmark (heritage_site).",
+      "lat": 40.79582,
+      "lng": -81.94159,
+      "source_url": "https://www.wikidata.org/wiki/Q138764382",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "medium"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [
+      {
+        "osm_id": "node/368152937",
+        "name": "Andrews Library",
+        "category": "library",
+        "lat": 40.8104389,
+        "lng": -81.9348077,
+        "address": "Downtown Wooster",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/368152937"
+      },
+      {
+        "osm_id": "way/297417058",
+        "name": "Freelander Theater",
+        "category": "theatre",
+        "lat": 40.8094533,
+        "lng": -81.937452,
+        "address": "Downtown Wooster",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/297417058"
+      },
+      {
+        "osm_id": "node/368153167",
+        "name": "Gault Library for Independent Study",
+        "category": "library",
+        "lat": 40.8108749,
+        "lng": -81.9348077,
+        "address": "Downtown Wooster",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/368153167"
+      },
+      {
+        "osm_id": "node/368152032",
+        "name": "Wayne County Courthouse",
+        "category": "courthouse",
+        "lat": 40.7983902,
+        "lng": -81.9401433,
+        "address": "Downtown Wooster",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": "Q7976140",
+        "source_url": "https://www.openstreetmap.org/node/368152032"
+      },
+      {
+        "osm_id": "node/368155557",
+        "name": "Wayne County Historical Museum",
+        "category": "museum",
+        "lat": 40.8033898,
+        "lng": -81.932365,
+        "address": "Downtown Wooster",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/368155557"
+      },
+      {
+        "osm_id": "node/368153284",
+        "name": "Wayne County Law Library",
+        "category": "library",
+        "lat": 40.7983899,
+        "lng": -81.9401433,
+        "address": "Downtown Wooster",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/368153284"
+      },
+      {
+        "osm_id": "way/464658002",
+        "name": "Wayne County Library",
+        "category": "library",
+        "lat": 40.7974156,
+        "lng": -81.9421692,
+        "address": "Downtown Wooster",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/464658002"
+      },
+      {
+        "osm_id": "node/368153471",
+        "name": "Wooster City Hall",
+        "category": "townhall",
+        "lat": 40.8035871,
+        "lng": -81.9416805,
+        "address": "Downtown Wooster",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/368153471"
+      }
+    ],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [
+      {
+        "qid": "Q7775769",
+        "name": "The Wooster Book Company",
+        "products": [],
+        "product": null,
+        "inception_year": 1992,
+        "founder": null,
+        "lat": 40.79805,
+        "lng": -81.94186,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/The_Wooster_Book_Company",
+        "wikipedia_title": "The Wooster Book Company",
+        "summary": "The Wooster Book Company was a publishing firm and bookstore located in Wooster, Ohio."
+      },
+      {
+        "qid": "Q30259077",
+        "name": "G&S Titanium (United States)",
+        "products": [],
+        "product": null,
+        "inception_year": 1979,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q30259077"
+      },
+      {
+        "qid": "Q7692236",
+        "name": "TechniGraphics, Inc.",
+        "products": [],
+        "product": null,
+        "inception_year": 1982,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/TechniGraphics",
+        "wikipedia_title": "TechniGraphics",
+        "summary": "TechniGraphics, Inc. was a multinational company with its headquarters in Wooster, Ohio, US. It was involved in geospatial and engineering services. In November 2010, the company was acquired by CACI International Inc."
+      },
+      {
+        "qid": "Q4650395",
+        "name": "ABSMaterials, Inc.",
+        "products": [],
+        "product": null,
+        "inception_year": 2009,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q4650395"
+      },
+      {
+        "qid": "Q41568468",
+        "name": "Larad (United States)",
+        "products": [],
+        "product": null,
+        "inception_year": 2013,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q41568468"
+      }
+    ],
+    "wikidata_landmarks": [
+      {
+        "qid": "Q137598794",
+        "name": "Wayne County Courthouse",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 40.7984024,
+        "lng": -81.9403096,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q137598794"
+      },
+      {
+        "qid": "Q7976140",
+        "name": "Wayne County Courthouse District",
+        "category": "heritage_site",
+        "inception_year": 1877,
+        "lat": 40.798611,
+        "lng": -81.940556,
+        "nrhp_ref": "73001551",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Wayne_County_Courthouse_District",
+        "wikipedia_title": "Wayne County Courthouse District",
+        "summary": "The Wayne County Courthouse is located in Wooster, Ohio and was constructed to Thomas Boyd's design from 1877 to 1879. The building is designed in classic Second Empire style and is composed of sandstone. The architect originally designed..."
+      },
+      {
+        "qid": "Q1109093",
+        "name": "College of Wooster",
+        "category": "heritage_site",
+        "inception_year": 1866,
+        "lat": 40.8117,
+        "lng": -81.9355,
+        "nrhp_ref": "80003246",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/College_of_Wooster",
+        "wikipedia_title": "College of Wooster",
+        "summary": "The College of Wooster is a private liberal arts college in Wooster, Ohio, United States. Founded in 1866 by the Presbyterian Church as the University of Wooster, it has been officially non-sectarian since 1969. From its creation, the..."
+      },
+      {
+        "qid": "Q138765769",
+        "name": "Gertenslager Carriage and Wagon Company",
+        "category": "heritage_site",
+        "inception_year": 1908,
+        "lat": 40.7995,
+        "lng": -81.93245,
+        "nrhp_ref": "86000240",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138765769"
+      },
+      {
+        "qid": "Q138764275",
+        "name": "John McSweeney House",
+        "category": "heritage_site",
+        "inception_year": 1853,
+        "lat": 40.80356,
+        "lng": -81.94101,
+        "nrhp_ref": "74001649",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138764275"
+      },
+      {
+        "qid": "Q138764382",
+        "name": "Walnut Street School",
+        "category": "heritage_site",
+        "inception_year": 1902,
+        "lat": 40.79582,
+        "lng": -81.94159,
+        "nrhp_ref": "84003811",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138764382"
+      },
+      {
+        "qid": "Q138766083",
+        "name": "Charles Gasche House",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 40.80188,
+        "lng": -81.93794,
+        "nrhp_ref": "88003192",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138766083"
+      },
+      {
+        "qid": "Q138764325",
+        "name": "Gen. Reasin Beall House",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 40.80547,
+        "lng": -81.93299,
+        "nrhp_ref": "76001548",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138764325"
+      },
+      {
+        "qid": "Q138766157",
+        "name": "Liggett-Freedlander House",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 40.80243,
+        "lng": -81.93815,
+        "nrhp_ref": "94000770",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138766157"
+      },
+      {
+        "qid": "Q138764345",
+        "name": "Old Wayne County Jail",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 40.79943,
+        "lng": -81.94165,
+        "nrhp_ref": "82003665",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138764345"
+      }
+    ],
+    "newspapers": [
+      {
+        "qid": "Q56236893",
+        "name": "Daily Record",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q56236893"
+      }
+    ]
+  },
+  "harvest_diagnostics": {
+    "cache_hits": 0,
+    "network_requests": 19,
+    "errors": 2,
+    "mode": "live",
+    "geosearch_radius_m": 2831,
+    "overpass_radius_m": 3146,
+    "warnings": [
+      "[nrhp] HTTP 502 from https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/0/query",
+      "[chronicling_america] HTTP 503 from https://chroniclingamerica.loc.gov/search/titles/results/"
+    ]
+  }
+}

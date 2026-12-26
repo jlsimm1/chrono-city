@@ -1,0 +1,643 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_oh_massillon",
+  "generated_at": "2026-12-26T18:12:44.605380+00:00",
+  "city_profile": {
+    "city_name": "Massillon",
+    "state_abbr": "OH",
+    "state_name": "Ohio",
+    "country_code": "US",
+    "county": "Stark County",
+    "wikidata_qid": "Q992289",
+    "population": 32146,
+    "founding_year": 1812,
+    "founder": null,
+    "regional_tree": "Ohio Buckeye Tree",
+    "coordinates": {
+      "lat": 40.7965119,
+      "lng": -81.5231597
+    },
+    "downtown_bbox": {
+      "south": 40.788512,
+      "north": 40.804512,
+      "west": -81.53316,
+      "east": -81.51316
+    },
+    "wikipedia_summary": "Massillon is a city in western Stark County, Ohio, United States, along the Tuscarawas River. The population was 32,146 at the 2020 census. Massillon is a principal city of the Canton\u2013Massillon metropolitan area, which includes all of Stark and Carroll counties and had a population of 401,574 in 2020.",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Massillon%2C_Ohio",
+      "wikidata": "https://www.wikidata.org/wiki/Q992289",
+      "openstreetmap": "https://www.openstreetmap.org/relation/182486"
+    }
+  },
+  "richness_score": 71,
+  "richness_breakdown": {
+    "core_metadata_pts": 10,
+    "companies_inventions_pts": 15,
+    "heritage_landmarks_pts": 25,
+    "osm_density_oldest_biz_pts": 3.0,
+    "nrhp_newspapers_pts": 3.0,
+    "distinct_eras_pts": 15,
+    "distinct_era_count": 4,
+    "verified_landmark_count": 16,
+    "verified_company_count": 3,
+    "osm_oldest_biz_count": 0,
+    "nrhp_count": 0,
+    "wikipedia_summary_count": 7
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 2,
+  "acts_requested": "1",
+  "architectural_theme": "rust_belt_brick",
+  "theme_metadata": {
+    "architectural_theme": "rust_belt_brick",
+    "theme_label": "Rust Belt Brick & Steel",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Spring Hill Historic Home",
+      "year": 1824,
+      "summary": "Spring Hill is a historic home museum in Massillon, Ohio. The estate was settled and started by Thomas and Charity Rotch, and it was eventually owned by the Wales family for three generations. Spring Hill is recognized on the National...",
+      "lat": 40.8125,
+      "lng": -81.506388888,
+      "source_url": "https://en.wikipedia.org/wiki/Spring_Hill_Historic_Home",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "heritage_site",
+        "nrhp_ref": "72001045",
+        "osm_node_id": null
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "St. Mary's Catholic Church",
+      "year": 1876,
+      "summary": "St. Mary's Catholic Church is a historic Catholic church building in the city of Massillon, Ohio, United States. Constructed in 1876 for a congregation composed largely of European immigrants, it has been named a historic site. The...",
+      "lat": 40.8022,
+      "lng": -81.5228,
+      "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Catholic_Church_(Massillon%2C_Ohio)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "details": {
+        "milestone_kind": "heritage_site",
+        "era_window": "1870-1945"
+      },
+      "fallback_used": false
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Jewell \u2014 car",
+      "year": 1905,
+      "summary": "The Jewell Motor Car Company of Massillon, Ohio, formerly the Forest City Motor Car Company, manufactured the Jewell brass era automobile from 1906 to 1909.",
+      "lat": 40.7965119,
+      "lng": -81.5231597,
+      "source_url": "https://en.wikipedia.org/wiki/Jewell_(automobile)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Jewell",
+        "product": "car",
+        "founder": null
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "The Independent",
+      "year": 1863,
+      "summary": "Historic local newspaper 'The Independent' archiving early Massillon business advertisements and civic notices.",
+      "lat": 40.7965119,
+      "lng": -81.5231597,
+      "source_url": "https://en.wikipedia.org/wiki/The_Independent_(Massillon)",
+      "confidence": "medium",
+      "source": "wikidata",
+      "fallback_used": true,
+      "details": {
+        "fallback_rule": "Carnegie Public Library / Historic Newspaper"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "19th-Century Massillon Surveyor Marker & Ohio Buckeye Tree",
+      "year": 1812,
+      "summary": "Fallback 19th-century brass surveyor marker (1812) entangled beneath a native Ohio Buckeye Tree.",
+      "lat": 40.7965119,
+      "lng": -81.5231597,
+      "source_url": "https://en.wikipedia.org/wiki/Massillon%2C_Ohio",
+      "confidence": "fallback",
+      "source": "fallback",
+      "fallback_used": true,
+      "details": {
+        "founder": "Massillon Town Surveyor",
+        "founding_year": 1812,
+        "regional_tree": "Ohio Buckeye Tree",
+        "monument": "Massillon Surveyor Marker",
+        "fallback_rule": "19th-century surveyor marker + native shade tree"
+      }
+    }
+  },
+  "expansion_eras": [
+    {
+      "act_number": 2,
+      "era_bucket": "industrial_boom_1870_1909",
+      "era_year": 1894,
+      "era_label": "Gilded & Industrial Boom (1870\u20131909)",
+      "anchor_name": "Five Oaks",
+      "anchor_kind": "landmark",
+      "anchor_summary": "Five Oaks (1894) anchor for Gilded & Industrial Boom (1870\u20131909).",
+      "lat": 40.79988,
+      "lng": -81.51843,
+      "source_url": "https://www.wikidata.org/wiki/Q138685291",
+      "supporting_candidates": [
+        {
+          "name": "Massillon Cemetery Building",
+          "kind": "landmark",
+          "year": 1879,
+          "source_url": "https://www.wikidata.org/wiki/Q138685512"
+        },
+        {
+          "name": "First Methodist Episcopal Church (Massillon, Ohio)",
+          "kind": "landmark",
+          "year": 1895,
+          "source_url": "https://en.wikipedia.org/wiki/First_Methodist_Episcopal_Church_(Massillon%2C_Ohio)"
+        },
+        {
+          "name": "St. Timothy's Protestant Episcopal Church",
+          "kind": "landmark",
+          "year": 1892,
+          "source_url": "https://en.wikipedia.org/wiki/St._Timothy's_Protestant_Episcopal_Church"
+        },
+        {
+          "name": "Jewell",
+          "kind": "company",
+          "year": 1905,
+          "source_url": "https://en.wikipedia.org/wiki/Jewell_(automobile)"
+        }
+      ]
+    },
+    {
+      "act_number": 3,
+      "era_bucket": "midcentury_modern_1946_2005",
+      "era_year": 1992,
+      "era_label": "Mid-Century & Modern Cultural Era (1946\u20132005)",
+      "anchor_name": "GMC Pros Heating & Cooling",
+      "anchor_kind": "company",
+      "anchor_summary": "GMC Pros Heating & Cooling (1992) anchor for Mid-Century & Modern Cultural Era (1946\u20132005).",
+      "lat": null,
+      "lng": null,
+      "source_url": "https://www.wikidata.org/wiki/Q142594158",
+      "supporting_candidates": []
+    }
+  ],
+  "history_card_seeds": [
+    {
+      "title": "Spring Hill Historic Home",
+      "year": 1824,
+      "summary": "Spring Hill is a historic home museum in Massillon, Ohio. The estate was settled and started by Thomas and Charity Rotch, and it was eventually owned by the Wales family for three generations. Spring Hill is recognized on the National...",
+      "lat": 40.8125,
+      "lng": -81.506388888,
+      "source_url": "https://en.wikipedia.org/wiki/Spring_Hill_Historic_Home",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "St. Mary's Catholic Church",
+      "year": 1876,
+      "summary": "St. Mary's Catholic Church is a historic Catholic church building in the city of Massillon, Ohio, United States. Constructed in 1876 for a congregation composed largely of European immigrants, it has been named a historic site. The...",
+      "lat": 40.8022,
+      "lng": -81.5228,
+      "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Catholic_Church_(Massillon%2C_Ohio)",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "high"
+    },
+    {
+      "title": "Jewell \u2014 car",
+      "year": 1905,
+      "summary": "The Jewell Motor Car Company of Massillon, Ohio, formerly the Forest City Motor Car Company, manufactured the Jewell brass era automobile from 1906 to 1909.",
+      "lat": 40.7965119,
+      "lng": -81.5231597,
+      "source_url": "https://en.wikipedia.org/wiki/Jewell_(automobile)",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "The Independent",
+      "year": 1863,
+      "summary": "Historic local newspaper 'The Independent' archiving early Massillon business advertisements and civic notices.",
+      "lat": 40.7965119,
+      "lng": -81.5231597,
+      "source_url": "https://en.wikipedia.org/wiki/The_Independent_(Massillon)",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "medium"
+    },
+    {
+      "title": "19th-Century Massillon Surveyor Marker & Ohio Buckeye Tree",
+      "year": 1812,
+      "summary": "Fallback 19th-century brass surveyor marker (1812) entangled beneath a native Ohio Buckeye Tree.",
+      "lat": 40.7965119,
+      "lng": -81.5231597,
+      "source_url": "https://en.wikipedia.org/wiki/Massillon%2C_Ohio",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "fallback"
+    },
+    {
+      "title": "First National Bank Building",
+      "year": 1923,
+      "summary": "Verified Massillon landmark (heritage_site).",
+      "lat": 40.79622,
+      "lng": -81.52333,
+      "source_url": "https://www.wikidata.org/wiki/Q138685557",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "medium"
+    },
+    {
+      "title": "Five Oaks",
+      "year": 1894,
+      "summary": "Verified Massillon landmark (heritage_site).",
+      "lat": 40.79988,
+      "lng": -81.51843,
+      "source_url": "https://www.wikidata.org/wiki/Q138685291",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "medium"
+    },
+    {
+      "title": "Massillon Cemetery Building",
+      "year": 1879,
+      "summary": "Verified Massillon landmark (heritage_site).",
+      "lat": 40.77632,
+      "lng": -81.51514,
+      "source_url": "https://www.wikidata.org/wiki/Q138685512",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "medium"
+    },
+    {
+      "title": "First Methodist Episcopal Church (Massillon, Ohio)",
+      "year": 1895,
+      "summary": "First Methodist Episcopal Church is a historic church in Massillon, Ohio, United States, located at 301 Lincoln Way East. It is of stone and sandstone construction with a copper roof in the Richardsonian Romanesque style. The building...",
+      "lat": 40.79725,
+      "lng": -81.51913888888889,
+      "source_url": "https://en.wikipedia.org/wiki/First_Methodist_Episcopal_Church_(Massillon%2C_Ohio)",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [
+      {
+        "osm_id": "way/636142692",
+        "name": "Massillon City Hall",
+        "category": "townhall",
+        "lat": 40.7959916,
+        "lng": -81.5207763,
+        "address": "Downtown Massillon",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/636142692"
+      },
+      {
+        "osm_id": "node/368155546",
+        "name": "Massillon Museum",
+        "category": "museum",
+        "lat": 40.7965875,
+        "lng": -81.5215363,
+        "address": "Downtown Massillon",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/368155546"
+      },
+      {
+        "osm_id": "way/854594946",
+        "name": "Massillon Public Library",
+        "category": "library",
+        "lat": 40.7976746,
+        "lng": -81.5201564,
+        "address": "Downtown Massillon",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/854594946"
+      },
+      {
+        "osm_id": "node/368152979",
+        "name": "West Side Branch Massillon Public Library",
+        "category": "library",
+        "lat": 40.7925576,
+        "lng": -81.5309542,
+        "address": "Downtown Massillon",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/368152979"
+      }
+    ],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [
+      {
+        "qid": "Q1688609",
+        "name": "Jewell",
+        "products": [
+          "car"
+        ],
+        "product": "car",
+        "inception_year": 1905,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Jewell_(automobile)",
+        "wikipedia_title": "Jewell (automobile)",
+        "summary": "The Jewell Motor Car Company of Massillon, Ohio, formerly the Forest City Motor Car Company, manufactured the Jewell brass era automobile from 1906 to 1909."
+      },
+      {
+        "qid": "Q34250443",
+        "name": "Buckeye Nutrition",
+        "products": [
+          "animal feed"
+        ],
+        "product": "animal feed",
+        "inception_year": 1910,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q34250443"
+      },
+      {
+        "qid": "Q142594158",
+        "name": "GMC Pros Heating & Cooling",
+        "products": [
+          "heating, ventilation, and air conditioning"
+        ],
+        "product": "heating, ventilation, and air conditioning",
+        "inception_year": 1992,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q142594158"
+      }
+    ],
+    "wikidata_landmarks": [
+      {
+        "qid": "Q138685557",
+        "name": "First National Bank Building",
+        "category": "heritage_site",
+        "inception_year": 1923,
+        "lat": 40.79622,
+        "lng": -81.52333,
+        "nrhp_ref": "87000689",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138685557"
+      },
+      {
+        "qid": "Q138685291",
+        "name": "Five Oaks",
+        "category": "heritage_site",
+        "inception_year": 1894,
+        "lat": 40.79988,
+        "lng": -81.51843,
+        "nrhp_ref": "73001535",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138685291"
+      },
+      {
+        "qid": "Q115813517",
+        "name": "Spring Hill Historic Home",
+        "category": "heritage_site",
+        "inception_year": 1824,
+        "lat": 40.8125,
+        "lng": -81.506388888,
+        "nrhp_ref": "72001045",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Spring_Hill_Historic_Home",
+        "wikipedia_title": "Spring Hill Historic Home",
+        "summary": "Spring Hill is a historic home museum in Massillon, Ohio. The estate was settled and started by Thomas and Charity Rotch, and it was eventually owned by the Wales family for three generations. Spring Hill is recognized on the National Park..."
+      },
+      {
+        "qid": "Q138685602",
+        "name": "Ideal Department Store Building",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 40.7965,
+        "lng": -81.52206,
+        "nrhp_ref": "92001245",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138685602"
+      },
+      {
+        "qid": "Q114356243",
+        "name": "Massillon Downtown Historic District",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 40.7975,
+        "lng": -81.520277777,
+        "nrhp_ref": "100002553",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q114356243"
+      },
+      {
+        "qid": "Q7590114",
+        "name": "St. Mary's Catholic Church",
+        "category": "heritage_site",
+        "inception_year": 1876,
+        "lat": 40.8022,
+        "lng": -81.5228,
+        "nrhp_ref": "79001952",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Catholic_Church_(Massillon%2C_Ohio)",
+        "wikipedia_title": "St. Mary's Catholic Church (Massillon, Ohio)",
+        "summary": "St. Mary's Catholic Church is a historic Catholic church building in the city of Massillon, Ohio, United States. Constructed in 1876 for a congregation composed largely of European immigrants, it has been named a historic site. The parish..."
+      },
+      {
+        "qid": "Q138685512",
+        "name": "Massillon Cemetery Building",
+        "category": "heritage_site",
+        "inception_year": 1879,
+        "lat": 40.77632,
+        "lng": -81.51514,
+        "nrhp_ref": "82003655",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138685512"
+      },
+      {
+        "qid": null,
+        "name": "First Methodist Episcopal Church (Massillon, Ohio)",
+        "category": "geosearch_landmark",
+        "inception_year": 1895,
+        "lat": 40.79725,
+        "lng": -81.51913888888889,
+        "nrhp_ref": null,
+        "exact_city_match": false,
+        "wikipedia_title": "First Methodist Episcopal Church (Massillon, Ohio)",
+        "source_url": "https://en.wikipedia.org/wiki/First_Methodist_Episcopal_Church_(Massillon%2C_Ohio)",
+        "summary": "First Methodist Episcopal Church is a historic church in Massillon, Ohio, United States, located at 301 Lincoln Way East. It is of stone and sandstone construction with a copper roof in the Richardsonian Romanesque style. The building was..."
+      },
+      {
+        "qid": null,
+        "name": "St. Timothy's Protestant Episcopal Church",
+        "category": "geosearch_landmark",
+        "inception_year": 1892,
+        "lat": 40.79555555555555,
+        "lng": -81.51777777777778,
+        "nrhp_ref": null,
+        "exact_city_match": false,
+        "wikipedia_title": "St. Timothy's Protestant Episcopal Church",
+        "source_url": "https://en.wikipedia.org/wiki/St._Timothy's_Protestant_Episcopal_Church",
+        "summary": "St. Timothy's Protestant Episcopal Church is a historic church at 226 SE. 3rd Street in Massillon, Ohio. It was built in 1892 and added to the National Register in 1979. It is a congregation of the Episcopal Diocese of Ohio."
+      },
+      {
+        "qid": null,
+        "name": "Saint Joseph's Roman Catholic Church (Massillon, Ohio)",
+        "category": "geosearch_landmark",
+        "inception_year": null,
+        "lat": 40.79416666666666,
+        "lng": -81.5175,
+        "nrhp_ref": null,
+        "exact_city_match": false,
+        "wikipedia_title": "Saint Joseph's Roman Catholic Church (Massillon, Ohio)",
+        "source_url": "https://en.wikipedia.org/wiki/Saint_Joseph's_Roman_Catholic_Church_(Massillon%2C_Ohio)",
+        "summary": "Saint Joseph's Roman Catholic Church is a historic church at 322 3rd Street SE in Massillon, Ohio, United States."
+      },
+      {
+        "qid": null,
+        "name": "Newman Creek",
+        "category": "geosearch_landmark",
+        "inception_year": null,
+        "lat": 40.80833333333333,
+        "lng": -81.52805555555555,
+        "nrhp_ref": null,
+        "exact_city_match": false,
+        "wikipedia_title": "Newman Creek",
+        "source_url": "https://en.wikipedia.org/wiki/Newman_Creek"
+      },
+      {
+        "qid": null,
+        "name": "Massillon Christian School",
+        "category": "geosearch_landmark",
+        "inception_year": null,
+        "lat": 40.785097,
+        "lng": -81.535195,
+        "nrhp_ref": null,
+        "exact_city_match": false,
+        "wikipedia_title": "Massillon Christian School",
+        "source_url": "https://en.wikipedia.org/wiki/Massillon_Christian_School"
+      },
+      {
+        "qid": null,
+        "name": "Massillon Washington High School",
+        "category": "geosearch_landmark",
+        "inception_year": null,
+        "lat": 40.792678,
+        "lng": -81.502912,
+        "nrhp_ref": null,
+        "exact_city_match": false,
+        "wikipedia_title": "Massillon Washington High School",
+        "source_url": "https://en.wikipedia.org/wiki/Massillon_Washington_High_School"
+      },
+      {
+        "qid": null,
+        "name": "Paul Brown Tiger Stadium",
+        "category": "geosearch_landmark",
+        "inception_year": null,
+        "lat": 40.793544,
+        "lng": -81.499746,
+        "nrhp_ref": null,
+        "exact_city_match": false,
+        "wikipedia_title": "Paul Brown Tiger Stadium",
+        "source_url": "https://en.wikipedia.org/wiki/Paul_Brown_Tiger_Stadium"
+      },
+      {
+        "qid": null,
+        "name": "Indian River High School (Ohio)",
+        "category": "geosearch_landmark",
+        "inception_year": null,
+        "lat": 40.767054,
+        "lng": -81.525424,
+        "nrhp_ref": null,
+        "exact_city_match": false,
+        "wikipedia_title": "Indian River High School (Ohio)",
+        "source_url": "https://en.wikipedia.org/wiki/Indian_River_High_School_%28Ohio%29"
+      },
+      {
+        "qid": null,
+        "name": "Indian River Juvenile Correctional Facility",
+        "category": "geosearch_landmark",
+        "inception_year": null,
+        "lat": 40.7663,
+        "lng": -81.5263,
+        "nrhp_ref": null,
+        "exact_city_match": false,
+        "wikipedia_title": "Indian River Juvenile Correctional Facility",
+        "source_url": "https://en.wikipedia.org/wiki/Indian_River_Juvenile_Correctional_Facility"
+      }
+    ],
+    "newspapers": [
+      {
+        "qid": "Q7741802",
+        "name": "The Independent",
+        "inception_year": 1863,
+        "source_url": "https://en.wikipedia.org/wiki/The_Independent_(Massillon)",
+        "wikipedia_title": "The Independent (Massillon)"
+      },
+      {
+        "qid": "Q100294178",
+        "name": "The Evening Independent",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100294178"
+      },
+      {
+        "qid": "Q100309729",
+        "name": "Massillon Item",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100309729"
+      },
+      {
+        "qid": "Q100309730",
+        "name": "The Massillon News",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100309730"
+      }
+    ]
+  },
+  "harvest_diagnostics": {
+    "cache_hits": 0,
+    "network_requests": 21,
+    "errors": 2,
+    "mode": "live",
+    "geosearch_radius_m": 4107,
+    "overpass_radius_m": 4564,
+    "warnings": [
+      "[nrhp] HTTP 502 from https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/0/query",
+      "[chronicling_america] ReadTimeout: HTTPSConnectionPool(host='www.loc.gov', port=443): Read timed out. (read timeout=6)"
+    ]
+  }
+}

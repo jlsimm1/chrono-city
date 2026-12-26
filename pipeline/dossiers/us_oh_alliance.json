@@ -1,0 +1,488 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_oh_alliance",
+  "generated_at": "2026-12-26T18:12:52.903052+00:00",
+  "city_profile": {
+    "city_name": "Alliance",
+    "state_abbr": "OH",
+    "state_name": "Ohio",
+    "country_code": "US",
+    "county": "Stark County",
+    "wikidata_qid": "Q985230",
+    "population": 21672,
+    "founding_year": 1854,
+    "founder": null,
+    "regional_tree": "Ohio Buckeye Tree",
+    "coordinates": {
+      "lat": 40.9153362,
+      "lng": -81.1059309
+    },
+    "downtown_bbox": {
+      "south": 40.904338,
+      "north": 40.923336,
+      "west": -81.115931,
+      "east": -81.095931
+    },
+    "wikipedia_summary": "Alliance is a city in Stark County, Ohio, United States. The population was 21,672 at the 2020 census. It was established in 1854 by the merger of three smaller communities and was a manufacturing and railroad hub in the 20th century. Alliance is associated with the state flower of Ohio, the scarlet carnation, and is known as the \"Carnation City\". The...",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Alliance%2C_Ohio",
+      "wikidata": "https://www.wikidata.org/wiki/Q985230",
+      "openstreetmap": "https://www.openstreetmap.org/relation/182681"
+    }
+  },
+  "richness_score": 60,
+  "richness_breakdown": {
+    "core_metadata_pts": 10,
+    "companies_inventions_pts": 5,
+    "heritage_landmarks_pts": 25,
+    "osm_density_oldest_biz_pts": 3.8,
+    "nrhp_newspapers_pts": 1.5,
+    "distinct_eras_pts": 15,
+    "distinct_era_count": 4,
+    "verified_landmark_count": 10,
+    "verified_company_count": 1,
+    "osm_oldest_biz_count": 0,
+    "nrhp_count": 0,
+    "wikipedia_summary_count": 6
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 2,
+  "acts_requested": "1",
+  "architectural_theme": "rust_belt_brick",
+  "theme_metadata": {
+    "architectural_theme": "rust_belt_brick",
+    "theme_label": "Rust Belt Brick & Steel",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Eagles Building-Strand Theater",
+      "year": 1921,
+      "summary": "The Eagles Building-Strand Theater is a building built in 1921 in Alliance, Ohio, also known as the Wallace Building. It historically served as a meeting hall and as a theater. It was listed on the National Register of Historic Places in...",
+      "lat": 40.9217,
+      "lng": -81.1028,
+      "source_url": "https://en.wikipedia.org/wiki/Eagles_Building-Strand_Theater",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "heritage_site",
+        "nrhp_ref": "96001624",
+        "osm_node_id": null
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Glamorgan Castle",
+      "year": 1904,
+      "summary": "Established in 1904, Glamorgan Castle marks a pivotal 1870\u20131945 civic milestone in Alliance.",
+      "lat": 40.911264874,
+      "lng": -81.108955136,
+      "source_url": "https://www.wikidata.org/wiki/Q137008760",
+      "confidence": "medium",
+      "source": "wikidata",
+      "details": {
+        "milestone_kind": "heritage_site",
+        "era_window": "1870-1945"
+      },
+      "fallback_used": false
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "The Genie Company \u2014 precision industrial equipment",
+      "year": 1923,
+      "summary": "GMI Holdings Inc. is an American manufacturer of garage door openers & related accessories. It was founded in 1923 as the Alliance Manufacturing Company, located in Alliance, Ohio. At the time the company produced a broad line of...",
+      "lat": 40.9153362,
+      "lng": -81.1059309,
+      "source_url": "https://en.wikipedia.org/wiki/The_Genie_Company",
+      "confidence": "medium",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "The Genie Company",
+        "product": "precision industrial equipment",
+        "founder": null
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "The Alliance Review",
+      "year": 1888,
+      "summary": "Historic local newspaper 'The Alliance Review' archiving early Alliance business advertisements and civic notices.",
+      "lat": 40.9153362,
+      "lng": -81.1059309,
+      "source_url": "https://en.wikipedia.org/wiki/The_Alliance_Review",
+      "confidence": "medium",
+      "source": "wikidata",
+      "fallback_used": true,
+      "details": {
+        "fallback_rule": "Carnegie Public Library / Historic Newspaper"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "19th-Century Alliance Surveyor Marker & Ohio Buckeye Tree",
+      "year": 1854,
+      "summary": "Fallback 19th-century brass surveyor marker (1854) entangled beneath a native Ohio Buckeye Tree.",
+      "lat": 40.9153362,
+      "lng": -81.1059309,
+      "source_url": "https://en.wikipedia.org/wiki/Alliance%2C_Ohio",
+      "confidence": "fallback",
+      "source": "fallback",
+      "fallback_used": true,
+      "details": {
+        "founder": "Alliance Town Surveyor",
+        "founding_year": 1854,
+        "regional_tree": "Ohio Buckeye Tree",
+        "monument": "Alliance Surveyor Marker",
+        "fallback_rule": "19th-century surveyor marker + native shade tree"
+      }
+    }
+  },
+  "expansion_eras": [
+    {
+      "act_number": 3,
+      "era_bucket": "midcentury_modern_1946_2005",
+      "era_year": 1990,
+      "era_label": "Mid-Century & Modern Cultural Era (1946\u20132005)",
+      "anchor_name": "Alliance",
+      "anchor_kind": "landmark",
+      "anchor_summary": "Alliance station is an Amtrak train station in Alliance, Ohio, United States. It is served by the daily Floridian service. The station has a single side platform serving the south track of the Fort Wayne Line, with a brick shelter building.",
+      "lat": 40.9213,
+      "lng": -81.093,
+      "source_url": "https://en.wikipedia.org/wiki/Alliance_station",
+      "supporting_candidates": [
+        {
+          "name": "Alliance Clay Product Company",
+          "kind": "landmark",
+          "year": 1978,
+          "source_url": "https://en.wikipedia.org/wiki/Alliance_Clay_Product_Company"
+        }
+      ]
+    }
+  ],
+  "history_card_seeds": [
+    {
+      "title": "Eagles Building-Strand Theater",
+      "year": 1921,
+      "summary": "The Eagles Building-Strand Theater is a building built in 1921 in Alliance, Ohio, also known as the Wallace Building. It historically served as a meeting hall and as a theater. It was listed on the National Register of Historic Places in...",
+      "lat": 40.9217,
+      "lng": -81.1028,
+      "source_url": "https://en.wikipedia.org/wiki/Eagles_Building-Strand_Theater",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Glamorgan Castle",
+      "year": 1904,
+      "summary": "Established in 1904, Glamorgan Castle marks a pivotal 1870\u20131945 civic milestone in Alliance.",
+      "lat": 40.911264874,
+      "lng": -81.108955136,
+      "source_url": "https://www.wikidata.org/wiki/Q137008760",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "medium"
+    },
+    {
+      "title": "The Genie Company \u2014 precision industrial equipment",
+      "year": 1923,
+      "summary": "GMI Holdings Inc. is an American manufacturer of garage door openers & related accessories. It was founded in 1923 as the Alliance Manufacturing Company, located in Alliance, Ohio. At the time the company produced a broad line of...",
+      "lat": 40.9153362,
+      "lng": -81.1059309,
+      "source_url": "https://en.wikipedia.org/wiki/The_Genie_Company",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "medium"
+    },
+    {
+      "title": "The Alliance Review",
+      "year": 1888,
+      "summary": "Historic local newspaper 'The Alliance Review' archiving early Alliance business advertisements and civic notices.",
+      "lat": 40.9153362,
+      "lng": -81.1059309,
+      "source_url": "https://en.wikipedia.org/wiki/The_Alliance_Review",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "medium"
+    },
+    {
+      "title": "19th-Century Alliance Surveyor Marker & Ohio Buckeye Tree",
+      "year": 1854,
+      "summary": "Fallback 19th-century brass surveyor marker (1854) entangled beneath a native Ohio Buckeye Tree.",
+      "lat": 40.9153362,
+      "lng": -81.1059309,
+      "source_url": "https://en.wikipedia.org/wiki/Alliance%2C_Ohio",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "fallback"
+    },
+    {
+      "title": "Alliance",
+      "year": 1990,
+      "summary": "Alliance station is an Amtrak train station in Alliance, Ohio, United States. It is served by the daily Floridian service. The station has a single side platform serving the south track of the Fort Wayne Line, with a brick shelter building.",
+      "lat": 40.9213,
+      "lng": -81.093,
+      "source_url": "https://en.wikipedia.org/wiki/Alliance_station",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Alliance Bank Building",
+      "year": 1920,
+      "summary": "The Alliance Bank Building is a historic bank building in Alliance, Ohio, listed on the National Register of Historic Places.",
+      "lat": 40.921797,
+      "lng": -81.09845,
+      "source_url": "https://en.wikipedia.org/wiki/Alliance_Bank_Building",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Alliance Clay Product Company",
+      "year": 1978,
+      "summary": "The Alliance Clay Product Company District is a historic district in Alliance, Ohio, United States. Listed on the National Register of Historic Places in 1978, it includes twelve contributing properties.",
+      "lat": 40.903611,
+      "lng": -81.0825,
+      "source_url": "https://en.wikipedia.org/wiki/Alliance_Clay_Product_Company",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [
+      {
+        "osm_id": "node/368153685",
+        "name": "Alliance City Hall",
+        "category": "townhall",
+        "lat": 40.9211695,
+        "lng": -81.0987082,
+        "address": "Downtown Alliance",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/368153685"
+      },
+      {
+        "osm_id": "node/14091102520",
+        "name": "Alliance Civil War Memorial",
+        "category": "memorial",
+        "lat": 40.9214839,
+        "lng": -81.0985689,
+        "address": "Downtown Alliance",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/14091102520"
+      },
+      {
+        "osm_id": "way/632675139",
+        "name": "Giese Center for the Performing Arts",
+        "category": "theatre",
+        "lat": 40.9062912,
+        "lng": -81.1065119,
+        "address": "Downtown Alliance",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/632675139"
+      },
+      {
+        "osm_id": "way/632676636",
+        "name": "Kolenbrander-Harter Information Center",
+        "category": "library",
+        "lat": 40.9043384,
+        "lng": -81.1079082,
+        "address": "1701 Miller Avenue",
+        "street": "Miller Avenue",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/632676636"
+      },
+      {
+        "osm_id": "way/632676840",
+        "name": "Rodman Public Library",
+        "category": "library",
+        "lat": 40.9188494,
+        "lng": -81.1022689,
+        "address": "Downtown Alliance",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/632676840"
+      }
+    ],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [
+      {
+        "qid": "Q7736099",
+        "name": "The Genie Company",
+        "products": [],
+        "product": null,
+        "inception_year": 1923,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/The_Genie_Company",
+        "wikipedia_title": "The Genie Company",
+        "summary": "GMI Holdings Inc. is an American manufacturer of garage door openers & related accessories. It was founded in 1923 as the Alliance Manufacturing Company, located in Alliance, Ohio. At the time the company produced a broad line of consumer..."
+      }
+    ],
+    "wikidata_landmarks": [
+      {
+        "qid": "Q5325347",
+        "name": "Eagles Building-Strand Theater",
+        "category": "heritage_site",
+        "inception_year": 1921,
+        "lat": 40.9217,
+        "lng": -81.1028,
+        "nrhp_ref": "96001624",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Eagles_Building-Strand_Theater",
+        "wikipedia_title": "Eagles Building-Strand Theater",
+        "summary": "The Eagles Building-Strand Theater is a building built in 1921 in Alliance, Ohio, also known as the Wallace Building. It historically served as a meeting hall and as a theater. It was listed on the National Register of Historic Places in..."
+      },
+      {
+        "qid": "Q4732272",
+        "name": "Alliance",
+        "category": "railway station",
+        "inception_year": 1990,
+        "lat": 40.9213,
+        "lng": -81.093,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Alliance_station",
+        "wikipedia_title": "Alliance station",
+        "summary": "Alliance station is an Amtrak train station in Alliance, Ohio, United States. It is served by the daily Floridian service. The station has a single side platform serving the south track of the Fort Wayne Line, with a brick shelter building."
+      },
+      {
+        "qid": "Q137008760",
+        "name": "Glamorgan Castle",
+        "category": "heritage_site",
+        "inception_year": 1904,
+        "lat": 40.911264874,
+        "lng": -81.108955136,
+        "nrhp_ref": "72001043",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q137008760"
+      },
+      {
+        "qid": "Q4732284",
+        "name": "Alliance Bank Building",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 40.921797,
+        "lng": -81.09845,
+        "nrhp_ref": "95000940",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Alliance_Bank_Building",
+        "wikipedia_title": "Alliance Bank Building",
+        "summary": "The Alliance Bank Building is a historic bank building in Alliance, Ohio, listed on the National Register of Historic Places."
+      },
+      {
+        "qid": "Q4732292",
+        "name": "Alliance Clay Product Company",
+        "category": "heritage_site",
+        "inception_year": 1978,
+        "lat": 40.903611,
+        "lng": -81.0825,
+        "nrhp_ref": "78002130",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Alliance_Clay_Product_Company",
+        "wikipedia_title": "Alliance Clay Product Company",
+        "summary": "The Alliance Clay Product Company District is a historic district in Alliance, Ohio, United States. Listed on the National Register of Historic Places in 1978, it includes twelve contributing properties."
+      },
+      {
+        "qid": "Q138679648",
+        "name": "City Savings Bank & Trust Company",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 40.92148,
+        "lng": -81.09896,
+        "nrhp_ref": "16000602",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138679648"
+      },
+      {
+        "qid": "Q138679709",
+        "name": "Earley-Hartzell House",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 40.93021,
+        "lng": -81.10451,
+        "nrhp_ref": "87002147",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138679709"
+      },
+      {
+        "qid": "Q142385230",
+        "name": "East Main Street Historic District",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 40.92229,
+        "lng": -81.10213,
+        "nrhp_ref": "100001588",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q142385230"
+      },
+      {
+        "qid": "Q60040454",
+        "name": "Mount Union College District",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 40.903333333,
+        "lng": -81.109444444,
+        "nrhp_ref": "72001044",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q60040454"
+      },
+      {
+        "qid": "Q138679368",
+        "name": "Robert A. and Elizabeth H. Purcell House",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 40.89497,
+        "lng": -81.09254,
+        "nrhp_ref": "04001146",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138679368"
+      }
+    ],
+    "newspapers": [
+      {
+        "qid": "Q7713173",
+        "name": "The Alliance Review",
+        "inception_year": 1888,
+        "source_url": "https://en.wikipedia.org/wiki/The_Alliance_Review",
+        "wikipedia_title": "The Alliance Review"
+      }
+    ]
+  },
+  "harvest_diagnostics": {
+    "cache_hits": 0,
+    "network_requests": 18,
+    "errors": 2,
+    "mode": "live",
+    "geosearch_radius_m": 2029,
+    "overpass_radius_m": 2254,
+    "warnings": [
+      "[nrhp] HTTP 502 from https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/0/query",
+      "[chronicling_america] HTTP 503 from https://chroniclingamerica.loc.gov/search/titles/results/"
+    ]
+  }
+}

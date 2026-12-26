@@ -29,6 +29,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
+from anthropic_provider import DEFAULT_MAX_BUDGET_USD, DEFAULT_MODEL, AnthropicProvider  # noqa: E402
 from comedy_pass import apply_comedy_pass  # noqa: E402
 from verify_graph import _eval_flag_expr, validate_pack_schema, verify_pack_solvability  # noqa: E402
 from wikimedia_art import DEFAULT_PUBLIC_DIR, apply_wikimedia_art  # noqa: E402
@@ -2006,13 +2007,21 @@ def compile_and_verify(
     art_mode: str = "none",
     art_offline: bool = False,
     public_dir: Path = DEFAULT_PUBLIC_DIR,
+    *,
+    provider: str = "template",
+    model: Optional[str] = None,
+    batch: bool = False,
+    dry_run: bool = False,
+    max_budget_usd: float = DEFAULT_MAX_BUDGET_USD,
+    anthropic_client: Optional[AnthropicProvider] = None,
+    precomputed_anthropic_result: Optional[Dict[str, Any]] = None,
 ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """
     Compile a dossier and run the hard solvability gate.
     If initial compilation fails schema or graph-walk checks, automatically
     retry using safe deterministic slot templates. Optionally runs the Phase 4C
-    comedy/banter polish pass and optional `--art wikimedia` backdrop pass
-    while verifying immutable tokens & solvability.
+    comedy/banter polish pass (template or Anthropic) and optional `--art wikimedia`
+    backdrop pass while verifying immutable tokens & solvability.
     """
     pack = compile_dossier_to_pack(dossier, acts=acts)
     ok, errors = verify_pack_solvability(pack)
@@ -2023,6 +2032,7 @@ def compile_and_verify(
         "final_errors": [],
         "comedy_stats": None,
         "art_stats": None,
+        "solvability_passed": ok,
     }
     if not ok:
         # Automated retry with safe deterministic slot templates
@@ -2031,6 +2041,7 @@ def compile_and_verify(
         retry_ok, retry_errors = verify_pack_solvability(pack)
         diagnostics["fallback_retry_used"] = True
         diagnostics["final_errors"] = retry_errors
+        diagnostics["solvability_passed"] = retry_ok
         if not retry_ok:
             raise RuntimeError(
                 "Pack failed solvability gate even after deterministic fallback retry: "
@@ -2038,13 +2049,23 @@ def compile_and_verify(
             )
 
     if apply_comedy:
-        polished_pack, comedy_stats = apply_comedy_pass(pack)
-        comedy_ok, _comedy_errors = verify_pack_solvability(polished_pack)
+        polished_pack, comedy_stats = apply_comedy_pass(
+            pack,
+            provider=provider,
+            model=model,
+            batch=batch,
+            dry_run=dry_run,
+            max_budget_usd=max_budget_usd,
+            anthropic_client=anthropic_client,
+            precomputed_anthropic_result=precomputed_anthropic_result,
+        )
         diagnostics["comedy_stats"] = comedy_stats
-        if comedy_ok:
-            pack = polished_pack
+        if not dry_run:
+            comedy_ok, _comedy_errors = verify_pack_solvability(polished_pack)
+            if comedy_ok:
+                pack = polished_pack
 
-    if art_mode == "wikimedia":
+    if art_mode == "wikimedia" and not dry_run:
         art_pack, art_stats = apply_wikimedia_art(
             pack,
             public_dir=public_dir,
@@ -2054,6 +2075,13 @@ def compile_and_verify(
         diagnostics["art_stats"] = art_stats
         if art_ok:
             pack = art_pack
+
+    final_ok, final_errs = verify_pack_solvability(pack)
+    diagnostics["solvability_passed"] = final_ok
+    if not final_ok:
+        raise RuntimeError(
+            "Pack failed final solvability gate: " + "; ".join(final_errs)
+        )
 
     return pack, diagnostics
 
@@ -2112,6 +2140,33 @@ def main() -> int:
         help="Skip the Phase 4C comedy/banter polish pass",
     )
     parser.add_argument(
+        "--provider",
+        choices=["template", "anthropic"],
+        default="template",
+        help="Comedy/dialogue provider (default: template -> offline deterministic)",
+    )
+    parser.add_argument(
+        "--model",
+        default=DEFAULT_MODEL,
+        help=f"Anthropic model ID when --provider anthropic (default: {DEFAULT_MODEL})",
+    )
+    parser.add_argument(
+        "--batch",
+        action="store_true",
+        help="Submit comedy requests to Anthropic Message Batches API (50%% off, cached under pipeline/.cache/anthropic_batches/)",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Build prompts, estimate input/output tokens and USD cost, make zero network calls, and do not write files",
+    )
+    parser.add_argument(
+        "--max-budget-usd",
+        type=float,
+        default=DEFAULT_MAX_BUDGET_USD,
+        help=f"Hard pre-flight USD spend limit (default: {DEFAULT_MAX_BUDGET_USD:.2f})",
+    )
+    parser.add_argument(
         "--art",
         choices=["none", "wikimedia"],
         default="none",
@@ -2139,10 +2194,30 @@ def main() -> int:
             apply_comedy=not args.no_comedy,
             art_mode=args.art,
             art_offline=args.art_offline,
+            provider=args.provider,
+            model=args.model,
+            batch=args.batch,
+            dry_run=args.dry_run,
+            max_budget_usd=args.max_budget_usd,
         )
     except Exception as exc:
         print(f"[FAIL] Compilation/solvability gate failed: {exc}", file=sys.stderr)
         return 1
+
+    c_stats = diag.get("comedy_stats") or {}
+    anth = c_stats.get("anthropic_stats") or {}
+
+    if args.dry_run:
+        in_tok = anth.get("estimated_input_tokens", 0)
+        out_tok = anth.get("estimated_output_tokens", 0)
+        est_usd = anth.get("estimated_cost_usd", 0.0)
+        print(
+            f"[DRY-RUN] {pack['pack_id']} | acts={len(pack['acts'])} | "
+            f"provider={args.provider} | model={anth.get('model', args.model)} | batch={args.batch} | "
+            f"lines={c_stats.get('lines_inspected', 0)} | in_tok={in_tok} | out_tok={out_tok} | "
+            f"est_usd=${est_usd:.4f} | solvability={'PASS' if diag['solvability_passed'] else 'FAIL'}"
+        )
+        return 0
 
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -2152,11 +2227,20 @@ def main() -> int:
     if args.register_manifest:
         register_in_manifest(pack, Path(args.manifest))
 
+    extra_anth = ""
+    if anth:
+        extra_anth = (
+            f" | provider=anthropic | fallbacks={c_stats.get('fallbacks_triggered', 0)}"
+            f" | in_tok={anth.get('actual_input_tokens', 0)}"
+            f" | out_tok={anth.get('actual_output_tokens', 0)}"
+            f" | usd=${anth.get('actual_cost_usd', 0.0):.4f}"
+        )
+
     print(
         f"[OK] Compiled {pack['pack_id']} -> {out_path} | "
         f"acts={len(pack['acts'])} | screens={len(pack['screens'])} | "
         f"map_nodes={len(pack['map_nodes'])} | history_cards={len(pack['history_cards'])} | "
-        f"theme={pack['architectural_theme']} | fallback_retry={diag['fallback_retry_used']}"
+        f"theme={pack['architectural_theme']} | fallback_retry={diag['fallback_retry_used']}{extra_anth}"
     )
     return 0
 

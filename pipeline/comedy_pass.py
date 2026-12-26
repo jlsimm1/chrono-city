@@ -19,6 +19,16 @@ import sys
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from anthropic_provider import (  # noqa: E402
+    DEFAULT_MAX_BUDGET_USD,
+    DEFAULT_MODEL,
+    AnthropicProvider,
+)
+
 HANDCRAFTED_PACK_IDS = frozenset({"us_oh_canton", "us_oh_akron"})
 
 ITEM_ID_RE = re.compile(r"\bitem_[a-z0-9_]+\b")
@@ -393,10 +403,129 @@ def polish_line(
     return candidate, (candidate != original), False, []
 
 
+def _iter_dialogue_targets(pack: Dict[str, Any]) -> List[Tuple[Dict[str, Any], str, str, str]]:
+    """
+    Yield `(container, key, slot_for_template, unique_slot)` for every polishable
+    dialogue/action text field in deterministic order.
+    """
+    targets: List[Tuple[Dict[str, Any], str, str, str]] = []
+
+    def _add(container: Any, key: str, slot: str, unique_slot: Optional[str] = None) -> None:
+        if isinstance(container, dict) and isinstance(container.get(key), str):
+            targets.append((container, key, slot, unique_slot or slot))
+
+    dlg = pack.get("dialogue") or {}
+    _add(dlg, "intro_banner", "intro_banner")
+
+    for idx, line_obj in enumerate(dlg.get("showroom_intro") or []):
+        if isinstance(line_obj, dict):
+            _add(line_obj, "text", f"showroom_intro.{idx}")
+
+    if isinstance(dlg.get("tour_guide"), dict):
+        _add(dlg["tour_guide"], "glitched", "tour_guide.glitched")
+        _add(dlg["tour_guide"], "restored", "tour_guide.restored")
+
+    rh = dlg.get("ralph_hay")
+    if isinstance(rh, dict):
+        _add(rh, "greeting_default", "ralph_hay.greeting_default")
+        _add(rh, "greeting_progress", "ralph_hay.greeting_progress")
+        for opt in rh.get("options") or []:
+            if isinstance(opt, dict):
+                opt_id = opt.get("id", "opt")
+                for l_idx, l_obj in enumerate(opt.get("lines") or []):
+                    if isinstance(l_obj, dict):
+                        _add(l_obj, "text", f"ralph_hay.options.{opt_id}.{l_idx}")
+
+    for npc_key, fields in (
+        ("jim_thorpe", ("before_beer", "on_beer", "after_beer")),
+        ("george_halas", ("before_car", "after_car")),
+        ("mechanic", ("before_fix", "need_grease", "on_fix")),
+        ("bartender", ("no_password", "need_pail", "on_pour", "after_pour")),
+        ("parks_worker", ("before_pin", "on_pin", "after_pin")),
+    ):
+        npc_dlg = dlg.get(npc_key)
+        if isinstance(npc_dlg, dict):
+            for field in fields:
+                _add(npc_dlg, field, f"{npc_key}.{field}")
+
+    for idx, line_obj in enumerate(dlg.get("victory") or []):
+        if isinstance(line_obj, dict):
+            _add(line_obj, "text", f"victory.{idx}")
+
+    for act_key in ("act2", "act3"):
+        act_dlg = dlg.get(act_key)
+        if isinstance(act_dlg, dict):
+            _add(act_dlg, "intro_banner", f"{act_key}.intro_banner")
+            for idx, line_obj in enumerate(act_dlg.get("victory") or []):
+                if isinstance(line_obj, dict):
+                    _add(line_obj, "text", f"{act_key}.victory.{idx}")
+
+    action_text_keys = (
+        "text",
+        "missing_text",
+        "missing_flag_text",
+        "missing_item_text",
+        "success_text",
+        "done_text",
+        "restored_text",
+    )
+    raw_screens = pack.get("screens")
+    screens_iter = raw_screens.values() if isinstance(raw_screens, dict) else (raw_screens or [])
+    for s_idx, scr in enumerate(screens_iter):
+        if not isinstance(scr, dict):
+            continue
+        scr_id = scr.get("screen_id") or f"screen_{s_idx}"
+        for e_idx, ent in enumerate(scr.get("entities") or []):
+            if not isinstance(ent, dict):
+                continue
+            ent_id = ent.get("entity_id") or f"ent_{e_idx}"
+            act = ent.get("action")
+            if isinstance(act, dict):
+                for key in action_text_keys:
+                    _add(
+                        act,
+                        key,
+                        f"entity.action.{key}",
+                        unique_slot=f"entity.{scr_id}.{ent_id}.action.{key}",
+                    )
+    return targets
+
+
+def collect_comedy_prompt_items(pack: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """Collect prompt items with locked tokens for each polishable dialogue slot."""
+    pack_tokens = extract_immutable_tokens(pack)
+    items: List[Dict[str, Any]] = []
+    for container, key, _slot, unique_slot in _iter_dialogue_targets(pack):
+        val = container.get(key)
+        if not isinstance(val, str) or not val.strip():
+            continue
+        locked = extract_line_immutable_tokens(val, pack_tokens)
+        flat_locked: List[str] = []
+        for cat in (
+            "item_ids",
+            "flag_names",
+            "combination_codes",
+            "verified_years",
+            "quoted_clues",
+            "proper_nouns",
+        ):
+            flat_locked.extend(locked[cat])
+        items.append({"slot": unique_slot, "original": val, "locked_tokens": flat_locked})
+    return items, pack_tokens
+
+
 def apply_comedy_pass(
     pack: Dict[str, Any],
     rewriter: Optional[RewriterFn] = None,
     skip_handcrafted: bool = True,
+    *,
+    provider: str = "template",
+    model: Optional[str] = None,
+    batch: bool = False,
+    dry_run: bool = False,
+    max_budget_usd: float = DEFAULT_MAX_BUDGET_USD,
+    anthropic_client: Optional[AnthropicProvider] = None,
+    precomputed_anthropic_result: Optional[Dict[str, Any]] = None,
 ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     """
     Apply the comedy & banter polish pass across a compiled Chrono-City pack.
@@ -409,102 +538,73 @@ def apply_comedy_pass(
 
     stats: Dict[str, Any] = {
         "pack_id": pack_id,
+        "provider": provider,
         "skipped_handcrafted": False,
         "lines_inspected": 0,
         "lines_polished": 0,
         "fallbacks_triggered": 0,
         "fallback_details": [],
         "immutable_token_counts": {k: len(v) for k, v in pack_tokens.items()},
+        "anthropic_stats": None,
+        "dry_run": dry_run,
     }
 
     if skip_handcrafted and pack_id in HANDCRAFTED_PACK_IDS:
         stats["skipped_handcrafted"] = True
         return out, stats
 
-    def _polish_field(container: Dict[str, Any], key: str, slot: str) -> None:
+    active_rewriter = rewriter
+    if provider == "anthropic" and active_rewriter is None:
+        prompt_items, _ = collect_comedy_prompt_items(out)
+        if precomputed_anthropic_result is not None:
+            anth_res = precomputed_anthropic_result
+        else:
+            client = anthropic_client or AnthropicProvider(model=model or DEFAULT_MODEL)
+            anth_res = client.rewrite_slots(
+                pack_id=pack_id,
+                city_name=city_name,
+                items=prompt_items,
+                batch=batch,
+                dry_run=dry_run,
+                max_budget_usd=max_budget_usd,
+            )
+        stats["anthropic_stats"] = {
+            k: v for k, v in anth_res.items() if k != "rewrites"
+        }
+        if dry_run:
+            stats["lines_inspected"] = len(prompt_items)
+            return out, stats
+
+        rewrites_map: Dict[str, str] = anth_res.get("rewrites") or {}
+
+        def _anthropic_slot_rewriter(orig: str, ctx: Dict[str, Any], _locked: List[str]) -> str:
+            u_slot = ctx.get("unique_slot") or ctx.get("slot") or ""
+            return rewrites_map.get(u_slot, orig)
+
+        active_rewriter = _anthropic_slot_rewriter
+
+    for container, key, slot, unique_slot in _iter_dialogue_targets(out):
         val = container.get(key)
         if not isinstance(val, str):
-            return
+            continue
         stats["lines_inspected"] += 1
         final_text, changed, fell_back, reasons = polish_line(
             val,
-            {"slot": slot, "city_name": city_name, "pack_id": pack_id},
+            {
+                "slot": slot,
+                "unique_slot": unique_slot,
+                "city_name": city_name,
+                "pack_id": pack_id,
+            },
             pack_tokens,
-            rewriter=rewriter,
+            rewriter=active_rewriter,
         )
         container[key] = final_text
         if changed:
             stats["lines_polished"] += 1
         if fell_back:
             stats["fallbacks_triggered"] += 1
-            stats["fallback_details"].append({"slot": slot, "reasons": reasons})
-
-    dlg = out.get("dialogue") or {}
-    _polish_field(dlg, "intro_banner", "intro_banner")
-
-    for idx, line_obj in enumerate(dlg.get("showroom_intro") or []):
-        if isinstance(line_obj, dict):
-            _polish_field(line_obj, "text", f"showroom_intro.{idx}")
-
-    if isinstance(dlg.get("tour_guide"), dict):
-        _polish_field(dlg["tour_guide"], "glitched", "tour_guide.glitched")
-        _polish_field(dlg["tour_guide"], "restored", "tour_guide.restored")
-
-    rh = dlg.get("ralph_hay")
-    if isinstance(rh, dict):
-        _polish_field(rh, "greeting_default", "ralph_hay.greeting_default")
-        _polish_field(rh, "greeting_progress", "ralph_hay.greeting_progress")
-        for opt in rh.get("options") or []:
-            if isinstance(opt, dict):
-                opt_id = opt.get("id", "opt")
-                for l_idx, l_obj in enumerate(opt.get("lines") or []):
-                    if isinstance(l_obj, dict):
-                        _polish_field(l_obj, "text", f"ralph_hay.options.{opt_id}.{l_idx}")
-
-    for npc_key, fields in (
-        ("jim_thorpe", ("before_beer", "on_beer", "after_beer")),
-        ("george_halas", ("before_car", "after_car")),
-        ("mechanic", ("before_fix", "need_grease", "on_fix")),
-        ("bartender", ("no_password", "need_pail", "on_pour", "after_pour")),
-        ("parks_worker", ("before_pin", "on_pin", "after_pin")),
-    ):
-        npc_dlg = dlg.get(npc_key)
-        if isinstance(npc_dlg, dict):
-            for field in fields:
-                _polish_field(npc_dlg, field, f"{npc_key}.{field}")
-
-    for idx, line_obj in enumerate(dlg.get("victory") or []):
-        if isinstance(line_obj, dict):
-            _polish_field(line_obj, "text", f"victory.{idx}")
-
-    for act_key in ("act2", "act3"):
-        act_dlg = dlg.get(act_key)
-        if isinstance(act_dlg, dict):
-            _polish_field(act_dlg, "intro_banner", f"{act_key}.intro_banner")
-            for idx, line_obj in enumerate(act_dlg.get("victory") or []):
-                if isinstance(line_obj, dict):
-                    _polish_field(line_obj, "text", f"{act_key}.victory.{idx}")
-
-    # Polish interactive action feedback strings on expansion screens
-    action_text_keys = (
-        "text",
-        "missing_text",
-        "missing_flag_text",
-        "missing_item_text",
-        "success_text",
-        "done_text",
-        "restored_text",
-    )
-    raw_screens = out.get("screens")
-    screens_iter = raw_screens.values() if isinstance(raw_screens, dict) else (raw_screens or [])
-    for scr in screens_iter:
-        if not isinstance(scr, dict):
-            continue
-        for ent in scr.get("entities") or []:
-            act = ent.get("action")
-            if isinstance(act, dict):
-                for key in action_text_keys:
-                    _polish_field(act, key, f"entity.action.{key}")
+            stats["fallback_details"].append({"slot": unique_slot, "reasons": reasons})
 
     return out, stats
 
@@ -524,9 +624,31 @@ def main() -> int:
         help="Also inspect/polish handcrafted packs (us_oh_canton / us_oh_akron)",
     )
     parser.add_argument(
+        "--provider",
+        choices=["template", "anthropic"],
+        default="template",
+        help="Dialogue rewrite provider (default: template -> offline deterministic)",
+    )
+    parser.add_argument(
+        "--model",
+        default=DEFAULT_MODEL,
+        help=f"Anthropic model ID when --provider anthropic (default: {DEFAULT_MODEL})",
+    )
+    parser.add_argument(
+        "--batch",
+        action="store_true",
+        help="Use Anthropic Message Batches API (50%% off, cached under pipeline/.cache/anthropic_batches/)",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Run token verification & comedy pass without writing files",
+        help="Build prompts, estimate tokens & USD cost (or verify template tokens), zero network calls, no file writes",
+    )
+    parser.add_argument(
+        "--max-budget-usd",
+        type=float,
+        default=DEFAULT_MAX_BUDGET_USD,
+        help=f"Hard pre-flight USD spend limit (default: {DEFAULT_MAX_BUDGET_USD:.2f})",
     )
     args = parser.parse_args()
 
@@ -538,19 +660,43 @@ def main() -> int:
     with open(pack_path, "r", encoding="utf-8") as f:
         pack = json.load(f)
 
-    polished, stats = apply_comedy_pass(
-        pack, skip_handcrafted=not args.include_handcrafted
-    )
+    try:
+        polished, stats = apply_comedy_pass(
+            pack,
+            skip_handcrafted=not args.include_handcrafted,
+            provider=args.provider,
+            model=args.model,
+            batch=args.batch,
+            dry_run=args.dry_run,
+            max_budget_usd=args.max_budget_usd,
+        )
+    except Exception as exc:
+        print(f"[FAIL] Comedy pass failed: {exc}", file=sys.stderr)
+        return 1
+
     if not args.dry_run:
         out_path = Path(args.out) if args.out else pack_path
         with open(out_path, "w", encoding="utf-8") as f:
             json.dump(polished, f, indent=2)
 
-    print(
-        f"[OK] Comedy pass {stats['pack_id']}: inspected={stats['lines_inspected']} | "
-        f"polished={stats['lines_polished']} | fallbacks={stats['fallbacks_triggered']} | "
-        f"skipped={stats['skipped_handcrafted']}"
-    )
+    anth = stats.get("anthropic_stats")
+    if anth:
+        in_tok = anth["estimated_input_tokens"] if args.dry_run else anth["actual_input_tokens"]
+        out_tok = anth["estimated_output_tokens"] if args.dry_run else anth["actual_output_tokens"]
+        cost = anth["estimated_cost_usd"] if args.dry_run else anth["actual_cost_usd"]
+        prefix = "[DRY-RUN]" if args.dry_run else "[OK]"
+        print(
+            f"{prefix} Comedy pass {stats['pack_id']} (provider=anthropic, model={anth['model']}, batch={anth['batch']}): "
+            f"inspected={stats['lines_inspected']} | polished={stats['lines_polished']} | "
+            f"fallbacks={stats['fallbacks_triggered']} | in_tok={in_tok} | out_tok={out_tok} | "
+            f"usd=${cost:.4f}"
+        )
+    else:
+        print(
+            f"[OK] Comedy pass {stats['pack_id']}: inspected={stats['lines_inspected']} | "
+            f"polished={stats['lines_polished']} | fallbacks={stats['fallbacks_triggered']} | "
+            f"skipped={stats['skipped_handcrafted']}"
+        )
     return 0
 
 

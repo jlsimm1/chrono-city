@@ -1,0 +1,1037 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_oh_youngstown",
+  "generated_at": "2026-12-26T18:13:28.204008+00:00",
+  "city_profile": {
+    "city_name": "Youngstown",
+    "state_abbr": "OH",
+    "state_name": "Ohio",
+    "country_code": "US",
+    "county": "Mahoning County",
+    "wikidata_qid": "Q216820",
+    "population": 60068,
+    "founding_year": 1796,
+    "founder": "John Young",
+    "regional_tree": "Ohio Buckeye Tree",
+    "coordinates": {
+      "lat": 41.1035786,
+      "lng": -80.6520161
+    },
+    "downtown_bbox": {
+      "south": 41.095579,
+      "north": 41.111579,
+      "west": -80.666734,
+      "east": -80.642016
+    },
+    "wikipedia_summary": "Youngstown is a city in the U.S. state of Ohio. It lies along the Mahoning River in Northeast Ohio, predominantly within Mahoning County, of which it is the county seat. The population was 60,068 at the 2020 census, making Youngstown the eleventh-most populous city in Ohio. Its metropolitan area, known as the Mahoning Valley, had an estimated 426,086...",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Youngstown%2C_Ohio",
+      "wikidata": "https://www.wikidata.org/wiki/Q216820",
+      "openstreetmap": "https://www.openstreetmap.org/relation/181934"
+    }
+  },
+  "richness_score": 84,
+  "richness_breakdown": {
+    "core_metadata_pts": 15,
+    "companies_inventions_pts": 20,
+    "heritage_landmarks_pts": 25,
+    "osm_density_oldest_biz_pts": 6,
+    "nrhp_newspapers_pts": 3.0,
+    "distinct_eras_pts": 15,
+    "distinct_era_count": 4,
+    "verified_landmark_count": 25,
+    "verified_company_count": 5,
+    "osm_oldest_biz_count": 0,
+    "nrhp_count": 0,
+    "wikipedia_summary_count": 10
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 3,
+  "acts_requested": "1",
+  "architectural_theme": "rust_belt_brick",
+  "theme_metadata": {
+    "architectural_theme": "rust_belt_brick",
+    "theme_label": "Rust Belt Brick & Steel",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Arms Family Museum",
+      "year": null,
+      "summary": "Arms Family Museum is a verified cultural landmark in Youngstown, Ohio.",
+      "lat": 41.1035786,
+      "lng": -80.6520161,
+      "source_url": "https://www.wikidata.org/wiki/Q123089547",
+      "confidence": "medium",
+      "source": "wikidata",
+      "fallback_used": false,
+      "details": {
+        "category": "museum",
+        "nrhp_ref": null,
+        "osm_node_id": null
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Mahoning County Courthouse",
+      "year": 1908,
+      "summary": "Established in 1908, Mahoning County Courthouse marks a pivotal 1870\u20131945 civic milestone in Youngstown.",
+      "lat": 41.09898,
+      "lng": -80.65074,
+      "source_url": "https://www.wikidata.org/wiki/Q112663087",
+      "confidence": "medium",
+      "source": "wikidata",
+      "details": {
+        "milestone_kind": "heritage_site",
+        "era_window": "1870-1945"
+      },
+      "fallback_used": false
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Youngstown Sheet and Tube \u2014 steel",
+      "year": 1900,
+      "summary": "The Youngstown Sheet and Tube Company was an American steel manufacturer based in Youngstown, Ohio. Founded in 1900, it was one of the largest steel manufacturers in the United States during the 20th century before going defunct in 1977.",
+      "lat": 41.1035786,
+      "lng": -80.6520161,
+      "source_url": "https://en.wikipedia.org/wiki/Youngstown_Sheet_and_Tube",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Youngstown Sheet and Tube",
+        "product": "steel",
+        "founder": null
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "The Vindicator",
+      "year": 1869,
+      "summary": "Historic local newspaper 'The Vindicator' archiving early Youngstown business advertisements and civic notices.",
+      "lat": 41.1035786,
+      "lng": -80.6520161,
+      "source_url": "https://en.wikipedia.org/wiki/The_Vindicator_(Ohio_newspaper)",
+      "confidence": "medium",
+      "source": "wikidata",
+      "fallback_used": true,
+      "details": {
+        "fallback_rule": "Carnegie Public Library / Historic Newspaper"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "John Young (1796) & Ohio Buckeye Tree",
+      "year": 1796,
+      "summary": "Youngstown was founded/platted in 1796 by John Young; paired with regional shade tree (Ohio Buckeye Tree) and Seven Early Office Buildings at Central Square TR.",
+      "lat": 41.1035786,
+      "lng": -80.6520161,
+      "source_url": "https://en.wikipedia.org/wiki/John_Young_(pioneer)",
+      "confidence": "high",
+      "source": "wikidata",
+      "fallback_used": false,
+      "details": {
+        "founder": "John Young",
+        "founding_year": 1796,
+        "regional_tree": "Ohio Buckeye Tree",
+        "monument": "Seven Early Office Buildings at Central Square TR"
+      }
+    }
+  },
+  "expansion_eras": [
+    {
+      "act_number": 2,
+      "era_bucket": "industrial_boom_1870_1909",
+      "era_year": 1889,
+      "era_label": "Gilded & Industrial Boom (1870\u20131909)",
+      "anchor_name": "Wick Park Historic District",
+      "anchor_kind": "landmark",
+      "anchor_summary": "Wick Park Historic District (1889) anchor for Gilded & Industrial Boom (1870\u20131909).",
+      "lat": 41.115,
+      "lng": -80.6483333,
+      "source_url": "https://en.wikipedia.org/wiki/Wick_Park_Historic_District",
+      "supporting_candidates": [
+        {
+          "name": "Youngstown station",
+          "kind": "landmark",
+          "year": 1905,
+          "source_url": "https://en.wikipedia.org/wiki/Youngstown_station_(Baltimore_and_Ohio_Railroad)"
+        },
+        {
+          "name": "Youngstown Sheet and Tube",
+          "kind": "company",
+          "year": 1900,
+          "source_url": "https://en.wikipedia.org/wiki/Youngstown_Sheet_and_Tube"
+        },
+        {
+          "name": "Schwebel's Bakery",
+          "kind": "company",
+          "year": 1906,
+          "source_url": "https://en.wikipedia.org/wiki/Schwebel's_Bakery"
+        }
+      ]
+    },
+    {
+      "act_number": 3,
+      "era_bucket": "midcentury_modern_1946_2005",
+      "era_year": 1949,
+      "era_label": "Mid-Century & Modern Cultural Era (1946\u20132005)",
+      "anchor_name": "Cafaro Company",
+      "anchor_kind": "company",
+      "anchor_summary": "The Cafaro Company is an American property management and real estate development company headquartered in Niles, Ohio. It is the largest privately owned shopping center development and management company in the U.S., managing more than...",
+      "lat": null,
+      "lng": null,
+      "source_url": "https://en.wikipedia.org/wiki/Cafaro_Company",
+      "supporting_candidates": [
+        {
+          "name": "Phar-Mor",
+          "kind": "company",
+          "year": 1982,
+          "source_url": "https://en.wikipedia.org/wiki/Phar-Mor"
+        },
+        {
+          "name": "Turning Technologies",
+          "kind": "company",
+          "year": 2002,
+          "source_url": "https://en.wikipedia.org/wiki/Turning_Technologies"
+        }
+      ]
+    }
+  ],
+  "history_card_seeds": [
+    {
+      "title": "Arms Family Museum",
+      "year": 1796,
+      "summary": "Arms Family Museum is a verified cultural landmark in Youngstown, Ohio.",
+      "lat": 41.1035786,
+      "lng": -80.6520161,
+      "source_url": "https://www.wikidata.org/wiki/Q123089547",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "medium"
+    },
+    {
+      "title": "Mahoning County Courthouse",
+      "year": 1908,
+      "summary": "Established in 1908, Mahoning County Courthouse marks a pivotal 1870\u20131945 civic milestone in Youngstown.",
+      "lat": 41.09898,
+      "lng": -80.65074,
+      "source_url": "https://www.wikidata.org/wiki/Q112663087",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "medium"
+    },
+    {
+      "title": "Youngstown Sheet and Tube \u2014 steel",
+      "year": 1900,
+      "summary": "The Youngstown Sheet and Tube Company was an American steel manufacturer based in Youngstown, Ohio. Founded in 1900, it was one of the largest steel manufacturers in the United States during the 20th century before going defunct in 1977.",
+      "lat": 41.1035786,
+      "lng": -80.6520161,
+      "source_url": "https://en.wikipedia.org/wiki/Youngstown_Sheet_and_Tube",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "The Vindicator",
+      "year": 1869,
+      "summary": "Historic local newspaper 'The Vindicator' archiving early Youngstown business advertisements and civic notices.",
+      "lat": 41.1035786,
+      "lng": -80.6520161,
+      "source_url": "https://en.wikipedia.org/wiki/The_Vindicator_(Ohio_newspaper)",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "medium"
+    },
+    {
+      "title": "John Young (1796) & Ohio Buckeye Tree",
+      "year": 1796,
+      "summary": "Youngstown was founded/platted in 1796 by John Young; paired with regional shade tree (Ohio Buckeye Tree) and Seven Early Office Buildings at Central Square TR.",
+      "lat": 41.1035786,
+      "lng": -80.6520161,
+      "source_url": "https://en.wikipedia.org/wiki/John_Young_(pioneer)",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "high"
+    },
+    {
+      "title": "State Theater",
+      "year": 1927,
+      "summary": "The State Theater was an entertainment venue in Youngstown, Ohio which showed films until the early 1970s and later became a popular night club establishment catering to major rock 'n' roll acts of the 1970s and '80s. The theater opened...",
+      "lat": 41.10113611,
+      "lng": -80.65221111,
+      "source_url": "https://en.wikipedia.org/wiki/State_Theater_(Youngstown%2C_Ohio)",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Liberty Theatre",
+      "year": 1920,
+      "summary": "The Liberty/Paramount Theatre was an early movie palace located on West Federal Street and Hazel Avenue in Youngstown, Ohio.",
+      "lat": 41.101111,
+      "lng": -80.651667,
+      "source_url": "https://en.wikipedia.org/wiki/Liberty%2FParamount_Theatre",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Youngstown Playhouse",
+      "year": 1920,
+      "summary": "The Youngstown Playhouse, is a community theater located in the former industrial center of Youngstown, Ohio.",
+      "lat": 41.0795,
+      "lng": -80.6736,
+      "source_url": "https://en.wikipedia.org/wiki/Youngstown_Playhouse",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Butler Institute of American Art",
+      "year": 1919,
+      "summary": "The Butler Institute of American Art (BIAA), located on Wick Avenue in Youngstown, Ohio, United States, was the first museum dedicated exclusively to American art. Established by local industrialist and philanthropist Joseph G. Butler...",
+      "lat": 41.105556,
+      "lng": -80.646111,
+      "source_url": "https://en.wikipedia.org/wiki/Butler_Institute_of_American_Art",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [
+      {
+        "osm_id": "way/647465316",
+        "name": "9/11 Memorial",
+        "category": "memorial",
+        "lat": 41.1062678,
+        "lng": -80.6478976,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/647465316"
+      },
+      {
+        "osm_id": "way/290936127",
+        "name": "Arms Family Museum",
+        "category": "museum",
+        "lat": 41.1072401,
+        "lng": -80.6444428,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/290936127"
+      },
+      {
+        "osm_id": "node/7944039579",
+        "name": "Boggess Quarry",
+        "category": "memorial",
+        "lat": 41.0956649,
+        "lng": -80.666734,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/7944039579"
+      },
+      {
+        "osm_id": "way/255957034",
+        "name": "Butler Institute of American Art",
+        "category": "museum",
+        "lat": 41.10562,
+        "lng": -80.646113,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": "Q5002627",
+        "source_url": "https://www.openstreetmap.org/way/255957034"
+      },
+      {
+        "osm_id": "way/743080085",
+        "name": "Calvin Center Hall & Auditorium",
+        "category": "theatre",
+        "lat": 41.10142,
+        "lng": -80.6637483,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/743080085"
+      },
+      {
+        "osm_id": "node/7998733620",
+        "name": "Central Tower",
+        "category": "memorial",
+        "lat": 41.0999396,
+        "lng": -80.6497776,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/7998733620"
+      },
+      {
+        "osm_id": "way/304607399",
+        "name": "City Hall Annex",
+        "category": "townhall",
+        "lat": 41.0982821,
+        "lng": -80.6513027,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/304607399"
+      },
+      {
+        "osm_id": "node/7091832338",
+        "name": "Civil War Soldiers Monument",
+        "category": "memorial",
+        "lat": 41.0998649,
+        "lng": -80.6494807,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/7091832338"
+      },
+      {
+        "osm_id": "node/7149887993",
+        "name": "DeYor Performing Arts Center",
+        "category": "theatre",
+        "lat": 41.1019712,
+        "lng": -80.6531954,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/7149887993"
+      },
+      {
+        "osm_id": "way/744992022",
+        "name": "Easy Street Productions",
+        "category": "theatre",
+        "lat": 41.1013519,
+        "lng": -80.6660532,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/744992022"
+      },
+      {
+        "osm_id": "way/765546010",
+        "name": "Edward W. Powers Auditorium",
+        "category": "theatre",
+        "lat": 41.1023201,
+        "lng": -80.6529204,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/765546010"
+      },
+      {
+        "osm_id": "node/8203357690",
+        "name": "Fallen Fire Fighters Memorial",
+        "category": "monument",
+        "lat": 41.1027022,
+        "lng": -80.6555859,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/8203357690"
+      },
+      {
+        "osm_id": "way/743017311",
+        "name": "Hopewell Theater",
+        "category": "theatre",
+        "lat": 41.1020938,
+        "lng": -80.6618206,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/743017311"
+      },
+      {
+        "osm_id": "node/9061468430",
+        "name": "John Young Memorial",
+        "category": "memorial",
+        "lat": 41.1016665,
+        "lng": -80.6571909,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/9061468430"
+      },
+      {
+        "osm_id": "node/12607661059",
+        "name": "Little Steel Strike of 1937",
+        "category": "memorial",
+        "lat": 41.1028006,
+        "lng": -80.6507876,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/12607661059"
+      },
+      {
+        "osm_id": "node/11107110367",
+        "name": "Mahoning County Vietnam War Memorial",
+        "category": "memorial",
+        "lat": 41.1004428,
+        "lng": -80.64939,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/11107110367"
+      },
+      {
+        "osm_id": "way/304607396",
+        "name": "McDonough Museum of Art",
+        "category": "museum",
+        "lat": 41.1049577,
+        "lng": -80.6449536,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": "Q6800980",
+        "source_url": "https://www.openstreetmap.org/way/304607396"
+      },
+      {
+        "osm_id": "way/532656449",
+        "name": "Nathaniel R. Jones Federal Building & United States Courthouse",
+        "category": "courthouse",
+        "lat": 41.1011192,
+        "lng": -80.6478417,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/532656449"
+      },
+      {
+        "osm_id": "node/5168314719",
+        "name": "OH WOW! Childen's Museum",
+        "category": "museum",
+        "lat": 41.100163,
+        "lng": -80.6501295,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/5168314719"
+      },
+      {
+        "osm_id": "node/8064354709",
+        "name": "Ross Radio Company",
+        "category": "memorial",
+        "lat": 41.1021261,
+        "lng": -80.6544809,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/8064354709"
+      },
+      {
+        "osm_id": "way/532636773",
+        "name": "Seventh District Court of Appeals",
+        "category": "courthouse",
+        "lat": 41.100717,
+        "lng": -80.6514796,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/532636773"
+      },
+      {
+        "osm_id": "node/7487647768",
+        "name": "Smokey Hollow Pizza Oven",
+        "category": "monument",
+        "lat": 41.103569,
+        "lng": -80.6434955,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/7487647768"
+      },
+      {
+        "osm_id": "node/11107110351",
+        "name": "Smokey Hollow War Memorial",
+        "category": "memorial",
+        "lat": 41.1020554,
+        "lng": -80.6446361,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/11107110351"
+      },
+      {
+        "osm_id": "node/9878232843",
+        "name": "St. Augustine Episcopal Church",
+        "category": "memorial",
+        "lat": 41.1035598,
+        "lng": -80.6464856,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/9878232843"
+      },
+      {
+        "osm_id": "node/8515635984",
+        "name": "Stambaugh Building",
+        "category": "memorial",
+        "lat": 41.1000758,
+        "lng": -80.6488701,
+        "address": "Downtown Youngstown",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/8515635984"
+      }
+    ],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [
+      {
+        "qid": "Q8058666",
+        "name": "Youngstown Sheet and Tube",
+        "products": [
+          "steel"
+        ],
+        "product": "steel",
+        "inception_year": 1900,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": true,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Youngstown_Sheet_and_Tube",
+        "wikipedia_title": "Youngstown Sheet and Tube",
+        "summary": "The Youngstown Sheet and Tube Company was an American steel manufacturer based in Youngstown, Ohio. Founded in 1900, it was one of the largest steel manufacturers in the United States during the 20th century before going defunct in 1977."
+      },
+      {
+        "qid": "Q7433216",
+        "name": "Schwebel's Bakery",
+        "products": [],
+        "product": null,
+        "inception_year": 1906,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Schwebel's_Bakery",
+        "wikipedia_title": "Schwebel's Bakery",
+        "summary": "Schwebel's Bakery was a regional producer of bread and other baked goods that was established in Youngstown, Ohio, in the early 20th century."
+      },
+      {
+        "qid": "Q5017081",
+        "name": "Cafaro Company",
+        "products": [],
+        "product": null,
+        "inception_year": 1949,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Cafaro_Company",
+        "wikipedia_title": "Cafaro Company",
+        "summary": "The Cafaro Company is an American property management and real estate development company headquartered in Niles, Ohio. It is the largest privately owned shopping center development and management company in the U.S., managing more than..."
+      },
+      {
+        "qid": "Q7180669",
+        "name": "Phar-Mor",
+        "products": [],
+        "product": null,
+        "inception_year": 1982,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Phar-Mor",
+        "wikipedia_title": "Phar-Mor",
+        "summary": "Phar-Mor was a United States chain of discount drug stores, based in Youngstown, Ohio, and founded by Michael \"Mickey\" Monus and David Shapira in 1982. Some of its stores used the names Pharmhouse and Rx Place. Low prices were advertised..."
+      },
+      {
+        "qid": "Q5514669",
+        "name": "Turning Technologies",
+        "products": [],
+        "product": null,
+        "inception_year": 2002,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Turning_Technologies",
+        "wikipedia_title": "Turning Technologies"
+      }
+    ],
+    "wikidata_landmarks": [
+      {
+        "qid": "Q123089547",
+        "name": "Arms Family Museum",
+        "category": "museum",
+        "inception_year": null,
+        "lat": null,
+        "lng": null,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q123089547"
+      },
+      {
+        "qid": "Q124637871",
+        "name": "Seven Early Office Buildings at Central Square TR",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": null,
+        "lng": null,
+        "nrhp_ref": "64000650",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q124637871"
+      },
+      {
+        "qid": "Q112663087",
+        "name": "Mahoning County Courthouse",
+        "category": "heritage_site",
+        "inception_year": 1908,
+        "lat": 41.09898,
+        "lng": -80.65074,
+        "nrhp_ref": "74001569",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q112663087"
+      },
+      {
+        "qid": "Q17063229",
+        "name": "State Theater",
+        "category": "heritage_site",
+        "inception_year": 1927,
+        "lat": 41.10113611,
+        "lng": -80.65221111,
+        "nrhp_ref": "86001942",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/State_Theater_(Youngstown%2C_Ohio)",
+        "wikipedia_title": "State Theater (Youngstown, Ohio)",
+        "summary": "The State Theater was an entertainment venue in Youngstown, Ohio which showed films until the early 1970s and later became a popular night club establishment catering to major rock 'n' roll acts of the 1970s and '80s. The theater opened in..."
+      },
+      {
+        "qid": "Q6541543",
+        "name": "Liberty Theatre",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 41.101111,
+        "lng": -80.651667,
+        "nrhp_ref": "84003776",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Liberty%2FParamount_Theatre",
+        "wikipedia_title": "Liberty/Paramount Theatre",
+        "summary": "The Liberty/Paramount Theatre was an early movie palace located on West Federal Street and Hazel Avenue in Youngstown, Ohio."
+      },
+      {
+        "qid": "Q138568485",
+        "name": "Reuben McMillan Free Library",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 41.103,
+        "lng": -80.64643,
+        "nrhp_ref": "86000526",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138568485"
+      },
+      {
+        "qid": "Q8058661",
+        "name": "Youngstown Playhouse",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 41.0795,
+        "lng": -80.6736,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Youngstown_Playhouse",
+        "wikipedia_title": "Youngstown Playhouse",
+        "summary": "The Youngstown Playhouse, is a community theater located in the former industrial center of Youngstown, Ohio."
+      },
+      {
+        "qid": "Q5002627",
+        "name": "Butler Institute of American Art",
+        "category": "heritage_site",
+        "inception_year": 1919,
+        "lat": 41.105556,
+        "lng": -80.646111,
+        "nrhp_ref": "74001567",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Butler_Institute_of_American_Art",
+        "wikipedia_title": "Butler Institute of American Art",
+        "summary": "The Butler Institute of American Art (BIAA), located on Wick Avenue in Youngstown, Ohio, United States, was the first museum dedicated exclusively to American art. Established by local industrialist and philanthropist Joseph G. Butler..."
+      },
+      {
+        "qid": "Q124416716",
+        "name": "Mahoning National Bank Building",
+        "category": "heritage_site",
+        "inception_year": 1910,
+        "lat": 41.0995,
+        "lng": -80.6501,
+        "nrhp_ref": "80003149",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q124416716"
+      },
+      {
+        "qid": "Q7597359",
+        "name": "Stambaugh Auditorium",
+        "category": "heritage_site",
+        "inception_year": 1926,
+        "lat": 41.113889,
+        "lng": -80.651944,
+        "nrhp_ref": "84003781",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Stambaugh_Auditorium",
+        "wikipedia_title": "Stambaugh Auditorium",
+        "summary": "Stambaugh Auditorium is a concert hall located in Youngstown, Ohio, United States. First opened in 1926, it was listed on the National Register of Historic Places in 1984. Stambaugh Auditorium was established through the generosity of..."
+      },
+      {
+        "qid": "Q7998241",
+        "name": "Wick Park Historic District",
+        "category": "heritage_site",
+        "inception_year": 1889,
+        "lat": 41.115,
+        "lng": -80.6483333,
+        "nrhp_ref": "90000601",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Wick_Park_Historic_District",
+        "wikipedia_title": "Wick Park Historic District"
+      },
+      {
+        "qid": "Q62515811",
+        "name": "Youngstown station",
+        "category": "heritage_site",
+        "inception_year": 1905,
+        "lat": 41.102777777,
+        "lng": -80.658333333,
+        "nrhp_ref": "86001565",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Youngstown_station_(Baltimore_and_Ohio_Railroad)",
+        "wikipedia_title": "Youngstown station (Baltimore and Ohio Railroad)"
+      },
+      {
+        "qid": "Q105980483",
+        "name": "Youngstown station",
+        "category": "heritage_site",
+        "inception_year": 1922,
+        "lat": 41.10182,
+        "lng": -80.65014,
+        "nrhp_ref": "86001914",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Youngstown_station_(Erie_Railroad)",
+        "wikipedia_title": "Youngstown station (Erie Railroad)"
+      },
+      {
+        "qid": "Q4792280",
+        "name": "Arlington Avenue District",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 41.107778,
+        "lng": -80.653056,
+        "nrhp_ref": "74001565",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Arlington_Avenue_Historic_District",
+        "wikipedia_title": "Arlington Avenue Historic District"
+      },
+      {
+        "qid": "Q138565105",
+        "name": "Burt Building",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 41.10211,
+        "lng": -80.65462,
+        "nrhp_ref": "08000588",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138565105"
+      },
+      {
+        "qid": "Q138568513",
+        "name": "City Hall Annex",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 41.09829,
+        "lng": -80.6513,
+        "nrhp_ref": "86001918",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138568513"
+      },
+      {
+        "qid": "Q142376943",
+        "name": "Crandall Park\u2013Fifth Avenue Historic District",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 41.12636,
+        "lng": -80.65153,
+        "nrhp_ref": "90000474",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q142376943"
+      },
+      {
+        "qid": "Q138565171",
+        "name": "Federal Building",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 41.10086,
+        "lng": -80.65056,
+        "nrhp_ref": "80003147",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138565171"
+      },
+      {
+        "qid": "Q138568447",
+        "name": "First National Bank Building",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 41.10062,
+        "lng": -80.64964,
+        "nrhp_ref": "80003148",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138568447"
+      },
+      {
+        "qid": "Q5989523",
+        "name": "Idora Park",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 41.071111111,
+        "lng": -80.685555555,
+        "nrhp_ref": "93000895",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Idora_Park_(Youngstown)",
+        "wikipedia_title": "Idora Park (Youngstown)"
+      },
+      {
+        "qid": "Q138568468",
+        "name": "Jones Hall",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 41.1043,
+        "lng": -80.64667,
+        "nrhp_ref": "84000151",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138568468"
+      },
+      {
+        "qid": "Q138568583",
+        "name": "McCrory Building",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 41.10019,
+        "lng": -80.6501,
+        "nrhp_ref": "86001928",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138568583"
+      },
+      {
+        "qid": "Q6858291",
+        "name": "Mill Creek Park",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 41.08107,
+        "lng": -80.68359,
+        "nrhp_ref": "05000178",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Mill_Creek_Park",
+        "wikipedia_title": "Mill Creek Park"
+      },
+      {
+        "qid": "Q138568693",
+        "name": "Ohio One\u2013Ohio Edison",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 41.09861,
+        "lng": -80.64926,
+        "nrhp_ref": "86001931",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138568693"
+      },
+      {
+        "qid": "Q138568711",
+        "name": "Peggy Ann Building",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 41.10047,
+        "lng": -80.65084,
+        "nrhp_ref": "86001937",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138568711"
+      }
+    ],
+    "newspapers": [
+      {
+        "qid": "Q7772699",
+        "name": "The Vindicator",
+        "inception_year": 1869,
+        "source_url": "https://en.wikipedia.org/wiki/The_Vindicator_(Ohio_newspaper)",
+        "wikipedia_title": "The Vindicator (Ohio newspaper)"
+      },
+      {
+        "qid": "Q55668499",
+        "name": "Metro Monthly",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q55668499"
+      },
+      {
+        "qid": "Q56236894",
+        "name": "Business Journal",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q56236894"
+      },
+      {
+        "qid": "Q100287773",
+        "name": "Youngstownske Slovenske Noviny",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100287773"
+      },
+      {
+        "qid": "Q100287786",
+        "name": "Zajednicar: Fraternalist",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100287786"
+      }
+    ]
+  },
+  "harvest_diagnostics": {
+    "cache_hits": 0,
+    "network_requests": 22,
+    "errors": 2,
+    "mode": "live",
+    "geosearch_radius_m": 3569,
+    "overpass_radius_m": 3965,
+    "warnings": [
+      "[nrhp] HTTP 502 from https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/0/query",
+      "[chronicling_america] HTTP 503 from https://chroniclingamerica.loc.gov/search/titles/results/"
+    ]
+  }
+}

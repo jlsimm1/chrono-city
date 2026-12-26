@@ -1,0 +1,1127 @@
+{
+  "dossier_version": "1.0",
+  "pack_id": "us_oh_dayton",
+  "generated_at": "2026-12-26T18:13:49.577838+00:00",
+  "city_profile": {
+    "city_name": "Dayton",
+    "state_abbr": "OH",
+    "state_name": "Ohio",
+    "country_code": "US",
+    "county": "Montgomery County",
+    "wikidata_qid": "Q34739",
+    "population": 137644,
+    "founding_year": 1796,
+    "founder": null,
+    "regional_tree": "Ohio Buckeye Tree",
+    "coordinates": {
+      "lat": 39.7589478,
+      "lng": -84.1916069
+    },
+    "downtown_bbox": {
+      "south": 39.750948,
+      "north": 39.767606,
+      "west": -84.201607,
+      "east": -84.173494
+    },
+    "wikipedia_summary": "Dayton is a city in Montgomery County, Ohio, United States, and its county seat. It is the sixth-most populous city in Ohio, with a population of 137,644 at the time of 2020 United States census. The Dayton metropolitan area has an estimated 822,000 residents and is the state's fourth-largest metropolitan area. Dayton is located within Ohio's Miami Valley...",
+    "canonical_urls": {
+      "wikipedia": "https://en.wikipedia.org/wiki/Dayton%2C_Ohio",
+      "wikidata": "https://www.wikidata.org/wiki/Q34739",
+      "openstreetmap": "https://www.openstreetmap.org/relation/182954"
+    }
+  },
+  "richness_score": 79,
+  "richness_breakdown": {
+    "core_metadata_pts": 10,
+    "companies_inventions_pts": 20,
+    "heritage_landmarks_pts": 25,
+    "osm_density_oldest_biz_pts": 6,
+    "nrhp_newspapers_pts": 3.0,
+    "distinct_eras_pts": 15,
+    "distinct_era_count": 4,
+    "verified_landmark_count": 25,
+    "verified_company_count": 8,
+    "osm_oldest_biz_count": 0,
+    "nrhp_count": 0,
+    "wikipedia_summary_count": 9
+  },
+  "recommended_acts": 1,
+  "auto_recommended_acts": 3,
+  "acts_requested": "1",
+  "architectural_theme": "rust_belt_brick",
+  "theme_metadata": {
+    "architectural_theme": "rust_belt_brick",
+    "theme_label": "Rust Belt Brick & Steel",
+    "palette_seed": {
+      "sky_present": "#6D8BA6",
+      "sky_past": "#C9B08B",
+      "masonry_primary": "#8B4535",
+      "masonry_secondary": "#5E3A32",
+      "accent_metal": "#B8860B",
+      "foliage": "#3B6E4C",
+      "neon_sign": "#E85D3F"
+    },
+    "motif_hints": [
+      "red_brick_warehouses",
+      "riveted_steel_trusses",
+      "smokestack_skyline",
+      "streetcar_cobbles"
+    ]
+  },
+  "act1_slots": {
+    "THREATENED_MODERN_LANDMARK": {
+      "slot_id": "THREATENED_MODERN_LANDMARK",
+      "value": "Victoria Theatre",
+      "year": 1866,
+      "summary": "The Victoria Theatre is a historic 1,154-seat performing arts venue located in downtown Dayton, Ohio. The Victoria hosts a variety of events including theatre, music, dance, film, and comedy.",
+      "lat": 39.7622,
+      "lng": -84.1922,
+      "source_url": "https://en.wikipedia.org/wiki/Victoria_Theatre_(Dayton%2C_Ohio)",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "category": "theatre building",
+        "nrhp_ref": "72001037",
+        "osm_node_id": null
+      }
+    },
+    "FOUNDING_EVENT_NODE": {
+      "slot_id": "FOUNDING_EVENT_NODE",
+      "value": "Deeds Carillon",
+      "year": 1942,
+      "summary": "Established in 1942, Deeds Carillon marks a pivotal 1870\u20131945 civic milestone in Dayton.",
+      "lat": 39.731,
+      "lng": -84.19754,
+      "source_url": "https://www.wikidata.org/wiki/Q116465269",
+      "confidence": "medium",
+      "source": "wikidata",
+      "details": {
+        "milestone_kind": "heritage_site",
+        "era_window": "1870-1945"
+      },
+      "fallback_used": false
+    },
+    "LOCAL_INVENTION_FIX": {
+      "slot_id": "LOCAL_INVENTION_FIX",
+      "value": "Delco Electronics \u2014 vehicle audio",
+      "year": 1909,
+      "summary": "Delco Electronics Corporation was the automotive electronics design and manufacturing subsidiary of General Motors based in Kokomo, Indiana, that manufactured Delco Automobile radios and other electric products found in GM cars. In 1972...",
+      "lat": 39.7589478,
+      "lng": -84.1916069,
+      "source_url": "https://en.wikipedia.org/wiki/Delco_Electronics",
+      "confidence": "high",
+      "source": "wikipedia",
+      "fallback_used": false,
+      "details": {
+        "company_name": "Delco Electronics",
+        "product": "vehicle audio",
+        "founder": "Charles F. Kettering"
+      }
+    },
+    "LONGEST_RUNNING_BIZ_CLUE": {
+      "slot_id": "LONGEST_RUNNING_BIZ_CLUE",
+      "value": "Dayton Daily News",
+      "year": 1898,
+      "summary": "Historic local newspaper 'Dayton Daily News' archiving early Dayton business advertisements and civic notices.",
+      "lat": 39.7589478,
+      "lng": -84.1916069,
+      "source_url": "https://en.wikipedia.org/wiki/Dayton_Daily_News",
+      "confidence": "medium",
+      "source": "wikidata",
+      "fallback_used": true,
+      "details": {
+        "fallback_rule": "Carnegie Public Library / Historic Newspaper"
+      }
+    },
+    "FOUNDER_RIPPLE_BLOCKER": {
+      "slot_id": "FOUNDER_RIPPLE_BLOCKER",
+      "value": "19th-Century Dayton Surveyor Marker & Ohio Buckeye Tree",
+      "year": 1796,
+      "summary": "Fallback 19th-century brass surveyor marker (1796) entangled beneath a native Ohio Buckeye Tree.",
+      "lat": 39.7589478,
+      "lng": -84.1916069,
+      "source_url": "https://en.wikipedia.org/wiki/Dayton%2C_Ohio",
+      "confidence": "fallback",
+      "source": "fallback",
+      "fallback_used": true,
+      "details": {
+        "founder": "Dayton Town Surveyor",
+        "founding_year": 1796,
+        "regional_tree": "Ohio Buckeye Tree",
+        "monument": "Dayton Surveyor Marker",
+        "fallback_rule": "19th-century surveyor marker + native shade tree"
+      }
+    }
+  },
+  "expansion_eras": [
+    {
+      "act_number": 2,
+      "era_bucket": "industrial_boom_1870_1909",
+      "era_year": 1905,
+      "era_label": "Gilded & Industrial Boom (1870\u20131909)",
+      "anchor_name": "Stoddard-Dayton",
+      "anchor_kind": "company",
+      "anchor_summary": "Stoddard-Dayton was a high quality car manufactured by Dayton Motor Car Company in Dayton, Ohio, US, between 1905 and 1913. John W. Stoddard and his son Charles G. Stoddard were the principals in the company.",
+      "lat": null,
+      "lng": null,
+      "source_url": "https://en.wikipedia.org/wiki/Stoddard-Dayton",
+      "supporting_candidates": [
+        {
+          "name": "Delco Electronics",
+          "kind": "company",
+          "year": 1909,
+          "source_url": "https://en.wikipedia.org/wiki/Delco_Electronics"
+        },
+        {
+          "name": "NCR Corporation",
+          "kind": "company",
+          "year": 1884,
+          "source_url": "https://en.wikipedia.org/wiki/NCR_Voyix"
+        },
+        {
+          "name": "Speedwell Motor Car Company",
+          "kind": "company",
+          "year": 1907,
+          "source_url": "https://en.wikipedia.org/wiki/Speedwell_Motor_Car_Company"
+        }
+      ]
+    },
+    {
+      "act_number": 3,
+      "era_bucket": "midcentury_modern_1946_2005",
+      "era_year": 2003,
+      "era_label": "Mid-Century & Modern Cultural Era (1946\u20132005)",
+      "anchor_name": "Schuster Performing Arts Center",
+      "anchor_kind": "landmark",
+      "anchor_summary": "The Benjamin & Marian Schuster Performing Arts Center is located in Dayton, Ohio and was built in 2003 to serve as Dayton's principal venue for performing arts. It is owned and operated by Dayton Live and occupies the former site of...",
+      "lat": 39.7611,
+      "lng": -84.1933,
+      "source_url": "https://en.wikipedia.org/wiki/Schuster_Performing_Arts_Center",
+      "supporting_candidates": [
+        {
+          "name": "40 West 4th Centre",
+          "kind": "landmark",
+          "year": 1969,
+          "source_url": "https://en.wikipedia.org/wiki/Grant-Deneau_Tower"
+        },
+        {
+          "name": "West Third Street Historic District",
+          "kind": "landmark",
+          "year": 1989,
+          "source_url": "https://www.wikidata.org/wiki/Q49579115"
+        },
+        {
+          "name": "Antioch Temple",
+          "kind": "landmark",
+          "year": 1954,
+          "source_url": "https://en.wikipedia.org/wiki/Antioch_Temple"
+        },
+        {
+          "name": "Dorothy Lane Market",
+          "kind": "company",
+          "year": 1948,
+          "source_url": "https://en.wikipedia.org/wiki/Dorothy_Lane_Market"
+        }
+      ]
+    }
+  ],
+  "history_card_seeds": [
+    {
+      "title": "Victoria Theatre",
+      "year": 1866,
+      "summary": "The Victoria Theatre is a historic 1,154-seat performing arts venue located in downtown Dayton, Ohio. The Victoria hosts a variety of events including theatre, music, dance, film, and comedy.",
+      "lat": 39.7622,
+      "lng": -84.1922,
+      "source_url": "https://en.wikipedia.org/wiki/Victoria_Theatre_(Dayton%2C_Ohio)",
+      "origin_slot": "THREATENED_MODERN_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "Deeds Carillon",
+      "year": 1942,
+      "summary": "Established in 1942, Deeds Carillon marks a pivotal 1870\u20131945 civic milestone in Dayton.",
+      "lat": 39.731,
+      "lng": -84.19754,
+      "source_url": "https://www.wikidata.org/wiki/Q116465269",
+      "origin_slot": "FOUNDING_EVENT_NODE",
+      "confidence": "medium"
+    },
+    {
+      "title": "Delco Electronics \u2014 vehicle audio",
+      "year": 1909,
+      "summary": "Delco Electronics Corporation was the automotive electronics design and manufacturing subsidiary of General Motors based in Kokomo, Indiana, that manufactured Delco Automobile radios and other electric products found in GM cars. In 1972...",
+      "lat": 39.7589478,
+      "lng": -84.1916069,
+      "source_url": "https://en.wikipedia.org/wiki/Delco_Electronics",
+      "origin_slot": "LOCAL_INVENTION_FIX",
+      "confidence": "high"
+    },
+    {
+      "title": "Dayton Daily News",
+      "year": 1898,
+      "summary": "Historic local newspaper 'Dayton Daily News' archiving early Dayton business advertisements and civic notices.",
+      "lat": 39.7589478,
+      "lng": -84.1916069,
+      "source_url": "https://en.wikipedia.org/wiki/Dayton_Daily_News",
+      "origin_slot": "LONGEST_RUNNING_BIZ_CLUE",
+      "confidence": "medium"
+    },
+    {
+      "title": "19th-Century Dayton Surveyor Marker & Ohio Buckeye Tree",
+      "year": 1796,
+      "summary": "Fallback 19th-century brass surveyor marker (1796) entangled beneath a native Ohio Buckeye Tree.",
+      "lat": 39.7589478,
+      "lng": -84.1916069,
+      "source_url": "https://en.wikipedia.org/wiki/Dayton%2C_Ohio",
+      "origin_slot": "FOUNDER_RIPPLE_BLOCKER",
+      "confidence": "fallback"
+    },
+    {
+      "title": "Schuster Performing Arts Center",
+      "year": 2003,
+      "summary": "The Benjamin & Marian Schuster Performing Arts Center is located in Dayton, Ohio and was built in 2003 to serve as Dayton's principal venue for performing arts. It is owned and operated by Dayton Live and occupies the former site of...",
+      "lat": 39.7611,
+      "lng": -84.1933,
+      "source_url": "https://en.wikipedia.org/wiki/Schuster_Performing_Arts_Center",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "40 West 4th Centre",
+      "year": 1969,
+      "summary": "The Grant-Deneau Tower is a 331 ft, 22-story former office and now mixed-use skyscraper located in Dayton, Ohio. Upon its completion in 1969, it was the tallest building in Dayton, but was surpassed by the Kettering Tower one year later....",
+      "lat": 39.7576,
+      "lng": -84.1927,
+      "source_url": "https://en.wikipedia.org/wiki/Grant-Deneau_Tower",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    },
+    {
+      "title": "West Third Street Historic District",
+      "year": 1989,
+      "summary": "Verified Dayton landmark (heritage_site).",
+      "lat": 39.756111111,
+      "lng": -84.211944444,
+      "source_url": "https://www.wikidata.org/wiki/Q49579115",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "medium"
+    },
+    {
+      "title": "Wright Company Factory",
+      "year": 1910,
+      "summary": "Verified Dayton landmark (heritage_site).",
+      "lat": 39.75,
+      "lng": -84.237777777,
+      "source_url": "https://www.wikidata.org/wiki/Q117316561",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "medium"
+    },
+    {
+      "title": "Antioch Temple",
+      "year": 1954,
+      "summary": "The Antioch Temple in Dayton, Ohio is a banquet hall which opened in 1954.",
+      "lat": 39.76302,
+      "lng": -84.19053,
+      "source_url": "https://en.wikipedia.org/wiki/Antioch_Temple",
+      "origin_slot": "SUPPLEMENTAL_LANDMARK",
+      "confidence": "high"
+    }
+  ],
+  "map_pin_candidates": {
+    "osm_landmarks": [
+      {
+        "osm_id": "way/195524012",
+        "name": "America's Packard Museum",
+        "category": "museum",
+        "lat": 39.753645,
+        "lng": -84.1917725,
+        "address": "420 South Ludlow Street",
+        "street": "South Ludlow Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/195524012"
+      },
+      {
+        "osm_id": "way/195470160",
+        "name": "City of Dayton, City Hall",
+        "category": "townhall",
+        "lat": 39.7596299,
+        "lng": -84.1940134,
+        "address": "101 West 3rd Street",
+        "street": "West 3rd Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/195470160"
+      },
+      {
+        "osm_id": "way/663247344",
+        "name": "Columbia Care",
+        "category": "attraction",
+        "lat": 39.7564138,
+        "lng": -84.1817974,
+        "address": "Wayne Avenue",
+        "street": "Wayne Avenue",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/663247344"
+      },
+      {
+        "osm_id": "way/195466708",
+        "name": "Dayton Metro Library",
+        "category": "library",
+        "lat": 39.7606702,
+        "lng": -84.1876774,
+        "address": "215 East 3rd Street",
+        "street": "East 3rd Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/195466708"
+      },
+      {
+        "osm_id": "way/195269516",
+        "name": "Dayton Municipal Civil Court",
+        "category": "courthouse",
+        "lat": 39.7591048,
+        "lng": -84.1968343,
+        "address": "301 West 3rd Street",
+        "street": "West 3rd Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/195269516"
+      },
+      {
+        "osm_id": "way/718182111",
+        "name": "Dayton Society of Artists",
+        "category": "gallery",
+        "lat": 39.757263,
+        "lng": -84.1739535,
+        "address": "48 High Street",
+        "street": "High Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/718182111"
+      },
+      {
+        "osm_id": "way/823648804",
+        "name": "Dayton Theater Guild",
+        "category": "theatre",
+        "lat": 39.7559016,
+        "lng": -84.180448,
+        "address": "430 Wayne Avenue",
+        "street": "Wayne Avenue",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/823648804"
+      },
+      {
+        "osm_id": "node/14232269804",
+        "name": "Dayton's First Church Bell",
+        "category": "memorial",
+        "lat": 39.7599168,
+        "lng": -84.1922083,
+        "address": "Downtown Dayton",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/14232269804"
+      },
+      {
+        "osm_id": "way/200353276",
+        "name": "Federal Building and United States Courthouse",
+        "category": "courthouse",
+        "lat": 39.7594653,
+        "lng": -84.1958845,
+        "address": "200 West 2nd Street",
+        "street": "West 2nd Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/200353276"
+      },
+      {
+        "osm_id": "way/863404937",
+        "name": "Five Rivers Fountain of Lights",
+        "category": "attraction",
+        "lat": 39.7669651,
+        "lng": -84.1883777,
+        "address": "Downtown Dayton",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/863404937"
+      },
+      {
+        "osm_id": "node/12620295867",
+        "name": "K12-Tejas",
+        "category": "gallery",
+        "lat": 39.7545166,
+        "lng": -84.1889806,
+        "address": "Downtown Dayton",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/12620295867"
+      },
+      {
+        "osm_id": "node/6728342436",
+        "name": "Levitt Pavilion",
+        "category": "theatre",
+        "lat": 39.7572454,
+        "lng": -84.1907705,
+        "address": "Downtown Dayton",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/6728342436"
+      },
+      {
+        "osm_id": "way/721381141",
+        "name": "Missing Peace Art Space",
+        "category": "gallery",
+        "lat": 39.7590259,
+        "lng": -84.1734938,
+        "address": "234 South Dutoit Street",
+        "street": "South Dutoit Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/721381141"
+      },
+      {
+        "osm_id": "node/2059188799",
+        "name": "Montgomery County Civil War Memorial",
+        "category": "memorial",
+        "lat": 39.7631086,
+        "lng": -84.1927947,
+        "address": "Downtown Dayton",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/2059188799"
+      },
+      {
+        "osm_id": "way/195269542",
+        "name": "Montgomery County Common Pleas Court",
+        "category": "courthouse",
+        "lat": 39.7596683,
+        "lng": -84.1969321,
+        "address": "41 North Perry Street",
+        "street": "North Perry Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/195269542"
+      },
+      {
+        "osm_id": "way/195269544",
+        "name": "Montgomery County Juvenile Justice Center",
+        "category": "courthouse",
+        "lat": 39.7595187,
+        "lng": -84.1988334,
+        "address": "380 West 2nd Street",
+        "street": "West 2nd Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/195269544"
+      },
+      {
+        "osm_id": "node/9165794924",
+        "name": "Natalie Clifford Barney Historic Marker",
+        "category": "memorial",
+        "lat": 39.7609664,
+        "lng": -84.188337,
+        "address": "Downtown Dayton",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/9165794924"
+      },
+      {
+        "osm_id": "way/837660716",
+        "name": "Ohio Korean War Veterans Memorial",
+        "category": "memorial",
+        "lat": 39.7676056,
+        "lng": -84.1898441,
+        "address": "Downtown Dayton",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": "Q112081911",
+        "source_url": "https://www.openstreetmap.org/way/837660716"
+      },
+      {
+        "osm_id": "node/13384110402",
+        "name": "Paul Laurence Dunbar Walk",
+        "category": "memorial",
+        "lat": 39.7641396,
+        "lng": -84.1912286,
+        "address": "Downtown Dayton",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/13384110402"
+      },
+      {
+        "osm_id": "node/5690948072",
+        "name": "Record the Gallery",
+        "category": "gallery",
+        "lat": 39.7569534,
+        "lng": -84.1856084,
+        "address": "Downtown Dayton",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/5690948072"
+      },
+      {
+        "osm_id": "node/14232269805",
+        "name": "Roman Column",
+        "category": "memorial",
+        "lat": 39.7596867,
+        "lng": -84.1927951,
+        "address": "Downtown Dayton",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/14232269805"
+      },
+      {
+        "osm_id": "way/147834932",
+        "name": "Second Street Market",
+        "category": "attraction",
+        "lat": 39.7626326,
+        "lng": -84.1807326,
+        "address": "Downtown Dayton",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/way/147834932"
+      },
+      {
+        "osm_id": "node/6680223853",
+        "name": "The Black Box Improv Theater",
+        "category": "theatre",
+        "lat": 39.7605648,
+        "lng": -84.1840814,
+        "address": "Downtown Dayton",
+        "street": null,
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/6680223853"
+      },
+      {
+        "osm_id": "node/14212147531",
+        "name": "The Contemporary Dayton",
+        "category": "gallery",
+        "lat": 39.7581747,
+        "lng": -84.1923967,
+        "address": "25 West 4th Street",
+        "street": "West 4th Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/14212147531"
+      },
+      {
+        "osm_id": "node/6498356887",
+        "name": "The Contemporary Dayton Visual Arts Center",
+        "category": "museum",
+        "lat": 39.7618924,
+        "lng": -84.1902536,
+        "address": "118 North Jefferson Street",
+        "street": "North Jefferson Street",
+        "start_year": null,
+        "wikidata_qid": null,
+        "source_url": "https://www.openstreetmap.org/node/6498356887"
+      }
+    ],
+    "osm_oldest_businesses": [],
+    "nrhp_entries": []
+  },
+  "raw_sources": {
+    "wikidata_companies": [
+      {
+        "qid": "Q2350904",
+        "name": "Stoddard-Dayton",
+        "products": [
+          "car"
+        ],
+        "product": "car",
+        "inception_year": 1905,
+        "founder": "John Williams Stoddard",
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Stoddard-Dayton",
+        "wikipedia_title": "Stoddard-Dayton",
+        "summary": "Stoddard-Dayton was a high quality car manufactured by Dayton Motor Car Company in Dayton, Ohio, US, between 1905 and 1913. John W. Stoddard and his son Charles G. Stoddard were the principals in the company."
+      },
+      {
+        "qid": "Q11090234",
+        "name": "Delco Electronics",
+        "products": [
+          "vehicle audio"
+        ],
+        "product": "vehicle audio",
+        "inception_year": 1909,
+        "founder": "Charles F. Kettering",
+        "lat": null,
+        "lng": null,
+        "formed_in_city": true,
+        "hq_in_city": false,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Delco_Electronics",
+        "wikipedia_title": "Delco Electronics",
+        "summary": "Delco Electronics Corporation was the automotive electronics design and manufacturing subsidiary of General Motors based in Kokomo, Indiana, that manufactured Delco Automobile radios and other electric products found in GM cars. In 1972..."
+      },
+      {
+        "qid": "Q524989",
+        "name": "NCR Corporation",
+        "products": [
+          "automated teller machine"
+        ],
+        "product": "automated teller machine",
+        "inception_year": 1884,
+        "founder": "John Henry Patterson",
+        "lat": null,
+        "lng": null,
+        "formed_in_city": true,
+        "hq_in_city": false,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/NCR_Voyix",
+        "wikipedia_title": "NCR Voyix",
+        "summary": "NCR Voyix Corporation, previously known as NCR Corporation and National Cash Register, is a global software, consulting and technology company providing several professional services and electronic products. It produces self-service..."
+      },
+      {
+        "qid": "Q2546443",
+        "name": "Speedwell Motor Car Company",
+        "products": [
+          "car"
+        ],
+        "product": "car",
+        "inception_year": 1907,
+        "founder": "Pierce Schenck",
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Speedwell_Motor_Car_Company",
+        "wikipedia_title": "Speedwell Motor Car Company",
+        "summary": "The Speedwell Motor Car Company was a Brass Era American automobile manufacturing company established by Pierce Davies Schenck that produced cars from 1907 to 1914. The Great Dayton Flood of 1913 greatly damaged the Speedwell factory and..."
+      },
+      {
+        "qid": "Q5205934",
+        "name": "AES Ohio",
+        "products": [
+          "electricity"
+        ],
+        "product": "electricity",
+        "inception_year": 1911,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/DP%26L_Inc.",
+        "wikipedia_title": "DP&L Inc."
+      },
+      {
+        "qid": "Q5298500",
+        "name": "Dorothy Lane Market",
+        "products": [
+          "meat",
+          "baked good",
+          "online shop",
+          "gourmet supermarket chain"
+        ],
+        "product": "meat",
+        "inception_year": 1948,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Dorothy_Lane_Market",
+        "wikipedia_title": "Dorothy Lane Market"
+      },
+      {
+        "qid": "Q5038835",
+        "name": "CareSource",
+        "products": [
+          "Medicaid"
+        ],
+        "product": "Medicaid",
+        "inception_year": 1989,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/CareSource",
+        "wikipedia_title": "CareSource"
+      },
+      {
+        "qid": "Q109803117",
+        "name": "Gem City Ice Cream Company",
+        "products": [
+          "ice cream"
+        ],
+        "product": "ice cream",
+        "inception_year": null,
+        "founder": null,
+        "lat": null,
+        "lng": null,
+        "formed_in_city": false,
+        "hq_in_city": true,
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q109803117"
+      }
+    ],
+    "wikidata_landmarks": [
+      {
+        "qid": "Q7927084",
+        "name": "Victoria Theatre",
+        "category": "theatre building",
+        "inception_year": 1866,
+        "lat": 39.7622,
+        "lng": -84.1922,
+        "nrhp_ref": "72001037",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Victoria_Theatre_(Dayton%2C_Ohio)",
+        "wikipedia_title": "Victoria Theatre (Dayton, Ohio)",
+        "summary": "The Victoria Theatre is a historic 1,154-seat performing arts venue located in downtown Dayton, Ohio. The Victoria hosts a variety of events including theatre, music, dance, film, and comedy."
+      },
+      {
+        "qid": "Q6666677",
+        "name": "Loft Theatre",
+        "category": "theatre building",
+        "inception_year": null,
+        "lat": 39.761884,
+        "lng": -84.192051,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q6666677"
+      },
+      {
+        "qid": "Q4889447",
+        "name": "Schuster Performing Arts Center",
+        "category": "theatre building",
+        "inception_year": 2003,
+        "lat": 39.7611,
+        "lng": -84.1933,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Schuster_Performing_Arts_Center",
+        "wikipedia_title": "Schuster Performing Arts Center",
+        "summary": "The Benjamin & Marian Schuster Performing Arts Center is located in Dayton, Ohio and was built in 2003 to serve as Dayton's principal venue for performing arts. It is owned and operated by Dayton Live and occupies the former site of Rike's..."
+      },
+      {
+        "qid": "Q4637414",
+        "name": "40 West 4th Centre",
+        "category": "skyscraper",
+        "inception_year": 1969,
+        "lat": 39.7576,
+        "lng": -84.1927,
+        "nrhp_ref": "16000044",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Grant-Deneau_Tower",
+        "wikipedia_title": "Grant-Deneau Tower",
+        "summary": "The Grant-Deneau Tower is a 331 ft, 22-story former office and now mixed-use skyscraper located in Dayton, Ohio. Upon its completion in 1969, it was the tallest building in Dayton, but was surpassed by the Kettering Tower one year later...."
+      },
+      {
+        "qid": "Q116465269",
+        "name": "Deeds Carillon",
+        "category": "heritage_site",
+        "inception_year": 1942,
+        "lat": 39.731,
+        "lng": -84.19754,
+        "nrhp_ref": "05000756",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q116465269"
+      },
+      {
+        "qid": "Q49579115",
+        "name": "West Third Street Historic District",
+        "category": "heritage_site",
+        "inception_year": 1989,
+        "lat": 39.756111111,
+        "lng": -84.211944444,
+        "nrhp_ref": "88003194",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q49579115"
+      },
+      {
+        "qid": "Q117316561",
+        "name": "Wright Company Factory",
+        "category": "heritage_site",
+        "inception_year": 1910,
+        "lat": 39.75,
+        "lng": -84.237777777,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q117316561"
+      },
+      {
+        "qid": "Q138610448",
+        "name": "Antioch Temple",
+        "category": "heritage_site",
+        "inception_year": 1954,
+        "lat": 39.76302,
+        "lng": -84.19053,
+        "nrhp_ref": "12001182",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Antioch_Temple",
+        "wikipedia_title": "Antioch Temple",
+        "summary": "The Antioch Temple in Dayton, Ohio is a banquet hall which opened in 1954."
+      },
+      {
+        "qid": "Q138610546",
+        "name": "Bimm Fireproof Warehouse",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.76361,
+        "lng": -84.18682,
+        "nrhp_ref": "16000461",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138610546"
+      },
+      {
+        "qid": "Q138610816",
+        "name": "Daniel Miller House",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.76647,
+        "lng": -84.2469,
+        "nrhp_ref": "75001504",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138610816"
+      },
+      {
+        "qid": "Q138610384",
+        "name": "Dayton Canoe Club",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.77559,
+        "lng": -84.19653,
+        "nrhp_ref": "08000591",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138610384"
+      },
+      {
+        "qid": "Q142382243",
+        "name": "Dayton Power and Light Building Group",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.76135,
+        "lng": -84.18252,
+        "nrhp_ref": "06000273",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q142382243"
+      },
+      {
+        "qid": "Q58030568",
+        "name": "Dayton Women's Club",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.762778,
+        "lng": -84.195,
+        "nrhp_ref": "75001499",
+        "exact_city_match": true,
+        "source_url": "https://en.wikipedia.org/wiki/Dayton_Woman%27s_Club",
+        "wikipedia_title": "Dayton Woman's Club"
+      },
+      {
+        "qid": "Q49482406",
+        "name": "Deeds Point MetroPark",
+        "category": "park",
+        "inception_year": null,
+        "lat": 39.768888888,
+        "lng": -84.185277777,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q49482406"
+      },
+      {
+        "qid": "Q138610562",
+        "name": "Delco Building",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.76372,
+        "lng": -84.18638,
+        "nrhp_ref": "16000462",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138610562"
+      },
+      {
+        "qid": "Q138634396",
+        "name": "Duncarrick",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.77972,
+        "lng": -84.18399,
+        "nrhp_ref": "83002010",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138634396"
+      },
+      {
+        "qid": "Q142382120",
+        "name": "East Third Street Historic District",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.76047,
+        "lng": -84.18489,
+        "nrhp_ref": "01000049",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q142382120"
+      },
+      {
+        "qid": "Q34827185",
+        "name": "Eastwood MetroPark",
+        "category": "park",
+        "inception_year": null,
+        "lat": 39.783055555,
+        "lng": -84.130833333,
+        "nrhp_ref": null,
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q34827185"
+      },
+      {
+        "qid": "Q138610184",
+        "name": "Exposition Hall",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.74427,
+        "lng": -84.1887,
+        "nrhp_ref": "03001287",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138610184"
+      },
+      {
+        "qid": "Q142382583",
+        "name": "Fire Blocks Historic District",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.75999,
+        "lng": -84.18919,
+        "nrhp_ref": "92001374",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q142382583"
+      },
+      {
+        "qid": "Q138632646",
+        "name": "Gummer House",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.7575,
+        "lng": -84.14296,
+        "nrhp_ref": "78002145",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138632646"
+      },
+      {
+        "qid": "Q138634331",
+        "name": "Hanitch-Huffman House",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.7628,
+        "lng": -84.19687,
+        "nrhp_ref": "82003617",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138634331"
+      },
+      {
+        "qid": "Q138634455",
+        "name": "Hyman Schriber Building",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.75156,
+        "lng": -84.19467,
+        "nrhp_ref": "88000667",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138634455"
+      },
+      {
+        "qid": "Q138634293",
+        "name": "Jacob H.W. Mumma House",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.79004,
+        "lng": -84.2436,
+        "nrhp_ref": "80003176",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138634293"
+      },
+      {
+        "qid": "Q138634430",
+        "name": "Jacob O. Joyce House",
+        "category": "heritage_site",
+        "inception_year": null,
+        "lat": 39.75607,
+        "lng": -84.17592,
+        "nrhp_ref": "83004321",
+        "exact_city_match": true,
+        "source_url": "https://www.wikidata.org/wiki/Q138634430"
+      }
+    ],
+    "newspapers": [
+      {
+        "qid": "Q5243517",
+        "name": "Dayton Daily News",
+        "inception_year": 1898,
+        "source_url": "https://en.wikipedia.org/wiki/Dayton_Daily_News",
+        "wikipedia_title": "Dayton Daily News"
+      },
+      {
+        "qid": "Q55668442",
+        "name": "Dayton Business Journal",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q55668442"
+      },
+      {
+        "qid": "Q55668443",
+        "name": "Wright-Patterson Skywrighter",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q55668443"
+      },
+      {
+        "qid": "Q100282180",
+        "name": "The Skywrighter",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100282180"
+      },
+      {
+        "qid": "Q100291677",
+        "name": "The Daily Empire",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100291677"
+      },
+      {
+        "qid": "Q100292665",
+        "name": "The Dayton Herald",
+        "inception_year": null,
+        "source_url": "https://www.wikidata.org/wiki/Q100292665"
+      },
+      {
+        "qid": "Q100301894",
+        "name": "The Journal Herald",
+        "inception_year": null,
+        "source_url": "https://en.wikipedia.org/wiki/The_Journal-Herald",
+        "wikipedia_title": "The Journal-Herald"
+      }
+    ]
+  },
+  "harvest_diagnostics": {
+    "cache_hits": 0,
+    "network_requests": 20,
+    "errors": 2,
+    "mode": "live",
+    "geosearch_radius_m": 5000,
+    "overpass_radius_m": 5000,
+    "warnings": [
+      "[nrhp] HTTP 502 from https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/0/query",
+      "[chronicling_america] HTTP 503 from https://chroniclingamerica.loc.gov/search/titles/results/"
+    ]
+  }
+}
